@@ -134,13 +134,17 @@ Pour construire l'arbre de conséquences demandé par le moyen de test, l'ADEME 
 
 Le niveau 1, qualitatif, est le seul requis : il suffit à identifier les **risques d'effets rebond**.
 
-Pour les repérer, le rapport [« Au-delà des chiffres » de GreenIT.fr (PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) distingue trois niveaux :
+L'arbre doit aussi faire apparaître trois effets indirects que Gauthier Roussilhe distingue des effets rebond ([« Les effets environnementaux indirects de la numérisation »](https://gauthierroussilhe.com/articles/comprendre-et-estimer-les-effets-indirects-de-la-numerisation), 2022) : l'**efficacité** (le service optimise un processus existant), la **substitution** (il remplace un produit ou un service plus lourd) et l'**induction** (il entraîne d'autres consommations, comme une imprimante celle de papier et d'encre).
+
+Pour repérer les effets rebond, le rapport [« Au-delà des chiffres » de GreenIT.fr (PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) distingue trois niveaux :
 
 - **direct** : le service, devenu moins coûteux en argent ou en temps, est davantage utilisé ; la hausse du trafic mobile a ainsi annulé les gains d'efficacité de la 3G sur la 2G ;
 - **indirect** : le temps ou l'argent économisé part dans une autre consommation, plus polluante ;
 - **systémique** : les gains d'efficacité transforment la production et la consommation à l'échelle de l'économie, comme l'a fait l'arrivée d'Internet.
 
 Le rapport conseille d'examiner les habitudes des utilisateurs et les objectifs de chaque acteur. Pour Jacques Combaz, ingénieur de recherche au CNRS, « dans la plupart des cas, l'effet rebond n'est pas une surprise, il est volontaire ».
+
+Méfiez-vous des chiffres d'émissions évitées publiés par GeSI (SMARTer 2030) ou la GSMA (The Enablement Effect). Selon Gauthier Roussilhe, leurs hypothèses sont rarement sourcées. Aucune publication scientifique ne propose d'estimation globale des émissions évitées par le numérique.
 
 {{% /tab %}}
 
