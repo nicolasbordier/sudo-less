@@ -4,7 +4,7 @@ title: "1.4 - Revue d'écoconception"
 description: "Critère 1.4 du RGESN : comment mettre en place des revues régulières et des outils de mesure pour vérifier dans la durée le respect de la démarche d'écoconception."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -138,7 +138,7 @@ Pour une revue régulière de l'infrastructure :
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 
-**1. Fixer le rythme.** Le critère ne fixe pas de fréquence. Un rythme courant : une auto-évaluation complète du RGESN chaque année et à chaque changement significatif (refonte, fonctionnalité majeure, changement d'hébergeur), et des mesures automatiques à chaque mise en production.
+**1. Fixer le rythme.** Le critère ne fixe pas de fréquence. Un rythme courant : une auto-évaluation complète du RGESN chaque année et à chaque changement significatif (refonte, fonctionnalité majeure, changement d'hébergeur), et des mesures automatiques à chaque mise en production. Dans un système d'information qui compte de nombreux services, le [diagnostic rapide EROOM](https://boavizta.org/eroom/diagnostic-rapide) de Boavizta (16 questions, 10 à 15 minutes par service) aide à choisir lesquels revoir en premier, avant l'auto-évaluation complète.
 
 **2. Automatiser l'audit de performance** sur quelques parcours représentatifs, les plus consultés et les plus lourds. Les assertions Lighthouse CI du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) bloquent une version qui dépasse le budget. Pour repérer aussi la dérive due aux contenus ajoutés entre deux versions, lancer les mêmes mesures chaque semaine. Avec GitHub Actions :
 
