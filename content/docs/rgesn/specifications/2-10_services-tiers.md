@@ -4,7 +4,7 @@ title: "2.10 - Impacts environnementaux des services tiers"
 description: "Critère 2.10 du RGESN : pourquoi et comment prendre en compte les impacts environnementaux des services tiers (analytics, vidéo, réseaux sociaux, captcha…) lors de leur sélection."
 icon: "hub"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -138,6 +138,8 @@ Ces alternatives rejoignent directement la logique du GR491 ci-contre : avant de
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
 
 Pour objectiver le poids réel des services tiers déjà en place plutôt que de le découvrir a posteriori, [Request Map Generator](https://requestmap.webperf.tools/) (Simon Hearne, basé sur l'API WebPageTest) génère une carte interactive de toutes les requêtes déclenchées par une page, en distinguant les domaines internes des domaines tiers et les requêtes que ces derniers déclenchent à leur tour en cascade — utile pour visualiser concrètement l'ampleur des services tiers avant de statuer sur leur avancement au regard des critères ci-dessus.
+
+Pour une application Android, les services tiers sont des bibliothèques embarquées dans l'application elle-même : mesure d'audience, publicité, rapports de plantage. La plateforme [εxodus](https://reports.exodus-privacy.eu.org/fr/) de l'association Exodus Privacy liste les pisteurs et les permissions des applications publiées sur Google Play. Son outil [exodus-standalone](https://github.com/Exodus-Privacy/exodus-standalone) fait la même analyse sur un fichier APK, en quelques secondes, et s'intègre à la chaîne de livraison : son code de sortie est le nombre de pisteurs détectés, ce qui fait échouer le build dès qu'un pisteur apparaît. L'option `-i` permet d'ignorer ceux dont l'équipe a accepté la présence. OCTO en donne un [exemple d'intégration dans GitLab](https://blog.octo.com/detectez-les-pisteurs-sur-android-avec-exodus-standalone). L'analyse est statique : elle repère le code d'un pisteur, sans savoir s'il s'exécute. Exodus Privacy n'analyse pas les applications iOS, protégées par le chiffrement d'Apple.
 
 {{% /tab %}}
 
