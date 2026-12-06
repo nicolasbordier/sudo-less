@@ -4,7 +4,7 @@ title: "9.1 - Nécessité d'une phase d'entraînement"
 description: "Critère 9.1 du RGESN : avant d'entraîner un modèle, vérifier que le besoin est avéré, essayer une solution sans apprentissage ou un modèle existant, et fixer un niveau de satisfaction suffisant."
 icon: "quiz"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -77,11 +77,13 @@ RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de 
 Via ces différentes sources :
 
 {{< tabs tabTotal="4">}}
-{{% tab tabName="AFNOR, W3C et RIA" %}}
+{{% tab tabName="AFNOR, EcoInfo, W3C et RIA" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
 L'[**AFNOR Spec 2314 « Référentiel général pour l'IA frugale »**](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (juin 2024, 100 pages, consultation gratuite) est né d'une initiative du ministère de la Transition écologique, dans la continuité du RGESN. Il propose une méthode d'évaluation des impacts sur tout le cycle de vie et des fiches de bonnes pratiques. Il distingue la **frugalité** d'un service d'IA, qui interroge le besoin et l'usage, de l'**efficience** du système technique. Le 9.1 relève de la première.
+
+Le [document de cadrage « Évaluation environnementale de projets impliquant des méthodes d'IA »](https://hal.science/hal-03853135) d'EcoInfo (CNRS, version du 15 mars 2022) a été rédigé à la demande du même ministère, pour ses appels à projets. Il fait d'abord justifier le choix de l'IA : est-elle adaptée au contexte, et quels bénéfices et impacts apporte-t-elle par rapport à d'autres méthodes ? Quand un projet annonce un bénéfice environnemental, il fait aussi comparer deux scénarios, l'un sans IA, l'autre avec. Il fait ensuite lister les effets possibles du projet : obsolescence, effets rebond directs ou indirects, transformations de la société. Pour chacun, il demande une contre-mesure et l'efficacité qu'on en attend ; une compensation carbone n'en est pas une. Ces questions complètent celles de l'onglet « Avant d'entraîner », qui portent sur le besoin.
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) le formulent dans le critère de succès « Environmental responsibilities » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use. »
 

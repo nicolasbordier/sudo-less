@@ -4,7 +4,7 @@ title: "2.7 - Maintenance et décommissionnement"
 description: "Critère 2.7 du RGESN : pourquoi et comment prévoir une stratégie de maintenance et de décommissionnement des environnements techniques inutilisés."
 icon: "delete_sweep"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -109,6 +109,19 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable IT`
 Le texte du critère recommande explicitement, en cas de fin de vie d'un service propriétaire, une **publication en open source** du code source — rejoignant directement le [critère 1.8](../../strategie/1-8_efforts-open-source/) et le [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) de la DINUM, déjà cité : publier le code **avant** l'arrêt d'un service est la seule mesure qui donne une chance réelle à une communauté de le reprendre ([critère 1.8](../../strategie/1-8_efforts-open-source/), retours d'expérience Murena/ATF/Ordi3.0).
 
 Pour les données non personnelles, la mise en **open data** rejoint la logique de collecte raisonnée du [critère 1.6](../../strategie/1-6_collecte-donnees/) : une donnée qui ne sert plus au service peut encore avoir de la valeur pour d'autres, à condition d'anticiper cette seconde vie avant la suppression pure et simple.
+
+Pour l'arrêt lui-même, la plaquette [« Je code : les bonnes pratiques en écoconception de service numérique à destination des développeurs de logiciels »](https://hal.science/hal-03009741) (EcoInfo et réseau DevLOG, version 6, février 2026, CC BY-SA 4.0) propose une liste de contrôle pour ne laisser ni logiciel ni données « zombies ». En voici une adaptation :
+
+1. **Prévenir les utilisateurs**, et vérifier que l'arrêt ne les pousse pas vers une solution plus énergivore.
+2. **Archiver ce qui doit l'être** : le code dans [Software Heritage](https://www.softwareheritage.org/), et sur un stockage froid les données qui ont une valeur ou une obligation légale.
+3. **Supprimer les données** après archivage : bases de données et fichiers.
+4. **Désinstaller le logiciel** de tous les environnements : développement, recette, production, et le cas échéant les postes de travail.
+5. **Arrêter les services techniques** qui ne servaient qu'à lui (serveur web, base de données…), ainsi que les machines virtuelles et conteneurs non partagés, et supprimer leurs images. Cela peut permettre d'éteindre une partie des serveurs physiques.
+6. **Supprimer les sauvegardes** prévues pour le plan de reprise d'activité.
+7. **Retirer le service de la supervision**, avec ses journaux.
+8. **Vérifier les dépendances partagées** (bibliothèques, fichiers JavaScript ou CSS) : si plus aucun service ne les utilise, les supprimer aussi.
+9. **Nettoyer les outils de support** (files d'assistance, suivi des versions) et **la documentation**, en y signalant la fin de vie.
+10. **Mettre à jour la cartographie applicative** (voir l'onglet « Cartographie des dépendances »).
 
 {{% /tab %}}
 

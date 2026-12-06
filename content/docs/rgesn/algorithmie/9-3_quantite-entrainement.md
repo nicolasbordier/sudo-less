@@ -4,7 +4,7 @@ title: "9.3 - Limiter la quantité d'entraînement"
 description: "Critère 9.3 du RGESN : réutiliser un modèle pré-entraîné, affiner seulement ce qui est nécessaire, mesurer l'énergie de chaque entraînement face à sa précision, et entraîner là où l'électricité est peu carbonée."
 icon: "model_training"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -104,7 +104,9 @@ Du moins coûteux au plus coûteux :
 
 Profil(s) métier concerné(s) : `Data Scientist`
 
-**1. Mesurer chaque entraînement** et le mettre en regard de sa qualité. Avec CodeCarbon :
+**1. Estimer avant de lancer.** Le [document de cadrage d'EcoInfo](https://hal.science/hal-03853135) sur les projets d'IA (2022) en donne les éléments : ordre de grandeur du nombre de paramètres, nombre d'entraînements prévus sur toute la vie du service et nombre d'exécutions du modèle (une fourchette suffit), heures de calcul sur processeur et sur carte graphique, PUE et lieu du centre de données. Le calcul est simple : l'énergie est celle du processeur, de la carte graphique et de la mémoire, multipliée par le PUE ; les émissions sont cette énergie multipliée par le facteur d'émission de l'électricité, qui dépend du lieu et du moment. Le calculateur [Green Algorithms](https://calculator.green-algorithms.org/) fait ce calcul en ligne, et y ajoute une part de la fabrication du matériel, que CodeCarbon ne compte pas. Le document rappelle que la sobriété d'un service ne tient pas à l'efficacité d'un seul calcul, mais à cette efficacité multipliée par l'usage total : d'où l'intérêt de compter aussi les réentraînements ([critère 9.5](../9-5_frequence-reentrainement/)).
+
+**2. Mesurer chaque entraînement** et le mettre en regard de sa qualité. Avec CodeCarbon :
 
 ```python
 from codecarbon import OfflineEmissionsTracker
@@ -119,13 +121,13 @@ precision = modele.score(X_test, y_test)
 
 Testé le 30 octobre 2026 avec CodeCarbon 3.3.2 (voir le [critère 9.2](../9-2_methode-apprentissage/)). Sans accès en lecture aux compteurs RAPL du processeur (`/sys/class/powercap`), CodeCarbon se replie sur une estimation à partir de la charge du processeur, et l'indique dans son journal. Pour une mesure, il faut lui donner cet accès.
 
-**2. Arrêter l'entraînement quand la qualité ne progresse plus.** La plupart des bibliothèques le permettent : `early_stopping=True` dans scikit-learn, le rappel `EarlyStopping` dans Keras. L'entraînement s'interrompt dès que la précision sur un jeu de validation stagne.
+**3. Arrêter l'entraînement quand la qualité ne progresse plus.** La plupart des bibliothèques le permettent : `early_stopping=True` dans scikit-learn, le rappel `EarlyStopping` dans Keras. L'entraînement s'interrompt dès que la précision sur un jeu de validation stagne.
 
-**3. Tracer la courbe précision–énergie** des essais successifs : au-delà d'un certain point, chaque point de précision coûte beaucoup plus d'énergie que le précédent. Le niveau de satisfaction du [critère 9.1](../9-1_necessite-entrainement/) indique où s'arrêter.
+**4. Tracer la courbe précision–énergie** des essais successifs : au-delà d'un certain point, chaque point de précision coûte beaucoup plus d'énergie que le précédent. Le niveau de satisfaction du [critère 9.1](../9-1_necessite-entrainement/) indique où s'arrêter.
 
-**4. Choisir où et quand entraîner** : dans un pays dont l'électricité est peu carbonée ([critère 8.6](../../hebergement/8-6_localisation/)), sur du matériel récent et bien occupé, et au moment où le réseau est le moins carboné pour les entraînements qui peuvent attendre ([critère 8.10](../../hebergement/8-10_decalage-asynchrone/)).
+**5. Choisir où et quand entraîner** : dans un pays dont l'électricité est peu carbonée ([critère 8.6](../../hebergement/8-6_localisation/)), sur du matériel récent et bien occupé, et au moment où le réseau est le moins carboné pour les entraînements qui peuvent attendre ([critère 8.10](../../hebergement/8-10_decalage-asynchrone/)).
 
-**5. Documenter** dans la déclaration d'écoconception : le modèle de départ, ce qui a été entraîné, l'énergie et la précision obtenues.
+**6. Documenter** dans la déclaration d'écoconception : le modèle de départ, ce qui a été entraîné, l'énergie et la précision obtenues.
 
 {{% /tab %}}
 
