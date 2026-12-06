@@ -1,10 +1,10 @@
 ---
 weight: 700
 title: "9.7 - Stratégie d'inférence sobre"
-description: "Critère 9.7 du RGESN : choisir le plus petit modèle qui suffit, limiter la longueur des réponses et le nombre de requêtes, réutiliser les réponses identiques, héberger l'inférence là où l'électricité est peu carbonée et estimer l'énergie de chaque réponse."
+description: "Critère 9.7 du RGESN : choisir le plus petit modèle qui suffit, limiter la longueur des réponses, le contexte envoyé et le nombre de requêtes, réutiliser les réponses identiques, héberger l'inférence là où l'électricité est peu carbonée et estimer l'énergie de chaque réponse."
 icon: "query_stats"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -122,9 +122,19 @@ Trois leviers en ressortent :
 
 - **la longueur de la réponse** : l'énergie est proportionnelle au nombre de jetons produits, quatre fois plus pour une réponse quatre fois plus longue ;
 - **la taille du modèle** : un modèle de 70 milliards de paramètres consomme environ sept fois plus qu'un modèle de 8 milliards, car il occupe quatre cartes au lieu d'une ;
-- **le lieu** : pour le modèle de 123 milliards et 400 jetons, les émissions dues à l'électricité sont de 0,015 g en France, contre 0,12 g en Allemagne et 0,14 g aux États-Unis. En France, la fabrication des cartes (0,032 g) pèse plus que l'électricité.
+- **le lieu** : pour le modèle de 123 milliards et 400 jetons, les émissions dues à l'électricité sont de 0,015 g en France, contre 0,12 g en Allemagne et 0,14 g aux États-Unis. En France, la fabrication des cartes (0,032 g) pèse plus que l'électricité. À l'échelle mondiale, où 56 % des centres de données d'IA sont aux États-Unis et 16 % en Chine, l'électricité représente 92 % des impacts de l'IA en 2025 et la fabrication 7 % ([association Green IT](https://greenit.eco/wp-content/uploads/2026/10/29092026-rapport-etude-2026-impacts-environnementaux-intelligence-artificielle-dans-le-monde-association-green-it-compressedpdf.pdf), 2026) : c'est le lieu d'hébergement qui décide lequel des deux domine.
 
 Ces valeurs sont des ordres de grandeur pour comparer des choix, pas des mesures.
+
+**EcoLogits ne compte que les jetons produits.** Sa [méthode](https://ecologits.ai/latest/methodology/llm_inference/) calcule l'énergie à partir du nombre de jetons produits et de la taille du modèle. Les jetons lus n'y entrent pas : instructions, documents joints, historique de la conversation. Ils consomment pourtant de l'énergie. Sur un modèle de 30 milliards de paramètres, [Caravaca et al.](https://arxiv.org/abs/2511.05597) (2025) mesurent :
+
+| Jetons lus | Jetons produits | Énergie mesurée |
+|---:|---:|---:|
+| 100 | 100 | 0,0137 Wh |
+| 900 | 100 | 0,08 Wh |
+| 100 | 900 | 0,3 Wh |
+
+Un jeton lu coûte donc environ quatre fois moins qu'un jeton produit. Mais un service peut en envoyer des centaines pour chaque jeton produit. Le cabinet Nuageo a appliqué EcoLogits à son propre usage quotidien d'un assistant d'IA générative : il a relevé [189 jetons lus pour chaque jeton produit](https://nuageo.fr/2026/11/mesurer-limpact-de-lia-generative-avec-les-donnees-quon-a/), dont 95 % relus depuis le cache du fournisseur. Un long contexte coûte aussi par la mémoire qu'il occupe sur la carte graphique : il réduit le nombre de requêtes traitées en parallèle, ce qui renchérit chacune d'elles, d'après la même étude. Pour un service qui envoie de longs contextes, l'estimation d'EcoLogits est donc un plancher.
 
 {{% /tab %}}
 
@@ -134,7 +144,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
 
 **1. Choisir le plus petit modèle qui atteint le niveau de satisfaction** du [critère 9.1](../9-1_necessite-entrainement/), en comparant plusieurs tailles sur des questions réelles du service. Pour une tâche de classement ou d'extraction, essayer d'abord un modèle spécialisé ([critère 9.2](../9-2_methode-apprentissage/)).
 
-**2. Limiter la longueur des réponses** : un plafond de jetons (`max_tokens` dans la plupart des API) adapté au besoin, et une consigne de concision dans les instructions du modèle.
+**2. Limiter la longueur des réponses et du contexte envoyé** : un plafond de jetons (`max_tokens` dans la plupart des API) adapté au besoin, et une consigne de concision dans les instructions du modèle. En entrée, n'envoyer que les passages utiles d'un document plutôt que le document entier. Pour une longue conversation, résumer ou tronquer l'historique plutôt que de le renvoyer en entier à chaque question (voir l'onglet « Ordres de grandeur »).
 
 **3. N'appeler le modèle que sur une action de l'utilisateur**, jamais à chaque frappe ([critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/)).
 
@@ -155,7 +165,7 @@ impacts = llm_impacts(provider="mistralai", model_name="mistral-small-latest",
 print(impacts.energy.value, impacts.gwp.value)   # kWh, kgCO2eq
 ```
 
-Testé le 30 octobre 2026 : 0,099 Wh et 0,007 gCO2eq pour cette réponse. Pour un modèle dont l'architecture n'est pas publiée, EcoLogits renvoie une fourchette.
+Testé le 30 octobre 2026 : 0,099 Wh et 0,007 gCO2eq pour cette réponse. Pour un modèle dont l'architecture n'est pas publiée, EcoLogits renvoie une fourchette. Il ne compte pas les jetons lus : journaliser aussi leur nombre permet de suivre la taille du contexte envoyé.
 
 **8. Rapporter l'énergie à la satisfaction**, comme le demande le RGESN : par exemple, l'énergie par réponse jugée utile par l'utilisateur, plutôt que par requête.
 
