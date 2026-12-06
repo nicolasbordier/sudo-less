@@ -4,7 +4,7 @@ title: "2.4 - Anciennes versions d'OS et de navigateurs"
 description: "Critère 2.4 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique sur d'anciennes versions de systèmes d'exploitation (5 ans) et de navigateurs web (2 ans)."
 icon: "update"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -135,6 +135,8 @@ La [déclaration d'écoconception de « Les entreprises s'engagent »](https://l
 Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole, sur la v2 du RGESN) marque ce critère « Validé » avec une précision comparable à FACE, en listant six navigateurs et leur version minimale exacte : Google Chrome 63+, Internet Explorer 9+, Microsoft Edge 16+, Mozilla Firefox 52+, Firefox Quantum ESR 60+, Safari 11+ — une liste publiée dans les mentions légales du site plutôt que dans la seule déclaration d'écoconception, ce qui la rend directement vérifiable par n'importe quel visiteur.
 
 [Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) formule sa politique sous forme de règle plutôt que de liste figée — « compatibilité avec les navigateurs années N à N-3 » — validée avec [BrowserStack](https://www.browserstack.com/) sur des configurations réelles, jusqu'à un cas extrême rarement documenté ailleurs : **Windows XP avec Chrome 49 ou Opera 36**, jugé compatible avec des PC de 15 ans et plus. L'audit note cependant une limite honnête : le calculateur d'empreinte carbone intégré montre une faiblesse de performance sous contrainte CPU réduite, ce qui illustre qu'une compatibilité large côté navigateur ne garantit pas à elle seule une bonne performance sur tous les composants de la page.
+
+L'[analyse de cycle de vie de la messagerie Treebal](https://gauthierroussilhe.com/book/treebal/CONCLUSION.html) (Eric Fourboul et Gauthier Roussilhe pour Treebal, 2021-2022) décrit une pratique rarement documentée. Un système qui ne reçoit plus de mises à jour garde la même liste de certificats racines. Quand l'un d'eux expire, les connexions HTTPS échouent, alors que l'application elle-même fonctionnerait encore. Treebal embarque donc dans son application mobile les certificats racines dont elle a besoin. L'étude recommande de pérenniser ce type de pratique, avec la rétrocompatibilité et les solutions de repli. Le [critère 2.2](../2-2_anciens-terminaux/) donne le gain qu'elle chiffre pour la durée de vie des smartphones.
 
 {{% /tab %}}
 

@@ -4,7 +4,7 @@ title: "3.2 - Architecture élastique et adaptation des ressources"
 description: "Critère 3.2 du RGESN : pourquoi et comment adapter dynamiquement les ressources serveurs à la consommation réelle du service, plutôt que surdimensionner l'infrastructure."
 icon: "auto_graph"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -157,6 +157,8 @@ Ce cas illustre une situation fréquente dans les organisations publiques : l'h�
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Non applicable »**, avec une justification assumée plutôt que subie : « nous n'utilisons pas de solution Docker ou Kubernetes, notre configuration serveur est suffisante pour gérer un flux moyen d'utilisateur [...] nous adaptons le service au fur et à mesure des années en fonction de la demande. » Pour un média associatif à trafic stable et croissance progressive, une architecture élastique serait une complexité disproportionnée par rapport au besoin réel — un rappel utile que ce critère n'impose pas l'élasticité en toute circonstance, seulement lorsque la variation de charge la justifie.
 
 L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0), partage un retour d'expérience sur un site public à destination de professionnels (consultation de données, sans transaction), hébergé sur [Scalingo](https://scalingo.com/) : le conteneur de **production** lui-même est **scalé à zéro entre 22h et 7h** via l'API de la plateforme, l'usage du service étant limité aux horaires de bureau de ses utilisateurs professionnels. Point notable : le client a accepté l'extinction nocturne (7 h sur 24, soit environ 30 % du temps) mais a refusé l'extinction complète du week-end par précaution, certains utilisateurs pouvant s'y connecter en dehors des horaires normaux — un compromis pragmatique plutôt qu'une élasticité totale. L'argument de réduction de coûts (facturation à la minute chez Scalingo) a d'ailleurs pesé autant que l'argument environnemental pour emporter l'adhésion du client. Le même retour d'expérience illustre aussi le rightsizing du côté conception : le conteneur a été dimensionné sur le plus petit gabarit disponible (taille « S » chez Scalingo) et validé par un test de charge artisanal (1000 requêtes envoyées d'affilée), sans qu'un gabarit supérieur ait jamais été nécessaire pour environ 80 utilisateurs.
+
+L'[analyse de cycle de vie de la messagerie Treebal](https://gauthierroussilhe.com/book/treebal/SENSIBILITES.html) (Eric Fourboul et Gauthier Roussilhe pour Treebal, 2021-2022) chiffre le coût d'une infrastructure sous-utilisée. À la date de l'étude, ses 6 nœuds Kubernetes traitaient 13 000 messages par jour et peuvent en absorber 429 000, soit 33 fois plus. Plus la charge augmente, plus l'empreinte carbone du centre de données par message baisse, jusqu'à un plancher inférieur de 97,5 % à celle mesurée à la charge actuelle. Au-delà de 429 000 messages, l'architecture ajoute un nœud par tranche de 71 500 messages quotidiens, pour garder l'impact par message au plus bas. Ce chiffre ne concerne que le calcul et le stockage : l'empreinte totale d'un message reste dominée par les smartphones (voir le [critère 2.2](../../specifications/2-2_anciens-terminaux/)).
 
 {{% /tab %}}
 
