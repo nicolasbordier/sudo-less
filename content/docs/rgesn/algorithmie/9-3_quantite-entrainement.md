@@ -75,7 +75,7 @@ Via ces différentes sources :
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
 
-L'[AFNOR Spec 2314](https://www.boutique.afnor.org/en-gb/standard/afnor-spec-2314/fa208976/421140) propose une méthode d'évaluation des impacts sur tout le cycle de vie du service d'IA, entraînement compris : c'est le cadre des indicateurs que le 9.3 demande de suivre.
+L'[AFNOR Spec 2314](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) propose une méthode d'évaluation des impacts sur tout le cycle de vie du service d'IA, entraînement compris : c'est le cadre des indicateurs que le 9.3 demande de suivre.
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency » et de mesurer les impacts « throughout their lifecycle », y compris ceux des tiers, avec « credible estimates » à défaut de données directes.
 

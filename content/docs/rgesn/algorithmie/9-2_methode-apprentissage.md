@@ -73,7 +73,7 @@ Via ces différentes sources :
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
 
-L'[AFNOR Spec 2314](https://www.boutique.afnor.org/en-gb/standard/afnor-spec-2314/fa208976/421140) traite le 9.2 sous l'angle de l'**efficience** du système : à besoin égal, le modèle qui consomme le moins.
+L'[AFNOR Spec 2314](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) traite le 9.2 sous l'angle de l'**efficience** du système : à besoin égal, le modèle qui consomme le moins.
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent de « Prioritize approaches that minimize negative environmental impacts ».
 
