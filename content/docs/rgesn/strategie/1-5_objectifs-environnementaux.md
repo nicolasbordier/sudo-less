@@ -4,7 +4,7 @@ title: "1.5 - Objectifs environnementaux"
 description: "Critère 1.5 du RGESN : comment évaluer l'empreinte environnementale d'un service numérique et se fixer des objectifs de réduction chiffrés et suivis dans le temps."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -131,6 +131,8 @@ Pour aligner des objectifs de réduction sur une trajectoire climatique reconnue
 - La recommandation [ITU-T L.1470](https://www.itu.int/rec/T-REC-L.1470), développée avec le GeSI, la GSMA et la SBTi elle-même, décline cette approche **spécifiquement pour le secteur des TIC**, avec des trajectoires pour les opérateurs de réseaux mobiles, de réseaux fixes et de centres de données : elle fixe une cible sectorielle de **réduction de 45 % des émissions de GES entre 2020 et 2030** ([ITU, 2020](https://www.itu.int/en/mediacentre/Pages/PR04-2020-ICT-industry-to-reduce-greenhouse-gas-emissions-by-45-percent-by-2030.aspx)). Ce sont les premiers objectifs sectoriels spécifiques aux TIC validés par la SBTi. Une révision, avec des objectifs pour 2035, est en cours.
 
 Ces deux référentiels sont surtout pertinents à l'échelle d'une organisation ou d'un grand programme ; pour un service unique, ils servent davantage de **point de repère** (un service numérique isolé peut difficilement obtenir une validation SBTi individuelle) que d'objectif directement applicable.
+
+Ils ne portent en outre que sur le climat. Les autres indicateurs prioritaires méritent leurs propres objectifs. Selon l'[analyse du cycle de vie du numérique européen de GreenIT.fr (PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-ACV-7-DEC-FR.pdf), sur des données de 2019, le numérique occupe 40,7 % de la part des limites planétaires revenant à l'UE pour le climat, et 39,3 % pour les ressources minérales et métalliques. Ces ressources sont surtout consommées par la fabrication des terminaux : un objectif limité au climat risque de reporter l'impact sur elles.
 
 {{% /tab %}}
 

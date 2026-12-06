@@ -4,7 +4,7 @@ title: "1.1 - Évaluation de l'utilité"
 description: "Critère 1.1 du RGESN : comment évaluer l'utilité d'un service numérique en tenant compte de ses impacts environnementaux."
 icon: "article"
 date: "2025-12-21T13:29:05+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-06T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -133,6 +133,14 @@ Pour construire l'arbre de conséquences demandé par le moyen de test, l'ADEME 
 - le [guide méthodologique « Empreinte projet » (PDF, 2021)](https://librairie.ademe.fr/industrie-et-production-durable/5040-empreinte-projet-evaluer-l-empreinte-environnementale-d-un-projet.html), qui détaille les 5 niveaux de la méthode, jusqu'à l'analyse de cycle de vie.
 
 Le niveau 1, qualitatif, est le seul requis : il suffit à identifier les **risques d'effets rebond**.
+
+Pour les repérer, le rapport [« Au-delà des chiffres » de GreenIT.fr (PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) distingue trois niveaux :
+
+- **direct** : le service, devenu moins coûteux en argent ou en temps, est davantage utilisé ; la hausse du trafic mobile a ainsi annulé les gains d'efficacité de la 3G sur la 2G ;
+- **indirect** : le temps ou l'argent économisé part dans une autre consommation, plus polluante ;
+- **systémique** : les gains d'efficacité transforment la production et la consommation à l'échelle de l'économie, comme l'a fait l'arrivée d'Internet.
+
+Le rapport conseille d'examiner les habitudes des utilisateurs et les objectifs de chaque acteur. Pour Jacques Combaz, ingénieur de recherche au CNRS, « dans la plupart des cas, l'effet rebond n'est pas une surprise, il est volontaire ».
 
 {{% /tab %}}
 
