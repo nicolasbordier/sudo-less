@@ -71,7 +71,7 @@ Le critère est **validé** si les conditions susmentionnées sont remplies. Les
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -115,7 +115,7 @@ La condition a été vérifiée le 12 décembre 2026 dans Chromium 158 sur trois
 
 {{% tab tabName="Patterns UX" %}}
 
-Profil(s) métier concerné(s) : `UX Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 Des patterns de navigation éprouvés permettent de concevoir « mobile first » sans dupliquer l'interface par terminal :
 
@@ -161,7 +161,7 @@ Pour vérifier concrètement les seuils chiffrés du critère (1 200 x 800 px, 7
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `UX Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 Le chapitre [« Concevoir en mobile first »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/5-concevoir-en-mobile-first) du guide des Designers Éthiques cite explicitement ce critère : « Concevoir un service **responsive**, autrement dit s'adaptant à différents types de terminaux d'affichage, permet de valider le critère 2.5 ». 
 
@@ -171,7 +171,7 @@ Concevoir d'abord pour mobile plutôt que pour desktop contraint l'équipe à se
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `UX Designer`, `Responsable IT`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable IT`
 
 Le critère 2.5 recoupe partiellement la [recommandation n°3 de la famille UX-UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Rendre disponible et accessible le service numérique au plus grand nombre d'utilisateurs » : une stratégie de compatibilité avec les terminaux est-elle définie ? 
 
@@ -185,7 +185,7 @@ Cette recommandation élargit la question au-delà du seul responsive design, en
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

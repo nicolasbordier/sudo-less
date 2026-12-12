@@ -77,7 +77,7 @@ Documenter dans la déclaration d'écoconception du service l'empreinte environn
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -160,7 +160,7 @@ Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

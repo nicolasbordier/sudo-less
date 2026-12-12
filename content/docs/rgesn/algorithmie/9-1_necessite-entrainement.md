@@ -70,7 +70,7 @@ Le critère est validé si le service n'intègre pas d'apprentissage non justifi
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -142,7 +142,7 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT pose les mêmes questions
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

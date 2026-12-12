@@ -81,7 +81,7 @@ Le critère est validé si le choix des protocoles nécessaires au fonctionnemen
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -223,7 +223,7 @@ La même fiche propose une architecture événementielle plutôt que des API syn
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

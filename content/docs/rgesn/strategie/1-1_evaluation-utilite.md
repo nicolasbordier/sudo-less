@@ -29,7 +29,7 @@ toc: true
 | **Priorité** | `Prioritaire` |
 | **Difficulté** | `Fort` |
 | **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Porteur de projet` `Responsable RSE/Numérique soutenable` `UX Designer` |
+| **Métiers concernés** | `Porteur de projet` `Responsable RSE/Numérique soutenable` |
 | **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.1/ |
 {{< /table >}}
 
@@ -88,7 +88,7 @@ Par ailleurs, cette étude devrait inclure une analyse qualitative des impacts e
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -116,7 +116,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numériqu
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`, `UX Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
 
 Deux outils gratuits donnent une première estimation des impacts :
 
@@ -136,10 +136,10 @@ Deux méthodes d'atelier :
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="8" id="sources" >}}
+{{< tabs tabTotal="9" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Concepteur UX / UI`
 
 Pour décider s'il faut numériser un service, les Designers Éthiques proposent un **arbre de décision** ([version Figma](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6) ou [version PDF, 364 Ko](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf)). Il conseille d'envisager l'écoconception du service si toutes ces conditions sont remplies, et de ne pas le développer sinon :
 
@@ -172,9 +172,15 @@ Pour construire l'arbre de conséquences demandé par le moyen de test, l'ADEME 
 - l'[outil web Empreinte Projet™ (niveau 1, gratuit et sans inscription)](https://base-empreinte.ademe.fr/empreinte-projet), qui compare pas à pas un scénario « avec projet » à un scénario de référence « sans projet » ;
 - le [guide méthodologique « Empreinte projet » (PDF, 2021)](https://librairie.ademe.fr/industrie-et-production-durable/5040-empreinte-projet-evaluer-l-empreinte-environnementale-d-un-projet.html), qui détaille les 5 niveaux de la méthode, jusqu'à l'analyse de cycle de vie.
 
-Le niveau 1, qualitatif, est le seul requis : il suffit à identifier les **risques d'effets rebond**.
+Le niveau 1, qualitatif, est le seul requis : il suffit à identifier les **risques d'effets rebond**, que détaille l'onglet [« Effets indirects et rebond »](#sources-effets-indirects-et-rebond).
 
-L'arbre doit aussi faire apparaître trois effets indirects que Gauthier Roussilhe distingue des effets rebond ([« Les effets environnementaux indirects de la numérisation »](https://gauthierroussilhe.com/articles/comprendre-et-estimer-les-effets-indirects-de-la-numerisation), 2022) : l'**efficacité** (le service optimise un processus existant), la **substitution** (il remplace un produit ou un service plus lourd) et l'**induction** (il entraîne d'autres consommations, comme une imprimante celle de papier et d'encre).
+{{% /tab %}}
+
+{{% tab tabName="Effets indirects et rebond" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+L'arbre de conséquences doit aussi faire apparaître trois effets indirects que Gauthier Roussilhe distingue des effets rebond ([« Les effets environnementaux indirects de la numérisation »](https://gauthierroussilhe.com/articles/comprendre-et-estimer-les-effets-indirects-de-la-numerisation), 2022) : l'**efficacité** (le service optimise un processus existant), la **substitution** (il remplace un produit ou un service plus lourd) et l'**induction** (il entraîne d'autres consommations, comme une imprimante celle de papier et d'encre).
 
 Pour repérer les effets rebond, le rapport [« Au-delà des chiffres » de GreenIT.fr (PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) distingue trois niveaux :
 
@@ -184,13 +190,13 @@ Pour repérer les effets rebond, le rapport [« Au-delà des chiffres » de Gree
 
 Le rapport conseille d'examiner les habitudes des utilisateurs et les objectifs de chaque acteur. Pour Jacques Combaz, ingénieur de recherche au CNRS, « dans la plupart des cas, l'effet rebond n'est pas une surprise, il est volontaire ».
 
-Méfiez-vous des chiffres d'émissions évitées publiés par GeSI (SMARTer 2030) ou la GSMA (The Enablement Effect). Selon Gauthier Roussilhe, leurs hypothèses sont rarement sourcées. Aucune publication scientifique ne propose d'estimation globale des émissions évitées par le numérique.
+Les chiffres d'émissions évitées publiés par GeSI (SMARTer 2030) ou la GSMA (The Enablement Effect) sont à prendre avec prudence : selon Gauthier Roussilhe, leurs hypothèses sont rarement sourcées. Aucune publication scientifique ne propose d'estimation globale des émissions évitées par le numérique.
 
 {{% /tab %}}
 
 {{% tab tabName="AFNOR SPEC 2201" %}}
 
-Profil(s) métier concerné(s) : `UX Designer`, `Porteur de projet`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Porteur de projet`
 
 Le guide [AFNOR SPEC 2201 « Écoconception des services numériques »](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315) (avril 2022, consultation gratuite) rassemble 32 fiches pratiques. La norme internationale ISO/IEC TS 20125-1 en est issue (voir l'onglet [« Normes internationales »](#plus-loin-normes-internationales)).
 
@@ -202,7 +208,7 @@ Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porte
 
 L'**Institut du Numérique Responsable (INR)**, auteur du [GR491](https://gr491.isit-europe.org/), a co-piloté les travaux de 2022 dont est issu le RGESN, avec la DINUM, le ministère de la Transition écologique et l'ADEME ([présentation du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/)). La [famille « Stratégie »](https://gr491.isit-europe.org/?famille=strategie) va plus loin que ce critère :
 
-- **Mutualiser plutôt que créer** : une refonte allant vers la mutualisation a-t-elle été étudiée avant de développer un nouveau service ? ([recommandation n°6](https://gr491.isit-europe.org/?famille=strategie&num_reco=6))
+- **Mutualiser plutôt que créer** : une refonte allant vers la mutualisation a-t-elle été étudiée avant de développer un nouveau service ? ([recommandation n°6](https://gr491.isit-europe.org/?famille=strategie&num_reco=6)) ;
 - **Refondre plutôt que reconstruire** un développement existant, si le projet est déjà avancé ([recommandation n°4](https://gr491.isit-europe.org/?famille=strategie&num_reco=4)) ;
 - **Partager les objectifs** de numérique responsable avec toutes les parties prenantes ([recommandation n°1](https://gr491.isit-europe.org/?famille=strategie&num_reco=1)).
 
@@ -256,7 +262,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="3" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
@@ -285,7 +291,7 @@ Listes de sites écoconçus : [Designers Éthiques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
-La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) « Technologies de l'information — Écoconception des services numériques — Partie 1 : Écopratiques pour les étapes du cycle de vie » (février 2026) est la première norme internationale dédiée à l'écoconception des services numériques. Elle prolonge l'AFNOR SPEC 2201. Sa première étape, « Requirements gathering, definition and prioritisation » (recueil, définition et priorisation des besoins), pose la même exigence fondatrice que le critère 1.1 du RGESN : questionner la pertinence du besoin avant de concevoir la solution.
+La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) « Technologies de l'information — Écoconception des services numériques — Partie 1 : Écopratiques pour les étapes du cycle de vie » (février 2026) est la première norme internationale dédiée à l'écoconception des services numériques. Sa première étape, « Requirements gathering, definition and prioritisation » (recueil, définition et priorisation des besoins), pose la même exigence fondatrice que le critère 1.1 du RGESN : questionner la pertinence du besoin avant de concevoir la solution.
 
 {{% /tab %}}
 

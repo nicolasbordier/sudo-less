@@ -77,7 +77,7 @@ Les résultats doivent être documentés dans la **déclaration d'écoconception
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -194,7 +194,7 @@ Elle illustre aussi la démarche par un exemple concret (fin de vie d'un site vi
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

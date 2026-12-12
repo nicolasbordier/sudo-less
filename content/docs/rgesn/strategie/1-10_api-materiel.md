@@ -63,7 +63,7 @@ Si le service numérique repose sur l'utilisation d'un terminal, équipement ou 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -141,7 +141,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
 
 Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware libre** permet parfois de reprendre la main : [**Tasmota**](https://tasmota.github.io/docs/) (créé par Theo Arends) est un firmware open source qui remplace le firmware propriétaire de milliers de prises et interrupteurs connectés Wi-Fi (souvent basés sur des puces Tuya), pour les faire communiquer en **local**, sans dépendre du cloud du fabricant. [**Home Assistant**](https://www.home-assistant.io/), hub domotique open source, agrège ensuite ces appareils (via Tasmota, [ESPHome](https://esphome.io/) ou des intégrations tierces) dans une interface unique et pérenne.
 
-À nuancer cependant : depuis 2022, plusieurs fabricants ont **remplacé l'ESP8266** par d'autres puces (Beken BK7231, Realtek RTL8720), que Tasmota ne prend pas en charge. Des firmwares libres comme OpenBeken les gèrent, mais la manipulation est plus délicate. Le firmware libre reste donc un **contournement**, pas un substitut à une véritable ouverture des API dès la conception, celle que visent ce critère 1.10 et le Data Act.
+À nuancer cependant : depuis 2022, plusieurs fabricants ont **remplacé l'ESP8266** par d'autres puces (Beken BK7231, Realtek RTL8720), que Tasmota ne prend pas en charge. Des firmwares libres comme OpenBeken les gèrent, mais la manipulation est plus délicate. Le firmware libre reste donc un **contournement**, pas un substitut à une véritable ouverture des API dès la conception, celle que vise ce critère 1.10.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -156,7 +156,7 @@ Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware li
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`, `Responsable Juridique`
 
-Pour les objets connectés, ce critère rejoint désormais une **obligation légale européenne** plutôt qu'une simple bonne pratique. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), entré en application le **12 septembre 2025**, impose aux fabricants et fournisseurs de services connectés que les données générées par un objet connecté soient rendues **directement accessibles** à l'utilisateur et aux tiers, dans un **format structuré, couramment utilisé et lisible par machine** (JSON, XML ou CSV, par exemple), ce qui passe souvent par une **API documentée**.
+Pour les objets connectés, ce critère rejoint en partie une **obligation légale européenne** : le Data Act porte sur l'accès aux données, pas sur l'ouverture des API de pilotage ni des pilotes. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), entré en application le **12 septembre 2025**, impose aux fabricants et fournisseurs de services connectés que les données générées par un objet connecté soient rendues **directement accessibles** à l'utilisateur et aux tiers, dans un **format structuré, couramment utilisé et lisible par machine** (JSON, XML ou CSV, par exemple), ce qui passe souvent par une **API documentée**.
 
 Les objets connectés et les services associés mis sur le marché depuis le **12 septembre 2026** doivent en outre être conçus pour que ces données soient accessibles par défaut (article 3 du règlement) : une obligation qui concerne directement les fabricants d'objets connectés, les éditeurs de logiciels et les intégrateurs. L'obligation porte sur les données mises à disposition des utilisateurs et des tiers, **pas** sur les formats internes du produit.
 
@@ -166,12 +166,12 @@ Les objets connectés et les services associés mis sur le marché depuis le **1
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Le secteur de la domotique grand public documente, malheureusement en abondance, le scénario que ce critère cherche à éviter — des objets **matériellement fonctionnels rendus inutilisables** par la fermeture d'une API ou d'un service cloud propriétaire ([source](https://www.howtogeek.com/smart-home-brands-that-bricked-products/)) :
+Le secteur de la domotique grand public documente, malheureusement en abondance, le scénario que ce critère cherche à éviter — des objets **matériellement fonctionnels rendus inutilisables** par la fermeture d'une API ou d'un service cloud propriétaire ([How-To Geek](https://www.howtogeek.com/smart-home-brands-that-bricked-products/)) :
 
 - **Revolv** : racheté par Google/Nest en 2014, le hub domotique — vendu avec la promesse d'un usage « à vie » — voit ses serveurs fermés dès 2016, rendant tous les boîtiers inertes du jour au lendemain.
 - **Insteon** : mi-avril 2022, l'entreprise a fermé ses serveurs cloud sans préavis à ses clients, dont certains avaient investi plusieurs centaines, voire milliers de dollars dans leur installation. Un groupe d'utilisateurs a racheté la société en juin et rétabli le service en octobre 2022 ([Wikipédia](https://en.wikipedia.org/wiki/Insteon)).
@@ -181,7 +181,7 @@ Le secteur de la domotique grand public documente, malheureusement en abondance,
 
 Ce risque ne se limite pas à la domotique — deux exemples touchant d'autres catégories de matériel :
 
-- **Casques de réalité virtuelle** : avec la mise à jour Windows 11 24H2 (2024), Microsoft a **retiré du système le portail Windows Mixed Reality**, rendant inopérants tous les casques reposant dessus — dont le **HP Reverb G2** — sauf à rester bloqué sur une version antérieure de Windows. Un pilote non officiel, [**Oasis**](https://www.heise.de/en/news/HP-Reverb-G2-Co-New-driver-makes-Windows-VR-glasses-usable-again-10511180.html), développé par un ancien membre de l'équipe Mixed Reality de Microsoft, s'appuie directement sur SteamVR (sans dépendre du portail supprimé) pour redonner vie à ces casques — mais uniquement sur cartes graphiques Nvidia, laissant les possesseurs de GPU AMD ou Intel sans solution.
+- **Casques de réalité virtuelle** : avec la mise à jour Windows 11 24H2 (2024), Microsoft a **retiré du système le portail Windows Mixed Reality**, rendant inopérants tous les casques reposant dessus — dont le **HP Reverb G2** — sauf à rester bloqué sur une version antérieure de Windows. Un pilote non officiel, [**Oasis**](https://www.heise.de/en/news/HP-Reverb-G2-Co-New-driver-makes-Windows-VR-glasses-usable-again-10511180.html), développé par un ancien membre de l'équipe Mixed Reality de Microsoft, s'appuie directement sur SteamVR (sans dépendre du portail supprimé) pour redonner vie à ces casques. Il fonctionne avec les cartes graphiques Nvidia et, sous Windows 11 24H2 ou plus récent, avec les cartes AMD récentes (RX 5000 et plus) ; les cartes Intel restent sans solution ([page Steam d'Oasis](https://store.steampowered.com/app/3824490/Oasis_Driver_for_Windows_Mixed_Reality)).
 - **Enceintes connectées** : jusqu'en mars 2020, Sonos offrait 30 % de remise sur un nouveau modèle à qui activait, sur son ancienne enceinte, un [« Recycle Mode »](https://www.digitalmusicnews.com/2020/03/06/sonos-scraps-recycle-mode/) qui la rendait inutilisable au bout de 30 jours. La marque l'a supprimé après la polémique : un cas d'obsolescence organisée par le fabricant lui-même, plutôt que subie.
 
 {{% /tab %}}

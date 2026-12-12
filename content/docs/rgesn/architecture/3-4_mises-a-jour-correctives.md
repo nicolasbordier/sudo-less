@@ -60,7 +60,7 @@ Pour valider ce critère, indiquer la durée de maintenance du service dans la d
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -119,7 +119,7 @@ Ces deux textes se complètent : le Cyber Resilience Act cible spécifiquement l
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

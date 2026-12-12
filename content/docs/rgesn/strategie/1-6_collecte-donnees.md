@@ -74,7 +74,7 @@ Ne pas collecter des métadonnées servant au profilage de l'utilisateur, sauf s
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -87,7 +87,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
 |---|---|---|
 | Adresse e-mail | Lettre d'information, avec consentement | Jusqu'au désabonnement |
 | Journaux d'accès (IP, URL, date) | Sécurité | 6 mois à 1 an ([CNIL](https://www.cnil.fr/fr/la-cnil-publie-une-recommandation-relative-aux-mesures-de-journalisation)) |
-| Mesure d'audience | Statistiques de fréquentation | 13 mois pour le traceur, 25 mois pour les données |
+| Mesure d'audience | Statistiques de fréquentation | 13 mois pour le traceur, 25 mois au plus pour les données ([CNIL](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience)) |
 
 Une donnée sans ligne n'a pas à être collectée. Les durées s'appliquent avec les mécanismes du [critère 7.2](../../backend/7-2_durees-conservation/).
 
@@ -98,7 +98,7 @@ Une donnée sans ligne n'a pas à être collectée. Les durées s'appliquent ave
 <input id="annee" name="annee_naissance" type="number" inputmode="numeric" autocomplete="bday-year">
 ```
 
-**3. Un seul outil de mesure d'audience** (fiche RWEB 0111), si possible sans cookie. Avec Matomo, une ligne placée avant `trackPageView` désactive les cookies ([Matomo](https://matomo.org/faq/general/faq_157/)) :
+**3. Un seul outil de mesure d'audience** (fiche RWEB 0111 de l'onglet [« RWEB (GreenIT) »](#sources-rweb-greenit)), si possible sans cookie. Avec Matomo, une ligne placée avant `trackPageView` désactive les cookies ([Matomo](https://matomo.org/faq/general/faq_157/)) :
 
 ```js
 var _paq = window._paq = window._paq || [];
@@ -106,7 +106,7 @@ _paq.push(['disableCookies']);
 _paq.push(['trackPageView']);
 ```
 
-Avec un cookie, l'outil peut être exempté de consentement s'il respecte les conditions de la [CNIL](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience) (page du 4 juillet 2025) : finalité limitée à la mesure d'audience, pour le compte exclusif de l'éditeur, données statistiques anonymes, pas de suivi d'un site à l'autre. La CNIL cite une durée de vie de 13 mois pour le traceur, et 25 mois au plus pour conserver les données.
+Avec un cookie, l'outil peut être exempté de consentement s'il respecte les conditions de la [CNIL](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience) (page du 4 juillet 2025) : finalité limitée à la mesure d'audience, pour le compte exclusif de l'éditeur, données statistiques anonymes, pas de suivi d'un site à l'autre.
 
 **4. Vérifier ce que le service dépose sur le terminal**, sans rien accepter dans le bandeau, dans une fenêtre de navigation privée. Après le chargement, coller dans la console :
 
@@ -145,9 +145,9 @@ Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
 
 Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) donnent des règles de validation concrètes et chiffrées pour ce critère :
 
-- [Limiter les outils d'analytics et les données collectées](https://rweb.greenit.fr/fr/fiches/RWEB_0111-limiter-les-outils-d-analytics-et-les-donnees-collectees) *(impact 4/5, priorité 4/5)* : ne pas utiliser plus d'**un seul outil d'analytics**. La fiche illustre un anti-pattern fréquent : Google Analytics, Matomo et ContentSquare qui coexistent sur un même service, pour satisfaire « les habitudes de chaque membre de l'équipe » marketing, chacun ajoutant requêtes, fichiers JavaScript et cookies.
-- [Réduire le volume de données stockées au strict nécessaire](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) *(impact 4/5, difficulté 4/5)* : ne stocker que ce qui est indispensable ou légalement requis, via un archivage à froid après une première période d'accès puis une suppression après le délai de conservation, et une suppression régulière des doublons et enregistrements obsolètes. Son délai de « 18 mois » n'a pas de valeur générale : le RGPD ne fixe pas de durée, elle se déduit de la finalité du traitement (voir le [critère 5.8](../../contenus/5-8_archivage-suppression/)). Critère de validation : une donnée stockée sans utilité pour le service doit être ramenée à zéro.
-- [Optimiser la taille des cookies](https://rweb.greenit.fr/fr/fiches/RWEB_0062-optimiser-la-taille-des-cookies) : ne stocker dans les cookies que les données strictement nécessaires au fonctionnement (identifiant de session par exemple), pas des objets métier complets.
+- [RWEB 0111 — « Limiter les outils d'analytics et les données collectées »](https://rweb.greenit.fr/fr/fiches/RWEB_0111-limiter-les-outils-d-analytics-et-les-donnees-collectees) *(impact 4/5, priorité 4/5)* : ne pas utiliser plus d'**un seul outil d'analytics**. La fiche illustre un anti-pattern fréquent : Google Analytics, Matomo et ContentSquare qui coexistent sur un même service, pour satisfaire « les habitudes de chaque membre de l'équipe » marketing, chacun ajoutant requêtes, fichiers JavaScript et cookies.
+- [RWEB 0023 — « Réduire le volume de données stockées au strict nécessaire »](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) *(impact 4/5, difficulté 4/5)* : ne stocker que ce qui est indispensable ou légalement requis, via un archivage à froid après une première période d'accès puis une suppression après le délai de conservation, et une suppression régulière des doublons et enregistrements obsolètes. Son délai de « 18 mois » n'a pas de valeur générale : le RGPD ne fixe pas de durée, elle se déduit de la finalité du traitement (voir le [critère 5.8](../../contenus/5-8_archivage-suppression/)). Critère de validation : une donnée stockée sans utilité pour le service doit être ramenée à zéro.
+- [RWEB 0062 — « Optimiser la taille des cookies »](https://rweb.greenit.fr/fr/fiches/RWEB_0062-optimiser-la-taille-des-cookies) : ne stocker dans les cookies que les données strictement nécessaires au fonctionnement (identifiant de session par exemple), pas des objets métier complets.
 
 {{% /tab %}}
 
@@ -190,7 +190,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

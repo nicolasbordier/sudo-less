@@ -64,7 +64,7 @@ Le critère est validé si l'utilisateur est informé des formats de saisie atte
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -139,7 +139,7 @@ Pour le **contrôle**, le moyen de test du RGESN se pratique directement dans le
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Le critère 4.10 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), « Faciliter la perception des contenus par l'utilisateur », via son [critère consacré aux formulaires](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-saisies-de-donnees-dans-les-formulaires-549d87) : « Est-ce que la validité des données est contrôlée avant la soumission du formulaire ? »
 
@@ -186,7 +186,7 @@ Les deux approches ne sont pas incompatibles : il est possible de valider **côt
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

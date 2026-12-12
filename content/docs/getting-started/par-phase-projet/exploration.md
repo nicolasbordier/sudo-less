@@ -15,7 +15,7 @@ Le RGESN rattache 5 critères à la phase d'**exploration**, auxquels s'ajoutent
 
 | Critère | Métiers concernés | Ce qu'il y a à faire |
 |---|---|---|
-| [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) — Évaluation de l'utilité | `Porteur de projet` `Responsable RSE/Numérique soutenable` `UX Designer` | Questionner l'utilité réelle du service et de chaque fonctionnalité avant de concevoir une solution. |
+| [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) — Évaluation de l'utilité | `Porteur de projet` `Responsable RSE/Numérique soutenable` | Questionner l'utilité réelle du service et de chaque fonctionnalité avant de concevoir une solution. |
 | [1.2](../../../rgesn/strategie/1-2_cibles-utilisatrices/) — Cibles utilisatrices | `Porteur de projet` `Chef de produit marketing` | Définir les cibles utilisatrices et leurs besoins réels, en cohérence avec le périmètre du service. |
 | [1.3](../../../rgesn/strategie/1-3_referent-ecoconception/) — Référent écoconception | `Porteur de projet` `Responsable RSE/Numérique soutenable` | Nommer un référent écoconception, avec le temps et les prérogatives nécessaires pour agir, dès cette étape plutôt que d'attendre. |
 | [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) — Revue d'écoconception | `Responsable RSE/Numérique soutenable` `Responsable IT` `Développeur` | Cadrer dès maintenant le principe d'une revue régulière plutôt qu'un audit ponctuel isolé en fin de projet. |

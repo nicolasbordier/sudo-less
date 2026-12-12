@@ -9,8 +9,9 @@ construction du site ne le lance pas.
 
 Unité fonctionnelle : lire une fiche RGESN en entier, en France, sur un ordinateur portable
 relié à une box ou sur un smartphone en 4G. La part de chaque équipement est attribuée au
-temps d'utilisation pour les terminaux et au volume de données pour le réseau, selon les
-règles par défaut du référentiel méthodologique de l'ADEME pour les services numériques.
+temps d'utilisation pour les terminaux et au volume de données pour le réseau, part fixe de
+la box négligée : règles de second rang du RCP d'un service numérique de l'ADEME (version 2,
+juin 2026), faute de mesurer le stockage et le calcul mobilisés sur le terminal.
 """
 import datetime
 import glob

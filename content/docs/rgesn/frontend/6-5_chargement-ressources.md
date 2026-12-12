@@ -64,7 +64,7 @@ Vérifier le contenu des ressources chargées et leur utilisation effective en s
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -247,7 +247,7 @@ Attention à l'exemple de [**« Defer the loading of non-critical resources »**
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

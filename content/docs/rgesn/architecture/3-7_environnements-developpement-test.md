@@ -61,7 +61,7 @@ Le critère est validé si le service s'appuie sur des environnements de dévelo
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -166,7 +166,7 @@ La première fiche correspond au volet « extinction » du critère RGESN (y com
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

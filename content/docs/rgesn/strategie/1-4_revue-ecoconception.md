@@ -68,9 +68,9 @@ Pour valider ce critère, il convient de **mettre en œuvre une revue ou autoév
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
-{{< tabs tabTotal="5" id="complement" >}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
@@ -121,7 +121,7 @@ Le rapport HTML exporté garde la trace de chaque revue. Le nombre d'utilisateur
 
 **4. Trouver le goulot d'étranglement.** Pendant le test, relever le processeur et la mémoire de chaque conteneur (`docker stats`) ou la puissance par processus avec Scaphandre (onglet [« Application Backend (API, batch …) »](#complement-application-backend-api-batch)). La ressource qui sature la première désigne la prochaine optimisation : requête SQL lente, cache serveur absent ([critère 7.1](../../backend/7-1_cache-serveur/)), traitement à décaler.
 
-**5. Documenter** dans la déclaration d'écoconception : la date de la revue et le score RGESN, les parcours mesurés et leurs résultats, le scénario de charge et le goulot identifié, puis les actions envisagées, comme le demande la mise en œuvre.
+**5. Documenter** dans la déclaration d'écoconception : la date de la revue et le score RGESN, les parcours mesurés et leurs résultats, le scénario de charge et le goulot identifié, puis les actions envisagées, comme le demande la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère. Les gabarits sont dans l'onglet [« Déclaration d'écoconception »](#complement-declaration-decoconception).
 
 {{% /tab %}}
 
@@ -129,7 +129,7 @@ Le rapport HTML exporté garde la trace de chaque revue. Le nombre d'utilisateur
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
-Le chapitre « **Evaluer l'impact du parcours utilisateur** » de la page [Evaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer) du guide des **Designers Éthiques** explique comment évaluer périodiquement l'empreinte d'un site avec [`GreenIT-Analysis`](https://github.com/cnumr/GreenIT-Analysis) ([Chrome](https://chromewebstore.google.com/detail/greenit-analysis/mofbfhffeklkbebfclfaiifefjflcpad?pli=1), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/greenit-analysis/)), l'extension du [Collectif GreenIT](https://collectif.greenit.fr/).
+Le chapitre « **Évaluer l'impact du parcours utilisateur** » de la page [Évaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer) du guide des **Designers Éthiques** explique comment évaluer périodiquement l'empreinte d'un site avec [`GreenIT-Analysis`](https://github.com/cnumr/GreenIT-Analysis) ([Chrome](https://chromewebstore.google.com/detail/greenit-analysis/mofbfhffeklkbebfclfaiifefjflcpad?pli=1), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/greenit-analysis/)), l'extension du [Collectif GreenIT](https://collectif.greenit.fr/).
 
 Intégrée aux outils de développement, elle calcule le score **EcoIndex** de la page à partir de trois mesures : la **complexité du DOM**, le **poids transféré** et le **nombre de requêtes**. Elle donne une note sur 100, une lettre de A à G et une estimation de l'eau consommée et des gaz à effet de serre émis. Comme elle fonctionne dans le navigateur, elle mesure aussi un **parcours derrière une authentification**. Pour le détail de l'algorithme : [Sous le capot de la mesure (Pierrick Crepy, 2021)](https://blog.octo.com/sous-le-capot-de-la-mesure-ecoindex).
 
@@ -195,6 +195,29 @@ Pour une revue régulière de l'infrastructure :
 - côté hébergeurs européens, [OVHcloud Impact Tracker](https://www.ovhcloud.com/en/about-us/environmental-impact-tracker/) (scopes 1 à 3) et le [calculateur de Scaleway](https://www.scaleway.com/en/environmental-footprint-calculator/) (carbone **et** eau, méthode ADEME) détaillent l'empreinte par produit. [Infomaniak](https://www.infomaniak.com/en/ecology) l'affiche sur la facture.
 
 {{% /tab %}}
+
+{{% tab tabName="Déclaration d'écoconception" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+
+La déclaration d'écoconception sert de preuve pour ce critère (revue documentée) et pour le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs suivis dans le temps). L'Arcep et l'Arcom en proposent des **gabarits officiels** :
+
+- **sans calcul de score** : [Word](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.docx), [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.html) ou [texte brut](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.txt), ou les tableurs sans score ([xlsx](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_outil_declaration_ecoconception_sans_score.xlsx), [ods](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_outil_declaration_ecoconception_sans_score.ods)) ;
+- **avec calcul automatique du score** : [tableur Excel](https://ecoresponsable.numerique.gouv.fr/docs/2024/rgesn-mai2024/rgesn_2024_outil_declaration_ecoconception.xlsx) ou [OpenDocument](https://ecoresponsable.numerique.gouv.fr/docs/2024/rgesn-mai2024/rgesn_2024_outil_declaration_ecoconception.ods).
+
+L'extension navigateur [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco) guide l'auto-évaluation sur les critères du RGESN et produit un export à intégrer dans la déclaration.
+
+Dans le tableur avec score, chaque critère se coche, famille par famille, comme conforme, non conforme ou non applicable. La feuille « Score d'avancement » calcule alors un score pondéré :
+
+```
+Score = [ (critères validés Prioritaire × 1,5) + (critères validés Recommandé × 1,25) + (critères validés Modéré × 1) ]
+        ÷ [ (critères applicables Prioritaire × 1,5) + (critères applicables Recommandé × 1,25) + (critères applicables Modéré × 1) ]
+        × 100
+```
+
+Un critère « Prioritaire », comme le 1.4, pèse donc plus qu'un critère « Modéré ». L'export PDF du tableur produit une déclaration de 14 pages prête à publier, avec l'historique des scores des évaluations précédentes : de quoi montrer la revue régulière d'une version à l'autre.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -218,9 +241,9 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
-{{< tabs tabTotal="3" id="plus-loin" >}}
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [Territoires en Transitions](https://beta.gouv.fr/startups/territoires-en-transitions.html) (beta.gouv.fr, ADEME) intègre la revue au rythme de développement : « **Toutes les pages sont testées à la fin de chaque sprint (toutes les 2 semaines) pour suivre l'évolution du produit** », avec le poids de page, le nombre de requêtes et d'éléments DOM et des indicateurs de vitesse ([Retours d'expérience RGESN](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/)).
@@ -228,29 +251,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) déclenchent la revue à chaque mise en production : des tests [Playwright](https://playwright.dev/) vérifient les pages principales, puis un score **EcoIndex** supérieur à 50 est exigé sur la page d'accueil, un nouvel article et la liste des articles.
 
 À l'inverse, l'[audit d'Extia pour Vamos](https://www.extia-group.com/fr-fr/blog/audit-d-ecoconception-d-un-service-numerique-existant-l-exemple-de-vamos-1) est un **audit ponctuel** : un bon point de départ pour prioriser les actions, mais qui ne valide pas le critère sans revue récurrente derrière.
-
-{{% /tab %}}
-
-{{% tab tabName="Déclaration d'écoconception" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
-
-La déclaration d'écoconception sert de preuve pour ce critère (revue documentée) et pour le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs suivis dans le temps). L'Arcep et l'Arcom en proposent des **gabarits officiels** :
-
-- **sans calcul de score** : [Word](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.docx), [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.html) ou [texte brut](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.txt), ou les tableurs sans score ([xlsx](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_outil_declaration_ecoconception_sans_score.xlsx), [ods](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_outil_declaration_ecoconception_sans_score.ods)) ;
-- **avec calcul automatique du score** : [tableur Excel](https://ecoresponsable.numerique.gouv.fr/docs/2024/rgesn-mai2024/rgesn_2024_outil_declaration_ecoconception.xlsx) ou [OpenDocument](https://ecoresponsable.numerique.gouv.fr/docs/2024/rgesn-mai2024/rgesn_2024_outil_declaration_ecoconception.ods).
-
-L'extension navigateur [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco) guide l'auto-évaluation sur les critères du RGESN et produit un export à intégrer dans la déclaration.
-
-Dans le tableur avec score, chaque critère se coche, famille par famille, comme conforme, non conforme ou non applicable. La feuille « Score d'avancement » calcule alors un score pondéré :
-
-```
-Score = [ (critères validés Prioritaire × 1,5) + (critères validés Recommandé × 1,25) + (critères validés Modéré × 1) ]
-        ÷ [ (critères applicables Prioritaire × 1,5) + (critères applicables Recommandé × 1,25) + (critères applicables Modéré × 1) ]
-        × 100
-```
-
-Un critère « Prioritaire », comme le 1.4, pèse donc plus qu'un critère « Modéré ». L'export PDF du tableur produit une déclaration de 14 pages prête à publier, avec l'historique des scores des évaluations précédentes : de quoi montrer la revue régulière d'une version à l'autre.
 
 {{% /tab %}}
 

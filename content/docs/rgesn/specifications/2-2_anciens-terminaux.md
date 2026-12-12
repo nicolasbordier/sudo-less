@@ -78,7 +78,7 @@ Les **caractéristiques matérielles et logicielles** de l'équipement ancien te
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -156,7 +156,7 @@ Le guide rappelle le coût très concret de l'inaction : en 2021, **37 % des Fra
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

@@ -73,7 +73,7 @@ Le critère est validé si le service numérique :
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -153,7 +153,7 @@ Ces garde-fous ne couvrent qu'une partie du critère. Ils encadrent l'**autorisa
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Le critère 4.13 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), déjà citée au [critère 4.10](../4-10_format-saisie/), via son [critère consacré aux notifications](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-methodes-de-notifications-peuvent-employer-des-e6138f) : « Les notifications utilisateurs sont-elles nécessaires et désactivables par l'utilisateur ? »
 
@@ -213,7 +213,7 @@ Le principe de validation de la fiche 0103 est plus strict que le RGESN : il por
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

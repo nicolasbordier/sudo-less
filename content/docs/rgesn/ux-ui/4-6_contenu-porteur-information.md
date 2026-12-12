@@ -64,7 +64,7 @@ Le critère est validé si le service ne contient pas de contenu vidéo, audio o
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -183,7 +183,7 @@ Sa recommandation pratique, formulée sans détour : « Il est plus important d'
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

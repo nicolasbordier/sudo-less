@@ -64,7 +64,7 @@ De plus, dans l'éventualité du recours à des composants non natifs, il convie
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -126,7 +126,7 @@ Sa recommandation pratique rejoint néanmoins directement le « Moyen de test »
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

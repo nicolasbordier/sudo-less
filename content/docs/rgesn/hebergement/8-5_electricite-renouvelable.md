@@ -4,7 +4,7 @@ title: "8.5 - Électricité d'origine renouvelable"
 description: "Critère 8.5 du RGESN : distinguer électricité bas carbone et renouvelable, préférer les contrats d'achat direct (PPA) aux garanties d'origine, et demander à l'hébergeur la quantité contractée par mode d'approvisionnement."
 icon: "solar_power"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -70,7 +70,7 @@ La provenance de l'électricité consommée par l'hébergement sera documentée 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -118,7 +118,7 @@ L'indicateur REF de la norme ISO/IEC 30134-3 donne la part renouvelable, mais pa
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT) et GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
@@ -141,12 +141,22 @@ Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sust
 Une garantie d'origine annuelle, achetée dans un autre pays, ne respecte pas cette correspondance de lieu et de moment.
 
 {{% /tab %}}
+
+{{% tab tabName="RCP de l'ADEME" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
+
+Le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), la méthode d'ACV des services numériques, ne retient pas les mêmes moyens que le 8.5. Il calcule l'électricité avec le mix moyen du pays. Seule une production sur site réduit l'empreinte évaluée : autoconsommée, si aucun certificat n'en a été revendu, ou achetée par un PPA sur site. Les garanties d'origine ne comptent pas. Les PPA hors site non plus : le RCP envisage de les admettre quand un cadre normatif permettra de prouver qu'ils financent une nouvelle production.
+
+Valider le 8.5 avec des garanties d'origine ou un PPA hors site ne réduit donc pas l'empreinte calculée selon le RCP.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

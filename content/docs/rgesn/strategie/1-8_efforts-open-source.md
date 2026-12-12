@@ -68,16 +68,18 @@ Le critère est **validé** si le code du service est publié en licence libre, 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
 
-Les trois obstacles cités par les e-novateurs (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)), les clés d'API, l'historique Git et le README, se traitent dans cet ordre.
+**1. Réutiliser avant de développer**, comme le demande aussi le critère : chercher une brique libre existante dans le [SILL](https://code.gouv.fr/sill/) ou sur [code.gouv.fr](https://code.gouv.fr/fr/) (onglet [« code.gouv.fr / DINUM »](#sources-codegouvfr-dinum)), puis dans les registres de paquets usuels, en vérifiant sa licence et sa maintenance (date du dernier commit, nombre de mainteneurs). Le choix des composants relève aussi du [critère 3.1](../../architecture/3-1_architecture-composants/).
 
-**1. Chercher les secrets** dans les fichiers et dans tout l'historique, avec [Gitleaks](https://github.com/gitleaks/gitleaks) (open source) :
+Pour publier ensuite le code, les trois obstacles cités par les e-novateurs (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)), les clés d'API, l'historique Git et le README, se traitent dans cet ordre.
+
+**2. Chercher les secrets** dans les fichiers et dans tout l'historique, avec [Gitleaks](https://github.com/gitleaks/gitleaks) (open source) :
 
 ```sh
 gitleaks dir -v .                       # fichiers actuels
@@ -86,9 +88,9 @@ gitleaks git -v --log-opts="--all" .    # historique de toutes les branches
 
 L'option `--redact` masque les secrets dans le rapport, ce qui sert en intégration continue.
 
-**2. Révoquer chaque secret trouvé**, avant toute réécriture. La documentation de git-filter-repo le rappelle : une clé révoquée ne donne plus accès à rien, et cela peut suffire sans toucher à l'historique.
+**3. Révoquer chaque secret trouvé**, avant toute réécriture. La documentation de git-filter-repo le rappelle : une clé révoquée ne donne plus accès à rien, et cela peut suffire sans toucher à l'historique.
 
-**3. Publier dans un nouveau dépôt** plutôt que de rendre public le dépôt privé. Les forges gardent des références qu'on ne peut pas réécrire (`refs/pull/*`, `refs/merge-requests/*`), qui conservent les anciens commits ([git-filter-repo](https://github.com/newren/git-filter-repo/blob/main/Documentation/git-filter-repo.txt)). Deux options.
+**4. Publier dans un nouveau dépôt** plutôt que de rendre public le dépôt privé. Les forges gardent des références qu'on ne peut pas réécrire (`refs/pull/*`, `refs/merge-requests/*`), qui conservent les anciens commits ([git-filter-repo](https://github.com/newren/git-filter-repo/blob/main/Documentation/git-filter-repo.txt)). Deux options.
 
 **Sans l'historique**, quand il ne vaut pas un nettoyage :
 
@@ -109,7 +111,7 @@ git filter-repo --sensitive-data-removal --replace-text secrets.txt
 
 Le fichier `secrets.txt` contient une chaîne par ligne, remplacée par `***REMOVED***`.
 
-**4. Indiquer la licence dans chaque fichier.** Après le choix de la licence (onglet [« code.gouv.fr / DINUM »](#sources-codegouvfr-dinum)), l'outil [REUSE](https://reuse.software/) de la FSFE ajoute un en-tête SPDX à chaque fichier, télécharge le texte de la licence et vérifie que rien ne manque :
+**5. Indiquer la licence dans chaque fichier.** Après le choix de la licence (onglet [« code.gouv.fr / DINUM »](#sources-codegouvfr-dinum)), l'outil [REUSE](https://reuse.software/) de la FSFE ajoute un en-tête SPDX à chaque fichier, télécharge le texte de la licence et vérifie que rien ne manque :
 
 ```sh
 reuse annotate --copyright "Ministère de l'Exemple" --license EUPL-1.2 --recursive src/
@@ -117,11 +119,11 @@ reuse download --all
 reuse lint
 ```
 
-**5. Écrire le README** : ce que fait le service, comment l'installer et le lancer en local, comment contribuer, qui contacter.
+**6. Écrire le README** : ce que fait le service, comment l'installer et le lancer en local, comment contribuer, qui contacter.
 
-**6. Référencer le dépôt.** Pour une administration, déclarer son compte d'organisation sur code.gouv.fr : écrire à floss@numerique.gouv.fr ou proposer un ajout au fichier [`comptes-organismes-publics.yml`](https://github.com/codegouvfr/codegouvfr-data/blob/main/comptes-organismes-publics.yml). Les comptes personnels ne sont pas référencés.
+**7. Référencer le dépôt.** Pour une administration, déclarer son compte d'organisation sur code.gouv.fr : écrire à floss@numerique.gouv.fr ou proposer un ajout au fichier [`comptes-organismes-publics.yml`](https://github.com/codegouvfr/codegouvfr-data/blob/main/comptes-organismes-publics.yml). Les comptes personnels ne sont pas référencés.
 
-**7. Documenter** dans la déclaration d'écoconception : l'adresse du dépôt, la licence, et les parties non publiées avec leur raison (confidentialité, propriété intellectuelle de tiers), comme l'exige le moyen de test.
+**8. Documenter** dans la déclaration d'écoconception : l'adresse du dépôt, la licence, et les parties non publiées avec leur raison (confidentialité, propriété intellectuelle de tiers), comme l'exige le moyen de test.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -140,7 +142,7 @@ Pour un acteur public français, l'ouverture du code source n'est pas qu'une bon
 
 Le [Pôle open source et communs numériques de la DINUM](https://code.gouv.fr/fr/), qui pilote cette politique depuis la circulaire du Premier ministre du 27 avril 2021, propose plusieurs ressources directement actionnables :
 
-- [code.gouv.fr](https://code.gouv.fr/fr/) recense les codes sources et bibliothèques publiés par les administrations, pour favoriser leur **réutilisation** plutôt qu'un redéveloppement (cf. mise en œuvre du critère) ;
+- [code.gouv.fr](https://code.gouv.fr/fr/) recense les codes sources et bibliothèques publiés par les administrations, pour favoriser leur **réutilisation** plutôt qu'un redéveloppement (voir la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère) ;
 - son [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) liste, pour un code source public, les licences reconnues à la fois par la FSF et l'OSI : permissives (**MIT**, **Apache 2.0**, **BSD**) ou à réciprocité (**GPL v3**, **AGPL v3**, **LGPL v3**, **MPL 2.0**, **EPL 2.0**, **EUPL 1.2**). Il y ajoute la famille française **CeCILL** (CEA, CNRS, Inria), reconnue par une seule des deux : la CeCILL 2.1 par l'OSI, les CeCILL-B et CeCILL-C par la FSF ;
 - le [Socle Interministériel des Logiciels Libres (SILL)](https://code.gouv.fr/sill/) référence les logiciels libres recommandés pour l'administration, à privilégier lors du choix de composants tiers.
 
@@ -168,16 +170,16 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Le contraste entre deux déclarations d'écoconception publiques illustre bien les deux issues possibles de ce critère :
+Trois déclarations d'écoconception publiques illustrent les issues possibles de ce critère :
 
 - [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, évaluation de janvier 2025) marque ce critère **« Non validé »**, avec la justification suivante : « Le service numérique ne publie pas son code source sous licence open-source à ce jour. » C'est une non-conformité documentée honnêtement.
 - [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent aussi ce critère **« Non validé »**, mais avec une justification qui montre un chantier engagé plutôt qu'une absence de démarche : « le code source est disponible sur GitHub mais de manière privée. Un nettoyage des clés API, de l'historique Git et un travail du README doit être effectué pour le rendre public. » — les trois obstacles concrets (secrets accidentellement commités, historique à assainir, documentation à écrire) qui bloquent le plus souvent le passage à l'open source d'un dépôt existant.
-- À l'inverse, les startups d'État de [beta.gouv.fr](https://github.com/betagouv) publient leur code par défaut. [DiaLog](https://dialog.beta.gouv.fr/ecoconception) valide ainsi le critère : « Le service numérique publie tout son code en open source, sous la licence GPL v3 », sans effort de mise en conformité a posteriori.
+- À l'inverse, [DiaLog](https://dialog.beta.gouv.fr/ecoconception), qui applique l'open source par défaut de [« beta.gouv.fr »](#sources-betagouvfr), valide le critère : « Le service numérique publie tout son code en open source, sous la licence GPL v3 », sans effort de mise en conformité a posteriori.
 
 Ce contraste rappelle que ce critère, noté « Fort » en difficulté, se traite bien plus facilement **en amont** (choisir une licence et un dépôt public dès l'initialisation du projet) qu'**a posteriori** sur un code déjà écrit sans cette contrainte — où subsistent alors des questions de propriété intellectuelle, de secrets métier mêlés au code, ou de dépendances propriétaires à isoler avant publication.
 
@@ -187,7 +189,8 @@ Le rapport [« Apports du logiciel libre à la durabilité des équipements »](
 - **ATF** (entreprise de l'économie sociale et solidaire, 350 000 ordinateurs reconditionnés par an) : son ex-directeur du développement témoigne — « sur un vieux Core 2 Duo, Windows ne passe plus, et ça fonctionne très bien sous Linux » — imputant le problème à une stratégie conjointe d'obsolescence programmée entre constructeurs et éditeurs d'OS propriétaires.
 - **Fréco / Electrocycle** estime que 100 % des ordinateurs populaires de 2004 à 2015 restent exploitables et à jour avec un système libre, contre 0 % avec Windows.
 - Le réseau **Ordi3.0** (200 structures labellisées, 300 000 ordinateurs reconditionnés/an) cite un de ses labellisés faisant durer des postes jusqu'à **18 ans** grâce à un système d'exploitation et une suite logicielle open source.
-- [**Emmabuntüs**](https://emmabuntus.org/) est une distribution GNU/Linux open source conçue spécifiquement pour simplifier le reconditionnement d'ordinateurs usagés par des associations, illustrant très concrètement comment l'ouverture d'un système d'exploitation peut, à elle seule, prolonger la durée de vie d'un parc matériel plutôt que de rester une simple question de licence de code (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021).
+
+Hors de ce rapport, l'ADEME cite [Emmabuntüs](https://emmabuntus.org/), une distribution GNU/Linux conçue pour simplifier le reconditionnement d'ordinateurs usagés par des associations ([ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021).
 
 Ces exemples illustrent, en creux, pourquoi ce critère va au-delà de la seule transparence du code : l'open source y est un **levier concret de sobriété matérielle**, en évitant le remplacement d'un équipement encore fonctionnel faute de support logiciel.
 

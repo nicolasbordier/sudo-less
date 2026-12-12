@@ -68,7 +68,7 @@ Contrôler la mise en œuvre en vérifiant que les limites de poids et de format
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -237,7 +237,7 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

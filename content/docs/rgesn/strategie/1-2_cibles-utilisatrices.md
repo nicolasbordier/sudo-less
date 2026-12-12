@@ -71,12 +71,12 @@ Pour valider ce critère, le **profil des cibles utilisatrices ainsi que l’ana
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`, `UX Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`, `Concepteur UX / UI`
 
 **1. Chercher d'abord un service existant**, comme le demande l'objectif du critère. Dans le secteur public, consulter le catalogue des [startups d'État](https://beta.gouv.fr/startups/) et les logiciels publiés sur [code.gouv.fr](https://code.gouv.fr/) ; ailleurs, l'étude concurrentielle et la cartographie applicative de l'organisation. Noter, pour chaque service trouvé, les besoins qu'il couvre et ce qui lui manque. Ce relevé sert aussi au [critère 1.1](../1-1_evaluation-utilite/).
 
@@ -107,17 +107,19 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Concepteur UX / UI`
 
 Le guide d'écoconception des Designers Éthiques consacre une étape entière à la définition du besoin, en amont de toute conception : [Définir le besoin et éliminer ce qui n'est pas essentiel](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/2-definir-le-besoin).
 
 Il rappelle qu'une large part des fonctionnalités demandées ne sert jamais (voir les chiffres de la fiche RWEB 0001 dans l'onglet [« RWEB (GreenIT) »](#sources-rweb-greenit)), ce qui souligne l'importance de bien connaître les usages, les besoins et les comportements des utilisateurs-cibles avant de concevoir un service.
 
+Pour l'illustrer, le guide oppose la page d'accueil épurée de Google (un logo, un champ de recherche) à celle, historique, de Yahoo! (météo, bourse, actualités, horoscope, publicités…) : une bonne connaissance des besoins réels évite la surcharge fonctionnelle.
+
 {{% /tab %}}
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Concepteur UX / UI`
 
 Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) portent sur ce critère :
 
@@ -144,7 +146,7 @@ Cette recommandation propose une grille de questionnement plus large que le seul
 
 {{% tab tabName="DesignGouv" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`, `UX Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`, `Concepteur UX / UI`
 
 [DesignGouv](https://design.numerique.gouv.fr/), le pôle interministériel dédié au design des services publics numériques, propose des formations gratuites pour outiller la définition des cibles utilisatrices :
 
@@ -157,7 +159,7 @@ Les équipes peuvent également solliciter gratuitement l'accompagnement d'exper
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Concepteur UX / UI`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Understand user requirements or constraints »**](https://www.w3.org/TR/web-sustainability-guidelines/#understand-user-requirements-or-constraints), d'identifier « the primary and secondary users, and affected communities », puis de s'appuyer sur la recherche, les tests, la mesure d'audience et les avis pour comprendre leurs besoins. Elles ajoutent d'impliquer les utilisateurs tout au long du projet (« Involve users throughout the project »).
 
@@ -167,14 +169,10 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="3" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
-
-Exemple illustrant l'impact d'une définition claire (ou floue) des besoins sur la sobriété d'une interface :
-
-- Le guide d'écoconception des Designers Éthiques oppose la page d'accueil épurée de Google (un logo, un champ de recherche) à celle, historique, de Yahoo! (météo, bourse, actualités, horoscope, publicités…), pour illustrer comment une bonne connaissance des besoins réels des utilisateurs permet d'éviter la surcharge fonctionnelle. (source : [Designers Éthiques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/2-definir-le-besoin))
 
 Exemples de services numériques ayant documenté leurs cibles utilisatrices dans une démarche d'écoconception :
 

@@ -68,7 +68,7 @@ Expliciter dans la déclaration d'écoconception du service la stratégie de cac
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -194,7 +194,7 @@ La fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https:
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

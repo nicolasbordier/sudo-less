@@ -68,7 +68,7 @@ Vérifier que les requêtes externes effectuées en appelant le site (en vidant 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -146,7 +146,7 @@ Pour le **contrôle**, les outils de développement du navigateur suffisent :
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Le critère 4.9 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « "Barebone Iteration" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs », via son [critère consacré aux moteurs de recherche internes](https://gr491.isit-europe.org/crit.php?id=7-uxui-lutilisation-des-moteurs-de-recherches-internes-au-cfd836) : « Est-ce que les recherches les plus fréquentes ont été étudiées et adressées pour qu'elles soient ou mises en cache ou affichées à l'utilisateur sans envoi de requête ou clics inutiles ? »
 
@@ -212,7 +212,7 @@ La première phrase correspond au cœur du critère 4.9 (ne pas interroger le se
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

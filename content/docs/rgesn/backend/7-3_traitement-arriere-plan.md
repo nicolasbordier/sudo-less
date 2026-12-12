@@ -60,7 +60,7 @@ Réaliser des tests fonctionnels permettant de vérifier que lorsqu'une action e
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -188,7 +188,7 @@ Le GOV.UK propose `data-prevent-double-click="true"`, qui ignore un second clic.
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

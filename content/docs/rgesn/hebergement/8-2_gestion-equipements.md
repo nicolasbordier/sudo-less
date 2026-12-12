@@ -60,7 +60,7 @@ Vérifier la mise en place d'un plan de gestion durable des équipements informa
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -141,7 +141,7 @@ Un troisième conseil semble aller dans l'autre sens : [« Est-ce que les serveu
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

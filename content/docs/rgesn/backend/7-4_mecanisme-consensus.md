@@ -72,7 +72,7 @@ Le choix de la blockchain et la pertinence de l'algorithme de consensus choisi a
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -188,7 +188,7 @@ MiCA ne concerne que les crypto-actifs. Un service public qui utilise une blockc
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

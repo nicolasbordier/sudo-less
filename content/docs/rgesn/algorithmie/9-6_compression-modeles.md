@@ -69,7 +69,7 @@ Le critère est validé si le service numérique justifie de la mise en œuvre d
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 La compression se fait pendant ou après l'entraînement, mais c'est surtout l'**inférence** qui en profite : un modèle plus petit demande moins de mémoire, moins de calcul et souvent moins de cartes graphiques, à chaque utilisation ([critère 9.7](../9-7_strategie-inference/)).
 
@@ -142,7 +142,7 @@ L'estimation ne tient compte que du nombre de cartes : elle ne dit rien de la qu
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

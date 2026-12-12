@@ -66,7 +66,7 @@ Le critère est **validé** si le service numérique est utilisable **sans conne
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -153,7 +153,7 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

@@ -64,7 +64,7 @@ Le critère est validé si le service ne comprend pas de fonctionnalités ayant 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -183,7 +183,7 @@ Ces deux phrases correspondent aux deux volets de la « Mise en œuvre » du RGE
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

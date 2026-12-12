@@ -68,7 +68,7 @@ Le critère est **validé** si le service s'appuie sur des **standards interopé
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -131,15 +131,13 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 Pour vérifier concrètement qu'une API ou une fonctionnalité web est « standard et bien supportée » avant de l'adopter :
 
 - [**Baseline**](https://web.dev/baseline) (initiative intersectorielle du W3C WebDX Community Group, soutenue par Google, Microsoft, Apple et Mozilla) donne un verdict unique et normalisé par fonctionnalité web : **Widely available** (supportée par tous les navigateurs majeurs depuis au moins 2,5 ans), **Newly available** (récente, pas encore fiable sur les anciens terminaux) ou **Limited** (support partiel). Ce statut est directement visible sur les pages [MDN Web Docs](https://developer.mozilla.org/) et [Can I Use](https://caniuse.com/).
-- Une **Web App** (voire une [Progressive Web App](https://web.dev/learn/pwa/progressive-web-apps)) reste, par construction, la façon la plus directe de répondre au critère : une seule base de code HTML/CSS/JS, interopérable nativement entre systèmes d'exploitation et terminaux, sans passer par un magasin d'applications ni imposer de version d'OS minimale. Deux retours d'expérience chiffrés, documentés par leurs propres équipes d'ingénierie, confirment ce gain de légèreté et de compatibilité :
-  - [**Twitter Lite**](https://web.dev/case-studies/twitter) (2017) : la PWA ne pesait que **600 Ko** contre **23,5 Mo** pour l'application Android native équivalente — 1 à 3 % de sa taille — avec un temps de chargement moyen réduit de 30 % pour les utilisateurs connectés, et jusqu'à 70 % de données en moins grâce à l'optimisation des images.
-  - [**Uber (m.uber.com)**](https://www.uber.com/GB/en/blog/m-uber/) (2017) : conçue pour ne peser que **50 Ko** afin de rester utilisable sur des réseaux 2G, l'équipe d'ingénierie la décrit comme « compatible with all modern browsers », avec une expérience proche de l'application sur les terminaux d'entrée de gamme, « including those not supported by our native client ». C'est l'illustration la plus directe du gain de rétrocompatibilité visé par ce critère.
+- Une **Web App** (voire une [Progressive Web App](https://web.dev/learn/pwa/progressive-web-apps)) reste, par construction, la façon la plus directe de répondre au critère : une seule base de code HTML/CSS/JS, interopérable nativement entre systèmes d'exploitation et terminaux, sans passer par un magasin d'applications ni imposer de version d'OS minimale. Deux retours d'expérience chiffrés le confirment (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
 
 Côté mobile, trois repères complémentaires :
 
 - [**Can I Use**](https://caniuse.com/) et **Baseline** couvrent aussi les navigateurs mobiles (Chrome Android, Safari iOS, Samsung Internet) : une fonctionnalité « Widely available » l'est aussi sur mobile, pas seulement sur desktop.
-- **Android System WebView**, le moteur de rendu utilisé par les applications embarquant du contenu web, est mis à jour **via le Play Store indépendamment de la version d'Android** depuis Android 5 (2014) — un argument concret en faveur du web embarqué : un ancien téléphone bloqué sur une vieille version d'OS peut malgré tout bénéficier d'un moteur de rendu à jour, contrairement à des API natives figées par la version du système.
-- [**PWABuilder**](https://www.pwabuilder.com/) (Microsoft, open source) empaquette une Progressive Web App existante en application installable pour l'App Store et le Play Store via [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) — utile lorsqu'une présence en magasin d'applications est requise, sans pour autant renoncer à une base de code web unique et interopérable.
+- **Android System WebView**, le moteur de rendu utilisé par les applications embarquant du contenu web, est mis à jour **via le Play Store indépendamment de la version d'Android** depuis Android 5 (2014) — un argument concret en faveur du web embarqué : un téléphone bloqué sur une ancienne version d'Android garde un moteur de rendu à jour, contrairement aux API natives figées par la version du système, mais seulement tant que Google prend cette version en charge. Depuis sa version 139 (août 2025), le code de Chromium, sur lequel reposent Chrome et WebView, demande au moins Android 10 ([Chromium](https://groups.google.com/a/chromium.org/g/chromium-dev/c/vEZz0721rUY)).
+- [**PWABuilder**](https://www.pwabuilder.com/) (Microsoft, open source) empaquette une Progressive Web App existante en application installable pour le Play Store, via [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap), et pour l'App Store — utile lorsqu'une présence en magasin d'applications est requise, sans pour autant renoncer à une base de code web unique et interopérable.
 
 Si une application réellement native reste nécessaire, éviter de fixer un `minSdkVersion` (Android) ou une version minimale d'iOS supérieure au strict besoin technique : chaque palier relevé sans justification exclut immédiatement les terminaux plus anciens du service, à rebours de l'objectif du critère.
 
@@ -178,7 +176,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
@@ -187,7 +185,12 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 Ce cas illustre bien la logique du critère : contrairement à d'autres critères de cette famille (1.7, 1.8) où la conformité demande un effort dédié, le choix d'une **architecture web standard dès la conception** rend ce critère 1.9 quasiment automatique — alors qu'une application native nécessiterait, a posteriori, de justifier ce choix et d'en documenter les limites de compatibilité dans la déclaration d'écoconception.
 
-Plus radical encore, [Low-tech Magazine](https://solar.lowtechmagazine.com/fr/2018/09/how-to-build-a-low-tech-website/) pousse la même logique de sobriété technologique à l'extrême, tout en restant sur des standards ouverts : site **statique** (pas de génération à chaque visite), pas de framework JavaScript, poids d'images réduit au minimum, aucun logo, aucune vidéo, aucun cookie ni publicité. Le site va jusqu'à être hébergé sur un **serveur alimenté à 100 % à l'énergie solaire** — ce qui implique une disponibilité dépendante de l'ensoleillement, revendiquée comme telle plutôt que masquée (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021). Un exemple utile pour rappeler que « technologie standard » n'impose pas un plafond de sobriété : les deux peuvent aller de pair bien au-delà du minimum attendu par ce critère.
+Deux retours d'expérience chiffrés, documentés par leurs propres équipes d'ingénierie, confirment le gain de légèreté et de compatibilité d'une Web App :
+
+- [**Twitter Lite**](https://web.dev/case-studies/twitter) (2017) : la PWA ne pesait que **600 Ko** contre **23,5 Mo** pour l'application Android native équivalente — 1 à 3 % de sa taille — avec un temps de chargement moyen réduit de 30 % pour les utilisateurs connectés, et jusqu'à 70 % de données en moins grâce à l'optimisation des images.
+- [**Uber (m.uber.com)**](https://www.uber.com/GB/en/blog/m-uber/) (2017) : conçue pour ne peser que **50 Ko** afin de rester utilisable sur des réseaux 2G, l'équipe d'ingénierie la décrit comme « compatible with all modern browsers », avec une expérience proche de l'application sur les terminaux d'entrée de gamme, « including those not supported by our native client ». C'est l'illustration la plus directe du gain de rétrocompatibilité visé par ce critère.
+
+Plus radical encore, [Low-tech Magazine](https://solar.lowtechmagazine.com/fr/2018/09/how-to-build-a-low-tech-website/) pousse la même logique de sobriété technologique à l'extrême, tout en restant sur des standards ouverts : site **statique** (pas de génération à chaque visite), pas de framework JavaScript, poids d'images réduit au minimum, aucun logo, aucune vidéo, aucun cookie ni publicité. Le site va jusqu'à être hébergé sur un **serveur alimenté à 100 % à l'énergie solaire** — ce qui implique une disponibilité dépendante de l'ensoleillement, revendiquée comme telle plutôt que masquée (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021).
 
 {{% /tab %}}
 

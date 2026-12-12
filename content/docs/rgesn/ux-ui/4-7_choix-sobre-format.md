@@ -62,7 +62,7 @@ Le critère est validé si le service n'utilise pas de contenu vidéo, audio ou 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -139,7 +139,7 @@ Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que 
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

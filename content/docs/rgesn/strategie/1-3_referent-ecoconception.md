@@ -75,7 +75,7 @@ Le critère est validé si un **contact** (nominal ou générique) est **précis
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -102,7 +102,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numériqu
 | Implémentation | faire vérifier le budget de chaque page en intégration continue | [6.1](../../frontend/6-1_poids-requetes-ecran/) |
 | Run | organiser la revue régulière et mettre à jour la déclaration | [1.4](../1-4_revue-ecoconception/) |
 
-**5. Écrire les décisions**, pour que les techniques d'écoconception soient « écrites et partagées », comme le demande la mise en œuvre. Un format léger est l'enregistrement de décision d'architecture (ADR), proposé par [Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) : un court fichier Markdown par décision, versionné avec le code. Par exemple, pour un service fictif :
+**5. Écrire les décisions**, pour que les techniques d'écoconception soient « écrites et partagées », comme le demande la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère. Un format léger est l'enregistrement de décision d'architecture (ADR), proposé par [Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) : un court fichier Markdown par décision, versionné avec le code. Par exemple, pour un service fictif :
 
 ```markdown
 # 7. Pas de vidéo en fond de page d'accueil
@@ -195,7 +195,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
@@ -207,13 +207,13 @@ Le réseau des référents numérique éco-responsable ministériels, animé par
 - Le **ministère de l'Intérieur** a orienté l'action de ses référents vers le réemploi et la réparation du parc matériel.
 - Le rôle de référent se heurte parfois à des **priorités contradictoires** : aux ministères de la Justice et de l'Europe et des Affaires étrangères, des contraintes de sécurité imposent le retrait de matériels encore fonctionnels, à rebours des objectifs de sobriété.
 
-Ce retour d'expérience montre qu'un référent isolé a peu de prise sans **objectifs chiffrés, mandat clair et coordination inter-équipes** — ce que formalise justement le critère 1.3 en demandant qu'un contact soit explicitement documenté dans la déclaration d'écoconception.
+Ce retour d'expérience montre qu'un référent isolé a peu de prise sans **objectifs chiffrés, mandat clair et coordination inter-équipes**. Le critère 1.3 ne demande qu'un contact dans la déclaration d'écoconception : le mandat de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) comble cet écart.
 
 À l'échelle d'une collectivité plutôt que d'un ministère, la [déclaration d'écoconception du Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une application simple et directe du critère : un référent nommé est explicitement identifié comme contact écoconception pour l'ensemble de Nantes Métropole, plutôt que projet par projet — le critère est marqué « Validé ».
 
 La [déclaration d'écoconception d'Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, développé par l'agence Whodunit) nomme un référent côté maîtrise d'œuvre plutôt que côté maîtrise d'ouvrage : le directeur technique et responsable qualité de Whodunit. Ce positionnement du référent chez le prestataire plutôt que chez le commanditaire est une variante intéressante du critère, pertinente lorsque l'expertise technique nécessaire réside surtout du côté de l'agence.
 
-La [déclaration d'écoconception des e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) illustre un cas où le référent n'est pas qu'un contact administratif mais un contributeur reconnu de l'écosystème : un développeur de l'association a contribué à la nouvelle édition du référentiel [RWEB « Écoconception web : les 115 bonnes pratiques »](https://rweb.greenit.fr/) (Collectif GreenIT) ainsi qu'au [référentiel général pour l'IA frugale](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (AFNOR Spec 2314, avec le Commissariat général au développement durable) — deux référentiels déjà cités ailleurs sur ce site.
+La [déclaration d'écoconception des e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) illustre un cas où le référent n'est pas qu'un contact administratif mais un contributeur reconnu de l'écosystème : son référent, développeur de l'association, a contribué à la nouvelle édition du référentiel [RWEB « Écoconception web : les 115 bonnes pratiques »](https://rweb.greenit.fr/) (Collectif GreenIT) ainsi qu'au [référentiel général pour l'IA frugale](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (AFNOR Spec 2314, avec le Commissariat général au développement durable) — deux référentiels déjà cités ailleurs sur ce site.
 
 {{% /tab %}}
 

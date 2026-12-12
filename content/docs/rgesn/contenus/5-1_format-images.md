@@ -66,7 +66,7 @@ Un service numérique qui propose chaque image dans deux formats (exemple : JPEG
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -157,7 +157,7 @@ Ce repli rejoint le [critère 2.4](../../specifications/2-4_anciennes-versions-o
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Le critère 5.1 a une correspondance directe dans la [recommandation n°2 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), « Réduire l'empreinte des contenus statiques ». Son critère [« Est-ce que les images ont été compressées en amont dans un format adapté pour sa visualisation ? »](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) est classé **incontournable**, en priorité **High**. Son premier test recoupe la règle du double format du RGESN : « Chaque image utilise-t-elle un format standard du web et propose une alternative pour certains formats optimisés qui ne seraient pas disponibles sur tous les environnements ? »
 
@@ -209,7 +209,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

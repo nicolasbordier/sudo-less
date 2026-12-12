@@ -68,7 +68,7 @@ Si possible, fournir un lien ou justificatif incluant le PUE de l'hébergement d
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -134,7 +134,7 @@ Le GR491 est le plus exigeant. Un hébergement à 1,4 valide le RGESN et RWEB, m
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

@@ -73,7 +73,7 @@ Le critère est **non applicable** si le service n'a pas recours à un mécanism
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -82,7 +82,7 @@ Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Développ
 
 **1. Lister les mécanismes au-delà du HTTPS** : fichiers ou colonnes chiffrés en base, sauvegardes chiffrées, signatures, archives. S'il n'y en a aucun, le critère est non applicable (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)). La configuration de TLS relève du [critère 3.3](../../architecture/3-3_evolution-protocoles/).
 
-**2. Mesurer avant de choisir**, comme le demande la mise en œuvre. OpenSSL compare les algorithmes sur la machine qui les exécutera :
+**2. Mesurer avant de choisir**, comme le demande la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère. OpenSSL compare les algorithmes sur la machine qui les exécutera :
 
 ```sh
 openssl speed -seconds 2 -bytes 16384 -evp aes-128-gcm
@@ -125,7 +125,7 @@ sha256sum justificatif.pdf
 
 L'empreinte de 64 caractères permet de vérifier plus tard qu'un document présenté à nouveau est bien celui qui a été contrôlé, sans stocker ni chiffrer le document.
 
-**6. Documenter**, pour chaque mécanisme : la donnée protégée et sa durée de protection, l'algorithme et la taille de clé retenus au regard du guide de l'ANSSI, et la mesure qui justifie ce choix.
+**6. Documenter** dans la déclaration d'écoconception, pour chaque mécanisme : la donnée protégée et sa durée de protection, l'algorithme et la taille de clé retenus au regard du guide de l'ANSSI, et la mesure qui justifie ce choix.
 
 {{% /tab %}}
 
@@ -146,7 +146,7 @@ Trois familles d'algorithmes se combinent dans un service numérique, chacune av
 | **Post-quantique** | ML-DSA *(Dilithium, FIPS 204)* | Pas de jeu de paramètres imposé | Signature numérique résistante au quantique | Signatures plus volumineuses que RSA/ECDSA | Oui, mais l'ANSSI ne l'admet qu'en hybridation avec une signature classique |
 | **Post-quantique** | SLH-DSA *(SPHINCS+, FIPS 205)* | Pas de jeu de paramètres imposé | Signature utilisable seule, sans hybridation, y compris après 2030 | Signatures bien plus volumineuses que ML-DSA | Oui : sa sécurité repose sur celle de sa fonction de hachage |
 
-**Comment arbitrer :** l'ANSSI fixe une règle de décision simple (`RecoSécuLongTerme`) plutôt qu'un choix binaire « classique ou post-quantique » — viser une sécurité post-quantique **si l'usage est prévu au-delà du 1ᵉʳ janvier 2030, ou s'il existe un risque d'attaque rétroactive** (dite *« store now, decrypt later »* : un adversaire enregistre aujourd'hui un échange de clé chiffré classiquement, pour le déchiffrer plus tard une fois un ordinateur quantique disponible). Pour un besoin de sécurité à court terme sans donnée à protéger durablement, un algorithme classique bien dimensionné (AES-128, ECDH) reste **suffisant et nettement plus sobre** qu'un algorithme post-quantique aux clés et signatures plus volumineuses. Pour ML-KEM et ML-DSA, l'**hybridation** (combiner un mécanisme classique et un mécanisme post-quantique, ex. X25519 + ML-KEM) est exigée par le référentiel : c'est l'approche déployée par défaut dans TLS 1.3 par les principaux navigateurs et CDN.
+**Comment arbitrer :** l'ANSSI fixe une règle de décision simple (`RecoSécuLongTerme`) plutôt qu'un choix binaire « classique ou post-quantique » — viser une sécurité post-quantique **si l'usage est prévu au-delà du 1ᵉʳ janvier 2030, ou s'il existe un risque d'attaque rétroactive** (dite *« store now, decrypt later »* : un adversaire enregistre aujourd'hui un échange de clé chiffré classiquement, pour le déchiffrer plus tard une fois un ordinateur quantique disponible). Pour un besoin de sécurité à court terme sans donnée à protéger durablement, un algorithme classique bien dimensionné (AES-128, ECDH) reste **suffisant et nettement plus sobre** qu'un algorithme post-quantique aux clés et signatures plus volumineuses. Pour ML-KEM et ML-DSA, l'**hybridation** (combiner un mécanisme classique et un mécanisme post-quantique) est exigée par le référentiel. Pour l'échange de clé, l'hybride X25519MLKEM768 est déjà déployé par défaut dans TLS 1.3 par les principaux navigateurs et CDN (voir l'étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre)).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -171,14 +171,14 @@ Ce guide fixe, pour chaque famille de mécanisme (chiffrement symétrique, asym�
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, évaluation du 30 janvier 2025, score global 48 %) illustre le cas le plus fréquent en pratique : le critère est marqué **« Non applicable »**, avec la justification suivante consignée dans la déclaration — « Aucun mécanisme de chiffrement, hormis l'accès HTTPS n'a été identifié. » Pour un service qui ne va pas au-delà du chiffrement de transport standard, ce critère n'appelle donc ni sur-ingénierie ni justification complexe : il suffit de documenter honnêtement ce constat de non-applicabilité dans la déclaration d'écoconception.
 
-Ce critère prend tout son sens dès qu'un service va plus loin (chiffrement de données au repos, signature électronique, preuve documentaire, partitions chiffrées…) — voir aussi le [critère 1.6](../1-6_collecte-donnees/#sources-cnil), dont l'onglet CNIL détaille précisément la tension entre obligations de chiffrement et sobriété numérique.
+Ce critère prend tout son sens dès qu'un service va plus loin (chiffrement de données au repos, signature électronique, preuve documentaire, partitions chiffrées…) — voir aussi l'onglet [« CNIL »](../1-6_collecte-donnees/#sources-cnil) du critère 1.6, qui détaille la tension entre obligations de chiffrement et sobriété numérique.
 
 {{% /tab %}}
 

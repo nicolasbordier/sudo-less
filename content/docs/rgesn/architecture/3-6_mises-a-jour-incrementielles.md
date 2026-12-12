@@ -60,7 +60,7 @@ Il faut utiliser, lorsque cela est possible, un mécanisme de mise à jour qui n
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -154,7 +154,7 @@ Le contexte visé par le W3C est le chargement initial (charger uniquement les m
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

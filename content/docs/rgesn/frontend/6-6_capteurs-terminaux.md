@@ -62,7 +62,7 @@ Le critère est validé si un mécanisme d'alerte et de consentement s'enclenche
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -215,7 +215,7 @@ Une position, une image ou un son sont des données personnelles : l'objectif du
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

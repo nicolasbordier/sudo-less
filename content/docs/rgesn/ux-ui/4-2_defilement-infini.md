@@ -62,7 +62,7 @@ Le critère est validé si le design du service numérique repose sur un chargem
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -127,7 +127,7 @@ Ce constat renforce l'intérêt d'une pagination classique ou d'un bouton « Voi
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

@@ -68,7 +68,7 @@ Les services tiers utilisés sont à lister, en renseignant leur avancement au r
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -173,7 +173,7 @@ La guideline ajoute deux points concrets qui recoupent les autres onglets de cet
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

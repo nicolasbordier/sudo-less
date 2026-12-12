@@ -87,7 +87,7 @@ Pour valider ce critère, documenter dans la déclaration d'écoconception les d
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -228,7 +228,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« 
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

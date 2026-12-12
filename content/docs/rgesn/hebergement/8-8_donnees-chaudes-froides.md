@@ -64,7 +64,7 @@ Pour valider ce critère, s'assurer que des stratégies de stockage appropriées
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 Le [critère 7.2](../../backend/7-2_durees-conservation/) fixe **quand** une donnée devient froide, puis quand elle est supprimée. Le 8.8 porte sur **où** elle est stockée entre les deux.
 
@@ -136,7 +136,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

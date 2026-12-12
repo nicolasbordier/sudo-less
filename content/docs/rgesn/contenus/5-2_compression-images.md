@@ -75,7 +75,7 @@ Pour le mode de compression avec perte, documenter dans la déclaration d'écoco
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -134,7 +134,7 @@ La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `siz
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Le critère 5.2 prolonge le [critère incontournable du GR491](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) déjà cité au [critère 5.1](../5-1_format-images/), dont le second test porte précisément sur la compression : « Chaque image utilise-t-elle un degré de compression adapté au rendu de l'image sur le service numérique ? »
 
@@ -211,7 +211,7 @@ Ces valeurs sont un bon **point de départ**, en particulier pour convertir une 
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

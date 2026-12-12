@@ -69,7 +69,7 @@ Le critère est validé si l'interface utilisateur ne contient pas de dark patte
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -200,7 +200,7 @@ Le troisième exemple de l'article 25 donne une règle simple à vérifier dans 
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

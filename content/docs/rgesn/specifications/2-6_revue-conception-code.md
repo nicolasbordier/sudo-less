@@ -69,7 +69,7 @@ Ces revues sont — le cas échéant — référencées dans la **déclaration d
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -157,7 +157,7 @@ Est-ce la fonctionnalité qui guide les choix techniques, plutôt que l'attrait 
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

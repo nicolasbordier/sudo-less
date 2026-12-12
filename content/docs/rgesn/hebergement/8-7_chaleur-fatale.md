@@ -62,7 +62,7 @@ De façon alternative, le critère peut être validé si le centre de données u
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -116,7 +116,7 @@ L'ERF, défini par la norme ISO/IEC 30134-6, rapporte l'énergie réutilisée ho
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

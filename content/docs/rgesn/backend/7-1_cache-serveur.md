@@ -68,7 +68,7 @@ Expliquer la stratégie de gestion de cache côté serveur dans la déclaration 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -229,7 +229,7 @@ Dans la fiche [**« Reduce the number and complexity of database queries »**](h
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

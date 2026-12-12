@@ -66,7 +66,7 @@ Le critère est validé si les requêtes du service numérique utilisent un méc
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -234,7 +234,7 @@ La fiche [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sus
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

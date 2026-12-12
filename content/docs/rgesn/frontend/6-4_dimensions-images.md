@@ -68,7 +68,7 @@ Si le service numérique permet à un contributeur d'ajouter des images, un redi
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -242,7 +242,7 @@ Les mots « user needs » vont plus loin que le RGESN : une personne qui agrandi
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

@@ -64,7 +64,7 @@ Pour valider ce critère, vérifier l'existence d'une stratégie d'archivage et 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -240,7 +240,7 @@ C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

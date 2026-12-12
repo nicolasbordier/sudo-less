@@ -64,7 +64,7 @@ Si certaines fonctionnalités nécessitent une version plus récente, **indiquer
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -139,7 +139,7 @@ Exclure les équipements anciens revient ainsi, de façon disproportionnée, à 
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

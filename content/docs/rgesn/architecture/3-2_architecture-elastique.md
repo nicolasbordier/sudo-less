@@ -66,7 +66,7 @@ Démontrer dans la déclaration d'écoconception l'adaptation de la consommation
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -181,7 +181,7 @@ Une seconde recommandation, [**« Avoid maintaining unnecessary virtualized envi
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

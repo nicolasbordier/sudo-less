@@ -68,7 +68,7 @@ Pour valider ce critère, définir des dates d'expiration pour les informations 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 Le [critère 5.8](../../contenus/5-8_archivage-suppression/) traite des **contenus** publiés : il détaille déjà l'inventaire des durées, le cadre du RGPD et des archives publiques, la purge en SQL, les partitions, la rotation des journaux et la mesure de la taille des bases. Le 7.2 étend la démarche à **toutes les données** du serveur, et ajoute trois exigences : l'archivage sur un support froid, une interface de récupération et des indicateurs pour l'utilisateur.
 
@@ -198,7 +198,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

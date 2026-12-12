@@ -66,7 +66,7 @@ La méthodologie de calcul et le type de WUE – réel ou by design – calculé
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -130,7 +130,7 @@ La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.or
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

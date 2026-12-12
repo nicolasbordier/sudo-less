@@ -66,7 +66,7 @@ Le critère est validé si le service numérique respecte les conditions cumulat
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -187,7 +187,7 @@ Elle donne ainsi des repères que le RGESN ne chiffre pas : **un ou deux clics**
 ---
 
 ###
-### Pour aller plus loin :
+### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}

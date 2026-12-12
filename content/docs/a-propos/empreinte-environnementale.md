@@ -4,7 +4,7 @@ title: "Empreinte environnementale"
 description: "Empreinte environnementale de sudo-less.dev : méthode, résultats par lecture et par an, hypothèses, limites, objectifs de réduction et budget par page."
 icon: "eco"
 date: "2026-11-01T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ Cette page détaille l'empreinte environnementale de **sudo-less.dev**, ses obje
 
 ## Méthode
 
-Évaluée le 1er novembre 2026, pour le critère 1.5. C'est une évaluation simplifiée, pas une analyse de cycle de vie complète : elle repose sur des données génériques, et GitHub ne publie rien sur son hébergement. Elle suit les règles d'allocation par défaut du [référentiel méthodologique de l'ADEME pour les services numériques](https://codde.fr/wp-content/uploads/2023/01/Referentiel-services-numeriques_v1.0_FR.pdf) (version 1.0, 2023) : la part d'un terminal est attribuée au temps d'utilisation, celle du réseau au volume de données transférées. Les impacts de fabrication des terminaux viennent de la Base IMPACTS de l'ADEME, via l'[API de Boavizta](https://api.boavizta.org/) 2.5.0, et non des déclarations des fabricants, dont les périmètres diffèrent. Les durées de vie, les consommations et le réseau viennent de l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022. Le script [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) refait tout le calcul.
+Évaluée le 1er novembre 2026, pour le critère 1.5. C'est une évaluation simplifiée, pas une analyse de cycle de vie complète : elle repose sur des données génériques, et GitHub ne publie rien sur son hébergement. Elle suit le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), relu le 12 décembre 2026 sans changer les calculs. La part d'un terminal est attribuée au temps d'utilisation, celle du réseau au volume de données transférées : ce sont des règles de second rang du RCP, justifiées dans les [limites](#limites). Les impacts de fabrication des terminaux viennent de la Base IMPACTS de l'ADEME, via l'[API de Boavizta](https://api.boavizta.org/) 2.5.0, et non des déclarations des fabricants, dont les périmètres diffèrent. Les durées de vie, les consommations et le réseau viennent de l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022. Le script [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) refait tout le calcul.
 
 **Unité fonctionnelle : lire une fiche RGESN en entier**, en France, sur un ordinateur portable relié à une box ou sur un smartphone en 4G. Une fiche se lit en 6,7 minutes en moyenne (78 fiches, temps de lecture affiché sous leur titre). Le calcul compte 100 Ko transférés : le [budget par page](#budget-par-page).
 
@@ -46,8 +46,8 @@ Selon la part des smartphones, le site émettrait donc de 14 à 16 kg CO2e par a
 |---|---|---|
 | Ordinateur portable | 175 kg CO2e à la fabrication, 5 ans de vie, 29,1 kWh par an | Base IMPACTS de l'ADEME via l'API Boavizta, ADEME-Arcep |
 | Smartphone | 84 kg CO2e à la fabrication, 2,5 ans de vie, 3,9 kWh par an | Base IMPACTS de l'ADEME via l'API Boavizta, ADEME-Arcep |
-| Utilisation d'un terminal | 7,2 heures par jour. Une lecture reçoit une part de la fabrication et de la consommation au prorata de sa durée. | Boavizta (valeur par défaut), référentiel de l'ADEME |
-| Électricité en France | Par kWh : 46 g CO2e, pour le mix moyen consommé en 2025, amont des combustibles et construction des centrales compris ; 11,3 MJ d'énergie primaire ; 0,9 L d'eau, soit l'eau du refroidissement des centrales (12 % des 4,1 milliards de m³ d'eau douce consommés chaque année en France) rapportée aux 542 TWh produits par an de 2010 à 2018 | Base Empreinte de l'ADEME, [reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone) (GES) ; Boavizta (énergie primaire) ; [SDES](https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-synthese-des-connaissances-en-2021) et RTE (eau) |
+| Utilisation d'un terminal | 7,2 heures par jour. Une lecture reçoit une part de la fabrication et de la consommation au prorata de sa durée. | Boavizta (valeur par défaut), RCP de l'ADEME (critère de temps) |
+| Électricité en France | Par kWh : 46 g CO2e, pour le mix moyen consommé en 2025, que le RCP impose, amont des combustibles et construction des centrales compris ; 11,3 MJ d'énergie primaire ; 0,9 L d'eau, soit l'eau du refroidissement des centrales (12 % des 4,1 milliards de m³ d'eau douce consommés chaque année en France) rapportée aux 542 TWh produits par an de 2010 à 2018 | Base Empreinte de l'ADEME, [reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone) (GES) ; Boavizta (énergie primaire) ; [SDES](https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-synthese-des-connaissances-en-2021) et RTE (eau) |
 | Réseau | 0,034 kWh par Go sur le réseau fixe, hors box ; 0,24 kWh par Go sur le réseau mobile | ADEME-Arcep |
 | Hébergement | Borne haute : un serveur entier, occupé à envoyer la page à 1 Gbit/s | Boavizta (serveur par défaut) |
 | Construction | Machine GitHub Actions de 4 processeurs et 16 Go de mémoire, chargée à moitié, aux États-Unis | Boavizta (instance Azure d4ads_v5) |
@@ -56,9 +56,10 @@ Selon la part des smartphones, le site émettrait donc de 14 à 16 kg CO2e par a
 ## Limites
 
 - **Énergie primaire** : l'API ne la calcule pas pour la fabrication des terminaux. L'indicateur « ressources fossiles » (`adpf`), qui inclut l'uranium, la remplace. Dans l'étude ADEME-Arcep, les deux indicateurs diffèrent de 3 % sur l'ensemble du numérique français.
-- **Eau** : seule l'eau consommée pour produire l'électricité en France est comptée. Aucune source ouverte ne donne l'eau consommée par la fabrication des terminaux : la valeur de la Base IMPACTS, fournie par Boavizta, est négative, et l'étude ADEME-Arcep ne mesure pas l'eau. La valeur publiée est donc un minimum, sans doute très inférieur à la réalité. Le référentiel de l'ADEME range d'ailleurs cet indicateur parmi ceux dont la méthode n'est pas encore mûre. L'eau de la construction, aux États-Unis, n'est pas évaluée.
-- **Temps d'utilisation** : avec 3,6 heures par jour au lieu de 7,2, la part de fabrication attribuée à une lecture double.
-- **Réseau** : la box, allumée en permanence, n'est comptée qu'au volume de données, selon la convention du référentiel, et la fabrication du réseau n'est pas comptée. Même multipliée par dix, la part du réseau resterait sous 1 %.
+- **Eau** : seule l'eau consommée pour produire l'électricité en France est comptée. Aucune source ouverte ne donne l'eau consommée par la fabrication des terminaux : la valeur de la Base IMPACTS, fournie par Boavizta, est négative, et l'étude ADEME-Arcep ne mesure pas l'eau. La valeur publiée est donc un minimum, sans doute très inférieur à la réalité. Le RCP range cette consommation d'eau parmi les indicateurs de flux facultatifs ; son indicateur d'impact sur l'eau, l'épuisement de la ressource, n'est pas calculé ici. L'eau de la construction, aux États-Unis, n'est pas évaluée.
+- **Temps d'utilisation** : le RCP fait passer avant lui un critère physique, le stockage et la puissance de calcul qu'une lecture mobilise sur le terminal, que le site ne mesure pas. Avec 3,6 heures par jour au lieu de 7,2, la part de fabrication attribuée à une lecture double.
+- **Réseau** : la part fixe de la box, allumée en permanence, n'est pas comptée : le RCP permet de la négliger quand la connexion sert à de nombreux services. La fabrication du réseau n'est pas comptée non plus. Même multipliée par dix, la part du réseau resterait sous 1 %.
+- **Taux de charge** : le RCP demande d'en tenir compte. La borne haute de l'hébergement suppose un serveur occupé à plein pendant l'envoi ; avec un serveur chargé à 10 %, la part de l'hébergement serait dix fois plus élevée et resterait sous 0,1 %.
 
 ## Objectifs
 
