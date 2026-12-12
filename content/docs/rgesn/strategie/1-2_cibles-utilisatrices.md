@@ -4,7 +4,7 @@ title: "1.2 - Cibles utilisatrices"
 description: "Critère 1.2 du RGESN : comment définir les cibles utilisatrices, les besoins métiers et les attentes réelles des utilisateurs d'un service numérique."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2025-12-21T13:29:09+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -64,6 +64,37 @@ Concernant l’identification des besoins métiers et des attentes réelles des 
 Donner accès à ces documents de référence de la phase de recherche : entretiens utilisateurs, étude UX, benchmark, personas, étude marketing, etc., permettant de définir précisément les utilisateurs-cibles. Sur la base de ces éléments, des recherches, observations, sondages ou autres devraient également être accessibles, permettant de définir précisément l’expression de besoins métiers ou les attentes réelles des utilisateurs ciblés.
 
 Pour valider ce critère, le **profil des cibles utilisatrices ainsi que l’analyse des besoins métiers et des attentes des utilisateurs devraient être clairement renseignés dans la déclaration d’écoconception** du service numérique ainsi que les choix effectués en ce sens.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Complément pour appliquer concrètement cette recommandation ?
+
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`, `UX Designer`
+
+**1. Chercher d'abord un service existant**, comme le demande l'objectif du critère. Dans le secteur public, consulter le catalogue des [startups d'État](https://beta.gouv.fr/startups/) et les logiciels publiés sur [code.gouv.fr](https://code.gouv.fr/) ; ailleurs, l'étude concurrentielle et la cartographie applicative de l'organisation. Noter, pour chaque service trouvé, les besoins qu'il couvre et ce qui lui manque. Ce relevé sert aussi au [critère 1.1](../1-1_evaluation-utilite/).
+
+**2. Écrire les hypothèses de cibles** avant d'enquêter : utilisateurs primaires, qui se servent du service, et secondaires, qui en reçoivent le résultat ou l'administrent. Les proto-personas de l'[atelier DesignGouv](#sources-designgouv) servent à cette étape. Chaque hypothèse devient une question à vérifier sur le terrain.
+
+**3. Interroger les cibles sur ce qu'elles font, pas sur ce qu'elles voudraient.** Faire raconter la dernière fois où le besoin s'est présenté (outil utilisé, temps passé, difficulté rencontrée) plutôt que demander si une fonctionnalité les intéresserait : à cette question, la réponse est presque toujours oui, et c'est ainsi que s'accumulent les fonctionnalités jamais utilisées que décrit le [RWEB](#sources-rweb). Noter au passage les terminaux et les connexions utilisés : ils alimentent le [critère 2.1](../../specifications/2-1_profils-materiels/).
+
+**4. Relier chaque fonctionnalité à un besoin observé.** Une matrice suffit. Ce qui n'est relié à aucun besoin documenté sort du périmètre, ou attend une preuve. Par exemple, pour un service fictif :
+
+| Fonctionnalité | Besoin observé | Cible | Preuve | Décision |
+|---|---|---|---|---|
+| Recherche par commune | trouver une information locale | primaire | 9 entretiens sur 12 | retenue |
+| Export PDF | transmettre à sa hiérarchie | secondaire | 2 entretiens sur 12 | remplacée par un lien de partage |
+| Fil d'actualités | aucun | — | demande du commanditaire | écartée |
+
+**5. Pour un service existant, mesurer l'usage de chaque fonctionnalité** avec l'outil de mesure d'audience déjà en place, dans les limites du [critère 1.6](../1-6_collecte-donnees/#complement-mise-en-oeuvre), puis retirer ce qui ne sert pas (fiche RWEB 0003 de l'onglet [« RWEB »](#sources-rweb)).
+
+**6. Documenter** dans la déclaration d'écoconception : les cibles primaires et secondaires, la méthode (nombre d'entretiens, période, autres sources), les besoins retenus et les fonctionnalités écartées, avec leur raison. Le moyen de test demande aussi de « donner accès » aux documents de la phase de recherche : les conserver, anonymisés, à la disposition d'un auditeur.
 
 {{% /tab %}}
 {{< /tabs >}}

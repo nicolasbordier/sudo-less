@@ -4,7 +4,7 @@ title: "4.6 - Contenu vidéo, audio et animé porteur d'information"
 description: "Critère 4.6 du RGESN : pourquoi et comment limiter le contenu vidéo, audio et animé aux seuls usages porteurs d'information, plutôt que purement décoratifs."
 icon: "smart_display"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-07-16T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -57,6 +57,59 @@ Vérifier la pertinence de l'usage de vidéos, animations et contenus audio, c'e
 Évaluer la pertinence du choix d'afficher une animation ou une vidéo ou encore un contenu audio.
 
 Le critère est validé si le service ne contient pas de contenu vidéo, audio ou d'animation à but purement décoratif, c'est-à-dire ne concernant pas les fonctions critiques du service. Dans la déclaration d'écoconception du service, il faudra documenter le motif d'utilisation des contenus vidéo, animés et audio afin de démontrer qu'ils servent les fonctions critiques du service et/ou apportent de l'information à l'utilisateur.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Complément pour appliquer concrètement cette recommandation ?
+
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Développeur`
+
+**1. Inventorier les médias et les animations**, page par page ou par modèle de page. Ce script, à coller dans la console des outils de développement (`F12`), liste les vidéos, les sons, les lecteurs intégrés et les GIF, puis les animations en cours, CSS ou JavaScript (Web Animations) :
+
+```js
+const medias = document.querySelectorAll(
+  'video, audio, iframe[src*="youtube"], iframe[src*="vimeo"], iframe[src*="dailymotion"], img[src*=".gif"]'
+);
+console.table([...medias].map(e => ({
+  balise: e.tagName.toLowerCase(),
+  source: e.currentSrc || e.src || e.querySelector('source')?.src,
+  lecture_auto: e.autoplay,
+  boucle: e.loop,
+})));
+console.table(document.getAnimations().map(a => ({
+  element: a.effect?.target?.tagName.toLowerCase(),
+  classe: a.effect?.target?.getAttribute('class'),
+  nom: a.animationName ?? a.transitionProperty,
+  duree_ms: a.effect?.getTiming().duration,
+  repetitions: a.effect?.getTiming().iterations,
+})));
+```
+
+Testé le 12 décembre 2026 dans Chromium 158. `document.getAnimations()` ne voit que les animations en cours : faire défiler la page et ouvrir les menus avant de lancer le script. Une valeur `Infinity` dans `repetitions` signale une animation qui tourne en continu ; une source vide, un média dont le fichier est chargé plus tard par un script. Les animations dessinées image par image par une bibliothèque, comme Lottie, n'apparaissent pas. Le panneau **Réseau**, trié par taille, complète l'inventaire : il donne le poids de chaque fichier, y compris celui des animations Lottie (fichiers `.json` ou `.lottie`).
+
+**2. Qualifier chaque élément** avec trois questions : quelle information porte-t-il ? Que perd l'utilisateur sans lui ? Sert-il une fonction critique du service ? Si l'utilisateur ne perd rien, l'élément est décoratif. Quelques cas courants :
+
+| Élément | Information portée | Verdict |
+|---|---|---|
+| Vidéo en boucle en fond de page d'accueil | aucune, une ambiance | décoratif |
+| Barre de progression, indicateur de chargement | l'avancement d'une opération | porteur, comme le note le [guide des Designers Éthiques](#sources-designers-ethiques) |
+| Tutoriel qui montre un geste | le geste lui-même | porteur ; format à choisir au [critère 4.7](../4-7_choix-sobre-format/) |
+| Animation d'ouverture d'un panneau | d'où vient le panneau, où il se range | porteur, si elle reste brève |
+| Mascotte animée, GIF d'illustration | aucune | décoratif |
+| Son au clic sur un bouton | aucune | décoratif |
+
+**3. Retirer les éléments décoratifs**, ou les remplacer par une image fixe quand la mise en page en a besoin. Pour les éléments porteurs, s'en tenir au nécessaire : lecture à la demande ([critère 4.1](../4-1_lecture-automatique/)) et format le plus léger (critère 4.7).
+
+**4. Documenter** dans la déclaration d'écoconception le motif de chaque média conservé, comme l'exige le moyen de test. Par exemple : « Les vidéos des pages Tutoriels montrent des gestes de montage qu'un texte décrit mal ; elles se lancent à la demande. Le service n'a pas d'animation décorative ; l'indicateur de chargement signale l'envoi d'un fichier. »
+
+**5. Empêcher le retour des éléments décoratifs** : ajouter la question « quelle information porte ce média ? » aux revues de conception du [critère 2.6](../../specifications/2-6_revue-conception-code/) et aux consignes des contributeurs du site.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -4,7 +4,7 @@ title: "1.3 - Référent écoconception"
 description: "Critère 1.3 du RGESN : pourquoi et comment désigner un ou plusieurs référents en écoconception numérique au sein d'un projet ou d'une organisation."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -68,6 +68,58 @@ Vérifier le nom du ou des référents et les **certifications ou qualifications
 Le référent pourra notamment être chargé du suivi de la mise en œuvre du référentiel général de l’écoconception des services numériques.
 
 Le critère est validé si un **contact** (nominal ou générique) est **précisé dans la déclaration d’écoconception** du service ou tout autre document public aisément accessible.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Complément pour appliquer concrètement cette recommandation ?
+
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+**1. Écrire le mandat du référent.** Sans mandat, le rôle reste symbolique, comme le montrent les [« Retours d'expériences »](#plus-loin-retours-dexperiences) des ministères. Une lettre de mission d'une page suffit :
+
+- le périmètre : quels services, quelles équipes ;
+- le temps alloué, en jours ou en part du temps de travail ;
+- le pouvoir de décision, que questionne le [GR491](#sources-inr-gr491) : le référent peut-il, par exemple, retarder une mise en production qui dépasse le budget fixé au [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) ?
+- le rattachement hiérarchique et un suppléant, pour que le rôle survive à un départ.
+
+**2. Publier un contact générique.** Le moyen de test accepte un contact nominal ou générique. Une adresse fonctionnelle, par exemple `ecoconception@exemple.fr`, reste valable quand la personne change de poste ; son nom figure dans la documentation interne.
+
+**3. Tenir un registre des qualifications**, que le moyen de test demande de vérifier. Le critère ne désigne aucune certification : noter pour chaque référent les formations suivies, leur date et l'attestation obtenue, et situer son niveau dans le [référentiel de compétences de la DINUM](#sources-referentiel-de-competences).
+
+**4. Intervenir à chaque phase**, puisque le critère les concerne toutes :
+
+| Phase | Rôle du référent | Critères |
+|---|---|---|
+| Exploration | questionner l'utilité et les besoins avant tout développement | [1.1](../1-1_evaluation-utilite/), [1.2](../1-2_cibles-utilisatrices/) |
+| Conception | participer aux revues de conception | [2.6](../../specifications/2-6_revue-conception-code/) |
+| Implémentation | faire vérifier le budget de chaque page en intégration continue | [6.1](../../frontend/6-1_poids-requetes-ecran/) |
+| Run | organiser la revue régulière et mettre à jour la déclaration | [1.4](../1-4_revue-ecoconception/) |
+
+**5. Écrire les décisions**, pour que les techniques d'écoconception soient « écrites et partagées », comme le demande la mise en œuvre. Un format léger est l'enregistrement de décision d'architecture (ADR), proposé par [Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) : un court fichier Markdown par décision, versionné avec le code. Par exemple, pour un service fictif :
+
+```markdown
+# 7. Pas de vidéo en fond de page d'accueil
+
+Date : 2026-12-12. Statut : acceptée.
+
+## Contexte
+La maquette prévoit une vidéo en boucle de 12 Mo en fond de la page d'accueil.
+
+## Décision
+La remplacer par une image fixe en WebP (critères RGESN 4.1 et 4.6).
+
+## Conséquences
+La page d'accueil respecte le budget de poids du critère 6.1.
+```
+
+**6. Documenter** dans la déclaration d'écoconception : le contact, le périmètre du référent, les formations suivies et la date de la dernière revue.
 
 {{% /tab %}}
 {{< /tabs >}}

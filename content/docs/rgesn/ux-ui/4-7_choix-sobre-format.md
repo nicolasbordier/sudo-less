@@ -4,7 +4,7 @@ title: "4.7 - Choix du format le plus sobre"
 description: "Critère 4.7 du RGESN : pourquoi et comment choisir le format le plus sobre entre texte, image, audio ou vidéo selon les besoins utilisateurs."
 icon: "compress"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-07-16T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -55,6 +55,52 @@ Mettre en question et documenter le besoin d'afficher un média (vidéo, animati
 Évaluer la pertinence du choix d'affichage d'une vidéo, d'une animation ou d'un enregistrement audio.
 
 Le critère est validé si le service n'utilise pas de contenu vidéo, audio ou animé, ou si le recours à la vidéo, à l'audio ou à l'animation a été décidé en optant pour le choix de la solution la plus sobre disponible, au regard des besoins et des fonctionnalités essentiels du service. Les choix effectués sont à justifier dans un document public (par exemple, dans la déclaration d'écoconception). La justification prendra en compte les besoins des cibles utilisatrices (voir le critère 1.2.) et à l'impact environnemental du contenu audiovisuel choisi.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Complément pour appliquer concrètement cette recommandation ?
+
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Développeur`, `Responsable Qualité`
+
+Ce critère intervient une fois le média jugé utile au [critère 4.6](../4-6_contenu-porteur-information/#complement-mise-en-oeuvre).
+
+**1. Partir du format le plus léger, et ne passer au suivant que si l'information se perd.** Pour chaque contenu, essayer dans l'ordre le texte, l'image, l'audio puis la vidéo, et s'arrêter au premier format qui transmet l'information aux cibles du [critère 1.2](../../strategie/1-2_cibles-utilisatrices/). Quelques repères :
+
+| Information à transmettre | Format qui suffit le plus souvent | Ce qui justifie un format plus lourd |
+|---|---|---|
+| Une procédure dans un logiciel | texte et captures d'écran annotées | un geste continu : glisser, dessiner |
+| Un geste physique (montage, réparation) | photos des étapes | le mouvement lui-même : vitesse, force, enchaînement |
+| Une conférence, un entretien | transcription, puis audio seul | ce qui se voit porte le message : démonstration, langue des signes |
+| Des données chiffrées | tableau HTML ou graphique SVG | — |
+
+**2. Comparer les poids sur le contenu réel.** Par exemple, pour un tutoriel de deux minutes en six étapes, avec les réglages recommandés aux critères 5.4 et 5.6 :
+
+| Format | Poids | Calcul |
+|---|---|---|
+| Vidéo 720p, débit plafonné à 1,5 Mbit/s, son Opus à 24 kbit/s ([critère 5.4](../../contenus/5-4_compression-videos/#complement-mise-en-oeuvre)) | jusqu'à 23 Mo | 1 524 kbit/s × 120 s ÷ 8 |
+| Audio seul, Opus mono à 24 kbit/s ([critère 5.6](../../contenus/5-6_compression-audio/#complement-mise-en-oeuvre)) | 0,36 Mo | 24 kbit/s × 120 s ÷ 8 |
+| Six captures d'écran 1280 × 720 en WebP | 0,23 à 0,32 Mo | 39 à 54 Ko par capture, mesurés |
+| Texte de 300 mots | environ 2 Ko | environ 6 octets par mot |
+
+Les captures ont été mesurées le 12 décembre 2026 sur trois pages publiques (service-public.gouv.fr, DiaLog et la page du critère 4.7 sur le site du RGESN) : de 100 à 216 Ko en PNG, de 39 à 54 Ko en WebP. Sur la page la plus textuelle, le WebP sans perte (39 Ko) était plus léger que le WebP avec perte en qualité 75 (45 Ko) : pour une capture d'interface, essayer les deux.
+
+Le texte et les captures pèsent ensemble 70 à 100 fois moins que la vidéo à son débit maximal. Le plafond donne un maximum : mesurer aussi le fichier encodé, qui peut être nettement plus léger pour un enregistrement d'écran. L'audio seul pèse à peu près autant que les captures mais ne montre rien : il ne convient pas à ce contenu. Les ordres de grandeur de la fiche [RWEB 0030](#sources-rweb-greenit) vont dans le même sens.
+
+**3. Afficher le format léger d'abord, et le format lourd à la demande.** Quand la vidéo reste utile à une partie des utilisateurs, mettre le texte et les images dans la page, et la vidéo en `preload="none"` avec son poids annoncé (code au [critère 4.12](../4-12_impacts-fonctionnalites/#complement-mise-en-oeuvre)). La transcription est de toute façon due au titre de l'accessibilité : le [critère RGAA 4.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.1) demande, si nécessaire, une transcription textuelle ou une audiodescription pour chaque média temporel préenregistré. Pour une animation courte, une vidéo sans son reste bien plus légère qu'un GIF (fiche RWEB 0099, citée au [critère 4.1](../4-1_lecture-automatique/#sources-rweb-greenit)).
+
+**4. Justifier les choix dans un document public**, comme le demande le moyen de test, en tenant compte des besoins des cibles et du poids. Le `Responsable Qualité` peut inscrire ce tableau dans la charte éditoriale, avec une ligne à remplir avant chaque publication. Par exemple, pour un service fictif :
+
+| Média | Besoin des cibles | Alternatives examinées | Format retenu |
+|---|---|---|---|
+| Tutoriel « Remplacer la batterie » | geste de déclipsage, cité comme difficile en entretien | photos des étapes : geste mal compris en test | vidéo 720p de 40 s sans son, 7,5 Mo au plus, avec photos et texte dans la page |
+| Podcast mensuel | écoute en déplacement | transcription seule | audio Opus mono à 24 kbit/s, avec sa transcription |
 
 {{% /tab %}}
 {{< /tabs >}}

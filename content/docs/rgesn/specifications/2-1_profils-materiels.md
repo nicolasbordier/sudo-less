@@ -4,7 +4,7 @@ title: "2.1 - Profils de matériels"
 description: "Critère 2.1 du RGESN : pourquoi et comment définir les profils de matériels supportés par un service numérique, en privilégiant la compatibilité avec les équipements anciens."
 icon: "devices"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-07-04T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -57,6 +57,48 @@ Pour permettre un choix plus large d'équipements, même anciens, et limiter le 
 Le critère est **validé** si le profil des matériels supportés par le service est établi de façon à **privilégier les équipements aussi anciens que possible**, et que ce profil minimum matériel est **affiché dans la déclaration d'écoconception** du service.
 
 Si certaines fonctionnalités nécessitent une version plus récente, **indiquer les versions minimales** avec et sans support de ces fonctionnalités. Il convient également d'indiquer les **éventuelles évolutions à venir** sur la configuration matérielle minimum.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Complément pour appliquer concrètement cette recommandation ?
+
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+
+**1. Recenser les équipements réels des cibles** définies au [critère 1.2](../../strategie/1-2_cibles-utilisatrices/). La source dépend du service :
+
+- **service interne** : l'inventaire du parc tenu par la DSI, avec GLPI par exemple ([critère 2.7](../2-7_maintenance-decommissionnement/#complement-cartographie-des-dependances)), donne le modèle exact du plus vieux poste ;
+- **service existant ouvert au public** : les rapports de l'outil de mesure d'audience sur douze mois (type et modèle de terminal, système, navigateur, résolution), en tenant compte du biais du survivant décrit dans l'onglet [« Outils de test » du critère 2.2](../2-2_anciens-terminaux/#complement-outils-de-test) ;
+- **nouveau service** : les entretiens du critère 1.2 et le [Baromètre du numérique](#sources-arcep-barometre-du-numerique).
+
+**2. Choisir le terminal de référence** : le plus ancien que le service s'engage à faire fonctionner, et non la machine de l'équipe. Noter son année de sortie, puis en déduire le reste du profil. Sur iPhone, Safari est mis à jour avec iOS : la dernière version d'iOS que reçoit un modèle fixe aussi la version de son navigateur.
+
+**3. Écrire le profil**, pour chacune des dimensions que cite l'objectif du critère. Par exemple, pour un service fictif :
+
+| Dimension | Profil minimum | D'où vient la valeur |
+|---|---|---|
+| Type de terminal | smartphone, tablette, ordinateur ; écran tactile ou souris | cibles du critère 1.2 |
+| Ancienneté | terminaux sortis en 2017 ou après | relevé de l'étape 1 |
+| Système et navigateur | Android 8, iOS 16, Windows 10, et leurs navigateurs | [critère 2.4](../2-4_anciennes-versions-os/) |
+| Processeur et mémoire | ceux du terminal de référence, par exemple 2 Go de RAM | fiche technique du terminal |
+| Écran | 320 px CSS de large, la largeur du [critère RGAA 10.11](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11) | [critère 2.5](../2-5_terminaux-affichage/) |
+| Connexion | débit et latence minimaux | [critère 2.3](../2-3_connexion-bas-debit/) |
+
+**4. Se procurer le terminal de référence** pour les tests du [critère 2.2](../2-2_anciens-terminaux/), dont l'onglet [« Outils de test »](../2-2_anciens-terminaux/#complement-outils-de-test) indique où trouver un équipement de réemploi.
+
+**5. Documenter** dans la déclaration d'écoconception, comme le demande le moyen de test :
+
+- le profil minimum ;
+- les fonctionnalités qui demandent davantage, avec leur version minimale, par exemple « la visioconférence demande Android 10 » ;
+- les évolutions prévues : à quelle date le profil minimum changera et comment les utilisateurs en seront prévenus.
+
+Revoir ce profil à chaque revue du [critère 1.4](../../strategie/1-4_revue-ecoconception/), plutôt que de le laisser monter au fil des mises à jour des dépendances.
 
 {{% /tab %}}
 {{< /tabs >}}

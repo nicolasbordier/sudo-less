@@ -4,7 +4,7 @@ title: "3.4 - Mises à jour correctives des équipements"
 description: "Critère 3.4 du RGESN : pourquoi et comment garantir la disponibilité de mises à jour correctives pendant toute la durée de vie prévue des équipements liés au service (IoT, objets connectés)."
 icon: "security_update_good"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -53,6 +53,45 @@ Maintenir le service numérique pendant toute la durée prévue de l'équipement
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
 Pour valider ce critère, indiquer la durée de maintenance du service dans la déclaration d'écoconception et vérifier que les mises à jour sont effectivement disponibles tout au long de la durée de vie des équipements associés.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Complément pour appliquer concrètement cette recommandation ?
+
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Architecte Logiciel`
+
+**1. Fixer la durée de vie prévue de l'équipement**, puis la durée de support qui en découle. Le [Cyber Resilience Act](#sources-cadre-reglementaire-europeen) (article 13, paragraphe 8) demande que la période de support reflète la durée pendant laquelle le produit devrait être utilisé, avec un minimum de cinq ans, sauf si le produit doit servir moins longtemps. Partir de la durée d'usage attendue chez les utilisateurs, pas de la date de sortie du modèle suivant.
+
+**2. Inventorier les composants logiciels et leur fin de support.** La durée promise ne peut pas dépasser celle des briques qui reçoivent les correctifs : noyau, distribution, bibliothèques, kit de développement du fabricant de la puce. Le même article autorise d'ailleurs à tenir compte du support des composants tiers qui assurent les fonctions essentielles. L'API d'[endoflife.date](https://endoflife.date/), déjà citée au [critère 3.5](../3-5_dissociation-mises-a-jour/#complement-support-a-long-terme-lts), donne ces dates :
+
+```sh
+curl -s https://endoflife.date/api/v1/products/yocto/ \
+  | jq -r '.result.releases[] | select(.isLts) | "\(.name)  fin du support : \(.eolFrom)"'
+```
+
+Par exemple, pour un objet sous Linux embarqué mis sur le marché en décembre 2026 avec huit ans de support promis, soit jusqu'en décembre 2034 (dates relevées le 12 décembre 2026) :
+
+| Composant | Dernière version LTS | Fin de support |
+|---|---|---|
+| Yocto Project | 6.0 | avril 2030 |
+| Noyau Linux | 6.18 | décembre 2028 |
+
+Les deux s'arrêtent avant l'engagement. Il faut donc prévoir, et budgéter, au moins une migration vers la version LTS suivante, ou choisir des composants à support plus long. Le projet [Civil Infrastructure Platform](https://www.cip-project.org/about/linux-kernel-core-packages) (Linux Foundation) maintient par exemple des noyaux « Super-Long-Term Stable » pendant dix ans, mais seulement pour les sous-systèmes et pilotes retenus par ses membres.
+
+**3. Réserver les moyens**, comme le demande la mise en œuvre : qui surveille les vulnérabilités des composants inventoriés, qui produit et teste les correctifs, avec quel budget annuel et jusqu'à quelle date. La distribution des correctifs a aussi un coût durable : le Cyber Resilience Act (article 13, paragraphe 9) impose que chaque mise à jour de sécurité reste disponible au moins dix ans après sa publication, ou jusqu'à la fin du support si elle est plus tardive.
+
+**4. Tester chaque correctif sur la plus ancienne révision matérielle encore en service.** Un correctif qui ne tient plus dans la mémoire flash, ou qui ralentit l'équipement, crée l'obsolescence que le critère veut éviter. Livrer les corrections séparément des évolutions ([critère 3.5](../3-5_dissociation-mises-a-jour/)) et, si possible, de façon incrémentielle ([critère 3.6](../3-6_mises-a-jour-incrementielles/)).
+
+**5. Préparer la fin du support** dès la conception : une dernière mise à jour qui laisse l'équipement utilisable sans les serveurs du fabricant, et une API ouverte à des tiers ([critère 1.10](../../strategie/1-10_api-materiel/#complement-mise-en-oeuvre)). Le Cyber Resilience Act (article 13, paragraphe 19) demande en outre de prévenir l'utilisateur quand la fin du support est atteinte, si c'est techniquement possible.
+
+**6. Documenter** dans la déclaration d'écoconception, comme le demande le moyen de test : la date de fin de support de chaque modèle, au moins le mois et l'année, que le Cyber Resilience Act impose d'indiquer à l'achat ; les composants qui la conditionnent ; l'adresse d'un journal daté des mises à jour publiées, qui permet de vérifier qu'elles restent disponibles ; et le plan de fin de support.
 
 {{% /tab %}}
 {{< /tabs >}}
