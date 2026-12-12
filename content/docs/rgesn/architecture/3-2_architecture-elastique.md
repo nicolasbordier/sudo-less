@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'objectif est d'éviter une architecture surdimensionnée et de privilégier une architecture capable d'ajuster dynamiquement la quantité de ressources utilisées en fonction de la demande du service, et passer à l'échelle. Cela contribue à optimiser l'efficacité énergétique et à éviter le gaspillage de ressources inutiles.
@@ -70,7 +70,7 @@ Démontrer dans la déclaration d'écoconception l'adaptation de la consommation
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Responsable IT`
@@ -142,7 +142,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

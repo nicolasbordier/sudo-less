@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'objectif de ce critère est de promouvoir la transparence sur l'origine de la consommation électrique des centres de données et d'œuvrer à la transition énergétique, en particulier au développement des énergies renouvelables.
@@ -74,7 +74,7 @@ La provenance de l'électricité consommée par l'hébergement sera documentée 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT) et GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
@@ -153,7 +153,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

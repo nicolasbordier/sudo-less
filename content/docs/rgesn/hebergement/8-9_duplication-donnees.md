@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire les ressources informatiques et les ressources de stockage utilisées.
@@ -73,7 +73,7 @@ Pour valider ce critère, vérifier la présence d'un SLA (Service Level Agreeme
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte/Ingénieur Systèmes`
@@ -180,7 +180,7 @@ Profil(s) métier concerné(s) : `Architecte/Ingénieur Systèmes`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

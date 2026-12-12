@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Les centres de données représentent environ 15 % de l'empreinte carbone du numérique en France et leur empreinte environnementale ne se limite pas aux émissions de GES (étude ADEME-Arcep). Il est donc important de prendre en compte dans le choix de la solution d'hébergement les pratiques du centre de données en matière environnementale. Il convient de favoriser un hébergement qui suit son empreinte environnementale et a engagé une démarche proactive pour la réduire.
@@ -81,7 +81,7 @@ Documenter dans la déclaration d'écoconception du service l'empreinte environn
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
@@ -168,7 +168,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable d
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

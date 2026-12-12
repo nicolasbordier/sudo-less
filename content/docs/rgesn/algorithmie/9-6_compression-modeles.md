@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Compresser les modèles d'intelligence artificielle (réduction de complexité des modèles) pour réduire l'impact environnemental.
@@ -75,7 +75,7 @@ La compression se fait pendant ou après l'entraînement, mais c'est surtout l'*
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Les méthodes" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
@@ -156,7 +156,7 @@ Profil(s) métier concerné(s) : `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

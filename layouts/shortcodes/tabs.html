@@ -1,0 +1,29 @@
+{{- /* Remplace layouts/shortcodes/tabs.html de Lotus Docs 0.3.0 (licence MIT).
+       sudo-less : identifiants stables, calculés par tab.html ; aria-selected à true sur le
+       seul onglet ouvert ; plus d'id="nav-tab" ni d'id="nav-tab-content", répétés à chaque
+       groupe et que rien n'utilisait. hasTabs fait ajouter par layouts/docs/single.html le
+       script qui ouvre l'onglet indiqué dans l'adresse. */ -}}
+{{- $tabTotal := .Get "tabTotal" -}}
+{{- $tabRightAlign := .Get "tabRightAlign" -}}
+{{- $tabName := .Store.Get "tabName" -}}
+{{- $tabID := .Store.Get "tabID" -}}
+{{- .Page.Store.Set "hasTabs" true -}}
+<nav>
+	<div class="nav nav-tabs" role="tablist">
+
+		{{ range $i, $sequence := (seq $tabTotal) }}
+
+		<a class="nav-link {{ if eq $i 0 }} active{{ end }}{{ if in $tabRightAlign (add 1 $i) }} ms-auto {{ end }}"
+		   id="{{ index $tabID $i }}" data-bs-toggle="tab" data-bs-target="#{{ index $tabID $i }}-contenu"
+		   type="button" role="tab" aria-controls="{{ index $tabID $i }}-contenu" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ (replaceRE "(\\s)" " " (index $tabName $i)) }}</a>
+
+		{{ end }}
+
+	</div>
+</nav>
+
+<div class="tab-content">
+
+	{{ .Inner }}
+
+</div>

@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Le stockage des données n'est ni illimité, ni gratuit, il a un impact environnemental et doit être optimisé. Certains services traitent de grandes quantités de données qui ne sont jamais consultées, car l'utilisateur a cessé d'utiliser le produit (mais n'a, par exemple, pas supprimé le compte) ou parce que les données sont obsolètes depuis longtemps. La limitation des durées de conservation des données personnelles figure d'ailleurs dans les obligations du RGPD.
@@ -74,7 +74,7 @@ Le [critère 5.8](../../contenus/5-8_archivage-suppression/) traite des **conten
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
@@ -125,7 +125,7 @@ La durée annoncée doit être celle qui s'applique vraiment. Par défaut, Nextc
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
 
@@ -207,7 +207,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Produit`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

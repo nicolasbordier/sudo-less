@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire ou limiter les données téléchargées en proposant un redimensionnement côté serveur pour les images dans une définition trop importante. Il s'agit également de minimiser la consommation d'énergie du terminal.
@@ -72,7 +72,7 @@ Si le service numérique permet à un contributeur d'ajouter des images, un redi
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="8">}}
+{{< tabs tabTotal="8" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
@@ -145,7 +145,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 | 3 | 1 460 Ko | 1 928 Ko |
 | 2 | 899 Ko | 1 368 Ko |
 
-Le RGESN n'interdit pas de rester en deçà de la définition de l'écran : plafonner à la densité 2 est un choix sobre, à valider sur de vrais écrans (voir l'onglet « Mise en œuvre technique »).
+Le RGESN n'interdit pas de rester en deçà de la définition de l'écran : plafonner à la densité 2 est un choix sobre, à valider sur de vrais écrans (voir l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)).
 
 {{% /tab %}}
 
@@ -164,7 +164,7 @@ Ces durées sont courtes sur un ordinateur récent, mais se répètent à chaque
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`, `Contributeur`
 
@@ -255,11 +255,11 @@ Avant tout, les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/) et
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
-Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, entièrement défilées, sur les trois contextes de l'étape 6 de la « Mise en œuvre technique », images d'arrière-plan CSS comprises. Le poids évitable est estimé en réencodant à leur taille utile les images plus de 1,5 fois trop larges. SPOTE, en maintenance ce jour-là, n'a pas pu être mesuré.
+Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, entièrement défilées, sur les trois contextes de l'étape 6 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), images d'arrière-plan CSS comprises. Le poids évitable est estimé en réencodant à leur taille utile les images plus de 1,5 fois trop larges. SPOTE, en maintenance ce jour-là, n'a pas pu être mesuré.
 
 | Site | Images matricielles affichées | Avec `srcset` | Plus de 1,5 fois trop larges (densité 1 / 2 / 3) | Poids évitable (densité 1) |
 |---|---:|---:|---:|---:|

@@ -38,7 +38,7 @@ toc: true
 ### 
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Prendre en compte l’utilité du service numérique dès sa conception, par exemple son inscription dans au moins l’un des **objectifs de développement durable** (ODD), l’un des **enjeux de limites planétaires** ou tout autre référentiel du même type.
@@ -92,7 +92,7 @@ Par ailleurs, cette étude devrait inclure une analyse qualitative des impacts e
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="9">}}
+{{< tabs tabTotal="9" id="complement" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
@@ -240,7 +240,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numériqu
 ### 
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

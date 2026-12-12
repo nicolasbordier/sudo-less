@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'obsolescence du logiciel commercialisé avec un équipement lié à un service numérique (par exemple : système d'exploitation, logiciel d'objet connecté, assistants vocaux…) rend souvent l'équipement inutilisable, alors que sa durée de vie pourrait être prolongée si le logiciel était maintenu plus longtemps. Cela revêt une importance particulière dans le contexte du développement de l'internet des objets (IoT), caractérisé par des équipements connectés nécessitant une maintenance continue pour garantir leur fonctionnement optimal, leur sécurité et leur interopérabilité. L'objectif est donc de limiter la contribution à l'obsolescence des équipements liés au service en assurant la disponibilité de mises à jour correctives tout au long de leur durée de vie prévue.
@@ -64,7 +64,7 @@ Pour valider ce critère, indiquer la durée de maintenance du service dans la d
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="2">}}
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Cadre réglementaire européen" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
@@ -92,7 +92,7 @@ Ce critère est le pendant logiciel du [critère 1.10](../../strategie/1-10_api-
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Le service numérique devrait participer à **limiter l'achat de nouveaux terminaux** en fonctionnant sur des équipements aux **dimensions d'écran variées**, dont les plus petites (smartphones anciens par exemple). La possibilité pour un service numérique de s'adapter aux écrans avec une faible définition peut contribuer à lutter contre l'**obsolescence des équipements induite par le logiciel**.
@@ -75,7 +75,7 @@ Le critère est **validé** si les conditions susmentionnées sont remplies. Les
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `UX Designer`, `Développeur`
@@ -154,7 +154,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Designer`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

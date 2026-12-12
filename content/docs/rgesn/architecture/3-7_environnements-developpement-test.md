@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Faire fonctionner des serveurs ou machines virtuelles inutilisés consomme des ressources. Ce critère vise à limiter cette perte en optimisant l'utilisation des environnements de développement, de préproduction ou de test grâce à la mutualisation ou l'extinction de leur fonctionnement sur les plages horaires où ils sont inutilisés.
@@ -65,7 +65,7 @@ Le critère est validé si le service s'appuie sur des environnements de dévelo
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
@@ -143,7 +143,7 @@ Ce critère est le pendant, côté environnements non-production, du [critère 3
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

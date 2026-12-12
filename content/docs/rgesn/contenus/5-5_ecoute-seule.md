@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Une partie significative du trafic vidéo sur internet est constitué de vidéos qui sont écoutées (source : étude de Chris Priest, de l'université de Bristol au Royaume-Uni sur l'usage d'un bouton « audio-seul » sur l'application YouTube de mai 2019) :
@@ -82,7 +82,7 @@ Le critère est validé si :
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="D'où vient l'étude citée ?" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable IT`
@@ -133,7 +133,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas d
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
@@ -251,7 +251,7 @@ Côté UX/UI, le bouton « Écoute seule » est l'un des moyens de contrôle du 
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

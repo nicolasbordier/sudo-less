@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Favoriser un hébergement ayant des engagements en faveur de l'environnement concernant sa gestion des équipements : impacts environnementaux de l'achat de ces équipements, politique d'achat (achat durable, réparable), politique d'usage (upgrade, réparation par exemple) et politique de fin d'usage (réemploi et gestion des DEEE, les déchets d'équipements électriques et électroniques).
@@ -64,7 +64,7 @@ Vérifier la mise en place d'un plan de gestion durable des équipements informa
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT) et W3C" %}}
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
@@ -148,7 +148,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable d
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

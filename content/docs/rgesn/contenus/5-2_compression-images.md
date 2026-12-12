@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire le poids des images téléchargées par les utilisateurs en augmentant le niveau de compression (et donc en dégradant légèrement la qualité) ou/et en proposant des résolutions multiples.
@@ -79,7 +79,7 @@ Pour le mode de compression avec perte, documenter dans la déclaration d'écoco
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
@@ -143,7 +143,7 @@ Le second critère de succès fait écho à l'exigence documentaire du RGESN («
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
 
-Les valeurs du tableau de la « Mise en œuvre » (70 % en JPEG, 72 % en WebP, 56 % en AVIF) viennent d'un [article de Malte Ubl publié en février 2021](https://www.industrialempathy.com/posts/avif-webp-quality-settings/). Sa méthode explique à la fois leur intérêt et leurs limites :
+Les valeurs du tableau de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) (70 % en JPEG, 72 % en WebP, 56 % en AVIF) viennent d'un [article de Malte Ubl publié en février 2021](https://www.industrialempathy.com/posts/avif-webp-quality-settings/). Sa méthode explique à la fois leur intérêt et leurs limites :
 
 - l'auteur a encodé des images JPEG, AVIF et WebP à de nombreux niveaux de qualité, puis mesuré leur différence visuelle avec l'original à l'aide de l'outil **dssim** ;
 - pour chaque qualité JPEG, il a retenu la qualité AVIF et WebP qui produit **la même différence visuelle**. Le tableau établit donc une **équivalence** entre formats, pas une qualité idéale ;
@@ -151,11 +151,11 @@ Les valeurs du tableau de la « Mise en œuvre » (70 % en JPEG, 72 % en WebP, 5
 
 L'auteur le dit lui-même : « Results with different encoders may vary », et ses images d'exemple « may not be representative for the images on your website and you may require different encoding settings ».
 
-Ces valeurs sont un bon **point de départ**, en particulier pour convertir une qualité JPEG connue vers WebP ou AVIF. Elles ne remplacent pas un réglage sur les images du service lui-même, d'autant que le GR491 rappelle qu'une illustration et une photo de produit n'ont pas les mêmes besoins. C'est la démarche proposée dans l'onglet « Mise en œuvre technique ».
+Ces valeurs sont un bon **point de départ**, en particulier pour convertir une qualité JPEG connue vers WebP ou AVIF. Elles ne remplacent pas un réglage sur les images du service lui-même, d'autant que le GR491 rappelle qu'une illustration et une photo de produit n'ont pas les mêmes besoins. C'est la démarche proposée dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`, `Designer`
 
@@ -222,14 +222,14 @@ Le RGESN demande de ne pas confondre ce critère avec le [critère 6.3](../../fr
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec deux éléments :
 
 - « Présence de résolutions multiples : certaines images sont retirées en vue mobile car elle perdrait en visibilité. » Pour une image qui ne serait pas lisible sur un petit écran, la meilleure résolution mobile est parfois l'absence d'image.
-- « Politique de paramétrage de la qualité, lors de l'enregistrement des images : N/A côté entrée utilisateur, oui côté images statiques. » La déclaration distingue les images du service, dont la qualité est maîtrisée, des images envoyées par les utilisateurs, qui ne sont pas retraitées. Elle indique en revanche qu'une politique existe sans en donner les valeurs. Publier le tableau de cette politique (format, qualité, taille maximale), comme dans l'onglet « Mise en œuvre technique », rendrait la déclaration vérifiable.
+- « Politique de paramétrage de la qualité, lors de l'enregistrement des images : N/A côté entrée utilisateur, oui côté images statiques. » La déclaration distingue les images du service, dont la qualité est maîtrisée, des images envoyées par les utilisateurs, qui ne sont pas retraitées. Elle indique en revanche qu'une politique existe sans en donner les valeurs. Publier le tableau de cette politique (format, qualité, taille maximale), comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), rendrait la déclaration vérifiable.
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) le marque **« Non applicable »**, avec la même justification qu'au critère 5.1 : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » La même réserve s'applique : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle (voir le [critère 5.1](../5-1_format-images/)).
 

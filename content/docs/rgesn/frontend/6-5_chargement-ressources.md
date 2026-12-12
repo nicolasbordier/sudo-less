@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire ou limiter les données téléchargées et optimiser la consommation énergétique des terminaux.
@@ -69,7 +69,7 @@ Vérifier le contenu des ressources chargées et leur utilisation effective en s
 Via ces différentes sources :
 
 
-{{< tabs tabTotal="8">}}
+{{< tabs tabTotal="8" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -168,7 +168,7 @@ Exemple : la fenêtre « Paramètres d'affichage » du DSFR, fermée, appelle se
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
@@ -258,7 +258,7 @@ Le 6.5 complète les leviers du budget fixé par le [critère 6.1](../6-1_poids-
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
@@ -271,7 +271,7 @@ Quatre pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155,
 | [SPOTE](https://spote.developpement-durable.gouv.fr/) | 1 038 Ko | 0 | 194 Ko, 76 % | 150 Ko, 91 % |
 | [Site du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) | 595 Ko | 0 | 65 Ko, 61 % | 138 Ko, 91 % |
 
-Ces proportions sont courantes (voir l'étape 6 de l'onglet « Mise en œuvre technique ») ; les constats ci-dessous portent sur ce qui ne sert à aucun visiteur.
+Ces proportions sont courantes (voir l'étape 6 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)) ; les constats ci-dessous portent sur ce qui ne sert à aucun visiteur.
 
 **DiaLog** marque le critère **« Validé »** dans sa [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf). Pourtant, sa page d'accueil, sans carte, télécharge MapLibre GL JS, la bibliothèque cartographique (276 Ko compressée) : dans le [code source](https://github.com/MTES-MCT/dialog), quatre contrôleurs Stimulus l'importent sans le commentaire `stimulusFetch: 'lazy'`. Les rendre différés ramènerait l'accueil sous le budget de 900 Ko que DiaLog s'est fixé (voir le [critère 6.1](../6-1_poids-requetes-ecran/)).
 

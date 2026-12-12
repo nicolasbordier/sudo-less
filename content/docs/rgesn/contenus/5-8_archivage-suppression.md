@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Alléger les bases de données et les serveurs physiques de données non utiles.
@@ -68,7 +68,7 @@ Pour valider ce critère, vérifier l'existence d'une stratégie d'archivage et 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Contributeur`, `Architecte Logiciel`
@@ -143,7 +143,7 @@ C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Data Scientist`
 
@@ -252,7 +252,7 @@ Le [critère 7.2](../../backend/7-2_durees-conservation/) du RGESN (durées de c
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

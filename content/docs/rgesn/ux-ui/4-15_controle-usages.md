@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'objectif est la limitation de l'impact environnemental en donnant de l'autonomie à l'utilisateur pour limiter les impacts environnementaux de ses usages.
@@ -70,7 +70,7 @@ Le critère est validé si le service numérique respecte les conditions cumulat
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -123,7 +123,7 @@ Elle donne ainsi des repères que le RGESN ne chiffre pas : **un ou deux clics**
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -194,7 +194,7 @@ Un mode sobre peut désactiver la lecture automatique ([4.1](../4-1_lecture-auto
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

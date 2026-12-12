@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Encourager les initiatives permettant de diminuer ou de récupérer l'énergie produite, par exemple pour chauffer des bâtiments en hiver. Se reporter à la [définition de la chaleur fatale de l'ADEME](https://fondschaleur.ademe.fr/chaleur-fatale-2/).
@@ -66,7 +66,7 @@ De façon alternative, le critère peut être validé si le centre de données u
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`
@@ -123,7 +123,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

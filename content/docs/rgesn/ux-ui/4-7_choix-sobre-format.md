@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire la taille des ressources utilisées, sachant qu'une vidéo, même encodée avec le procédé le plus efficace, pèse généralement beaucoup plus lourd qu'un texte contenant des images.
@@ -66,7 +66,7 @@ Le critère est validé si le service n'utilise pas de contenu vidéo, audio ou 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Designer`, `Développeur`
@@ -105,7 +105,7 @@ Ce critère est le prolongement direct du [critère 4.6](../4-6_contenu-porteur-
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

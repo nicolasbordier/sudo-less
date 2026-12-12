@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Prévenir l'utilisation de dark patterns ou procédés manipulatoires dans l'interface utilisateur afin d'assurer le contrôle des utilisateurs de leurs usages numériques. Les dark patterns sont des éléments de conception volontairement mis en place pour tromper ou manipuler les utilisateurs et pour en influencer le comportement. Depuis l'entrée en vigueur du paquet législatif sur les services numériques (le DSA ou « Digital Services Act », [règlement 2022/2065](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2065)) en 2022, la conception ou l'exploitation d'interfaces en ligne trompeuses ou destinées à manipuler le destinataire du service par les fournisseurs de plateformes en ligne est proscrite. Dans la continuité de ces obligations légales, l'objectif de ce critère est d'éviter le recours à des éléments manipulatoires dans l'interface utilisateur susceptibles d'engendrer des surcroîts d'usages en ligne, responsables de coûts environnementaux additionnels.
@@ -73,7 +73,7 @@ Le critère est validé si l'interface utilisateur ne contient pas de dark patte
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -144,7 +144,7 @@ Le troisième exemple de l'article 25 donne une règle simple à vérifier dans 
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
@@ -213,11 +213,11 @@ Un service conforme à ces critères particuliers peut encore contenir des dark 
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Validé »** : « Aucun procédé manipulatoire de type dark-pattern détecté. » La justification donne le résultat, mais ni la méthode ni la grille utilisées. Le moyen de test demande pourtant une évaluation « régulière » qui tienne compte des travaux de la Commission européenne. Préciser la grille d'audit (celle de l'onglet « Mise en œuvre technique », ou la matrice de captologie des Designers Éthiques) rendrait l'évaluation reproductible à la prochaine révision.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Validé »** : « Aucun procédé manipulatoire de type dark-pattern détecté. » La justification donne le résultat, mais ni la méthode ni la grille utilisées. Le moyen de test demande pourtant une évaluation « régulière » qui tienne compte des travaux de la Commission européenne. Préciser la grille d'audit (celle de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), ou la matrice de captologie des Designers Éthiques) rendrait l'évaluation reproductible à la prochaine révision.
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-03-06%20-%20D%C3%A9claration%20%C3%A9coconception%20DiaLog%20-%20D%C3%A9tail.pdf) (beta.gouv.fr) marque aussi ce critère **« Validé »** dans le tableau détaillé de son audit (évaluation du 17 février 2025), sans le commenter dans sa déclaration publique.
 

@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Limiter la phase d'entraînement utilisée par le service numérique en choisissant des modèles déjà existants et pré-entraînés. Éviter le surentraînement en maîtrisant la consommation énergétique du mécanisme choisi.
@@ -70,7 +70,7 @@ Par ailleurs, pour valider le critère, le service devrait avoir mis en place le
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="AFNOR et W3C" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
@@ -100,7 +100,7 @@ Du moins coûteux au plus coûteux :
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`
 
@@ -148,7 +148,7 @@ Profil(s) métier concerné(s) : `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

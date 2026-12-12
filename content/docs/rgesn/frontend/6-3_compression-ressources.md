@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire la quantité de ressources transférées sur le réseau via la compression des données.
@@ -70,7 +70,7 @@ Le critère est validé si les requêtes du service numérique utilisent un méc
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -162,7 +162,7 @@ Le RGESN demande la compression **et** la minification. Mesures du 21 octobre 20
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
 
@@ -245,7 +245,7 @@ La compression est le levier le moins coûteux du budget fixé par le [critère 
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

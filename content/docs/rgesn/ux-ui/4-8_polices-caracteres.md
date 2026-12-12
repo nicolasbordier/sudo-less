@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Le téléchargement de polices de caractères peut alourdir un service numérique et les ressources informatiques nécessaires à son fonctionnement. Minimiser le nombre de polices téléchargées permet d'accélérer le chargement du service numérique, de potentiellement diminuer les transferts de données à des tiers et de réduire l'empreinte environnementale du service.
@@ -69,7 +69,7 @@ Le nombre et le poids des polices de caractères utilisées sont à évaluer. Le
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -123,7 +123,7 @@ Elle ajoute un levier que le RGESN ne détaille pas explicitement :
 
 Pour du contenu dynamique ou saisi par l'utilisateur où le sous-ensemble de caractères ne peut être connu à l'avance, l'usage de l'**Incremental Font Transfer (IFT)**, qui ne charge que les segments de police réellement nécessaires, à la demande.
 
-L'**IFT** ([spécification W3C](https://www.w3.org/TR/IFT/), au stade de *Candidate Recommendation*) répond précisément à la limite du sous-ensemble statique évoqué ci-dessus (via pyftsubset/glyphhanger dans l'onglet "Mise en oeuvre technique") : celui-ci doit être généré à l'avance en connaissant les caractères utilisés, ce qui devient impossible pour du contenu généré par les utilisateurs ou dans des langues à très grand nombre de glyphes (Chinois, japonais et coréen notamment, plusieurs milliers de caractères). L'IFT fonctionne selon deux méthodes :
+L'**IFT** ([spécification W3C](https://www.w3.org/TR/IFT/), au stade de *Candidate Recommendation*) répond précisément à la limite du sous-ensemble statique évoqué ci-dessus (via pyftsubset/glyphhanger dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)) : celui-ci doit être généré à l'avance en connaissant les caractères utilisés, ce qui devient impossible pour du contenu généré par les utilisateurs ou dans des langues à très grand nombre de glyphes (Chinois, japonais et coréen notamment, plusieurs milliers de caractères). L'IFT fonctionne selon deux méthodes :
 
 - **Patch Subset** : le serveur ne conserve du fichier de police que ce que le client a déjà téléchargé, puis génère à la volée un patch binaire entre ce sous-ensemble existant et le sous-ensemble étendu requis par le nouveau texte à afficher — seul ce patch, généralement de quelques Ko, est transféré.
 - **Range Request** : s'appuie sur les requêtes HTTP par plage (`Range`) pour ne récupérer que les octets nécessaires dans le fichier de police d'origine.
@@ -142,7 +142,7 @@ Le guide met en avant la stratégie du **System Font Stack** (utiliser en priori
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -200,7 +200,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

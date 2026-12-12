@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'objectif est de permettre à des **systèmes d'exploitation ou navigateurs web anciens** d'être utilisés, afin d'allonger leur durée de vie. Les systèmes d'exploitation et les navigateurs étant parfois liés à un terminal, cette pratique peut donc **partiellement permettre de réduire la contribution du service numérique à leur obsolescence**.
@@ -78,7 +78,7 @@ Si certaines fonctionnalités requièrent une version plus récente, indiquer le
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
@@ -124,7 +124,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

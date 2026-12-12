@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Les données « chaudes » sont des données utilisées alors que les données « froides » sont des données archivées. Utiliser des hébergements différents permettrait de réduire les impacts environnementaux.
@@ -70,7 +70,7 @@ Le [critère 7.2](../../backend/7-2_durees-conservation/) fixe **quand** une don
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="GR491 et W3C" %}}
 
 Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
@@ -100,7 +100,7 @@ Le RGESN demande de réfléchir au support, car « toutes n'ont pas nécessairem
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Architecte de bases de données`, `Administrateur Système`
 
@@ -143,7 +143,7 @@ Profil(s) métier concerné(s) : `Architecte de bases de données`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

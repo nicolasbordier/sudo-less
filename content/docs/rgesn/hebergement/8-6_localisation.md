@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'objectif est d'abord de privilégier un hébergement dans le pays où l'intensité carbone est peu élevée, et secondairement, dans une région où se situent la majorité des clients, afin de réduire la distance parcourue par les données et donc réduire l'infrastructure réseau mobilisée et son empreinte environnementale.
@@ -68,7 +68,7 @@ Documenter dans la déclaration d'écoconception, la localisation (pays, ville) 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="GR491 et W3C" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable Logistique`
@@ -99,7 +99,7 @@ Le lien du RGESN vers le guide du SBTi, à l'origine de ces seuils, commence par
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Administrateur Système`
 
@@ -149,7 +149,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Limiter les échanges client/serveur de fichiers volumineux en informant l'utilisateur des prérequis attendus.
@@ -72,7 +72,7 @@ Contrôler la mise en œuvre en vérifiant que les limites de poids et de format
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -157,7 +157,7 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -245,7 +245,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
@@ -253,7 +253,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque lui aussi ce critère **« Validé »**, avec une justification instructive parce qu'elle reconnaît une limite : « Le service numérique limite les formats pour le téléversement de pièces jointes, côté client. Mais l'information à l'utilisateur n'est pas directe sur le formulaire. » La déclaration précise que le poids est limité à 3 Mo, que cette limite est contrôlée, et que l'utilisateur est prévenu si son fichier est trop lourd.
 
-Le volet « limitation » est donc en place : le fichier trop lourd est arrêté avant d'être transféré. Mais l'utilisateur ne découvre les limites qu'après avoir choisi son fichier, alors que le moyen de test demande qu'elles soient « affichées clairement » et que la question du critère porte sur l'information **avant** le transfert. La validation se discute, et la correction est peu coûteuse : une ligne de texte d'aide sous le champ, comme dans l'onglet « Mise en œuvre technique ».
+Le volet « limitation » est donc en place : le fichier trop lourd est arrêté avant d'être transféré. Mais l'utilisateur ne découvre les limites qu'après avoir choisi son fichier, alors que le moyen de test demande qu'elles soient « affichées clairement » et que la question du critère porte sur l'information **avant** le transfert. La validation se discute, et la correction est peu coûteuse : une ligne de texte d'aide sous le champ, comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 Le cas de **Territoires en Transitions** (détaillé dans l'onglet « Gauthier Roussilhe » ci-dessus) apporte les seuls chiffres mesurés de cette fiche : une baisse de 51 % du volume des documents téléversés par une collectivité sur 4 ans, obtenue en compressant uniquement les PDF.
 

@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 La mise à jour des applications peut consommer beaucoup de données si l'ensemble du code du service numérique est mis à jour. Ce critère vise à réduire drastiquement la quantité de données nécessaire pour une mise à jour. Cela implique de limiter les mises à jour aux ajouts incrémentaux.
@@ -64,7 +64,7 @@ Il faut utiliser, lorsque cela est possible, un mécanisme de mise à jour qui n
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
@@ -125,7 +125,7 @@ Ce critère est complémentaire du [critère 3.5](../3-5_dissociation-mises-a-jo
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

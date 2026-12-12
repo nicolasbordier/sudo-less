@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Connaître les impacts environnementaux des composants d'interface (boutons, formulaires…), des systèmes de design qui sont des surcouches aux interfaces du système d'exploitation, utilisés dans le service numérique.
@@ -68,7 +68,7 @@ Le critère est validé si la majorité des composants d'interfaces utilisés pa
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
@@ -139,7 +139,7 @@ Profil(s) métier concerné(s) : `Designer`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

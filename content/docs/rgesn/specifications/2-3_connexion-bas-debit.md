@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Si le service numérique s'adresse à un large public, le **niveau de connectivité n'est pas maîtrisé**. Il est nécessaire de veiller à **ne pas exclure certains publics** qui n'ont pas accès à de hauts débits : en plus de réduire la fracture numérique, il s'agit d'une bonne pratique pour l'environnement.
@@ -70,7 +70,7 @@ Le critère est **validé** si le service numérique est utilisable **sans conne
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable RSE/Numérique soutenable`
@@ -131,7 +131,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

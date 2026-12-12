@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Planifier les calculs et transferts de données asynchrones (sauvegardes, mises à jour, entraînement...) énergivores en dehors des pics quotidiens de consommation électrique, pour les algorithmes et traitement consommateurs pouvant être décalés dans le temps.
@@ -70,7 +70,7 @@ Le service numérique justifie dans la déclaration d'écoconception de la mise 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="W3C et RWEB" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
@@ -104,7 +104,7 @@ Le pic du réseau internet, entre 19 h et 23 h selon le RGESN, et le pic de char
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable de la programmation`, `Architecte Logiciel`
 
@@ -188,7 +188,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

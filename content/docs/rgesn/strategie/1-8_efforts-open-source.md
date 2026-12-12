@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'**open source** permet la réutilisation du code pour d'autres projets, évitant ainsi un **gaspillage de ressources** dédiées. La publication du code source d'un service numérique en format libre permet d'**allonger la durée de vie du service** en s'appuyant sur la collaboration avec les communautés de développeurs et de chercheurs pour pallier d'éventuels défauts ou ajouter de nouvelles fonctionnalités. Elle renforce également son **auditabilité** et sa **transparence**, y compris d'un point de vue environnemental.
@@ -72,7 +72,7 @@ Le critère est **validé** si le code du service est publié en licence libre, 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="code.gouv.fr / DINUM" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Juridique`
@@ -97,7 +97,7 @@ Cette politique de « open source par défaut » illustre concrètement l'esprit
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
 
@@ -168,7 +168,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Développemen
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

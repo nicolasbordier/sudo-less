@@ -141,7 +141,7 @@ Le site ne mesure pas son audience, par choix (critère [1.6](../../rgesn/strate
 |---|---|---|
 | 1. « Vous êtes développeur front et débutez en écoconception : par où commencer ? » | Savoir par où commencer | [Getting Started](../../getting-started/), par métier |
 | 2. « Trouvez comment activer HTTP/2 sur un serveur Nginx. » | Savoir mettre en œuvre | Fiche [3.3](../../rgesn/architecture/3-3_evolution-protocoles/), onglet « Activer HTTP/2 et HTTP/3 », par la recherche ou le menu |
-| 3. « Trouvez comment bloquer, dans l'intégration continue, une version dont les pages dépassent un poids donné. » | Automatiser la mesure | Fiche [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) ou [1.4](../../rgesn/strategie/1-4_revue-ecoconception/), onglet « Mise en œuvre technique » |
+| 3. « Trouvez comment bloquer, dans l'intégration continue, une version dont les pages dépassent un poids donné. » | Automatiser la mesure | Fiche [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/#complement-mise-en-oeuvre) ou [1.4](../../rgesn/strategie/1-4_revue-ecoconception/#complement-mise-en-oeuvre), onglet « Mise en œuvre » |
 | 4. « Pour évaluer l'utilité d'un service, trouvez ce que le GR491 ajoute au RGESN. » | Vue d'ensemble des référentiels | Fiche [1.1](../../rgesn/strategie/1-1_evaluation-utilite/), onglet « INR - GR491 » |
 
 **Évaluation de fin de formation.** L'évaluation faite pour la certification Qualiopi pose deux questions sur le site : « Avez-vous trouvé ce que vous cherchiez sur sudo-less ? (oui, en partie, non) » et « Qu'est-ce qui vous a manqué ? ». Quand la formation prévoit une évaluation à froid, elle demande aussi : « Avez-vous utilisé sudo-less sur un projet depuis la formation ? Quelle fiche ? »

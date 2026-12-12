@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire l'empreinte environnementale des modèles algorithmiques utilisés dans le domaine de l'intelligence artificielle en optimisant le besoin en ressources de leur phase d'inférence. Ce critère est particulièrement important pour l'intelligence artificielle (IA) générative. Si la phase d'entraînement a longtemps été perçue comme la plus consommatrice en énergie, le développement de l'IA générative tend à accroître la part de consommation d'énergie de la phase d'inférence, du fait du nombre de requêtes utilisateurs pour les services massivement consommés par le grand public. L'optimisation de la phase d'inférence est nécessaire pour aboutir à des modèles d'intelligence artificielle plus frugaux.
@@ -68,7 +68,7 @@ Le critère est validé si le service numérique démontre dans sa déclaration 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="W3C et état de l'art" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
@@ -83,7 +83,7 @@ L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAcc
 
 Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
 
-Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, référentiel de bonnes pratiques pour l'utilisation de l'IA générative, couvre la plupart des étapes de l'onglet « Mise en œuvre technique » :
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, référentiel de bonnes pratiques pour l'utilisation de l'IA générative, couvre la plupart des étapes de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) :
 
 | Étape | Fiches RIA |
 |---|---|
@@ -138,7 +138,7 @@ Un jeton lu coûte donc environ quatre fois moins qu'un jeton produit. Mais un s
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
 
@@ -199,13 +199,13 @@ Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
 La déclaration et le [code source](https://github.com/betagouv/languia) de compar:IA ont été consultés le 30 octobre 2026. DiaLog, le Musée d'arts de Nantes et FACE déclarent le critère non applicable : ils n'utilisent pas de modèle.
 
-**compar:IA**, service du ministère de la Culture, fait comparer deux modèles conversationnels et affiche l'énergie estimée de chaque réponse, avec EcoLogits. Sa [déclaration d'écoconception](https://arene.comparia.beta.gouv.fr/eco-design), du 26 août 2026, et son code montrent plusieurs leviers de l'onglet « Mise en œuvre technique » :
+**compar:IA**, service du ministère de la Culture, fait comparer deux modèles conversationnels et affiche l'énergie estimée de chaque réponse, avec EcoLogits. Sa [déclaration d'écoconception](https://arene.comparia.beta.gouv.fr/eco-design), du 26 août 2026, et son code montrent plusieurs leviers de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) :
 
 | Levier | Dans compar:IA |
 |---|---|

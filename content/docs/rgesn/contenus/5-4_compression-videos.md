@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 La majeure partie du trafic sur internet est liée au visionnage de vidéos (la vidéo représente près de 68 % du trafic internet en 2023 selon le rapport de Sandvine The Global Internet Phenomena Report). Or le transport de données numériques s'appuie sur des infrastructures ainsi que l'usage d'équipements et de terminaux qui ont une empreinte environnementale à minimiser. L'emploi d'un codec vidéo efficace (à date : AV1, VP9 et HEVC) permet de réduire significativement la bande passante utilisée.
@@ -82,7 +82,7 @@ Le critère est validé si le service remplit les conditions suivantes :
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="8">}}
+{{< tabs tabTotal="8" id="complement" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Designer`, `Contributeur`
@@ -114,7 +114,7 @@ La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-A
 
 Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet « Mise en œuvre technique ». Tout se joue à l'encodage.
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
 
 Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importation sur un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0098-optimiser-et-generer-les-medias-avant-importation-sur-un-cms) (priorité 5/5) recommande d'encoder les médias avant de les importer, avec FFmpeg par exemple, plutôt que par des plugins de CMS « consommateurs en terme de CPU, de mémoire vive, de réseau et de stockage ».
 
@@ -160,7 +160,7 @@ Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repl
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
 
@@ -258,7 +258,7 @@ Le 5.4 forme une paire avec le [critère 5.3](../5-3_definition-videos/) : le 5.
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

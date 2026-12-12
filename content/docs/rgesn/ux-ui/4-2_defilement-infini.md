@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Les « murs de contenu » font partie des stratégies de captation de l'attention de certaines plateformes numériques qui contribuent à l'augmentation de l'empreinte environnementale des services numériques. L'objectif est donc de réduire la conception de services numériques reposant sur un design de « mur de contenus », de liste ou d'enchaînement infini de contenus, ce qui augmente le temps passé sur la page, et donc le poids de cette dernière ainsi que les ressources nécessaires.
@@ -66,7 +66,7 @@ Le critère est validé si le design du service numérique repose sur un chargem
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Designer`, `Concepteur UX / UI`, `Développeur`
@@ -105,7 +105,7 @@ Ce constat renforce l'intérêt d'une pagination classique ou d'un bouton « Voi
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -135,7 +135,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire ou limiter les données téléchargées.
@@ -72,7 +72,7 @@ Afficher dans la déclaration d'écoconception :
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -137,7 +137,7 @@ Le calcul permet aussi de vérifier qu'un budget publié tient ses promesses. La
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -207,7 +207,7 @@ Les [outils pour le développement front-end](../../../outils/par-metier/dev-fro
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
@@ -227,7 +227,7 @@ Sur un écran de smartphone (390 × 844), les résultats sont proches : 37 requ�
 - Le **Musée d'arts de Nantes** affiche dans sa déclaration « Pas plus de 750 ko de données transférées au premier chargement de chaque page » et « Pas plus de 30 requêtes ». Sa page d'accueil dépasse les deux, d'environ deux fois en poids.
 - **SPOTE** respecte largement son budget, mais ce budget est généreux au regard de la connexion visée (voir l'onglet « Calculer son budget »).
 
-Un budget ne vaut que s'il est mesuré dans la durée : c'est l'intérêt du contrôle automatique de l'onglet « Mise en œuvre technique ».
+Un budget ne vaut que s'il est mesuré dans la durée : c'est l'intérêt du contrôle automatique de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
 

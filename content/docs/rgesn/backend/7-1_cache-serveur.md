@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Limiter la consommation de ressources informatiques.
@@ -72,7 +72,7 @@ Expliquer la stratégie de gestion de cache côté serveur dans la déclaration 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
@@ -85,7 +85,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 [**RWEB 0074 — « Utiliser un cache HTTP »**](https://rweb.greenit.fr/fr/fiches/RWEB_0074-utiliser-un-cache-http) n'est rattachée à aucun critère, mais relève du 7.1 : un proxy inverse (Varnish, Nginx) sert les pages déjà calculées sans solliciter l'application.
 
-La déclinaison WordPress de RWEB, le [RWP](https://rwp.greenit.fr/), reprend les deux niveaux : [**RWP 7.02 — « Utiliser un système de cache »**](https://rwp.greenit.fr/fr/fiches/RWP_7.02-utiliser-un-systeme-de-cache) pour les pages, par une extension, et [**RWP 4.01 — « Mettre des données en cache »**](https://rwp.greenit.fr/fr/fiches/RWP_4.01-mettre-des-donnees-en-cache) pour les calculs (étape 3 de la « Mise en œuvre technique »). Contrairement à ce qu'indique RWP 7.02, `define('WP_CACHE', true)` n'active aucun cache : la constante charge seulement le fichier `advanced-cache.php` que fournit l'extension ([documentation](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/)).
+La déclinaison WordPress de RWEB, le [RWP](https://rwp.greenit.fr/), reprend les deux niveaux : [**RWP 7.02 — « Utiliser un système de cache »**](https://rwp.greenit.fr/fr/fiches/RWP_7.02-utiliser-un-systeme-de-cache) pour les pages, par une extension, et [**RWP 4.01 — « Mettre des données en cache »**](https://rwp.greenit.fr/fr/fiches/RWP_4.01-mettre-des-donnees-en-cache) pour les calculs (étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre)). Contrairement à ce qu'indique RWP 7.02, `define('WP_CACHE', true)` n'active aucun cache : la constante charge seulement le fichier `advanced-cache.php` que fournit l'extension ([documentation](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/)).
 
 {{% /tab %}}
 
@@ -132,7 +132,7 @@ Le moyen de test demande des règles d'expiration adaptées à chaque fonctionna
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
 
@@ -237,7 +237,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

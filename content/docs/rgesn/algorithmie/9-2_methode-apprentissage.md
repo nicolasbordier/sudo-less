@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Mettre en question le choix de la méthode d'apprentissage pour le service numérique et choisir la méthode d'entraînement la plus frugale, adéquate et proportionnée à l'usage du service.
@@ -68,7 +68,7 @@ Le critère est validé si le choix de la méthode d'apprentissage est l'alterna
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="AFNOR et W3C" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
@@ -141,7 +141,7 @@ Profil(s) métier concerné(s) : `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

@@ -27,6 +27,28 @@
     </script>
     {{ end }}
 
+    {{- /* sudo-less : ouvre l'onglet dont l'identifiant est dans l'adresse, par exemple
+           #complement-mise-en-oeuvre (voir layouts/shortcodes/tab.html), à l'arrivée sur la
+           page, au retour en arrière et au clic sur un lien vers un onglet de la page. Le
+           navigateur fait défiler jusqu'au nom de l'onglet, qui porte l'identifiant. */}}
+    {{ if .Page.Store.Get "hasTabs" }}
+    <script>
+        (function () {
+            function ouvrir(ancre) {
+                var onglet = ancre && document.getElementById(ancre.slice(1));
+                if (onglet && onglet.getAttribute("role") === "tab") onglet.click();
+            }
+            document.addEventListener("DOMContentLoaded", function () { ouvrir(location.hash); });
+            window.addEventListener("hashchange", function () { ouvrir(location.hash); });
+            document.addEventListener("click", function (e) {
+                // Le gabarit de liens du thème écrit [texte](#ancre) avec le chemin de la page.
+                var lien = e.target.closest && e.target.closest("a[href*='#']");
+                if (lien && lien.host === location.host && lien.pathname === location.pathname) ouvrir(lien.hash);
+            });
+        })();
+    </script>
+    {{ end }}
+
     {{ if .Site.Params.feedback.enabled | default false -}}
         {{ if or (.Site.Params.plausible.scriptPath) (.Site.Params.plausible.src) (.Site.Config.Services.GoogleAnalytics.ID) }}
             {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "footer/feedback.html") . -}}

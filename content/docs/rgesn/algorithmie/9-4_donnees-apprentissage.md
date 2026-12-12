@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Il s'agit de s'interroger sur les données collectées et de minimiser les impacts environnementaux associés à leur collecte et à leur traitement pour la phase d'entraînement, en privilégiant des données existantes et en limitant la collecte de nouvelles données. Ce critère est pertinent pour la phase d'apprentissage, caractérisée le plus souvent par une forte obsolescence des bases de données utilisées.
@@ -74,7 +74,7 @@ Le critère est validé si le service utilise, dès que cela est possible, des b
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="CNIL et W3C" %}}
 
 Profil(s) métier concerné(s) : `Responsable de la protection des données`, `Data Scientist`
@@ -141,7 +141,7 @@ Profil(s) métier concerné(s) : `Data Scientist`, `Responsable de la protection
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

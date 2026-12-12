@@ -38,7 +38,7 @@ toc: true
 ### 
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Pour répondre au plus juste aux utilisateurs du service numérique, il est indispensable de **connaître ses cibles : leurs usages, leurs besoins et leurs comportements**, afin de ne pas surcharger les services numériques en fonctionnalités et contenus, ni les appauvrir au point qu’ils ne répondent pas aux attentes. Sans l’identification des catégories d’utilisateurs primaires et secondaires, il est difficile de dimensionner correctement le service numérique.
@@ -75,7 +75,7 @@ Pour valider ce critère, le **profil des cibles utilisatrices ainsi que l’ana
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
@@ -144,7 +144,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 ### Pour aller plus loin :
 
 
-{{< tabs tabTotal="2">}}
+{{< tabs tabTotal="2" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

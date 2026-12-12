@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 De nombreuses applications sont configurées par défaut pour adresser à l'utilisateur des notifications sur leur terminal. Il s'agit d'incitations à l'usage du service et du terminal associé (le cas échéant). L'objectif est donc de réduire l'usage de ressources informatiques en évitant d'attirer inutilement l'attention de l'utilisateur ou en consommant inutilement des ressources informatiques.
@@ -77,7 +77,7 @@ Le critère est validé si le service numérique :
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
@@ -149,7 +149,7 @@ Ces garde-fous ne couvrent qu'une partie du critère. Ils encadrent l'**autorisa
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
@@ -225,7 +225,7 @@ Les trois mécanismes ont le même effet : prolonger ou relancer l'usage du serv
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

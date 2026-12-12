@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Un objet connecté ou un périphérique interagit avec son environnement via des **API** (interfaces d'accès dédiées aux programmes), généralement appelées via un **pilote** (« driver ») ou une application sur smartphone.
@@ -67,7 +67,7 @@ Si le service numérique repose sur l'utilisation d'un terminal, équipement ou 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Data Act (UE)" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`, `Responsable Juridique`
@@ -88,7 +88,7 @@ Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware li
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
 
@@ -174,7 +174,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

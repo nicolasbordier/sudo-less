@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Minimiser le temps passé par l'utilisateur sur le service numérique et maîtriser les impacts environnementaux des fonctionnalités principales du service, tout en améliorant l'expérience utilisateur.
@@ -82,7 +82,7 @@ Le critère est validé si (conditions cumulatives) :
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="8">}}
+{{< tabs tabTotal="8" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -199,7 +199,7 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

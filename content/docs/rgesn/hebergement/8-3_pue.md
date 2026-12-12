@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Il s'agit de connaître le PUE de son hébergement et favoriser la réduction de la consommation d'énergie nécessaire au bon fonctionnement et au refroidissement des serveurs nécessaires à l'hébergement.
@@ -72,7 +72,7 @@ Si possible, fournir un lien ou justificatif incluant le PUE de l'hébergement d
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="RWEB, GR491 et W3C" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
@@ -141,7 +141,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

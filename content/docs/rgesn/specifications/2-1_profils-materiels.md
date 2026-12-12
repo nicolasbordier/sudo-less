@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Un service numérique n'exploitant que des **ressources techniques de toute dernière génération** peut conduire les utilisateurs à **renouveler leurs équipements** afin d'y accéder — c'est l'**obsolescence matérielle** induite par le logiciel. Certaines utilisations peuvent ainsi être contraintes par les terminaux des utilisateurs.
@@ -68,7 +68,7 @@ Si certaines fonctionnalités nécessitent une version plus récente, **indiquer
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Responsable RSE/Numérique soutenable`
@@ -113,7 +113,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

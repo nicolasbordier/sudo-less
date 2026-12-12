@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Il arrive parfois que le contenu vidéo soit en haute définition alors que le contexte de visualisation n'en a pas besoin, ce qui a pour effet d'augmenter la consommation énergétique du terminal et la quantité de données transférées. Il est donc important d'ajuster précisément la définition vidéo par défaut au terminal utilisé et de donner de l'autonomie à l'utilisateur pour limiter les impacts environnementaux de ses usages en lui permettant de réduire ou d'augmenter la définition de la vidéo.
@@ -91,7 +91,7 @@ Pour valider ce critère, documenter dans la déclaration d'écoconception les d
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
@@ -149,7 +149,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« 
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
@@ -239,7 +239,7 @@ Le **porteur de projet** décide en amont d'héberger ses vidéos ou de les int�
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

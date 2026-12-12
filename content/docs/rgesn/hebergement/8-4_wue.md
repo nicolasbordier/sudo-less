@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Connaître le WUE* de son hébergement, indicateur souvent peu pris en compte, et réduire ou limiter la consommation d'eau nécessaire au refroidissement des serveurs. Éviter le stress hydrique (c'est-à-dire de pénurie d'eau potable). Le stress hydrique local peut également être pris en compte : un WUE élevé dans une zone sans stress hydrique sera moins problématique.
@@ -70,7 +70,7 @@ La méthodologie de calcul et le type de WUE – réel ou by design – calculé
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="GR491, RWEB et W3C" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
@@ -137,7 +137,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

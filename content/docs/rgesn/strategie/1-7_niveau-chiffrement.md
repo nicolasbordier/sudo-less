@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Dans la plupart des situations, le recours à des **mécanismes cryptographiques** est absolument essentiel pour protéger les systèmes informatiques ainsi que les données — notamment personnelles — collectées ou traitées. Ces mécanismes ont cependant une **empreinte environnementale à considérer** : le chiffrement augmente la consommation énergétique, d'abord par le calcul nécessaire à l'opération et au déchiffrement, mais aussi par le stockage et la charge des réseaux de communication qu'il génère.
@@ -77,7 +77,7 @@ Le critère est **non applicable** si le service n'a pas recours à un mécanism
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="ANSSI" %}}
 
 Profil(s) métier concerné(s) : `Expert en sécurité informatique`
@@ -118,7 +118,7 @@ Pour l'archivage chiffré évoqué dans la fiche RGESN, deux outils gratuits ill
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Développeur`
 
@@ -185,7 +185,7 @@ Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Responsab
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

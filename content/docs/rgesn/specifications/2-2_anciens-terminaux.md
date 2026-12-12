@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Selon l'**étude ADEME-Arcep**, les terminaux représentent **65 à 92 % de l'empreinte environnementale du numérique** selon l'indicateur considéré, en particulier du fait de leur fabrication. L'**allongement de la durée de vie** de ces derniers est donc un levier essentiel de réduction des impacts environnementaux du numérique.
@@ -82,7 +82,7 @@ Les **caractéristiques matérielles et logicielles** de l'équipement ancien te
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
@@ -133,7 +133,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

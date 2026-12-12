@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire la taille des contenus audio téléchargés par les utilisateurs et donc les ressources informatiques nécessaires.
@@ -72,7 +72,7 @@ Le critère est validé si le service remplit les conditions suivantes :
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
@@ -96,7 +96,7 @@ La fiche [**RWEB 0104 — « Encoder les sons en dehors du CMS »**](https://rwe
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
 
-Le seuil de la « Mise en œuvre » se convertit en débit : 1 Mo par minute (1 000 000 octets) correspond à environ **133 kbit/s**. Le poids d'un fichier audio dépend presque uniquement de son débit et de sa durée. Pour une minute, au débit nominal :
+Le seuil de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) se convertit en débit : 1 Mo par minute (1 000 000 octets) correspond à environ **133 kbit/s**. Le poids d'un fichier audio dépend presque uniquement de son débit et de sa durée. Pour une minute, au débit nominal :
 
 | Encodage | Débit | Poids par minute | Une heure |
 |---|---:|---:|---:|
@@ -163,7 +163,7 @@ Deux autres critères entrent dans le choix :
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
 
@@ -236,7 +236,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

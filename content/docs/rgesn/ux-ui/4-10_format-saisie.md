@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Limiter les échanges client/serveur en vérifiant la saisie du côté du terminal utilisateur, réduisant ainsi les erreurs de saisie et les soumissions de formulaires incorrects qui nécessiteraient un retour vers le serveur pour une correction.
@@ -68,7 +68,7 @@ Le critère est validé si l'utilisateur est informé des formats de saisie atte
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
@@ -80,7 +80,7 @@ Ses deux tests recoupent presque exactement les deux volets du critère RGESN �
 - « Avez-vous une plage de valeur, un format associé à chaque zone de saisie ? »
 - « Les données attendues dans chaque champ sont-elles clairement exprimées et contrôlées au plus tôt après leur saisie par l'utilisateur ? »
 
-Les précisions du critère en résument le mécanisme environnemental : « Si les données ne sont contrôlées qu'après soumission du formulaire, le nombre d'échanges va augmenter. Le contrôle du format des données attendues avant l'envoi au serveur permet de réduire les transferts de données et les traitements inutiles. » Le GR491 indique d'ailleurs comme moyen de vérification l'onglet **Network** des outils de développement de Chrome — celui-là même utilisé dans l'onglet « Mise en œuvre technique » ci-contre.
+Les précisions du critère en résument le mécanisme environnemental : « Si les données ne sont contrôlées qu'après soumission du formulaire, le nombre d'échanges va augmenter. Le contrôle du format des données attendues avant l'envoi au serveur permet de réduire les transferts de données et les traitements inutiles. » Le GR491 indique d'ailleurs comme moyen de vérification l'onglet **Network** des outils de développement de Chrome — celui-là même utilisé dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) ci-contre.
 
 {{% /tab %}}
 
@@ -110,11 +110,11 @@ Le premier volet du critère 4.10 — informer l'utilisateur du format attendu �
 
 Le second volet — valider côté client — appelle en revanche une nuance. Le [GOV.UK Design System](https://design-system.service.gov.uk/patterns/validation/), système de design de l'administration britannique, recommande de désactiver la validation HTML5 native des navigateurs (« To turn off HTML5 validation, add 'novalidate' to your form tags »), parce que l'apparence et le contenu de ses bulles d'erreur ne peuvent pas être maîtrisés, et de n'ajouter une validation côté client que si un besoin utilisateur le justifie, en prévenant que « it's hard to tell the user about errors in a way that works reliably across different browsers and assistive technologies ». Il déconseille aussi de valider un champ dès que l'utilisateur le quitte, pour attendre qu'il clique sur « continuer » ou « envoyer ».
 
-Les deux approches ne sont pas incompatibles : il est possible de valider **côté client, au moment de la soumission**, en affichant ses propres messages d'erreur, persistants et associés au champ — ce qui évite à la fois la requête serveur visée par le RGESN et les limites des bulles natives relevées par GOV.UK. C'est l'approche de l'exemple de l'onglet « Mise en œuvre technique ».
+Les deux approches ne sont pas incompatibles : il est possible de valider **côté client, au moment de la soumission**, en affichant ses propres messages d'erreur, persistants et associés au champ — ce qui évite à la fois la requête serveur visée par le RGESN et les limites des bulles natives relevées par GOV.UK. C'est l'approche de l'exemple de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -195,7 +195,7 @@ Le [critère 4.11](../4-11_poids-formats-fichiers/) (informer l'utilisateur des 
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

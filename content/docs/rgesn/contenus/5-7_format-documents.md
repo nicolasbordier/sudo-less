@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Réduire le poids des fichiers téléchargés par les utilisateurs.
@@ -68,7 +68,7 @@ Avoir notamment recours à un format de fichier optimisé pour une visualisation
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
@@ -105,7 +105,7 @@ Profil(s) métier concerné(s) : `Designer`, `Contributeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.7 dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), déjà présentée au [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids : « Compresser les documents et choisir le format de fichier adapté à l'usage permet de valider le critère 5.7 ».
 
-Sur la compression, le guide demande d'éviter « la surqualité des documents à télécharger » et rappelle que « dans PowerPoint ou Keynote, il existe une option pour compresser et réduire la taille des images et du fichier ». Il cite aussi le service en ligne iLovePDF pour compresser les PDF. Comme le relève le critère 4.11, envoyer un document à un service en ligne pose une question de protection des données ; les outils locaux de l'onglet « Mise en œuvre technique » l'évitent.
+Sur la compression, le guide demande d'éviter « la surqualité des documents à télécharger » et rappelle que « dans PowerPoint ou Keynote, il existe une option pour compresser et réduire la taille des images et du fichier ». Il cite aussi le service en ligne iLovePDF pour compresser les PDF. Comme le relève le critère 4.11, envoyer un document à un service en ligne pose une question de protection des données ; les outils locaux de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) l'évitent.
 
 Sur le format, le guide reprend l'analyse de Praticable ([« Le pdf, ce format en carton »](https://praticable.fr/publications/le-probleme-des-etudes)) : un PDF est « Non responsive donc peu confortable à lire sur mobile », « Peu accessible », « Non référencé », et pose une « Difficulté à mettre à jour ». D'où deux conseils :
 
@@ -154,7 +154,7 @@ La leçon : la compression des images se règle **à la source**, au moment de l
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
 
@@ -227,7 +227,7 @@ Le critère suivant du RGESN, le [5.8](../5-8_archivage-suppression/) (archivage
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

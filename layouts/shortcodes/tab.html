@@ -1,0 +1,20 @@
+{{- /* Remplace layouts/shortcodes/tab.html de Lotus Docs 0.3.0 (licence MIT).
+       sudo-less : l'identifiant de l'onglet est tiré de l'id de son groupe et de son nom,
+       {{< tabs id="complement" >}} + « Mise en œuvre » → #complement-mise-en-oeuvre, et non
+       plus de six lettres mélangées au hasard, qui se répétaient parfois sur une même page.
+       Le lien de l'onglet porte cet identifiant ; son contenu, le même suivi de -contenu. */ -}}
+{{- $tabName := .Get "tabName" -}}
+{{- $prefix := .Parent.Get "id" | default (printf "onglets-%d" .Parent.Ordinal) -}}
+{{- $slug := lower $tabName -}}
+{{- range $accent, $lettre := dict "à" "a" "â" "a" "æ" "ae" "ç" "c" "é" "e" "è" "e" "ê" "e" "ë" "e" "î" "i" "ï" "i" "ô" "o" "œ" "oe" "ù" "u" "û" "u" "ü" "u" -}}
+    {{- $slug = replace $slug $accent $lettre -}}
+{{- end -}}
+{{- $slug = strings.Trim (anchorize $slug | replaceRE "-{2,}" "-") "-" -}}
+{{- $tabID := printf "%s-%s" $prefix $slug -}}
+{{- .Parent.Store.Add "tabName" (slice $tabName) -}}
+{{- .Parent.Store.Add "tabID" (slice $tabID) -}}
+<div class="tab-pane fade{{ if eq .Ordinal 0 }} show active{{ end }}" id="{{ $tabID }}-contenu" role="tabpanel" aria-labelledby="{{ $tabID }}">
+
+	{{ $.Inner }}
+
+</div>

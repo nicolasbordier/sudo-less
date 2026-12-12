@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'objectif est de **lutter contre l'obsolescence des équipements induite par le logiciel**. Tout service numérique qui s'attache à être le plus **stable et pérenne dans le temps** permet d'allonger la durée pendant laquelle les terminaux restent utilisables.
@@ -72,7 +72,7 @@ Le critère est **validé** si le service s'appuie sur des **standards interopé
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`, `Architecte`
@@ -108,7 +108,7 @@ Si une application réellement native reste nécessaire, éviter de fixer un `mi
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte`
 
@@ -178,7 +178,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

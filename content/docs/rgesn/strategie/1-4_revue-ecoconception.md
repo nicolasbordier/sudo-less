@@ -39,7 +39,7 @@ toc: true
 ### 
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Selon le contexte, un **service numérique peut évoluer** : équipe qui change, ajout de contenu par les utilisateurs, traitements de plus en plus gourmands, etc. 
@@ -72,7 +72,7 @@ Pour valider ce critère, il convient de **mettre en œuvre une revue ou autoév
 
 En fonction de chaque contexte :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="Site Web" %}}
 
 Le chapitre « **Evaluer l'impact du parcours utilisateur** » de la page [Evaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer) du guide des **Designers Éthiques** explique comment évaluer périodiquement l'empreinte d'un site avec [`GreenIT-Analysis`](https://github.com/cnumr/GreenIT-Analysis) ([Chrome](https://chromewebstore.google.com/detail/greenit-analysis/mofbfhffeklkbebfclfaiifefjflcpad?pli=1), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/greenit-analysis/)), l'extension du [Collectif GreenIT](https://collectif.greenit.fr/).
@@ -134,7 +134,7 @@ Pour une revue régulière de l'infrastructure :
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 
@@ -206,7 +206,7 @@ Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Respo
 ### 
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="2">}}
+{{< tabs tabTotal="2" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

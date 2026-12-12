@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Mettre au rebut les **environnements techniques encore actifs mais qui ne sont plus utilisés** : production, QA (Quality Assurance), test, environnement de développement, sauvegarde, etc. Ces environnements peuvent occuper de la **ressource informatique inutilement**.
@@ -81,7 +81,7 @@ Les résultats doivent être documentés dans la **déclaration d'écoconception
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="7">}}
+{{< tabs tabTotal="7" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
@@ -178,7 +178,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

@@ -39,7 +39,7 @@ toc: true
 ### 
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 Connaître et réduire l’empreinte environnementale du service numérique. Cela implique d’avoir une vision globale des conséquences du service numérique, à **chaque phase** (début, usage, fin) et en intégrant les impacts environnementaux des **équipements matériels utilisés**, dans la **production** mais aussi dans **l’usage de ce service numérique**.
@@ -83,7 +83,7 @@ Le **critère est validé** si l’empreinte environnementale du service a été
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="5">}}
+{{< tabs tabTotal="5" id="complement" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Dans le cas où la réalisation d'une ACV n'est pas envisagée en priorité, voici 2 alternatives :
@@ -136,7 +136,7 @@ Ils ne portent en outre que sur le climat. Les autres indicateurs prioritaires m
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
 
@@ -189,7 +189,7 @@ Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porte
 ### 
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

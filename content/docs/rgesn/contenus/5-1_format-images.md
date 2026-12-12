@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 La réduction des volumes de données transmises associées aux images matricielles (ou images bitmap) est un levier d'optimisation du trafic internet et de minimisation de la consommation en ressources associée. L'objectif est donc d'optimiser le poids des fichiers téléchargés par les utilisateurs en utilisant des formats d'image performants.
@@ -70,7 +70,7 @@ Un service numérique qui propose chaque image dans deux formats (exemple : JPEG
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
@@ -139,7 +139,7 @@ Ce repli rejoint le [critère 2.4](../../specifications/2-4_anciennes-versions-o
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -221,7 +221,7 @@ Enfin, la règle du double format renvoie au [critère 2.4](../../specifications
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 La phase d'apprentissage ou d'entraînement repose sur une infrastructure numérique qui, dans certains cas, peut nécessiter l'utilisation d'un important volume de données et de calculs. Largement répandue dans le domaine de l'intelligence artificielle, la phase d'entraînement peut engendrer une grande consommation d'énergie et de ressources. L'objectif est donc de réduire l'empreinte environnementale de la phase d'apprentissage en évitant de recourir à ces techniques si le besoin n'est pas avéré ou en choisissant une méthode adaptée et proportionnée aux besoins et caractéristiques du service numérique.
@@ -76,7 +76,7 @@ RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de 
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="4">}}
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="AFNOR, EcoInfo, W3C et RIA" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
@@ -150,7 +150,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 

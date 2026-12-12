@@ -39,7 +39,7 @@ toc: true
 ###
 ### Fiche RGESN
 
-{{< tabs tabTotal="3">}}
+{{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
 L'objectif est de réduire le poids des données échangées. Une partie de l'empreinte énergétique des services numériques est liée à la volumétrie des données échangées sur les réseaux, en particulier lorsque les données sont transmises sur des réseaux radio (réseaux mobiles par exemple). La réduction de la volumétrie des données échangées sur les réseaux pour une application donnée est donc un axe important d'écoconception. Dans la plupart des cas, cette réduction pourra se faire sans dégradation de l'expérience utilisateur.
@@ -72,7 +72,7 @@ Expliciter dans la déclaration d'écoconception du service la stratégie de cac
 
 Via ces différentes sources :
 
-{{< tabs tabTotal="6">}}
+{{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
@@ -134,7 +134,7 @@ Le cache du navigateur obéit aux en-têtes envoyés par le serveur, définis pa
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre technique" %}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
 
@@ -208,7 +208,7 @@ Le [critère 7.1](../../backend/7-1_cache-serveur/) (cache côté serveur), dans
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1">}}
+{{< tabs tabTotal="1" id="plus-loin" >}}
 
 {{% tab tabName="Retours d'expériences" %}}
 
@@ -223,7 +223,7 @@ Cinq sites ont été analysés le 20 octobre 2026 dans Chromium 155 : une premi�
 | [SPOTE](https://spote.developpement-durable.gouv.fr/) | La plupart des fichiers sans `Cache-Control` ; page HTML `no-store` | 28 sur 45 en cache, 16 à revalider |
 | [Site du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) (GitHub Pages) | Tous les fichiers à 10 minutes (`max-age=600`) | 0 sur 29 en cache, 28 à revalider |
 
-**DiaLog** applique la stratégie de l'onglet « Mise en œuvre technique » : sa page d'accueil passe de 1 042 Ko à la première visite à 7 Ko à la seconde. Les sites sans `Cache-Control` fonctionnent correctement, mais au hasard de l'ancienneté de leurs fichiers.
+**DiaLog** applique la stratégie de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) : sa page d'accueil passe de 1 042 Ko à la première visite à 7 Ko à la seconde. Les sites sans `Cache-Control` fonctionnent correctement, mais au hasard de l'ancienneté de leurs fichiers.
 
 {{% /tab %}}
 
