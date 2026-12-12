@@ -2,25 +2,27 @@
        sudo-less : identifiants stables, calculés par tab.html ; aria-selected à true sur le
        seul onglet ouvert ; plus d'id="nav-tab" ni d'id="nav-tab-content", répétés à chaque
        groupe et que rien n'utilisait. hasTabs fait ajouter par layouts/docs/single.html le
-       script qui ouvre l'onglet indiqué dans l'adresse. */ -}}
+       script qui ouvre l'onglet indiqué dans l'adresse.
+       Accessibilité : des <button> et non des <a> sans href, que la touche Tab n'atteignait
+       pas ; Bootstrap gère ensuite les flèches, Début et Fin. Plus de <nav> autour : des
+       onglets ne sont pas une navigation, et chaque fiche annonçait trois zones de
+       navigation sans nom aux lecteurs d'écran. */ -}}
 {{- $tabTotal := .Get "tabTotal" -}}
 {{- $tabRightAlign := .Get "tabRightAlign" -}}
 {{- $tabName := .Store.Get "tabName" -}}
 {{- $tabID := .Store.Get "tabID" -}}
 {{- .Page.Store.Set "hasTabs" true -}}
-<nav>
-	<div class="nav nav-tabs" role="tablist">
+<div class="nav nav-tabs" role="tablist">
 
-		{{ range $i, $sequence := (seq $tabTotal) }}
+	{{ range $i, $sequence := (seq $tabTotal) }}
 
-		<a class="nav-link {{ if eq $i 0 }} active{{ end }}{{ if in $tabRightAlign (add 1 $i) }} ms-auto {{ end }}"
-		   id="{{ index $tabID $i }}" data-bs-toggle="tab" data-bs-target="#{{ index $tabID $i }}-contenu"
-		   type="button" role="tab" aria-controls="{{ index $tabID $i }}-contenu" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ (replaceRE "(\\s)" " " (index $tabName $i)) }}</a>
+	<button class="nav-link fw-semibold{{ if eq $i 0 }} active{{ end }}{{ if in $tabRightAlign (add 1 $i) }} ms-auto {{ end }}"
+	   id="{{ index $tabID $i }}" data-bs-toggle="tab" data-bs-target="#{{ index $tabID $i }}-contenu"
+	   type="button" role="tab" aria-controls="{{ index $tabID $i }}-contenu" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ (replaceRE "(\\s)" " " (index $tabName $i)) }}</button>
 
-		{{ end }}
+	{{ end }}
 
-	</div>
-</nav>
+</div>
 
 <div class="tab-content">
 

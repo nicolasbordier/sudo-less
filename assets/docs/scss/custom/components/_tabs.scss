@@ -1,0 +1,50 @@
+//
+// _tabs.scss
+//
+
+:root {
+    --nav-tabs-border-width: none;
+    --nav-tabs-link-active-bg: none;
+    --nav-tabs-link-active-color: var(--text-default);
+    --nav-tabs-border-color: var(--gray-400);
+}
+
+[data-dark-mode] {
+    --nav-tabs-border-color: var(--gray-800);
+}
+
+.nav-tabs {
+    --bs-nav-tabs-border-width: var(--nav-tabs-border-width);
+    --bs-nav-tabs-link-active-bg: var(--nav-tabs-link-active-bg);
+    --bs-nav-tabs-link-active-color: var(--nav-tabs-link-active-color);
+
+    border-bottom: 1px solid var(--nav-tabs-border-color);
+    margin-bottom: 0.8rem;
+
+    .nav-link {
+        color: var(--text-muted) !important;
+        margin-bottom: -1px;
+
+        &:hover {
+            text-decoration: none !important;
+        }
+    }
+
+    .nav-link.active {
+        border-bottom: 2px solid var(--content-link-color);
+        color: var(--content-link-color) !important;
+    }
+}
+
+.tab-content {
+    margin-bottom: 0.8rem;
+}
+
+// sudo-less : focus des onglets au clavier. Bootstrap le marque d'une ombre bleue à 25 %
+// d'opacité (contraste d'environ 1,4:1 sur fond clair, 1,3:1 sur fond sombre) ; un contour
+// de la couleur des liens dépasse les 3:1 attendus pour un indicateur de focus (WCAG 1.4.11).
+.nav-tabs .nav-link:focus-visible {
+    outline: 2px solid var(--content-link-color);
+    outline-offset: 2px;
+    box-shadow: none;
+}
