@@ -120,8 +120,8 @@ Profil(s) métier concerné(s) : `Designer`, `Développeur`
 Des patterns de navigation éprouvés permettent de concevoir « mobile first » sans dupliquer l'interface par terminal :
 
 - **[Priority+](https://bradfrost.com/blog/post/revisiting-the-priority-pattern/)** (Brad Frost) : n'afficher que les liens de navigation prioritaires, et regrouper le reste derrière un bouton « Plus » — le nombre de liens visibles augmente automatiquement avec l'espace disponible, sans jamais dupliquer le menu par taille d'écran. Exemple réel : la navigation par rubriques du site du Guardian.
-- **Tab bar / navigation hub** plutôt que **menu hamburger** dès que possible : selon les études [Nielsen Norman Group](https://www.nngroup.com/articles/hamburger-menus/), masquer la navigation derrière une icône réduit sa découvrabilité de plus de 20 % par rapport à une navigation visible ou partiellement visible — un coût à mettre en balance avec le gain d'espace à l'écran, en particulier sur les petits terminaux visés par ce critère.
-- **Cibles tactiles dimensionnées** : au moins 44×44 points ([Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)) ou 48×48 dp ([Material Design](https://m2.material.io/develop/web/supporting/touch-target)) pour tout élément cliquable — un prérequis direct à l'exigence du critère que « les menus soient utilisables en mode tactile tout autant que via un clavier ».
+- **Tab bar / navigation hub** plutôt que **menu hamburger** dès que possible : selon une [étude du Nielsen Norman Group](https://www.nngroup.com/articles/hamburger-menus/) (2016), masquer la navigation derrière une icône réduit sa découvrabilité de plus de 20 % par rapport à une navigation visible ou partiellement visible — un coût à mettre en balance avec le gain d'espace à l'écran, en particulier sur les petits terminaux visés par ce critère.
+- **Cibles tactiles dimensionnées** : sur le web, au moins 24 × 24 px CSS pour tout élément cliquable, selon le [critère 2.5.8 des WCAG 2.2](https://www.w3.org/TR/WCAG22/#target-size-minimum) (niveau AA) ; dans les applications natives, 44 × 44 points sur iOS ([Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)) et 48 × 48 dp sur Android ([recommandations d'accessibilité d'Android](https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls)). C'est un prérequis direct à l'exigence du critère que « les menus soient utilisables en mode tactile tout autant que via un clavier ».
 
 {{% /tab %}}
 
@@ -148,7 +148,7 @@ Pour vérifier concrètement les seuils chiffrés du critère (1 200 px de large
 
 - Le **mode responsive des DevTools** (Chrome, Firefox, Edge — gratuit) permet de simuler n'importe quelle taille d'écran en local, y compris les seuils exacts du critère.
 - Pour **automatiser ce test en CI/CD**, le test [Playwright](https://playwright.dev/) de l'étape 2 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) s'exécute à chaque pull request.
-- [BrowserStack](https://www.browserstack.com/), déjà cité aux critères [2.2](../2-2_anciens-terminaux/) et [2.4](../2-4_anciennes-versions-os/), complète ces tests automatisés par une vérification manuelle sur de vrais terminaux (tactile, résolutions réelles de smartphones anciens).
+- [BrowserStack](https://www.browserstack.com/) (payant) complète ces tests automatisés par une vérification manuelle sur de vrais terminaux (tactile, résolutions réelles de smartphones anciens).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -200,7 +200,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 FACE marque elle-même ce critère « Non validé », précisément sur le seuil de 1 200 pixels du moyen de test. Adapter les dimensions des composants ne suffit pas si un composant isolé reste conçu pour une largeur bien supérieure.
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec des tests sur des terminaux réels plutôt que des seules simulations : écran TV LG M2362DP 23 pouces, iPhone SE (320×568), iPad sous iOS 14.7 (1080×810) et MacBook Pro M1 13 pouces, chacun avec une capture d'écran à l'appui. La déclaration reste honnête sur les limites malgré la validation globale : en « Évolutions potentielles », elle note un problème d'accessibilité identifié sur les tablettes en format portrait, au niveau des boutons du menu — un défaut mineur documenté plutôt que dissimulé derrière un statut « Validé » sans nuance.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé », avec une capture d'écran pour chacun des quatre écrans testés dans Firefox : écran TV LG M2362DP 23 pouces, iPhone SE (320×568), iPad sous iOS 14.7 (1080×810) et MacBook Pro M1 13 pouces. Aucun ne correspond toutefois à la zone de 1 200 px de large que vérifie le moyen de test. En « Évolutions potentielles », la déclaration note aussi « des problèmes d'accessibilité avec les boutons du menu » sur les tablettes en format portrait. Ce défaut touche justement ce que vérifie le moyen de test, des menus utilisables avec tout type d'interface : tant qu'il n'est pas corrigé, il empêche le statut « Validé ».
 
 {{% /tab %}}
 

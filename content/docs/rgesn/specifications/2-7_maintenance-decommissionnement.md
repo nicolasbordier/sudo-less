@@ -108,7 +108,7 @@ L'état d'utilisation se mesure plutôt qu'il ne se déclare : mesure d'audience
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable IT`
 
-Le texte du critère recommande explicitement, en cas de fin de vie d'un service propriétaire, une **publication en open source** du code source — rejoignant directement le [critère 1.8](../../strategie/1-8_efforts-open-source/) et le [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) de la DINUM : publier le code **avant** l'arrêt d'un service est la seule mesure qui donne une chance réelle à une communauté de le reprendre ([critère 1.8](../../strategie/1-8_efforts-open-source/), retours d'expérience Murena/ATF/Ordi3.0).
+Le texte du critère recommande, en cas de fin de vie d'un service propriétaire, une **publication en open source** du code source, comme le [critère 1.8](../../strategie/1-8_efforts-open-source/) et le [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) de la DINUM. Publier le code **avant** l'arrêt du service est la seule mesure qui donne à une communauté une chance réelle de le reprendre (voir les [« Retours d'expériences »](../../strategie/1-8_efforts-open-source/#plus-loin-retours-dexperiences) du critère 1.8).
 
 Pour les données non personnelles, la mise en **open data** rejoint la logique de collecte raisonnée du [critère 1.6](../../strategie/1-6_collecte-donnees/) : une donnée qui ne sert plus au service peut encore avoir de la valeur pour d'autres, à condition d'anticiper cette seconde vie avant la suppression pure et simple.
 
@@ -133,7 +133,7 @@ Pour l'arrêt lui-même, la plaquette [« Je code : les bonnes pratiques en éco
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
 
-Côté suivi des environnements eux-mêmes, les outils de supervision continue déjà cités en page [Outils > Run](../../../outils/par-phase-projet/run/) (Kepler, Cloud Carbon Footprint, tableaux de bord natifs des fournisseurs cloud) permettent d'identifier concrètement les environnements à faible taux d'utilisation, candidats à un décommissionnement — une logique **GreenOps**, centrée sur le suivi continu de l'empreinte carbone plutôt que sur le coût.
+Côté suivi des environnements eux-mêmes, les outils de supervision continue de la page [Outils > Run](../../../outils/par-phase-projet/run/) (Kepler, Cloud Carbon Footprint, tableaux de bord natifs des fournisseurs cloud) permettent d'identifier concrètement les environnements à faible taux d'utilisation, candidats à un décommissionnement — une logique **GreenOps**, centrée sur le suivi continu de l'empreinte carbone plutôt que sur le coût.
 
 Une démarche **FinOps** aide aussi à repérer ces ressources dormantes, à la source : sur AWS, [Trusted Advisor](https://aws.amazon.com/trustedadvisor/) et [Compute Optimizer](https://aws.amazon.com/compute-optimizer/) identifient les ressources sous-utilisées ou surdimensionnées (ex. instance EC2 dont la charge reste faible depuis plusieurs semaines) et peuvent déclencher une notification — une manière concrète de faire remonter des candidats au décommissionnement sans attendre une revue manuelle. Les contrôles de sous-utilisation de Trusted Advisor demandent toutefois un plan de support payant (Business ou supérieur). [Azure Advisor](https://learn.microsoft.com/fr-fr/azure/advisor/advisor-overview) et le [Recommender](https://cloud.google.com/recommender/docs/overview) de Google Cloud jouent le même rôle chez Microsoft et Google, et la [FinOps Foundation](https://www.finops.org/) documente la pratique indépendamment des fournisseurs.
 
@@ -145,15 +145,15 @@ FinOps (signal coût) et GreenOps (signal carbone) convergent souvent sur les m�
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable IT`
 
-Pour identifier un service candidat à la fin de vie — et surtout décommissionner sans casser un autre service qui en dépend encore — la question clé est de savoir **qui appelle quoi**. Trois approches, avec un ordre de préférence :
+Pour identifier un service candidat à la fin de vie — et surtout décommissionner sans casser un autre service qui en dépend encore — la question clé est de savoir **qui appelle quoi**. Trois approches, de la plus simple à la plus fiable :
 
 - **Excel ou Draw.io** : suffisant pour un inventaire ponctuel ou une petite organisation, mais ce sont des documents **statiques** qui se maintiennent manuellement — ils se périment dès la première dépendance non documentée ou le premier changement non reporté, ce qui est risqué au moment précis où l'on s'appuie dessus pour décommissionner.
 - **CMDB** (Configuration Management Database) : solution plus robuste pour cartographier les dépendances entre services dans la durée. [GLPI](https://www.glpi-project.org/) ou [iTop](https://www.itophub.io/) (tous deux open source) permettent de déclarer les composants et leurs relations — à condition que l'inventaire soit tenu à jour, ce qui reste une démarche déclarative.
 - **Cartographie automatique par la donnée réelle** : plutôt que de documenter les dépendances a priori, un outil de traçage distribué comme [OpenTelemetry](https://opentelemetry.io/) couplé à [Grafana Tempo](https://grafana.com/oss/tempo/) (ou Jaeger) observe les appels **réellement effectués** entre services en production. Cette approche détecte aussi les dépendances non documentées — souvent la vraie cause d'un décommissionnement qui casse un service tiers oublié.
 
-Un [service catalog](https://backstage.io/) comme Backstage (CNCF, open source) combine les deux logiques : registre déclaratif des services et de leurs propriétaires, enrichi par les données de traçage réelles quand elles sont disponibles.
+Un [service catalog](https://backstage.io/) comme Backstage (CNCF, open source) tient un registre déclaratif des services et de leurs propriétaires ; des plugins peuvent l'enrichir avec les données de traçage.
 
-Ce signal de dépendance se combine avec le suivi [« FinOps / GreenOps »](#complement-finops-greenops) : une ressource sous-utilisée **et** sans appelant entrant identifié sont deux indices indépendants qui, ensemble, renforcent la confiance dans un candidat au décommissionnement.
+Ce signal de dépendance se combine avec le suivi [« FinOps / GreenOps »](#complement-finops-greenops) : une ressource à la fois sous-utilisée **et** sans appelant entrant identifié réunit deux indices indépendants, ce qui en fait un candidat plus sûr au décommissionnement.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -168,7 +168,7 @@ Ce signal de dépendance se combine avec le suivi [« FinOps / GreenOps »](#com
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
 
-Le critère 2.7 rejoint la [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Adapter l'utilisation des équipements techniques aux besoins » — déjà citée en page [Outils > Run](../../../outils/par-phase-projet/run/) : les serveurs et routeurs sont-ils éteints quand ils sont inutilisés ? Le provisionnement et le déprovisionnement sont-ils dynamiques en fonction de la charge ? La taille du parc physique reste-t-elle en adéquation avec le volume de machines virtuelles réellement utilisées ?
+Le critère 2.7 rejoint la [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Adapter l'utilisation des équipements techniques aux besoins », que cite aussi la page [Outils > Run](../../../outils/par-phase-projet/run/) : les serveurs et routeurs sont-ils éteints quand ils sont inutilisés ? Le provisionnement et le déprovisionnement sont-ils dynamiques en fonction de la charge ? La taille du parc physique reste-t-elle en adéquation avec le volume de machines virtuelles réellement utilisées ?
 
 {{% /tab %}}
 
@@ -204,11 +204,11 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification là aussi réduite à une phrase : « Aucune stratégie identifiée à ce jour. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification réduite à une phrase : « Aucune stratégie identifiée à ce jour. »
 
-À l'inverse, [SNE — Système national d'enregistrement des demandes de logement social](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/), déjà cité au [critère 1.1](../../strategie/1-1_evaluation-utilite/), documente un cas concret de décommissionnement réussi : dans le cadre d'une expérimentation du RGESN accompagnée par l'INR, un **module dont l'usage avait été détourné** de sa finalité initiale a été purement et simplement décommissionné plutôt que maintenu par défaut.
+[SNE — Système national d'enregistrement des demandes de logement social](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/), que cite aussi le [critère 1.1](../../strategie/1-1_evaluation-utilite/), documente un décommissionnement : dans le cadre d'une expérimentation du RGESN accompagnée par l'INR, un **module dont l'usage avait été détourné** de sa finalité initiale a été décommissionné plutôt que maintenu par défaut. C'est une décision ponctuelle : le retour d'expérience ne décrit pas de stratégie avec des dates de rappel, que demande le moyen de test.
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un plan de décommissionnement volontairement simple, proportionné à la taille du service : « il suffit de passer le projet sur GitHub en Open Source, et d'arrêter le seul serveur de production. » Côté maintenance courante, le service dispose d'un système de redémarrage automatique et de signalement en cas d'indisponibilité, complété par l'hébergeur [Ikoula](https://www.ikoula.com/), qui assure une surveillance régulière des VPS via des agents [Zabbix](https://www.zabbix.com/). Le plan ne comporte toutefois ni inventaire des éléments actifs ni dates de rappel, que le moyen de test demande pour valider le critère.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé ». Leur déclaration liste les environnements : pas de recette ni de test, seulement des environnements de développement locaux et des dépôts GitHub privés. Le plan de décommissionnement est volontairement simple, proportionné à la taille du service : « il suffit de passer le projet sur GitHub en Open Source, et d'arrêter le seul serveur de production que nous avons. » Il ne comporte toutefois ni dates de rappel ni état d'utilisation des fonctionnalités, que le moyen de test demande pour valider le critère.
 
 {{% /tab %}}
 

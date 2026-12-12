@@ -98,11 +98,9 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numéri
 
 Pour les familles de services tiers les plus courantes, des alternatives plus sobres et souvent plus respectueuses de la vie privée existent :
 
-- **Analytics** : [Matomo](https://matomo.org/) (open source, auto-hébergeable, conforme RGPD nativement) reste plus lourd (~22 Ko gzippé) que [Plausible](https://plausible.io/) (~2,5 Ko gzippé, sans cookies) ou [Umami](https://umami.is/) (open source, auto-hébergeable, minimaliste) — un facteur x9 sur le seul script de suivi, avant même de compter les requêtes réseau évitées par l'absence de bannière cookie.
-- **Vidéo** : un lecteur YouTube embarqué classique charge environ 1,3 Mo dès l'affichage de la page, contre une centaine de Ko pour [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (Paul Irish), qui n'affiche qu'une vignette cliquable et ne charge le lecteur complet qu'au clic — un audit cité par Frontend Masters a mesuré jusqu'à 9,7 Mo attribuables aux lecteurs YouTube embarqués sur une page de 20 Mo.
-- **Captcha** : [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) et [hCaptcha](https://www.hcaptcha.com/) sont plus légers que reCAPTCHA et ne reposent pas sur le profilage comportemental publicitaire de Google.
-
-Ces alternatives rejoignent la logique de l'onglet [« INR - GR491 »](#sources-inr-gr491) : avant de comparer plusieurs services tiers entre eux, il est souvent possible de choisir une alternative structurellement plus légère pour la même fonction.
+- **Mesure d'audience** : le script de suivi de [Matomo](https://matomo.org/) 5 pèse 22 Ko transférés en gzip, contre 4 Ko pour celui d'[Umami](https://umami.is/) et 1,3 Ko pour celui de [Plausible](https://plausible.io/) (mesures du 12 décembre 2026). Les trois sont open source et auto-hébergeables, et peuvent fonctionner sans bannière de consentement : Plausible et Umami ne déposent pas de cookie, et Matomo peut être configuré sans cookie ou selon l'exemption de la CNIL (voir la [« Mise en œuvre »](../../strategie/1-6_collecte-donnees/#complement-mise-en-oeuvre) du critère 1.6).
+- **Vidéo** : [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (Paul Irish) n'affiche qu'une vignette cliquable et ne charge le lecteur YouTube qu'au clic. Son script et sa feuille de style pèsent ensemble moins de 6 Ko en gzip, plus l'image de la vignette. Le coût du lecteur complet se mesure comme à l'étape 2 de la [« Mise en œuvre »](#complement-mise-en-oeuvre).
+- **Captcha** : le plus léger est de s'en passer. Un champ piège (« honeypot »), masqué aux personnes comme aux lecteurs d'écran mais que les robots remplissent, ne charge rien. Si un captcha reste nécessaire, [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) et [hCaptcha](https://www.hcaptcha.com/) ne dépendent pas de Google, contrairement à reCAPTCHA ; mesurer leur poids de la même façon avant de choisir.
 
 {{% /tab %}}
 
@@ -128,8 +126,6 @@ Pour une application Android, les services tiers sont des bibliothèques embarqu
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
 Le critère 2.10 rejoint un des critères de la [recommandation n°5 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=5) du [GR491](https://gr491.isit-europe.org/) (INR), « "Less is More" : concentrez-vous sur les fonctionnalités essentielles et simplifiez votre interface » : « Est-ce que les services tiers (fils réseaux sociaux, social wall, carrousels, Google Maps etc.) ne sont pas utilisés par facilité pour pallier le manque de ressources de production de contenus ? »
-
-Cette question précède logiquement celle du critère 2.10 : avant même de comparer les impacts environnementaux de deux services tiers, la première option à évaluer reste de se passer du service tiers lorsqu'il n'est là que par confort.
 
 {{% /tab %}}
 
@@ -182,7 +178,7 @@ Le critère n'est pourtant non applicable que si le service ne repose sur aucun 
 
 [Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) marque ce critère **« Non validé »** en nommant les deux services tiers en cause : « L'intégration de deux services tiers impactants sont à questionner : Google Tag Manager, Calculateur d'impact impactco2.fr. » L'audit chiffre le second : le calculateur « n'est pas optimisé (66 requêtes au chargement + 2 Mo de données) et alourdit considérablement l'impact environnemental de la page », et conclut que « les modalités d'intégration de ce service sont à revoir ». Un seul widget mal intégré pèse ainsi sur deux critères, le 2.10 et le [2.9](../2-9_composants-interface/).
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un périmètre volontairement restreint à deux services tiers, chacun justifié individuellement : Matomo, auto-hébergé sur leur propre serveur avec l'option d'archivage activée pour éviter toute surcharge de la base de données, et Mailchimp, sollicité uniquement via un appel API ponctuel lorsqu'un·e visiteur·se s'inscrit à la newsletter. Un nombre de services tiers réduit à l'essentiel, plutôt qu'une accumulation progressive et non questionnée — la même logique que celle de l'onglet [« INR - GR491 »](#sources-inr-gr491). La déclaration ne précise pas en revanche l'avancement de ces services au regard des critères 1.4 et 1.5, que demande le moyen de test.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » dans leur évaluation du 21 septembre 2026. Ils listent chaque service tiers avec ce qu'il coûte à l'affichage d'une page : Ikoula pour l'hébergement, Cloudflare pour la diffusion, et Wysistat pour la mesure d'audience, « le seul script tiers chargé dans le navigateur ». Mailchimp, Brevo, Stripe et HelloAsso sont appelés depuis leur serveur, « et n'ajoutent donc aucune requête au navigateur du lecteur ». Le site n'embarque « ni régie publicitaire, ni bouton de réseau social, ni gestionnaire de balises ». La déclaration ne précise pas en revanche l'avancement de ces services au regard des critères 1.4 et 1.5, que demande le moyen de test.
 
 {{% /tab %}}
 
@@ -194,8 +190,6 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numéri
 - le [critère 2.8](../2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : la même exigence, posée dans les contrats ;
 - le [critère 2.9](../2-9_composants-interface/) (composants d'interface) : l'évaluation des composants prêts à l'emploi ;
 - le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte de données) : la mesure d'audience, le service tiers le plus courant.
-
-Les critères à vérifier pour chaque type de service tiers sont listés dans le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
 {{% /tab %}}
 {{< /tabs >}}

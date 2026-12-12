@@ -71,14 +71,14 @@ Le critère est validé si la majorité des composants d'interfaces utilisés pa
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
 
-**1. Mesurer la part de chaque composant réellement utilisée.** Le panneau **Coverage** des outils de développement de Chrome indique, pour chaque fichier CSS et JavaScript, la part qui sert à la page. Mesures du 12 décembre 2026, au chargement de trois pages publiques construites avec le Système de design de l'État (DSFR), à 1 366 × 768 px :
+**1. Mesurer la part de chaque composant réellement utilisée.** Le panneau **Coverage** des outils de développement de Chrome indique, pour chaque fichier CSS et JavaScript, la part qui sert à la page. Mesures du 12 décembre 2026, au chargement de trois pages publiques construites avec le Système de design de l'État (DSFR), à 1 366 × 768 px. Les fichiers de code.gouv.fr et de service-public.gouv.fr sont ceux de la version 1.14 du DSFR :
 
 | Page | Fichier | Poids brut | Part utilisée au chargement |
 |---|---|---|---|
 | code.gouv.fr | `dsfr.min.css` | 715 Ko | 14,9 % |
-| code.gouv.fr | `utility.min.css` (icônes) | 345 Ko | 0,3 % |
+| code.gouv.fr | `utility.min.css` (icônes et classes utilitaires) | 345 Ko | 0,3 % |
 | service-public.gouv.fr | `dsfr.min.css` | 715 Ko | 15,7 % |
-| service-public.gouv.fr | `utility.min.css` (icônes) | 345 Ko | 0,3 % |
+| service-public.gouv.fr | `utility.min.css` (icônes et classes utilitaires) | 345 Ko | 0,3 % |
 | DiaLog | feuille de style principale | 457 Ko | 21,4 % |
 
 La mesure ne compte que les règles appliquées au chargement, sans survol, menu ouvert ni autre largeur d'écran : elle sous-estime l'usage réel, mais l'ordre de grandeur est net.
@@ -94,7 +94,7 @@ La mesure ne compte que les règles appliquées au chargement, sans survol, menu
 
 Ces systèmes ne rendent pas les mêmes services : le DSFR, obligatoire pour les sites de l'État (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)), intègre l'accessibilité et l'identité de l'État. La comparaison sert alors à choisir ce qu'on importe, plus qu'à changer de système.
 
-**3. N'importer que ce qui sert.** Le DSFR publie ses icônes par catégorie : `icons-system.min.css` pèse 42 Ko brut, contre 356 Ko pour le fichier qui les regroupe toutes. Bootstrap permet d'importer ses modules Sass un par un plutôt que sa feuille complète. Après la construction, un outil comme [PurgeCSS](https://purgecss.com/) retire les règles qu'aucune page n'utilise. Avant d'ajouter un composant, vérifier ce que le navigateur propose déjà ([critère 4.5](../../ux-ui/4-5_composants-natifs/)) : `<dialog>`, `<details>`, `<input type="date">`.
+**3. N'importer que ce qui sert.** Le DSFR publie ses icônes par catégorie : dans sa version 1.15.4, `icons-system.min.css` pèse 42 Ko brut, contre 356 Ko pour `icons.min.css`, qui les regroupe toutes. Bootstrap permet d'importer ses modules Sass un par un plutôt que sa feuille complète. Après la construction, un outil comme [PurgeCSS](https://purgecss.com/) retire les règles qu'aucune page n'utilise. Avant d'ajouter un composant, vérifier ce que le navigateur propose déjà ([critère 4.5](../../ux-ui/4-5_composants-natifs/)) : `<dialog>`, `<details>`, `<input type="date">`.
 
 **4. Fixer un plafond par fichier en intégration continue**, avec un outil comme [size-limit](https://github.com/ai/size-limit), qui fait échouer la construction quand un fichier dépasse le poids fixé, en plus du budget par écran du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/).
 
@@ -128,7 +128,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Designer`
 
 Le critère 2.9 rejoint la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les environnements et outils qui permettent de limiter les impacts », qui pose des questions directement transposables aux design systems et bibliothèques de composants : « Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? », « Les dépendances non utilisées sont-elles identifiées et retirées ? », « Est-ce que la fonctionnalité attendue ne pourrait pas être mise en place avec les capacités natives du navigateur ? ».
 
-Cette dernière question rejoint directement le [critère 4.5](../../ux-ui/4-5_composants-natifs/) (« Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d'exploitation, du navigateur ou du langage utilisé ? ») : avant de charger un design system complet, la question à se poser est si un composant HTML natif (`<dialog>`, `<details>`, validation de formulaire native) ne suffirait pas.
+Cette dernière question est celle du [critère 4.5](../../ux-ui/4-5_composants-natifs/) (composants natifs).
 
 {{% /tab %}}
 
@@ -138,7 +138,7 @@ Profil(s) métier concerné(s) : `Designer`, `Développeur`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) consacrent une recommandation dédiée aux design systems, [**« Use a design system for interface consistency »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-a-design-system-for-interface-consistency) : utiliser un design system pour les projets importants ou à contributeurs multiples, en s'appuyant sur des composants réutilisables basés sur les standards du web, en ne chargeant que les composants effectivement nécessaires à chaque page ou fonctionnalité, et en maintenant le système via une gouvernance claire (propriété, versionnage, documentation à jour).
 
-Une seconde recommandation, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), complète le critère sur un point précis et souvent oublié des design systems : limiter le nombre et la complexité des polices chargées, et restreindre les axes des polices variables aux seuls besoins réels du projet pour réduire la taille du fichier — comme le prévoit le DSFR (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
+Une seconde recommandation, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), complète le critère sur un point précis et souvent oublié des design systems : limiter le nombre et la complexité des polices chargées, et restreindre les axes des polices variables aux seuls besoins réels du projet pour réduire la taille du fichier.
 
 {{% /tab %}}
 
@@ -172,7 +172,7 @@ Bootstrap, largement adopté, est ici utilisé par défaut, sans comparaison ave
 
 [Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) a développé son propre thème, avec des composants « open source et bien optimisés », mais l'audit relève qu'un composant tiers, le calculateur impactco2.fr, alourdit nettement une page (voir les [« Retours d'expériences »](../2-10_services-tiers/#plus-loin-retours-dexperiences) du critère 2.10).
 
-L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0) partage un cas très concret de composant remis en question plutôt qu'intégré tel quel : le métier demandait d'afficher sur la page d'accueil d'un site public une carte de France interactive prête à l'emploi, pesant à elle seule **3 Mo** — chargée par défaut par l'ensemble des visiteurs, alors que la page d'accueil est le point d'entrée le plus fréquenté du site. L'équipe a challengé le besoin réel plutôt que d'accepter le composant tel quel : la carte a été conservée (le besoin métier étant réel), mais déplacée derrière une action explicite de l'utilisateur plutôt que chargée automatiquement à l'arrivée sur la page — ne consommant les 3 Mo que pour les visiteurs qui en ont effectivement besoin. Le même retour d'expérience cite un deuxième réflexe plus général, au sujet des cartes interactives type Google Maps utilisées uniquement pour afficher une adresse : une simple image statique (voire le texte de l'adresse seul) suffit dans ce cas précis, sans justifier le poids d'un composant cartographique interactif complet.
+L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0) raconte un composant remis en question : le métier demandait, sur la page d'accueil d'un site public, une carte de France interactive prête à l'emploi de **3 Mo**, chargée par tous les visiteurs de la page la plus fréquentée du site. L'équipe a gardé la carte, le besoin étant réel, mais ne la charge plus qu'à la demande de l'utilisateur : seuls les visiteurs qui s'en servent téléchargent les 3 Mo.
 
 {{% /tab %}}
 

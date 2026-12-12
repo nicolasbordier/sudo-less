@@ -85,7 +85,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 |---|---|---|
 | Type de terminal | smartphone, tablette, ordinateur ; écran tactile ou souris | cibles du critère 1.2 |
 | Ancienneté | terminaux sortis en 2017 ou après | relevé de l'étape 1 |
-| Système et navigateur | Android 8, iOS 16, Windows 10, et leurs navigateurs | [critère 2.4](../2-4_anciennes-versions-os/) |
+| Système et navigateur | Android 8, iOS 15, Windows 10, et leurs navigateurs | [critère 2.4](../2-4_anciennes-versions-os/) |
 | Processeur et mémoire | ceux du terminal de référence, par exemple 2 Go de RAM | fiche technique du terminal |
 | Écran | 320 px CSS de large, la largeur du [critère RGAA 10.11](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11) | [critère 2.5](../2-5_terminaux-affichage/) |
 | Connexion | débit et latence minimaux | [critère 2.3](../2-3_connexion-bas-debit/) |
@@ -118,7 +118,6 @@ Le critère 2.1 du RGESN rejoint la [recommandation n°5 de la famille Spécific
 - **État des lieux** : les équipements actuels des utilisateurs sont-ils évalués ?
 - **Impact des mises à jour** : la gestion des impacts des mises à jour logicielles sur la mise en obsolescence des matériels est-elle évaluée ?
 - **Durée de vie visée** : le produit cible-t-il une durée de vie déterminée ?
-- **Fin de vie** : les données et procédures spécifiées ont-elles toutes une information de fin de vie ?
 
 {{% /tab %}}
 
@@ -153,7 +152,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) publie un profil complet. Son produit, « destiné à des professionnels en situation bureautique standard », demande un processeur à 2 cœurs à 2 GHz, 4 Go de mémoire vive et un écran de 1 200 × 800, et la déclaration précise que « l'affichage n'est pas adapté aux smartphones ». Elle donne aussi les versions minimales de navigateurs, Firefox 109, Chromium 110 et Safari 14.1, testées « soit en direct, soit par émulation/virtualisation ». Une application web standard ne valide donc pas le critère d'office : elle doit, comme FACE, publier son profil minimum.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) publie un profil complet. Son produit, « destiné à des professionnels en situation bureautique standard », demande un processeur à 2 cœurs à 2 GHz, 4 Go de mémoire vive et un écran de 1 200 × 800, et la déclaration précise que « l'affichage n'est pas adapté aux smartphones ». Elle donne aussi les versions minimales de navigateurs, Firefox 109, Chromium 110 et Safari 14.1, testées « soit en direct, soit par émulation/virtualisation ». Ce profil contredit pourtant la ligne 2.5 de la même déclaration : à 1 200 × 800, le composant « Notes » déborde de la fenêtre et ne s'affiche correctement qu'à partir d'environ 1 760 pixels (voir les [« Retours d'expériences »](../2-5_terminaux-affichage/#plus-loin-retours-dexperiences) du critère 2.5). Un profil minimum ne vaut que s'il a été testé.
 
 [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) (Pôle ministériel Écologie), une application web elle aussi, publie un profil mobile : « **Appareil mobile Android 6.0 ou plus (terminaux mobile de 2015 ou plus)** » et « **Appareil mobile IOS 10.3 ou plus (terminaux de 2012 ou plus)** ». Donner à la fois la version du système et l'année des terminaux permet de choisir le terminal de test du [critère 2.2](../2-2_anciens-terminaux/).
 

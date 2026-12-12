@@ -130,7 +130,7 @@ Cette revue en deux temps s'outille différemment selon la phase :
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
-Le moyen de test renvoie à cette méthode pour construire l'**arbre des conséquences** de chaque fonctionnalité. Les outils sont ceux du critère 1.1 : l'outil web Empreinte Projet de l'ADEME et son guide méthodologique (onglet [« Empreinte Projet (ADEME) »](../../strategie/1-1_evaluation-utilite/#sources-empreinte-projet-ademe) du critère 1.1). Seul le périmètre change : le [critère 1.1](../../strategie/1-1_evaluation-utilite/) questionne l'utilité du service dans son ensemble, en amont du projet ; le 2.6 applique le même arbre à **chaque fonctionnalité**, lors de la revue de conception.
+Le moyen de test renvoie à cette méthode pour construire l'**arbre des conséquences** de chaque fonctionnalité. L'outil web Empreinte Projet de l'ADEME et son guide méthodologique sont présentés dans l'onglet [« Empreinte Projet (ADEME) »](../../strategie/1-1_evaluation-utilite/#sources-empreinte-projet-ademe) du critère 1.1. Seul le périmètre change : le 1.1 questionne l'utilité du service dans son ensemble, en amont du projet ; le 2.6 applique le même arbre à **chaque fonctionnalité**, lors de la revue de conception.
 
 {{% /tab %}}
 
@@ -159,11 +159,9 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification en une seule phrase : « Aucune revue de conception identifiée à ce jour. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification en une seule phrase : « Aucune revue de conception identifiée à ce jour. » La déclaration ne dit rien de la revue de code. Pour compter dans ce critère, celle-ci doit, comme la revue de conception, viser l'empreinte environnementale du service.
 
-Une revue de code ne suffit pas non plus à elle seule : pour compter dans ce critère, elle doit, comme la revue de conception, viser explicitement l'empreinte environnementale du service.
-
-Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une situation intermédiaire entre les deux volets du critère : « En cours de validation », avec la justification suivante — « une revue de conception a bien été effectuée sous la forme d'une revue de design sur les maquettes du site » — mais sans mention d'une revue de code équivalente en aval. Ici, la revue de conception a été faite et la revue de code reste à formaliser.
+Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) marque ce critère « En cours de validation » : « une revue de conception a bien été effectuée sous la forme d'une revue de design sur les maquettes du site ». La déclaration ne mentionne pas de revue de code. Elle ne dit pas non plus si la revue de design a pris en compte l'empreinte environnementale, avec l'arbre des conséquences que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Non validé »** : « par défaut, nous éco-concevons chaque fonctionnalité, mais nous n'avons pas de revue humaine externe dédiée pour chaque ajout. » Le critère ne demande pourtant pas de revue externe, mais une revue de conception menée avec l'ensemble de l'équipe, puis une revue de code. Des réflexes d'écoconception au fil de l'eau ne suffisent pas ; une revue formalisée, même interne, permettrait de valider le critère.
 
