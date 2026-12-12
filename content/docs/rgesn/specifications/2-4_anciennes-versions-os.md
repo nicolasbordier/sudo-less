@@ -4,7 +4,7 @@ title: "2.4 - Anciennes versions d'OS et de navigateurs"
 description: "Critère 2.4 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique sur d'anciennes versions de systèmes d'exploitation (5 ans) et de navigateurs web (2 ans)."
 icon: "update"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -76,7 +76,39 @@ Si certaines fonctionnalités requièrent une version plus récente, indiquer le
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
+**1. Calculer les versions minimales à la date du test.** Le critère compte depuis la première version stable : deux ans pour les navigateurs, cinq ans pour les systèmes d'une application native. Les données de compatibilité de MDN donnent les dates de sortie des navigateurs, en quelques Ko par navigateur (sous macOS, remplacer `date -d '2 years ago'` par `date -v-2y`) :
+
+```sh
+D=$(date -d '2 years ago' +%F)
+for b in chrome edge firefox safari safari_ios chrome_android; do
+  curl -s "https://cdn.jsdelivr.net/gh/mdn/browser-compat-data/browsers/$b.json" \
+  | jq -r --arg d "$D" '.browsers[] | .name + " " + ([.releases | to_entries[]
+      | select(.value.release_date <= $d)] | max_by(.value.release_date)
+      | .key + " (" + .value.release_date + ")")'
+done
+```
+
+Le 12 décembre 2026, elle donne Chrome et Edge 131, Firefox 133 et Safari 18.2 (macOS et iOS), sortis en novembre et décembre 2024. Pour une application native, l'API d'endoflife.date, utilisée au [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/#complement-mise-en-oeuvre), donne les systèmes sortis il y a au moins cinq ans : à la même date, Android 12 (octobre 2021) et iOS 15 (septembre 2021).
+
+**2. Inscrire ces versions dans la configuration du projet**, pour que les outils de construction et de vérification les appliquent (voir [« Outils de test »](#complement-outils-de-test)) :
+
+- **web** : un fichier `.browserslistrc`. La requête `baseline widely available` de Browserslist retient les versions qui gèrent toutes les fonctionnalités Baseline « Widely available », interopérables depuis au moins 30 mois dans les navigateurs principaux. Vérifier que les versions retenues remontent au moins jusqu'à celles de l'étape 1 ;
+- **Android** : `minSdk = 31` (Android 12) dans `build.gradle.kts`. Google Play impose chaque année un `targetSdk` récent, mais c'est `minSdk` qui fixe la plus ancienne version installable ;
+- **iOS** : la cible de déploiement, `IPHONEOS_DEPLOYMENT_TARGET = 15.0`.
+
+**3. Tester les fonctionnalités critiques sur ces versions.** Chrome for Testing publie les anciennes versions de Chrome : `npx @puppeteer/browsers install chrome@131` en installe une à côté du navigateur habituel. Mozilla conserve toutes les versions de Firefox sur [ftp.mozilla.org](https://ftp.mozilla.org/pub/firefox/releases/). Pour Safari, il faut un appareil Apple resté sur la bonne version, ou un service comme BrowserStack.
+
+**4. Utiliser les fonctionnalités récentes sans exclure les anciennes versions**, par amélioration progressive : `@supports` en CSS, test de l'API avant de l'appeler en JavaScript (`if ('share' in navigator)`). La fonctionnalité récente reste un plus, pas une condition d'accès.
+
+**5. Documenter** dans la déclaration d'écoconception, comme le demande le moyen de test : les versions minimales et leur année de sortie, et la cause de l'incompatibilité de la version précédente quand elle est connue. Les messages d'eslint-plugin-compat et de doiuse nomment la fonctionnalité en cause. Par exemple, pour un service fictif : « Fonctionne avec Chrome et Edge 131, Firefox 133 et Safari 18.2 (fin 2024) et les versions suivantes. Les transitions animées entre écrans utilisent l'API View Transitions, que Firefox gère depuis sa version 144 (octobre 2025) ; avec une version antérieure, l'écran change sans animation. »
+
+{{% /tab %}}
+
 {{% tab tabName="Outils de test" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`

@@ -4,7 +4,7 @@ title: "2.10 - Impacts environnementaux des services tiers"
 description: "Critère 2.10 du RGESN : pourquoi et comment prendre en compte les impacts environnementaux des services tiers (analytics, vidéo, réseaux sociaux, captcha…) lors de leur sélection."
 icon: "hub"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -70,7 +70,28 @@ Les services tiers utilisés sont à lister, en renseignant leur avancement au r
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="2" id="complement" >}}
+{{< tabs tabTotal="3" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Partenariats`
+
+**1. Lister les services tiers réellement chargés.** Dans l'onglet **Réseau** des outils de développement de Chrome, le filtre `-domain:exemple.fr -domain:*.exemple.fr` masque les requêtes du site : la barre d'état donne alors le nombre de requêtes et le poids transféré des seuls services tiers. Recommencer sur chaque modèle de page, puis après acceptation des cookies, car certains services ne se chargent qu'à ce moment-là. Request Map Generator (onglet [« Outils de mesure »](#complement-outils-de-mesure)) montre en plus les appels en cascade.
+
+**2. Mesurer chaque service avec et sans lui**, la comparaison que suggère la mise en œuvre. Dans Chrome, le panneau **Network request blocking** des outils de développement retire un domaine sans toucher au code ; dans un test Playwright, `page.route(/youtube\.com/, route => route.abort())` fait de même. L'écart de poids, de requêtes et de temps processeur entre les deux mesures donne le coût du service.
+
+**3. Vérifier les critères que liste le moyen de test**, selon le type de service, et noter l'état de chacun. La plupart des fournisseurs ne publient aucune déclaration d'écoconception : l'écrire tel quel, et fonder la décision sur le coût mesuré. Par exemple, pour un service fictif :
+
+| Service tiers | Fonction | Coût mesuré | Critères demandés | Décision |
+|---|---|---|---|---|
+| Lecteur vidéo intégré | tutoriels | 1,3 Mo avant toute lecture | 1.4, 1.5, 4.4, 4.11, 4.12, 4.15, 5.3 à 5.5 : non publiés | façade, lecteur chargé au clic |
+| Fil d'un réseau social | actualités | 600 Ko, 40 requêtes | 1.4, 1.5, 4.1, 4.6, 4.9, 4.12, 4.13, 4.15 : non publiés | remplacé par un lien |
+
+**4. Chercher l'alternative la plus légère** avant de comparer deux fournisseurs : un simple lien, une façade qui ne charge le service qu'à l'interaction ([« Alternatives légères »](#complement-alternatives-legeres)), ou rien du tout.
+
+**5. Documenter** dans la déclaration d'écoconception la liste des services tiers et leur avancement au regard des critères, comme le demande le moyen de test, y compris quand le fournisseur ne publie rien.
+
+{{% /tab %}}
+
 {{% tab tabName="Alternatives légères" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
@@ -89,7 +110,7 @@ Ces alternatives rejoignent directement la logique du [GR491](#sources-inr-gr491
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
 
-Pour objectiver le poids réel des services tiers déjà en place plutôt que de le découvrir a posteriori, [Request Map Generator](https://requestmap.webperf.tools/) (Simon Hearne, basé sur l'API WebPageTest) génère une carte interactive de toutes les requêtes déclenchées par une page, en distinguant les domaines internes des domaines tiers et les requêtes que ces derniers déclenchent à leur tour en cascade — utile pour visualiser concrètement l'ampleur des services tiers avant de statuer sur leur avancement au regard des critères ci-dessus.
+Pour objectiver le poids réel des services tiers déjà en place plutôt que de le découvrir a posteriori, [Request Map Generator](https://requestmap.webperf.tools/) (Simon Hearne, basé sur l'API WebPageTest) génère une carte interactive de toutes les requêtes déclenchées par une page, en distinguant les domaines internes des domaines tiers et les requêtes que ces derniers déclenchent à leur tour en cascade — utile pour visualiser concrètement l'ampleur des services tiers avant de statuer sur leur maintien au regard du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
 Pour une application Android, les services tiers sont des bibliothèques embarquées dans l'application elle-même : mesure d'audience, publicité, rapports de plantage. La plateforme [εxodus](https://reports.exodus-privacy.eu.org/fr/) de l'association Exodus Privacy liste les pisteurs et les permissions des applications publiées sur Google Play. Son outil [exodus-standalone](https://github.com/Exodus-Privacy/exodus-standalone) fait la même analyse sur un fichier APK, en quelques secondes, et s'intègre à la chaîne de livraison : son code de sortie est le nombre de pisteurs détectés, ce qui fait échouer le build dès qu'un pisteur apparaît. L'option `-i` permet d'ignorer ceux dont l'équipe a accepté la présence. OCTO en donne un [exemple d'intégration dans GitLab](https://blog.octo.com/detectez-les-pisteurs-sur-android-avec-exodus-standalone). L'analyse est statique : elle repère le code d'un pisteur, sans savoir s'il s'exécute. Exodus Privacy n'analyse pas les applications iOS, protégées par le chiffrement d'Apple.
 
@@ -124,7 +145,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une cor
 </button>
 ```
 
-La fiche précise elle-même que cette bonne pratique « ne se limite pas aux réseaux sociaux » — le même principe (lien direct plutôt que widget embarqué) s'applique aux autres services tiers évoqués ci-contre.
+La fiche précise elle-même que cette bonne pratique « ne se limite pas aux réseaux sociaux » — le même principe (lien direct plutôt que widget embarqué) s'applique aux autres services tiers de l'onglet [« Alternatives légères »](#complement-alternatives-legeres).
 
 {{% /tab %}}
 

@@ -4,7 +4,7 @@ title: "1.1 - Évaluation de l'utilité"
 description: "Critère 1.1 du RGESN : comment évaluer l'utilité d'un service numérique en tenant compte de ses impacts environnementaux."
 icon: "article"
 date: "2025-12-21T13:29:05+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -79,7 +79,7 @@ Le rapport comprendra a minima une réponse aux questions suivantes (source : [D
 - Pour chaque fonctionnalité, est-elle vraiment nécessaire ? Peut-on faire autrement ?
 - Que se passerait-il si on ne l’avait pas ?
 
-Par ailleurs, cette étude devrait inclure une analyse qualitative des impacts environnementaux directs et indirects potentiels liés au service, qui se traduira par la réalisation d’un arbre de conséquences suivant la méthode [Empreinte Projet niveau 1 de l’ADEME](https://base-empreinte.ademe.fr/empreinte-projet) *(voir la section « Complément pour appliquer concrètement cette recommandation ? » ci-dessous pour le détail de l'outil)*.
+Par ailleurs, cette étude devrait inclure une analyse qualitative des impacts environnementaux directs et indirects potentiels liés au service, qui se traduira par la réalisation d’un arbre de conséquences suivant la méthode [Empreinte Projet niveau 1 de l’ADEME](https://base-empreinte.ademe.fr/empreinte-projet) *(voir l'onglet [« Empreinte Projet (ADEME) »](#sources-empreinte-projet-ademe) pour le détail de l'outil)*.
 
 
 {{% /tab %}}
@@ -90,7 +90,30 @@ Par ailleurs, cette étude devrait inclure une analyse qualitative des impacts e
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+**1. Décrire le scénario de référence** : comment le besoin est couvert aujourd'hui, sans le service (guichet, courrier, outil existant). Toutes les réponses suivantes se comparent à lui.
+
+**2. Répondre en atelier aux questions du moyen de test**, chacune appuyée sur une source :
+
+| Questions | Source de la réponse |
+|---|---|
+| Le numérique est-il nécessaire ? Existe-t-il une solution non numérique ? | l'étape « Refuser » des [« 5R (INR) »](#sources-5r-inr) |
+| Quels sont les réels besoins ? | les entretiens du [critère 1.2](../1-2_cibles-utilisatrices/#complement-mise-en-oeuvre) |
+| La valeur justifie-t-elle les ressources ? Crée-t-on plus de valeur qu'on en détruit ? | l'arbre de conséquences de l'étape 4 |
+| Chaque fonctionnalité est-elle nécessaire ? Que se passerait-il sans elle ? | la matrice fonctionnalités-besoins du critère 1.2, puis [Impact Poker](#complement-outils) à chaque sprint |
+
+**3. Nommer les cibles des ODD**, pas seulement les objectifs : les 17 objectifs se déclinent en 169 cibles, plus faciles à justifier, comme la cible 12.5, « réduire nettement la production de déchets ».
+
+**4. Construire l'arbre de conséquences** avec l'outil [« Empreinte Projet (ADEME) »](#sources-empreinte-projet-ademe), à partir du scénario de référence. Les [Tarot Cards of Tech](#complement-outils) aident à trouver les effets rebond.
+
+**5. Décider et documenter** : publier dans la déclaration d'écoconception les réponses, les cibles des ODD, l'arbre et la décision prise (poursuivre, réduire le périmètre ou renoncer). Revoir l'étude à chaque revue d'écoconception ([critère 1.4](../1-4_revue-ecoconception/)).
+
+{{% /tab %}}
+
 {{% tab tabName="Outils" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`, `UX Designer`

@@ -4,7 +4,7 @@ title: "2.6 - Revue de conception et de code"
 description: "Critère 2.6 du RGESN : pourquoi et comment intégrer la réduction des impacts environnementaux, par fonctionnalité, dans une revue de conception puis une revue de code."
 icon: "rate_review"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -71,7 +71,43 @@ Ces revues sont — le cas échéant — référencées dans la **déclaration d
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+
+**1. Placer la revue de conception avant le développement de chaque fonctionnalité**, par exemple lors de l'affinage du backlog, avec tous les métiers concernés : produit, design, développement, exploitation. Le moyen de test demande un arbre des conséquences par fonctionnalité, dont la méthode Empreinte Projet de l'ADEME donne la forme (onglet [« Empreinte Projet (ADEME) »](#sources-empreinte-projet-ademe)). Pour une fonctionnalité, quelques branches suffisent : effets directs (données, calcul, terminaux), effets indirects et risques d'effets rebond.
+
+**2. Passer chaque fonctionnalité au crible des mêmes questions**, qui renvoient chacune à un critère :
+
+| Question | Critères |
+|---|---|
+| Quel besoin observé sert-elle ? | [1.2](../../strategie/1-2_cibles-utilisatrices/#complement-mise-en-oeuvre) |
+| Quelles données collecte-t-elle, et combien de temps les garde-t-elle ? | [1.6](../../strategie/1-6_collecte-donnees/), [7.2](../../backend/7-2_durees-conservation/) |
+| Combien pèse l'écran, en combien de requêtes ? | [6.1](../../frontend/6-1_poids-requetes-ecran/) |
+| Quels médias, dans quel format ? | [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) |
+| Quelle bibliothèque ou quel service tiers ajoute-t-elle ? | [2.9](../2-9_composants-interface/), [2.10](../2-10_services-tiers/) |
+| Quel traitement serveur, à quelle fréquence ? | [7.3](../../backend/7-3_traitement-arriere-plan/) |
+
+**3. Garder la trace de la décision**, par exemple dans un enregistrement de décision d'architecture, le format proposé au [critère 1.3](../../strategie/1-3_referent-ecoconception/#complement-mise-en-oeuvre).
+
+**4. Outiller la revue de code avec un modèle de demande de fusion.** Sous GitHub, un fichier `.github/pull_request_template.md` préremplit chaque pull request :
+
+```markdown
+## Écoconception
+- [ ] Nouvelle dépendance : poids mesuré, alternative native examinée (critères 2.9, 4.5)
+- [ ] Images au bon format et aux bonnes dimensions (5.1, 6.4)
+- [ ] Aucune requête dans une boucle, aucune interrogation périodique évitable
+- [ ] Réponses mises en cache quand c'est possible (6.2, 7.1)
+- [ ] Durée de conservation définie pour les données et les journaux (7.2)
+```
+
+Les contrôles automatiques, comme le budget du critère 6.1 et les linters, passent avant la revue, qui se concentre sur ce que les outils ne voient pas (voir [« Outils »](#complement-outils)).
+
+**5. Référencer les revues dans la déclaration d'écoconception**, comme le demande le moyen de test : où se trouvent les arbres des conséquences et les décisions, et quelle liste de contrôle sert à la revue de code.
+
+{{% /tab %}}
+
 {{% tab tabName="Outils" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`

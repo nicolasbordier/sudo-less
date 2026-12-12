@@ -4,7 +4,7 @@ title: "3.1 - Architecture, ressources et composants écoconçus"
 description: "Critère 3.1 du RGESN : pourquoi et comment vérifier que l'architecture, les frameworks et les composants utilisés sont eux-mêmes conçus pour réduire leurs impacts environnementaux."
 icon: "extension"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,7 +73,29 @@ Le critère est validé si le choix de frameworks et composants de l'architectur
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+
+**1. Inventorier les briques de l'architecture**, avec leur version : frameworks front et back, environnement d'exécution, base de données, intergiciels, composants d'interface ([critère 2.9](../../specifications/2-9_composants-interface/#complement-mise-en-oeuvre)) et services tiers ([critère 2.10](../../specifications/2-10_services-tiers/#complement-mise-en-oeuvre)). Signaler d'emblée celles que vise le moyen de test : apprentissage automatique ([famille Algorithmie](../../algorithmie/)), minage et mécanismes de consensus ([critère 7.4](../../backend/7-4_mecanisme-consensus/)), réalité virtuelle ou augmentée. Leur présence impose la solution la plus sobre par défaut et une justification écrite.
+
+**2. Comparer au moins deux options pour chaque choix structurant**, puisque le moyen de test demande « un comparatif avec les autres options possibles ». Les classements génériques (onglets [« Étude énergie par langage »](#sources-etude-energie-par-langage) et [« Benchmarks frameworks API »](#sources-benchmarks-frameworks-api)) orientent le choix ; une mesure sur un prototype de la fonctionnalité la plus fréquente le tranche :
+
+| Mesure | Front | Back |
+|---|---|---|
+| Ressources | poids transféré et requêtes du premier écran ([critère 6.1](../../frontend/6-1_poids-requetes-ecran/)) | processeur et mémoire sous une charge fixe, avec le scénario k6 du [critère 1.4](../../strategie/1-4_revue-ecoconception/#complement-mise-en-oeuvre) et `docker stats` |
+| Calcul | temps d'exécution JavaScript (onglet **Performance** des outils de développement) | énergie estimée par CodeCarbon pour un traitement Python (onglet [« Outils de mesure »](#complement-outils-de-mesure)) |
+| Échanges | compression des ressources ([critère 6.3](../../frontend/6-3_compression-ressources/)) | format et nombre des appels ([critère 3.3](../3-3_evolution-protocoles/#complement-protocoles-dechange-de-donnees)) |
+
+Ajouter à la comparaison la durée de maintenance de chaque option : une version sans support à long terme oblige à migrer plus souvent ([critère 3.5](../3-5_dissociation-mises-a-jour/#complement-support-a-long-terme-lts)).
+
+**3. Régler l'option retenue avant d'en changer** : construction en mode production, dernière version stable du langage et du framework (fiche RWEB 0029, onglet [« RWEB (GreenIT) »](#sources-rweb-greenit)), cache serveur ([critère 7.1](../../backend/7-1_cache-serveur/)), pages statiques ou rendues côté serveur quand l'interactivité ne justifie pas une application monopage.
+
+**4. Documenter** dans la déclaration d'écoconception : les briques retenues, le comparatif avec les options écartées et leurs mesures, l'état des critères 2.9 et 2.10, et la justification de toute brique énergivore, comme le demande le moyen de test.
+
+{{% /tab %}}
+
 {{% tab tabName="Outils de mesure" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
@@ -115,7 +137,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont trois recommandations qui recoupent directement le critère 3.1 :
 
-- [**« Use the latest stable language version »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-latest-stable-language-version) : utiliser la dernière version stable du langage et du framework choisis — exactement la même recommandation que RWEB 0029 ci-contre, formulée indépendamment par deux référentiels différents.
+- [**« Use the latest stable language version »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-latest-stable-language-version) : utiliser la dernière version stable du langage et du framework choisis — exactement la même recommandation que [RWEB 0029](#sources-rweb-greenit), formulée indépendamment par deux référentiels différents.
 - [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : revoir régulièrement les dépendances pour retirer les bibliothèques inutilisées, limiter les dépendances externes au strict nécessaire, et ne pas remplacer des bibliothèques de sécurité éprouvées par des implémentations maison au nom de la sobriété.
 - [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : privilégier l'approche la plus performante pour le besoin réel, en pesant effort de développement contre performance et impact environnemental — un code sur-mesure bien maîtrisé n'est pas toujours le choix le plus sobre face à une solution existante déjà optimisée.
 
@@ -139,7 +161,7 @@ Une fois le langage choisi, l'écart entre deux frameworks du **même** écosyst
 
 Côté Java spécifiquement, [Quarkus](https://quarkus.io/) compilé en natif avec [GraalVM](https://www.graalvm.org/) change la donne par rapport à un déploiement JVM classique : la documentation officielle de Quarkus donne l'exemple d'une application `getting-started` démarrant en **0,009 s** en mode natif (contre plusieurs secondes en JVM traditionnelle), la JVM embarquée étant réduite et les métadonnées de classes résolues à la compilation plutôt qu'à l'exécution. C'est une manière, pour l'écosystème Java, de rejoindre la logique du **fork orienté performance** déjà cité côté RWEB : Quarkus natif se comporte davantage comme un binaire compilé (proche de Go ou Rust en démarrage et en empreinte mémoire) que comme une JVM traditionnelle.
 
-Un débit de requêtes plus élevé n'est pas strictement équivalent à une consommation énergétique plus faible (cela dépend aussi du profil de charge et du matériel), mais traiter plus de requêtes avec le même CPU va structurellement dans le même sens que l'étude Pereira et al. ci-contre : moins de temps CPU par requête, c'est moins d'énergie consommée pour un même service rendu.
+Un débit de requêtes plus élevé n'est pas strictement équivalent à une consommation énergétique plus faible (cela dépend aussi du profil de charge et du matériel), mais traiter plus de requêtes avec le même CPU va structurellement dans le même sens que l'[étude Pereira et al.](#sources-etude-energie-par-langage) : moins de temps CPU par requête, c'est moins d'énergie consommée pour un même service rendu.
 
 {{% /tab %}}
 {{< /tabs >}}

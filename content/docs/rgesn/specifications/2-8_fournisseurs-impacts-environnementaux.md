@@ -4,7 +4,7 @@ title: "2.8 - Fournisseurs et impacts environnementaux"
 description: "Critère 2.8 du RGESN : pourquoi et comment imposer à ses fournisseurs une démarche de réduction de leurs impacts environnementaux."
 icon: "handshake"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -69,7 +69,31 @@ Les recommandations du Guide pratique pour des achats numériques responsables e
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Responsable Partenariats`, `Porteur de projet`
+
+**1. Lister les fournisseurs qui interviennent sur la conception du service**, puisque le critère porte sur la conception et non sur le fournisseur dans son ensemble : prestataires de développement et de design, tierce maintenance, hébergeur ([critère 8.1](../../hebergement/8-1_demarche-hebergeur/)), services tiers intégrés ([critère 2.10](../2-10_services-tiers/)), fournisseurs de matériel.
+
+**2. Traduire les exigences en clauses vérifiables**, rattachées aux critères du RGESN plutôt qu'à des engagements généraux. Par exemple :
+
+| Fournisseur | Exigence | Preuve attendue | Contrôle |
+|---|---|---|---|
+| Développement | appliquer le RGESN aux livrables | auto-évaluation à jour à chaque version majeure | recette |
+| Développement | budget de poids et de requêtes par écran ([critère 6.1](../../frontend/6-1_poids-requetes-ecran/)) | contrôle bloquant en intégration continue | chaque livraison |
+| Tierce maintenance | compatibilité avec les anciens terminaux et navigateurs ([critères 2.2](../2-2_anciens-terminaux/) et [2.4](../2-4_anciennes-versions-os/)) | rapport de test | revue annuelle |
+| Hébergeur | indicateurs publiés : PUE, WUE, origine de l'électricité ([critères 8.3](../../hebergement/8-3_pue/) à [8.5](../../hebergement/8-5_electricite-renouvelable/)) | valeurs annuelles par site | renouvellement du contrat |
+| Matériel | écolabel ([« Outils d'évaluation fournisseurs »](#complement-outils-devaluation-fournisseurs)) | certificat | réception |
+
+**3. Dans un marché public, en faire un critère d'attribution**, désormais obligatoire (voir [« Guide pratique / ISO 20400 »](#sources-guide-pratique-iso-20400)). Noter la méthode que propose le candidat pour cette prestation (comment il appliquera le RGESN, avec quels outils de mesure) plutôt qu'une note qui porte sur l'entreprise entière.
+
+**4. Suivre l'exécution** : la preuve attendue fait partie des livrables, au même titre que le code, et une exigence non tenue se traite comme une anomalie de recette.
+
+**5. Documenter** dans la déclaration d'écoconception les fournisseurs concernés, les exigences imposées à chacun et leur état, comme le demande le moyen de test.
+
+{{% /tab %}}
+
 {{% tab tabName="Outils d'évaluation fournisseurs" %}}
 
 Profil(s) métier concerné(s) : `Responsable Partenariats`, `Responsable RSE/Numérique soutenable`
@@ -103,7 +127,7 @@ Le critère est clair sur le périmètre : il s'agit d'exiger des garanties de l
 
 **Pour un acheteur public, ce n'est plus facultatif.** L'article 35 de la loi Climat et résilience est entré en vigueur au plus tard le 22 août 2026. Il impose au moins un critère d'attribution qui tienne compte des caractéristiques environnementales de l'offre (article L2152-7 du code de la commande publique). Seuls les marchés de défense ou de sécurité y échappent. La [fiche de la direction des affaires juridiques de Bercy](https://www.economie.gouv.fr/files/files/directions_services/daj/media-document/Fiches_oui_non_article_35_loi_climat_resilience.pdf) demande de « rattacher les exigences aux prestations ou à leurs conditions d'exécution, et non à la politique générale de l'entreprise ». Le tribunal administratif de Caen l'a rappelé pour un critère environnemental (3 août 2026, n° 2602552). C'est le périmètre même du 2.8 : la conception du service commandé, pas le fournisseur dans son ensemble. Les questions de la fiche P2i ci-dessous s'y prêtent ; une note RSE globale, comme celle d'EcoVadis, beaucoup moins.
 
-Pour un service numérique, la fiche [« Prestations Intellectuelles (P2i) »](https://ecoresponsable.numerique.gouv.fr/publications/guide-pratique-achats-numeriques-responsables/fiches-pratiques/prestations-intellectuelles/) est la plus directement actionnable : elle couvre les prestations de développement et de TMA (Tierce Maintenance Applicative) — exactement le type de prestataire visé dans le retour d'expérience FACE ci-dessous. Elle propose une méthode en quatre temps (réglementation existante, sourcing préalable auprès des opérateurs économiques, exemples de clauses à adapter, exemple de questionnaire) et fournit des questions types directement réutilisables en appel d'offres, par exemple : « Les salariés affectés à la réalisation des prestations sont-ils formés aux bonnes pratiques de conception responsable des services numériques ? » ou « Mettez-vous en œuvre des bonnes pratiques permettant d'assurer une conception responsable des services numériques objet du projet d'achat ? ».
+Pour un service numérique, la fiche [« Prestations Intellectuelles (P2i) »](https://ecoresponsable.numerique.gouv.fr/publications/guide-pratique-achats-numeriques-responsables/fiches-pratiques/prestations-intellectuelles/) est la plus directement actionnable : elle couvre les prestations de développement et de TMA (Tierce Maintenance Applicative) — exactement le type de prestataire visé dans le [retour d'expérience FACE](#plus-loin-retours-dexperiences). Elle propose une méthode en quatre temps (réglementation existante, sourcing préalable auprès des opérateurs économiques, exemples de clauses à adapter, exemple de questionnaire) et fournit des questions types directement réutilisables en appel d'offres, par exemple : « Les salariés affectés à la réalisation des prestations sont-ils formés aux bonnes pratiques de conception responsable des services numériques ? » ou « Mettez-vous en œuvre des bonnes pratiques permettant d'assurer une conception responsable des services numériques objet du projet d'achat ? ».
 
 Pour les segments « Matériels bureautiques » et « Solutions d'impression », le guide propose un levier plus direct qu'un questionnaire : exiger un **écolabel reconnu** dans le cahier des charges plutôt que d'évaluer chaque fournisseur au cas par cas. Sur le matériel informatique, [EPEAT](https://www.epeat.net/) et [TCO Certified](https://tcocertified.com/) (déjà cités dans le tab « Outils d'évaluation fournisseurs ») peuvent être complétés par [Blue Angel](https://www.blauer-engel.de/en) (Ange Bleu), l'écolabel allemand qui couvre aussi les équipements informatiques et de bureau. Sur l'impression et le papier, [Imprim'Vert](https://www.imprimvert.fr/) (déchets dangereux, stockage sécurisé, suppression des produits CMR) et [FSC](https://fr.fsc.org/) (gestion durable des forêts dont provient le papier) sont les deux labels de référence. Exiger l'un de ces labels dans une clause d'appel d'offres reste plus simple à vérifier objectivement qu'une déclaration d'intention du fournisseur.
 

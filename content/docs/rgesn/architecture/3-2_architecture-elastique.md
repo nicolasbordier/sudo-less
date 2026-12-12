@@ -4,7 +4,7 @@ title: "3.2 - Architecture élastique et adaptation des ressources"
 description: "Critère 3.2 du RGESN : pourquoi et comment adapter dynamiquement les ressources serveurs à la consommation réelle du service, plutôt que surdimensionner l'infrastructure."
 icon: "auto_graph"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -68,28 +68,75 @@ Démontrer dans la déclaration d'écoconception l'adaptation de la consommation
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+
+**1. Mesurer la courbe de charge réelle** avant de dimensionner, comme le demande la mise en œuvre. Le journal d'accès du serveur web suffit pour un premier relevé : avec le format par défaut de Nginx ou d'Apache, cette commande compte les requêtes par heure.
+
+```sh
+awk '{ print substr($4, 2, 14) }' access.log | sort | uniq -c
+```
+
+L'écart entre l'heure la plus chargée et la plus creuse donne ce que l'élasticité peut faire gagner. Un service consulté aux heures de bureau, presque vide la nuit et le week-end, est le cas le plus favorable.
+
+**2. Calculer le ratio entre ressources allouées et consommées**, le premier moyen de test cité. Sous Kubernetes, avec Prometheus, cAdvisor et kube-state-metrics :
+
+```promql
+sum(rate(container_cpu_usage_seconds_total{namespace="production", container!=""}[5m]))
+  / sum(kube_pod_container_resource_requests{namespace="production", resource="cpu"})
+```
+
+Un ratio qui reste durablement sous 50 % signale un surdimensionnement : c'est le seuil par défaut de VMware Aria Operations (onglet [« Outils »](#complement-outils)). Pour des machines virtuelles, les outils de recommandation des fournisseurs donnent la même information.
+
+**3. Choisir le mécanisme d'ajustement** d'après cette courbe : mise à l'échelle horizontale pour une charge variable, mise à zéro pour un service souvent inactif, réduction planifiée pour une charge prévisible, redimensionnement périodique pour une machine de taille fixe. Par exemple, avec le Horizontal Pod Autoscaler de Kubernetes :
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api }
+  minReplicas: 1
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+```
+
+Le pourcentage se calcule sur les ressources demandées par chaque conteneur (`resources.requests`) : sans elles, l'autoscaler ne peut pas fonctionner.
+
+**4. Vérifier par une montée en charge**, le deuxième moyen de test : lancer le scénario k6 du [critère 1.4](../../strategie/1-4_revue-ecoconception/#complement-mise-en-oeuvre) et suivre le nombre de réplicas avec `kubectl get hpa api --watch`. Vérifier aussi la redescente après le test : par défaut, l'autoscaler attend cinq minutes de charge basse avant de retirer des réplicas.
+
+**5. Démontrer l'adaptation dans la déclaration d'écoconception**, comme le demande le moyen de test : la courbe de charge, le ratio entre ressources allouées et consommées sur une période, le mécanisme d'ajustement et le résultat de la montée en charge.
+
+{{% /tab %}}
+
 {{% tab tabName="Outils" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-Pour implémenter concrètement l'auto-scaling évoqué dans le « Moyen de test » du critère :
+**Ajuster les ressources en temps réel selon la charge :**
 
-- Sur Kubernetes, le [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) (natif) ajuste le nombre de pods selon des métriques comme le CPU ou la mémoire. [KEDA](https://keda.sh/) (CNCF, open source) va plus loin en permettant le **scale-to-zero** : un service sans trafic peut descendre à zéro replica et ne consommer aucune ressource, puis redémarrer automatiquement au premier événement — l'équivalent automatisé de « l'extinction nocturne » citée dans la fiche RWEB 0027.
-- Les groupes d'auto-scaling natifs des fournisseurs cloud ([AWS Auto Scaling](https://aws.amazon.com/autoscaling/), équivalents chez GCP et Azure) permettent la même logique hors contexte Kubernetes.
-- Le **serverless** (AWS Lambda, Google Cloud Functions, Cloudflare Workers…) pousse cette logique à son terme : aucune ressource n'est allouée entre deux invocations, la facturation se fait à l'exécution. C'est la forme la plus aboutie du « provisionning/déprovisionning dynamique » demandé par le [GR491](#sources-inr-gr491). Le principal bémol documenté par la recherche est le **cold start** : la création d'une nouvelle instance après une période d'inactivité ajoute de la latence et une consommation de ressources qui peut partiellement compenser le gain lié à l'absence de ressources allouées à vide — un point à vérifier avant de généraliser le serverless à tous les usages, en particulier ceux à fréquence d'appel faible mais régulière.
-- Les **services managés** des fournisseurs cloud (bases de données managées type RDS, Kubernetes managé…) reposent en interne sur une mutualisation à grande échelle entre de nombreux clients — le même principe que la virtualisation de la fiche [RWEB 0092](#sources-rweb-greenit), mais opéré par le fournisseur plutôt que par l'équipe projet. Un service managé est donc structurellement plus proche de la logique de ce critère qu'un déploiement entièrement custom sur des instances dédiées, à fonctionnalité équivalente.
+- Sur Kubernetes, le [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) (natif) ajuste le nombre de pods selon le CPU ou la mémoire. [KEDA](https://keda.sh/) (CNCF, open source) permet en plus le **scale-to-zero** : un service sans trafic descend à zéro réplique, puis redémarre au premier événement. C'est l'équivalent automatisé de l'extinction nocturne citée par la fiche RWEB 0027.
+- Hors Kubernetes, les groupes d'auto-scaling des fournisseurs cloud ([AWS Auto Scaling](https://aws.amazon.com/autoscaling/), équivalents chez GCP et Azure) suivent la même logique.
+- Le **serverless** (AWS Lambda, Google Cloud Functions, Cloudflare Workers…) n'alloue aucune ressource entre deux invocations : c'est la forme la plus aboutie du « provisionning/déprovisionning dynamique » demandé par le [GR491](#sources-inr-gr491). Son bémol est le **cold start** : chaque nouvelle instance créée après une inactivité ajoute de la latence et une consommation qui peut compenser une partie du gain, en particulier pour des appels peu fréquents mais réguliers.
+- Les **services managés** (bases de données managées, Kubernetes managé…) mutualisent les ressources entre de nombreux clients, comme la virtualisation de la fiche [RWEB 0092](#sources-rweb-greenit), mais opérée par le fournisseur.
 
-Les mécanismes ci-dessus ajustent les ressources en temps réel selon la charge. Une approche complémentaire, plus ponctuelle, consiste à **redimensionner périodiquement une VM à taille fixe** au vu de son usage réel constaté — ce qui répond directement à la question du [GR491](#sources-inr-gr491), « Le nombre de cœurs attribués est-il fonction de l'usage réel ? ». La plupart des plateformes proposent un outil de recommandation dédié plutôt que de laisser cette analyse à la charge de l'équipe :
+**Redimensionner périodiquement une machine de taille fixe** au vu de son usage réel répond à la question du [GR491](#sources-inr-gr491) : « Le nombre de cœurs attribués est-il fonction de l'usage réel ? ». Les plateformes proposent un outil de recommandation :
 
-- **VMware Aria Operations** (vROPS, déjà cité au [critère 3.7](../3-7_environnements-developpement-test/) pour la détection des VM inactives) dispose aussi d'une fonction de [détection des VM surdimensionnées](https://docs.vmware.com/en/vRealize-Operations/8.10/com.vmware.vcom.user.doc/GUID-62358711-BEA7-4C26-8BB2-8247DDEE03E2.html) : par défaut, une VM est signalée comme surdimensionnée lorsque sa consommation de CPU, mémoire ou disque reste sous 50 % de sa capacité allouée sur la période analysée — pertinent pour un parc de VM on-premises à taille fixe, à l'inverse de l'auto-scaling dynamique décrit ci-dessus.
-- [**AWS Compute Optimizer**](https://aws.amazon.com/compute-optimizer/) analyse 14 jours de métriques CloudWatch (CPU, mémoire, réseau, disque, EBS) pour classer chaque instance EC2 en sous-dimensionnée, surdimensionnée, optimale ou inactive, et recommander un type d'instance plus adapté.
-- [**Azure Advisor**](https://learn.microsoft.com/en-us/azure/advisor/advisor-cost-recommendations) applique un seuil documenté — utilisation CPU ≤ 5 % et trafic réseau ≤ 7 Mo pendant 4 jours ou plus — pour identifier les VM sous-utilisées et recommander un redimensionnement ou une extinction.
-- [**GCP Recommender**](https://docs.cloud.google.com/compute/docs/instances/apply-machine-type-recommendations-for-instances) génère quotidiennement des recommandations de type de machine à partir de 8 jours de métriques Cloud Monitoring, avec des gains annoncés de l'ordre de **20 à 40 %** sur le coût de calcul à performance équivalente.
+| Outil | Règle documentée |
+|---|---|
+| VMware Aria Operations, déjà cité au [critère 3.7](../3-7_environnements-developpement-test/) : [détection des VM surdimensionnées](https://docs.vmware.com/en/vRealize-Operations/8.10/com.vmware.vcom.user.doc/GUID-62358711-BEA7-4C26-8BB2-8247DDEE03E2.html) | VM signalée quand sa consommation de CPU, de mémoire ou de disque reste sous 50 % de la capacité allouée sur la période analysée |
+| [AWS Compute Optimizer](https://aws.amazon.com/compute-optimizer/) | 14 jours de métriques CloudWatch ; chaque instance EC2 classée sous-dimensionnée, surdimensionnée, optimale ou inactive |
+| [Azure Advisor](https://learn.microsoft.com/en-us/azure/advisor/advisor-cost-recommendations) | VM sous-utilisée si CPU ≤ 5 % et trafic réseau ≤ 7 Mo pendant 4 jours ou plus |
+| [GCP Recommender](https://docs.cloud.google.com/compute/docs/instances/apply-machine-type-recommendations-for-instances) | 8 jours de métriques Cloud Monitoring ; gains annoncés de 20 à 40 % sur le coût de calcul |
 
-Les deux approches ci-dessus — auto-scaling temps réel et rightsizing périodique — sont présentées séparément ici car ce sont deux mécanismes distincts, mais certaines plateformes commerciales les unifient en un seul moteur continu plutôt que de traiter chaque plateforme (VM, conteneurs, cloud, on-premises) séparément : [**IBM Turbonomic**](https://www.ibm.com/products/turbonomic) (ex-Turbonomic, racheté par IBM en 2021) analyse en continu la demande réelle des applications pour à la fois redimensionner les VM et conteneurs (rightsizing), replacer les charges de travail (placement) et ajuster les répliques Kubernetes, sur un périmètre hybride couvrant VMware, AWS, Azure, GCP et OpenShift/Kubernetes. Chaque action proposée est simulée et validée au regard des contraintes de performance avant exécution — automatique ou soumise à validation selon la politique définie. IBM revendique une réduction moyenne de **33 %** du gaspillage cloud et infrastructure chez ses clients, un chiffre à prendre comme une donnée commerciale plutôt qu'une mesure indépendante.
+[**IBM Turbonomic**](https://www.ibm.com/products/turbonomic) (commercial) réunit les deux approches dans un moteur continu : redimensionnement des VM et des conteneurs, placement des charges et réplicas Kubernetes, sur VMware, AWS, Azure, GCP et OpenShift. Chaque action est simulée avant d'être exécutée. IBM annonce 33 % de gaspillage en moins chez ses clients, un chiffre commercial et non une mesure indépendante.
 
-Pour vérifier après coup que ces mécanismes fonctionnent réellement (plutôt que de les supposer actifs), voir les outils de suivi continu déjà cités en page [Outils > Run](../../../outils/par-phase-projet/run/) (Kepler, Scaphandre, tableaux de bord natifs cloud) : c'est la confrontation entre ressources allouées et ressources réellement consommées, dans la durée, qui objective le « Suivi de l'évolution du ratio » demandé par le critère.
+Pour vérifier dans la durée que ces mécanismes fonctionnent, voir les outils de suivi continu de la page [Outils > Run](../../../outils/par-phase-projet/run/) (Kepler, Scaphandre, tableaux de bord des fournisseurs cloud).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -126,7 +173,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont une recommandation qui correspond littéralement au « Moyen de test » du critère, dans la fiche [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely) : « Use autoscaling to adjust server capacity based on demand. Implement buffering and throttling to manage load pressures. Scale resources up during high demand and scale down when demand drops to avoid overprovisioning. »
 
-Une seconde recommandation, [**« Avoid maintaining unnecessary virtualized environments or containers »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-maintaining-unnecessary-virtualized-environments-or-containers), recoupe la fiche RWEB 0092 ci-contre : désactiver ou retirer les environnements virtualisés (conteneurs, VM) redondants ou inutilisés, sans dégrader les garanties de sécurité, d'isolation ou de conformité requises.
+Une seconde recommandation, [**« Avoid maintaining unnecessary virtualized environments or containers »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-maintaining-unnecessary-virtualized-environments-or-containers), recoupe la fiche [RWEB 0092](#sources-rweb-greenit) : désactiver ou retirer les environnements virtualisés (conteneurs, VM) redondants ou inutilisés, sans dégrader les garanties de sécurité, d'isolation ou de conformité requises.
 
 {{% /tab %}}
 {{< /tabs >}}

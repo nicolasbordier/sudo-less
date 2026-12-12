@@ -4,7 +4,7 @@ title: "4.3 - Optimisation du parcours de navigation"
 description: "Critère 4.3 du RGESN : pourquoi et comment optimiser le parcours de navigation de chaque fonctionnalité principale, en s'appuyant sur des statistiques d'usage respectueuses de la vie privée."
 icon: "route"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-07-16T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -80,12 +80,35 @@ Le critère est validé si (conditions cumulatives) :
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="2" id="complement" >}}
+{{< tabs tabTotal="3" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+
+**1. Définir les unités fonctionnelles principales et leur point d'arrivée** : « réserver un billet » s'achève sur la confirmation de réservation, « contacter le support » sur l'envoi du message. Ce point d'arrivée sert d'objectif dans l'outil d'audience et de fin de parcours dans les mesures techniques.
+
+**2. Mesurer chaque parcours de bout en bout**, depuis son entrée habituelle (page d'accueil, résultat d'un moteur de recherche). Dans le panneau Network des outils de développement, cocher **Preserve log** pour cumuler les requêtes de toutes les pages et **Disable cache** pour simuler une première visite, puis relever le nombre de pages, d'actions (clics, saisies), de requêtes et le poids transféré. Par exemple, pour un service fictif :
+
+| Parcours « prendre rendez-vous » | Pages | Actions | Requêtes | Poids transféré |
+|---|---:|---:|---:|---:|
+| Avant | 7 | 14 | 182 | 4,1 Mo |
+| Après | 4 | 8 | 96 | 1,9 Mo |
+
+**3. Observer les parcours réels.** Déclarer le point d'arrivée comme objectif dans l'outil d'audience ([« Outils d'analyse respectueux de la vie privée »](#complement-outils-danalyse-respectueux-de-la-vie-privee)) : le taux de conversion et le nombre de pages vues avant l'objectif montrent où les utilisateurs se perdent. Le rapport **Transitions** de Matomo indique, pour une page, d'où viennent les visiteurs et où ils vont ensuite. Compléter par des tests utilisateurs : selon le [Nielsen Norman Group](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/), cinq participants suffisent à révéler la plupart des problèmes d'un parcours.
+
+**4. Raccourcir** : retirer les étapes et les fonctionnalités inutilisées, regrouper les écrans, préremplir ce qui est déjà connu, mener directement aux tâches fréquentes depuis la page d'accueil. Puis refaire la mesure de l'étape 2.
+
+**5. Fixer un budget par parcours** dans l'intégration continue, pour qu'il ne s'allonge pas à nouveau (voir [« Détection technique d'un allongement de parcours »](#complement-detection-technique-dun-allongement-de-parcours)).
+
+**6. Documenter** dans la déclaration d'écoconception les unités fonctionnelles, les outils UX utilisés, les indicateurs techniques de chaque parcours avant et après optimisation, et la fréquence de leur revue.
+
+{{% /tab %}}
+
 {{% tab tabName="Outils d'analyse respectueux de la vie privée" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 
-Pour la partie « système d'analyse non intrusif et respectueux de la vie privée » explicitement demandée par la « Mise en œuvre » du critère, deux alternatives à Google Analytics sont couramment citées :
+Pour la partie « système d'analyse non intrusif et respectueux de la vie privée » explicitement demandée par la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère, deux alternatives à Google Analytics sont couramment citées :
 
 - [**Matomo**](https://matomo.org/) : solution open source, auto-hébergeable, offrant un contrôle complet sur les données collectées. Configuré sans cookie de suivi, Matomo fait partie des rares outils de mesure d'audience **exemptés de recueil du consentement par la CNIL**, ce qui simplifie sa mise en conformité pour un service numérique français.
 - [**Plausible Analytics**](https://plausible.io/) : ne dépose aucun cookie et ne génère aucun identifiant persistant — l'identification d'un visiteur repose sur un hash quotidien (IP + user-agent) qui n'est jamais conservé au-delà de 24 heures. Les données sont hébergées et traitées dans l'Union européenne.
@@ -98,7 +121,7 @@ Ces deux outils permettent de collecter les statistiques de fréquentation et de
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 
-En complément des outils d'analyse d'audience ci-contre, le critère demande aussi de mesurer des « indicateurs techniques des parcours identifiés » et de les suivre dans le temps. Trois outils permettent de répondre spécifiquement à ce volet, à des étapes différentes du cycle de vie :
+En complément des [outils d'analyse d'audience](#complement-outils-danalyse-respectueux-de-la-vie-privee), le critère demande aussi de mesurer des « indicateurs techniques des parcours identifiés » et de les suivre dans le temps. Trois outils permettent de répondre spécifiquement à ce volet, à des étapes différentes du cycle de vie :
 
 - [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) (Google, open source) s'intègre au pipeline d'intégration continue et fait échouer le build si des métriques comme le Time to Interactive, le LCP ou le TBT se dégradent au-delà d'un budget défini — il compare automatiquement chaque commit à la référence précédente, ce qui permet de détecter un allongement de parcours **avant** qu'il n'atteigne la production.
 - [**WebPageTest**](https://www.webpagetest.org/) permet de programmer des tests récurrents qui rejouent un parcours utilisateur scripté complet (« critical user flows »), depuis plusieurs localisations, avec suivi de tendance dans la durée et alertes configurables en cas de dégradation — l'outil le plus direct pour surveiller un allongement progressif en conditions réelles.
@@ -125,7 +148,7 @@ Le critère 4.3 rejoint la [recommandation n°7 de la famille UX/UI](https://gr4
 - « Le chemin d'accès au service est-il le plus rapide et le plus simple possible ? », 
 - « Un processus d'amélioration continue a-t-il été mis en place ? ». 
 
-Cette recommandation formalise, sous un nom différent, exactement la démarche itérative (prototypage → observation des usages → amélioration continue) décrite par la « Mise en œuvre » du critère RGESN.
+Cette recommandation formalise, sous un nom différent, exactement la démarche itérative (prototypage → observation des usages → amélioration continue) décrite par la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère RGESN.
 
 {{% /tab %}}
 

@@ -4,7 +4,7 @@ title: "3.6 - Mises à jour incrémentielles"
 description: "Critère 3.6 du RGESN : pourquoi et comment proposer des mises à jour incrémentielles plutôt que de remplacer tout le code du service à chaque mise à jour."
 icon: "difference"
 date: "2026-07-15T00:00:00+01:00"
-lastmod: "2026-07-15T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -62,7 +62,41 @@ Il faut utiliser, lorsque cela est possible, un mécanisme de mise à jour qui n
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="3" id="complement" >}}
+{{< tabs tabTotal="4" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+
+**1. Mesurer ce qu'une mise à jour fait retélécharger.** Pour un service web, un visiteur qui revient ne retélécharge que les fichiers dont l'adresse a changé, si leur nom contient une empreinte de leur contenu (`app.33cc.js`) et s'ils sont mis en cache longtemps ([critère 6.2](../../frontend/6-2_cache-navigateur/)). Comparer les fichiers produits par deux versions successives donne la taille du différentiel :
+
+```sh
+(cd v1/dist && find . -type f -exec sha256sum {} + | sort) > v1.txt
+(cd v2/dist && find . -type f -exec sha256sum {} + | sort) > v2.txt
+comm -13 v1.txt v2.txt | awk '{ print $2 }' | (cd v2/dist && xargs du -cb) | tail -1
+```
+
+La dernière ligne donne le total, en octets avant compression, des fichiers nouveaux ou modifiés, à rapporter au poids de `v2/dist`. Si une petite correction change presque tous les fichiers, la cause est souvent un fichier unique qui regroupe tout le code : séparer les dépendances, qui changent rarement, du code de l'application avec l'option de découpage (*chunks*) du bundler.
+
+**2. Ordonner les couches des images de conteneur** (voir [« Conteneurs et infrastructure »](#complement-conteneurs-et-infrastructure)), de la moins à la plus souvent modifiée :
+
+```dockerfile
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+```
+
+Une modification du code ne reconstruit et ne transfère que la dernière couche ; les dépendances ne sont réinstallées que si `requirements.txt` change. Sur un serveur qui exécute déjà la version précédente, `docker pull` ne télécharge que les couches absentes (« Pull complete ») : si toutes le sont à chaque version, l'ordre est à revoir.
+
+**3. Découper les applications installées**, sur mobile avec les mécanismes des magasins ([« Mises à jour applicatives (mobile) »](#complement-mises-a-jour-applicatives-mobile)), sur poste de travail avec un différentiel binaire ([« Mises à jour logicielles »](#complement-mises-a-jour-logicielles-navigateurs-desktop)).
+
+**4. Réserver le téléchargement complet à la réinitialisation**, seule exception admise par le moyen de test : une fonction explicite « réinitialiser » ou « réparer », qui vide le cache ou réinstalle tout, et jamais le comportement par défaut d'une mise à jour.
+
+**5. Documenter** dans la déclaration d'écoconception le mécanisme retenu pour chaque canal (web, conteneurs, mobile, poste de travail) et la part retéléchargée lors de la dernière version. Par exemple, pour un service fictif : « la version 2.5 a fait retélécharger 180 Ko sur 1,2 Mo, soit 15 % ».
+
+{{% /tab %}}
+
 {{% tab tabName="Mises à jour applicatives (mobile)" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Porteur de projet`
@@ -85,7 +119,7 @@ Pour les logiciels installés sur poste de travail, le cas le plus documenté es
 - [**Courgette**](https://www.chromium.org/developers/design-documents/software-updates-courgette/), l'algorithme développé par Google pour les mises à jour de Chrome, améliore l'algorithme générique [bsdiff](https://www.daemonology.net/bsdiff/) en désassemblant d'abord le code exécutable pour normaliser les adresses relatives avant de calculer le différentiel — ce qui rend le diff binaire beaucoup plus compact. Sur l'exemple documenté par [le blog Chromium](https://blog.chromium.org/2009/07/smaller-is-faster-and-safer-too.html), le patch d'une mise à jour est ainsi passé de **6,7 % de la taille du binaire complet (avec bsdiff seul) à 0,76 % (avec Courgette)**, soit un patch environ 9 fois plus petit qu'avec bsdiff seul.
 - L'algorithme [**bsdiff**](https://www.daemonology.net/bsdiff/) lui-même, sans le prétraitement de Courgette, reste largement utilisé tel quel — notamment par **macOS** pour ses propres mises à jour système, comme détaillé dans [cette analyse de son fonctionnement](https://jonready.com/blog/posts/visualizing-bsdiff.html).
 
-Ce mécanisme correspond directement à la première option citée dans la « Mise en œuvre » du critère : des « mises à jour incrémentielles » où « seules les données modifiées sont transférées », par opposition à la séparation du binaire en modules indépendants (approche plutôt illustrée par les exemples mobiles ci-contre).
+Ce mécanisme correspond directement à la première option citée dans la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère : des « mises à jour incrémentielles » où « seules les données modifiées sont transférées », par opposition à la séparation du binaire en modules indépendants (approche illustrée par [« Mises à jour applicatives (mobile) »](#complement-mises-a-jour-applicatives-mobile)).
 
 {{% /tab %}}
 
@@ -95,7 +129,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 Côté déploiement serveur, l'image de conteneur ([Docker](https://docs.docker.com/build/cache/), OCI) illustre le même principe à l'échelle de l'infrastructure plutôt que du poste client : une image est construite comme un empilement de **couches (layers)** immuables, chacune associée à une somme de contrôle. Lors d'une nouvelle mise à jour de l'application, seules les couches dont le contenu a changé sont reconstruites, poussées vers le registre et retéléchargées par les serveurs qui exécutent déjà une version antérieure de l'image — les couches inchangées (dépendances système, runtime de base…) sont réutilisées telles quelles, sans retransfert.
 
-C'est une application directe, côté infrastructure, de la même logique que la « Mise en œuvre » du critère décrit pour le poste utilisateur : ne remplacer que les entités dont le code a réellement changé, pas l'ensemble du programme.
+C'est une application directe, côté infrastructure, de la même logique que la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère décrit pour le poste utilisateur : ne remplacer que les entités dont le code a réellement changé, pas l'ensemble du programme.
 
 {{% /tab %}}
 {{< /tabs >}}

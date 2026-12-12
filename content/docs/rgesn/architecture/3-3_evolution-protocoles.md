@@ -4,7 +4,7 @@ title: "3.3 - Évolution technique des protocoles"
 description: "Critère 3.3 du RGESN : pourquoi et comment garantir la pérennité du service face à l'évolution des protocoles réseau (IPv6, HTTPS/TLS, protocoles d'échange de données)."
 icon: "network_check"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -83,7 +83,48 @@ Le critère est validé si le choix des protocoles nécessaires au fonctionnemen
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="3" id="complement" >}}
+{{< tabs tabTotal="4" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Architecte Système`, `Administrateur Système`
+
+**1. Vérifier l'adressage IPv6 de chaque domaine**, y compris ceux des API et services tiers appelés, puisque le moyen de test exclut tout service tiers IPv4-only :
+
+```sh
+dig +short AAAA exemple.fr
+```
+
+Une réponse vide signale un domaine joignable seulement en IPv4. Le cas est courant : le 12 décembre 2026, ni ecoresponsable.numerique.gouv.fr, qui publie le RGESN, ni github.com, ni api.github.com ne déclaraient d'adresse IPv6. Pour le premier, la correction est dans la zone DNS : GitHub Pages, qui l'héberge, fournit des adresses IPv6 (`2606:50c0:8000::153` à `2606:50c0:8003::153`) à déclarer en enregistrements AAAA.
+
+**2. Tester depuis un poste sans IPv4**, comme le demande la mise en œuvre. `curl -6 -sI https://exemple.fr/` vérifie un domaine. Pour un parcours complet, avec ses services tiers, désactiver IPv4 sur un poste Linux, parcourir le service et chercher les requêtes en échec dans le panneau Network :
+
+```sh
+nmcli connection modify "<connexion>" ipv4.method disabled
+nmcli connection up "<connexion>"
+```
+
+Remettre `ipv4.method auto` après le test. Le faire sur un accès fixe : sur un réseau mobile, la traduction NAT64 de l'opérateur peut masquer un service IPv4-only.
+
+**3. Vérifier HTTPS** : `curl -sI http://exemple.fr/` doit renvoyer une redirection permanente (301 ou 308) vers `https://`, et la réponse HTTPS l'en-tête `Strict-Transport-Security`, qui fait passer le navigateur directement en HTTPS aux visites suivantes.
+
+**4. Vérifier les versions de TLS acceptées** :
+
+```sh
+for v in tls1_3 tls1_2 tls1_1 tls1; do
+  printf '%s : ' $v
+  openssl s_client -connect exemple.fr:443 -servername exemple.fr -$v -cipher DEFAULT@SECLEVEL=0 </dev/null 2>/dev/null \
+    | grep -q 'Cipher is (NONE)' && echo refusé || echo accepté
+done
+```
+
+Le résultat attendu : TLS 1.3 et 1.2 acceptés, 1.1 et 1.0 refusés. L'option `-cipher DEFAULT@SECLEVEL=0` est nécessaire avec OpenSSL 3 : sans elle, c'est le client qui refuse TLS 1.1 et 1.0, et le test affiche « refusé » même si le serveur les accepte. La ligne Apache de la mise en œuvre comporte une coquille : il faut lire `SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1`. Avec Nginx : `ssl_protocols TLSv1.2 TLSv1.3;`. Pour un audit plus complet, voir les [« Outils de test »](#complement-outils-de-test).
+
+**5. Justifier le protocole d'échange de données** de chaque flux, à l'aide des onglets [« Protocoles d'échange de données »](#complement-protocoles-dechange-de-donnees) et [« Activer HTTP/2 et HTTP/3 »](#complement-activer-http2-et-http3). La colonne **Protocol** du panneau Network, à afficher par un clic droit sur les en-têtes de colonnes, indique `h2` ou `h3` pour chaque ressource, y compris celles des services tiers.
+
+**6. Documenter** dans la déclaration d'écoconception, pour chaque domaine : IPv6, redirection HTTPS et HSTS, versions de TLS acceptées, version de HTTP, et le format d'échange retenu avec sa justification.
+
+{{% /tab %}}
+
 {{% tab tabName="Protocoles d'échange de données" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
@@ -157,7 +198,7 @@ Pour vérifier concrètement les trois volets du critère plutôt que de les pr�
 
 - [test-ipv6.com](https://test-ipv6.com/) diagnostique l'accessibilité IPv6 d'un service et détecte les composants qui ne fonctionnent qu'en IPv4.
 - [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) audite la configuration TLS d'un serveur public (versions supportées, suites de chiffrement, note de A à F) ; [testssl.sh](https://testssl.sh/) fait de même en ligne de commande, utile pour l'intégrer en CI/CD ou tester un serveur non accessible publiquement.
-- Le [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) génère une configuration TLS prête à l'emploi (Apache, Nginx, etc.) selon le niveau de compatibilité souhaité, sans les versions de TLS obsolètes : c'est l'équivalent, pour tous les serveurs, de la ligne de configuration Apache citée dans la « Mise en œuvre » du critère.
+- Le [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) génère une configuration TLS prête à l'emploi (Apache, Nginx, etc.) selon le niveau de compatibilité souhaité, sans les versions de TLS obsolètes : c'est l'équivalent, pour tous les serveurs, de la ligne de configuration Apache citée dans la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère.
 
 {{% /tab %}}
 {{< /tabs >}}

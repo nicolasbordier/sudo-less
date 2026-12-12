@@ -4,7 +4,7 @@ title: "2.5 - Terminaux d'affichage"
 description: "Critère 2.5 du RGESN : pourquoi et comment adapter un service numérique à différents types de terminaux d'affichage (responsive design), pour limiter le renouvellement de matériel."
 icon: "responsive_layout"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,7 +73,46 @@ Le critère est **validé** si les conditions susmentionnées sont remplies. Les
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="3" id="complement" >}}
+{{< tabs tabTotal="4" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Designer`
+
+**1. Lister les tailles à tester**, d'après le moyen de test et les terminaux du [critère 2.1](../2-1_profils-materiels/#complement-mise-en-oeuvre) :
+
+| Largeur × hauteur | Ce qu'elle représente | Ce qu'on vérifie |
+|---|---|---|
+| 320 × 568 px | petit smartphone, largeur du [critère RGAA 10.11](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11) | pas de défilement horizontal, menus utilisables au toucher |
+| 768 × 1 024 px | tablette en portrait | mise en page intermédiaire |
+| 1 200 × 720 px | seuil du moyen de test (écran de 17 pouces, barre de lancement déduite) | affichage complet, sans défilement vertical pour une interface qui n'en prévoit pas |
+
+**2. Automatiser le contrôle du débordement** avec Playwright, cité dans l'onglet [« Outils de test »](#complement-outils-de-test). Ce test, avec `baseURL` défini dans la configuration, échoue si la page défile horizontalement à l'une des tailles :
+
+```js
+// tests/affichage.spec.js
+const { test, expect } = require('@playwright/test');
+
+for (const [largeur, hauteur] of [[320, 568], [768, 1024], [1200, 720]]) {
+  test(`affichage à ${largeur} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await page.goto('/');
+    const deborde = await page.evaluate(() =>
+      document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    expect(deborde).toBe(false);
+  });
+}
+```
+
+La condition a été vérifiée le 12 décembre 2026 dans Chromium 158 sur trois pages publiques (DiaLog, code.gouv.fr et service-public.gouv.fr) : aucune ne déborde à 320 ni à 1 200 px. Un `overflow-x: hidden` posé sur `body` masque le débordement sans le corriger : le test passe alors que du contenu est coupé. Une capture d'écran à chaque taille reste donc utile.
+
+**3. Vérifier les menus au clavier et au toucher**, comme le demande aussi le moyen de test. Au clavier : atteindre chaque entrée avec `Tab`, ouvrir avec `Entrée`, refermer avec `Échap`. Au toucher : Playwright simule un écran tactile avec `test.use({ hasTouch: true })` et `locator.tap()`. Un sous-menu qui ne s'ouvre qu'au survol ne fonctionne ni au doigt ni au clavier.
+
+**4. Pour une interface sans défilement** (tableau de bord, application plein écran), vérifier à 1 200 × 720 px que les commandes essentielles restent visibles, par exemple avec `await expect(page.getByRole('button', { name: 'Valider' })).toBeInViewport()`.
+
+**5. Documenter** dans la déclaration d'écoconception les tailles testées, les navigateurs et terminaux réels utilisés, et le résultat de chaque test, comme l'exige le moyen de test.
+
+{{% /tab %}}
+
 {{% tab tabName="Patterns UX" %}}
 
 Profil(s) métier concerné(s) : `UX Designer`, `Développeur`

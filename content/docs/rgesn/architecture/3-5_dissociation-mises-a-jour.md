@@ -4,7 +4,7 @@ title: "3.5 - Dissociation des mises à jour correctives et évolutives"
 description: "Critère 3.5 du RGESN : pourquoi et comment dissocier les mises à jour correctives des mises à jour évolutives, avec changelog et politique de support à long terme."
 icon: "manage_history"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -77,7 +77,51 @@ Pour valider ce critère :
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="3" id="complement" >}}
+{{< tabs tabTotal="4" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+
+**1. Classer chaque modification dès le commit.** La convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) préfixe chaque message : `fix:` pour une correction, `feat:` pour une fonctionnalité, `BREAKING CHANGE` pour une rupture de compatibilité. Ces préfixes correspondent aux niveaux du [« Semantic Versioning »](#complement-semantic-versioning) : `fix` donne une version PATCH, `feat` une version MINOR. Des outils comme [release-please](https://github.com/googleapis/release-please) ou [semantic-release](https://github.com/semantic-release/semantic-release) en déduisent le numéro de version et génèrent le [« Changelog »](#complement-changelog), corrections et nouveautés séparées : le premier point du moyen de test est rempli sans saisie manuelle.
+
+**2. Publier les correctifs sans les évolutions.** Garder une branche de maintenance pour la dernière version mineure et y reporter chaque correction :
+
+```sh
+git switch maintenance/2.4
+git cherry-pick 3f2c1ab
+git tag v2.4.8
+```
+
+L'utilisateur qui reste en 2.4 reçoit la correction sans les fonctionnalités de la 2.5. Côté dépendances, une contrainte comme `~2.4.0` (npm) n'accepte que les versions correctives de la 2.4 : c'est l'installation dissociée demandée par le critère.
+
+**3. Annoncer à l'avance le retrait d'une fonctionnalité d'API**, pour que les clients ne soient pas forcés de suivre toutes les évolutions. Les en-têtes `Deprecation` ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)) et `Sunset` ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)) indiquent, dans chaque réponse, à partir de quand un point d'accès est déprécié et à quelle date il disparaîtra :
+
+```http
+Deprecation: @1798761600
+Sunset: Fri, 31 Dec 2027 23:59:59 GMT
+Link: <https://exemple.fr/docs/migration-v3>; rel="deprecation"
+```
+
+**4. Suivre la fréquence des évolutions**, comme le demande la mise en œuvre. Avec la convention de l'étape 1, une commande suffit :
+
+```sh
+git log --since=2026-01-01 --format=%s | grep -oE '^(feat|fix)' | sort | uniq -c
+```
+
+Une forte hausse des `feat` d'une année à l'autre est un signal d'obésiciel à examiner lors de la revue d'écoconception ([critère 1.4](../../strategie/1-4_revue-ecoconception/)).
+
+**5. Tester chaque version sur la plus ancienne plateforme supportée**, puisque les évolutions ne doivent pas empêcher le service de fonctionner pendant toute la durée de maintenance des systèmes supportés : ajouter cette version à la matrice de l'intégration continue ([critère 2.4](../../specifications/2-4_anciennes-versions-os/#complement-mise-en-oeuvre)).
+
+**6. Documenter la politique de versions** dans la déclaration d'écoconception et la documentation du projet : les versions qui reçoivent encore des correctifs, jusqu'à quand (voir [« Support à long terme (LTS) »](#complement-support-a-long-terme-lts)) et comment ne recevoir que les correctifs. Par exemple, pour un service fictif :
+
+| Version | Statut | Correctifs jusqu'au |
+|---|---|---|
+| 3.x | actuelle | sortie de la 4.0 |
+| 2.4 | maintenance | 31/12/2027 |
+| 2.3 et avant | fin de vie | — |
+
+{{% /tab %}}
+
 {{% tab tabName="Semantic Versioning" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
@@ -140,7 +184,7 @@ Le signal à retenir : une politique « LTS » n'est pas un standard universel �
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — cohérent avec la « Mise en œuvre » du critère elle-même, qui précise qu'il concerne « plus rarement » les services destinés aux utilisateurs finaux comme FACE, et davantage les API, bibliothèques et frameworks.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — cohérent avec la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère elle-même, qui précise qu'il concerne « plus rarement » les services destinés aux utilisateurs finaux comme FACE, et davantage les API, bibliothèques et frameworks.
 
 {{% /tab %}}
 

@@ -4,7 +4,7 @@ title: "2.2 - Anciens modèles de terminaux"
 description: "Critère 2.2 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique sur des équipements anciens (7 à 10 ans), pour limiter leur renouvellement prématuré."
 icon: "history"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -80,7 +80,39 @@ Les **caractéristiques matérielles et logicielles** de l'équipement ancien te
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
+**1. Calculer le seuil à la date du test**, et non à la date de mise en ligne. Le moyen de test demande un équipement mis sur le marché il y a au moins 10 ans pour un service web, 7 ans pour une application native ou un autre service. Pour un test en décembre 2026, il faut donc un processeur sorti en décembre 2016 ou avant, ou un smartphone sorti en décembre 2019 ou avant, dans la dernière version d'OS qu'il reçoit. Un équipement qui atteint le seuil une année l'atteint aussi les suivantes : il suffit de se le procurer une fois (voir [« Outils de test »](#complement-outils-de-test)).
+
+**2. Identifier le processeur** d'un poste candidat :
+
+```sh
+# Linux
+grep -m1 'model name' /proc/cpuinfo
+# Windows (PowerShell)
+Get-CimInstance Win32_Processor | Select-Object Name
+```
+
+La date de sortie figure sur la fiche du fabricant. Les processeurs Intel Core de 6e génération (« Skylake ») sont par exemple sortis en 2015 : un portable qui en est équipé convient à tout test réalisé à partir de 2026.
+
+**3. Écrire le scénario des fonctionnalités critiques**, avec le résultat attendu de chacune. « Utilisable » admet un mode dégradé, mais sans perte de fonctionnalité critique ni de contenu : noter pour chaque étape si elle aboutit, et en combien de temps. Pour un service web, cette ligne collée dans la console après le chargement d'une page en donne la durée :
+
+```js
+const n = performance.getEntriesByType('navigation')[0];
+console.log(`page interactive : ${Math.round(n.domInteractive)} ms, chargement complet : ${Math.round(n.loadEventEnd)} ms`);
+```
+
+Lancer le même scénario sur un poste récent donne l'écart à commenter dans la déclaration. Si une étape échoue, l'onglet **Performance** des outils de développement montre les scripts qui occupent le processeur : les alléger profite à tous les terminaux.
+
+**4. Garder un garde-fou entre deux tests.** Le ralentissement du processeur que simulent les outils de développement ne remplace pas le matériel réel, mais il signale une régression : Lighthouse simule par défaut un processeur 4 fois plus lent pour ses mesures mobiles, et son intégration continue fait échouer une version qui dépasse le budget du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/).
+
+**5. Documenter** dans la déclaration d'écoconception, comme le demande le moyen de test : le modèle de l'équipement, le processeur et son année de sortie, la mémoire, le système et le navigateur avec leurs versions, la date du test et le résultat de chaque fonctionnalité critique. Par exemple, pour un service fictif : « Testé le 12 décembre 2026 sur un portable de 2016 : Intel Core i5-6200U (2015), 8 Go de RAM, Ubuntu 24.04 et Firefox 158. Les cinq parcours critiques aboutissent ; la carte s'affiche en 6 s, contre 2 s sur un poste récent. »
+
+{{% /tab %}}
+
 {{% tab tabName="Outils de test" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`

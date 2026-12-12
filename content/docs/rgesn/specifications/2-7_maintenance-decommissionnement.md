@@ -4,7 +4,7 @@ title: "2.7 - Maintenance et décommissionnement"
 description: "Critère 2.7 du RGESN : pourquoi et comment prévoir une stratégie de maintenance et de décommissionnement des environnements techniques inutilisés."
 icon: "delete_sweep"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -79,7 +79,31 @@ Les résultats doivent être documentés dans la **déclaration d'écoconception
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="4" id="complement" >}}
+{{< tabs tabTotal="5" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+
+**1. Dresser l'inventaire** que demande le moyen de test : fonctionnalités, composants et environnements actifs, avec leur état d'utilisation. Par exemple, pour un service fictif :
+
+| Élément | Type | État d'utilisation | Source | Date de rappel | Action prévue |
+|---|---|---|---|---|---|
+| Export CSV | fonctionnalité | 3 usages en 6 mois | mesure d'audience | 31/03/2027 | retrait si l'usage reste nul |
+| Recette de la v1 | environnement | aucun déploiement depuis septembre 2026 | historique de l'intégration continue | 15/01/2027 | suppression après archivage de la base |
+| API publique v1 | composant | 2 % des appels | journaux du serveur | 30/06/2027 | arrêt annoncé aux clients six mois avant |
+
+L'état d'utilisation se mesure plutôt qu'il ne se déclare : mesure d'audience par fonctionnalité ([critère 1.2](../../strategie/1-2_cibles-utilisatrices/#complement-mise-en-oeuvre)), facturation et taux d'utilisation des ressources ([« FinOps / GreenOps »](#complement-finops-greenops)), appels réels entre services ([« Cartographie des dépendances »](#complement-cartographie-des-dependances)).
+
+**2. Fixer une règle par défaut**, pour que les dates de rappel ne dépendent pas d'une revue manuelle. Par exemple : tout environnement hors production sans déploiement depuis 90 jours est proposé à la suppression. Porter la date sur la ressource elle-même, avec une étiquette (`expire-le: 2027-01-15`) que lit une tâche planifiée, ou dans un ticket avec date d'échéance. Pour les environnements de revue, GitLab le fait avec `auto_stop_in` ([critère 3.7](../../architecture/3-7_environnements-developpement-test/#complement-mutualisation-environnements-a-la-demande)).
+
+**3. Écrire le plan de fin de vie avant d'en avoir besoin** : ce que deviennent le code, les données non personnelles et le matériel. La liste de contrôle de l'onglet [« Fin de vie du code et des données »](#complement-fin-de-vie-du-code-et-des-donnees) et l'onglet [« Seconde vie »](#complement-seconde-vie) en donnent les étapes.
+
+**4. Revoir l'inventaire à chaque revue** du [critère 1.4](../../strategie/1-4_revue-ecoconception/#complement-mise-en-oeuvre) : chaque date de rappel atteinte se solde par une décision écrite (garder, réduire ou arrêter).
+
+**5. Documenter** dans la déclaration d'écoconception l'inventaire résumé, les dates de rappel et les actions prévues pour les ressources libérées, comme le demande le moyen de test.
+
+{{% /tab %}}
+
 {{% tab tabName="Fin de vie du code et des données" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable IT`
@@ -99,7 +123,7 @@ Pour l'arrêt lui-même, la plaquette [« Je code : les bonnes pratiques en éco
 7. **Retirer le service de la supervision**, avec ses journaux.
 8. **Vérifier les dépendances partagées** (bibliothèques, fichiers JavaScript ou CSS) : si plus aucun service ne les utilise, les supprimer aussi.
 9. **Nettoyer les outils de support** (files d'assistance, suivi des versions) et **la documentation**, en y signalant la fin de vie.
-10. **Mettre à jour la cartographie applicative** (voir l'onglet « Cartographie des dépendances »).
+10. **Mettre à jour la cartographie applicative** (voir [« Cartographie des dépendances »](#complement-cartographie-des-dependances)).
 
 {{% /tab %}}
 
@@ -127,7 +151,7 @@ Pour identifier un service candidat à la fin de vie — et surtout décommissio
 
 Un [service catalog](https://backstage.io/) comme Backstage (CNCF, open source) combine les deux logiques : registre déclaratif des services et de leurs propriétaires, enrichi par les données de traçage réelles quand elles sont disponibles.
 
-Ce signal de dépendance se combine avec le suivi FinOps / GreenOps (voir onglet précédent) : une ressource sous-utilisée **et** sans appelant entrant identifié sont deux indices indépendants qui, ensemble, renforcent la confiance dans un candidat au décommissionnement.
+Ce signal de dépendance se combine avec le suivi [« FinOps / GreenOps »](#complement-finops-greenops) : une ressource sous-utilisée **et** sans appelant entrant identifié sont deux indices indépendants qui, ensemble, renforcent la confiance dans un candidat au décommissionnement.
 
 {{% /tab %}}
 

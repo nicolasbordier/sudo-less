@@ -4,7 +4,7 @@ title: "2.9 - Composants d'interface prêts à l'emploi"
 description: "Critère 2.9 du RGESN : pourquoi et comment comparer les impacts environnementaux des composants d'interface et des design systems prêts à l'emploi."
 icon: "widgets"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -66,7 +66,42 @@ Le critère est validé si la majorité des composants d'interfaces utilisés pa
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Designer`
+
+**1. Mesurer la part de chaque composant réellement utilisée.** Le panneau **Coverage** des outils de développement de Chrome indique, pour chaque fichier CSS et JavaScript, la part qui sert à la page. Mesures du 12 décembre 2026, au chargement de trois pages publiques construites avec le Système de design de l'État (DSFR), à 1 366 × 768 px :
+
+| Page | Fichier | Poids brut | Part utilisée au chargement |
+|---|---|---|---|
+| code.gouv.fr | `dsfr.min.css` | 715 Ko | 14,9 % |
+| code.gouv.fr | `utility.min.css` (icônes) | 345 Ko | 0,3 % |
+| service-public.gouv.fr | `dsfr.min.css` | 715 Ko | 15,7 % |
+| service-public.gouv.fr | `utility.min.css` (icônes) | 345 Ko | 0,3 % |
+| DiaLog | feuille de style principale | 457 Ko | 21,4 % |
+
+La mesure ne compte que les règles appliquées au chargement, sans survol, menu ouvert ni autre largeur d'écran : elle sous-estime l'usage réel, mais l'ordre de grandeur est net.
+
+**2. Comparer avec les alternatives**, comme le demande le moyen de test. Poids des fichiers complets distribués par jsDelivr, transférés en gzip, mesurés le même jour :
+
+| Système de design | CSS | JavaScript |
+|---|---|---|
+| [Pico CSS](https://picocss.com/) 2.1.1 | 11,7 Ko | aucun |
+| [Bootstrap](https://getbootstrap.com/) 5.3.8 | 30,7 Ko | 23,8 Ko |
+| [Bulma](https://bulma.io/) 1.0.4 | 65,0 Ko | aucun |
+| [DSFR](https://www.systeme-de-design.gouv.fr/) 1.15.4 | 93,7 Ko | 29,9 Ko |
+
+Ces systèmes ne rendent pas les mêmes services : le DSFR, obligatoire pour les sites de l'État (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)), intègre l'accessibilité et l'identité de l'État. La comparaison sert alors à choisir ce qu'on importe, plus qu'à changer de système.
+
+**3. N'importer que ce qui sert.** Le DSFR publie ses icônes par catégorie : `icons-system.min.css` pèse 42 Ko brut, contre 356 Ko pour le fichier qui les regroupe toutes. Bootstrap permet d'importer ses modules Sass un par un plutôt que sa feuille complète. Après la construction, un outil comme [PurgeCSS](https://purgecss.com/) retire les règles qu'aucune page n'utilise. Avant d'ajouter un composant, vérifier ce que le navigateur propose déjà ([critère 4.5](../../ux-ui/4-5_composants-natifs/)) : `<dialog>`, `<details>`, `<input type="date">`.
+
+**4. Fixer un plafond par fichier en intégration continue**, avec un outil comme [size-limit](https://github.com/ai/size-limit), qui fait échouer la construction quand un fichier dépasse le poids fixé, en plus du budget par écran du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/).
+
+**5. Documenter** dans la déclaration d'écoconception les composants utilisés, leur poids mesuré, les alternatives comparées et ce qui a été retiré ou allégé.
+
+{{% /tab %}}
+
 {{% tab tabName="Outils de mesure" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
@@ -110,7 +145,7 @@ Profil(s) métier concerné(s) : `Designer`, `Développeur`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C consacrent une recommandation dédiée aux design systems, [**« Use a design system for interface consistency »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-a-design-system-for-interface-consistency) : utiliser un design system pour les projets importants ou à contributeurs multiples, en s'appuyant sur des composants réutilisables basés sur les standards du web, en ne chargeant que les composants effectivement nécessaires à chaque page ou fonctionnalité, et en maintenant le système via une gouvernance claire (propriété, versionnage, documentation à jour).
 
-Une seconde recommandation, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), complète le critère sur un point précis et souvent oublié des design systems : limiter le nombre et la complexité des polices chargées, et restreindre les axes des polices variables aux seuls besoins réels du projet pour réduire la taille du fichier — exactement le type d'optimisation évoquée dans le retour d'expérience DSFR ci-dessous.
+Une seconde recommandation, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), complète le critère sur un point précis et souvent oublié des design systems : limiter le nombre et la complexité des polices chargées, et restreindre les axes des polices variables aux seuls besoins réels du projet pour réduire la taille du fichier — exactement le type d'optimisation évoquée dans le [retour d'expérience DSFR](#plus-loin-retours-dexperiences).
 
 {{% /tab %}}
 
