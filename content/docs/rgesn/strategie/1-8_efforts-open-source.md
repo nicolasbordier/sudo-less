@@ -73,7 +73,7 @@ Le critère est **validé** si le code du service est publié en licence libre, 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
+Profil(s) métier concerné(s) : `Responsable Développement`, `Responsable Juridique`
 
 **1. Réutiliser avant de développer**, comme le demande aussi le critère : chercher une brique libre existante dans le [SILL](https://code.gouv.fr/sill/) ou sur [code.gouv.fr](https://code.gouv.fr/fr/) (onglet [« code.gouv.fr / DINUM »](#sources-codegouvfr-dinum)), puis dans les registres de paquets usuels, en vérifiant sa licence et sa maintenance (date du dernier commit, nombre de mainteneurs). Le choix des composants relève aussi du [critère 3.1](../../architecture/3-1_architecture-composants/).
 
@@ -160,7 +160,7 @@ Cette politique de « open source par défaut » illustre concrètement l'esprit
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Développement`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C vont plus loin que l'usage de logiciels libres dans [**« Use and contribute to open source »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-and-contribute-to-open-source) : définir une politique open source (choix, validation et publication des composants) qui favorise la réutilisation et évite les doublons, et contribuer régulièrement aux projets communautaires « through code, time, or financial support ».
 
@@ -177,7 +177,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 Trois déclarations d'écoconception publiques illustrent les issues possibles de ce critère :
 
-- [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, évaluation de janvier 2025) marque ce critère **« Non validé »**, avec la justification suivante : « Le service numérique ne publie pas son code source sous licence open-source à ce jour. » C'est une non-conformité documentée honnêtement.
+- [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec la justification suivante : « Le service numérique ne publie pas son code source sous licence open-source à ce jour. » C'est une non-conformité documentée honnêtement.
 - [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent aussi ce critère **« Non validé »**, mais avec une justification qui montre un chantier engagé plutôt qu'une absence de démarche : « le code source est disponible sur GitHub mais de manière privée. Un nettoyage des clés API, de l'historique Git et un travail du README doit être effectué pour le rendre public. » — les trois obstacles concrets (secrets accidentellement commités, historique à assainir, documentation à écrire) qui bloquent le plus souvent le passage à l'open source d'un dépôt existant.
 - À l'inverse, [DiaLog](https://dialog.beta.gouv.fr/ecoconception), qui applique l'open source par défaut de [« beta.gouv.fr »](#sources-betagouvfr), valide le critère : « Le service numérique publie tout son code en open source, sous la licence GPL v3 », sans effort de mise en conformité a posteriori.
 
@@ -188,7 +188,7 @@ Le rapport [« Apports du logiciel libre à la durabilité des équipements »](
 - **Fairphone** a mis à jour son Fairphone 2, sorti en 2015, vers Android 9, en compilant lui-même le système « without any support from chip-maker Qualcomm », ce que permet le code ouvert d'Android. Des systèmes libres comme /e/OS, vendus avec support par [Murena](https://murena.com/), prolongent de même la vie des smartphones.
 - **ATF** (entreprise de l'économie sociale et solidaire, 350 000 ordinateurs reconditionnés par an) : son ex-directeur du développement témoigne — « sur un vieux Core 2 Duo, Windows ne passe plus, et ça fonctionne très bien sous Linux » — imputant le problème à une stratégie conjointe d'obsolescence programmée entre constructeurs et éditeurs d'OS propriétaires.
 - **Fréco / Electrocycle** estime que 100 % des ordinateurs populaires de 2004 à 2015 restent exploitables et à jour avec un système libre, contre 0 % avec Windows.
-- Le réseau **Ordi3.0** (200 structures labellisées, 300 000 ordinateurs reconditionnés/an) cite un de ses labellisés faisant durer des postes jusqu'à **18 ans** grâce à un système d'exploitation et une suite logicielle open source.
+- Le réseau **Ordi3.0** (302 structures labellisées en 2025, 300 000 ordinateurs reconditionnés/an) cite un de ses labellisés faisant durer des postes jusqu'à **18 ans** grâce à un système d'exploitation et une suite logicielle open source.
 
 Hors de ce rapport, l'ADEME cite [Emmabuntüs](https://emmabuntus.org/), une distribution GNU/Linux conçue pour simplifier le reconditionnement d'ordinateurs usagés par des associations ([ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021).
 

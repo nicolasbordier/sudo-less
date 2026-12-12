@@ -4,7 +4,7 @@ title: "7.3 - Information sur un traitement en cours"
 description: "Critère 7.3 du RGESN : bloquer le second envoi d'un formulaire, afficher un message de statut accessible, traiter en tâche de fond ce qui est long et ignorer les doublons côté serveur."
 icon: "hourglass_top"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -164,7 +164,7 @@ Le conseil voisin, [« Est-ce que l'intégration d'un traitement asynchrone a é
 
 {{% tab tabName="RWEB (GreenIT) et Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) ne rattache aucune fiche au 7.3. [**RWEB 0007 — « Proposer un traitement asynchrone lorsque c'est possible »**](https://rweb.greenit.fr/fr/fiches/RWEB_0007-proposer-un-traitement-asynchrone-lorsque-c-est-possible) en traite le cas le plus long : l'utilisateur lance le traitement, puis est prévenu à la fin, « via la réception d'un e-mail ou d'une notification ». Son principe de validation : **aucun** traitement synchrone de plus d'une minute.
 
@@ -174,7 +174,7 @@ Les Designers Éthiques, dans [**« RGESN, ce que doivent faire les designers »
 
 {{% tab tabName="Accessibilité" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
 
 **Le message d'attente doit être annoncé.** Le critère 7.5 du [RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/), qui correspond au critère 4.1.3 des WCAG (niveau AA), porte sur les messages de statut. Un message de résultat utilise `role="status"` (test 7.5.1). Un message qui indique la progression d'un processus utilise `role="log"`, `role="progressbar"` ou `role="status"` (test 7.5.3). Sans ce rôle, un lecteur d'écran n'annonce pas forcément le message.
 

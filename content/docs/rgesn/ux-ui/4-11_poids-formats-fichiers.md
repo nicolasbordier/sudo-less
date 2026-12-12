@@ -4,7 +4,7 @@ title: "4.11 - Information sur les poids et formats de fichier attendus"
 description: "Critère 4.11 du RGESN : pourquoi et comment afficher le poids et le format des fichiers à télécharger, et limiter de façon proportionnée les fichiers téléversés, avant tout transfert."
 icon: "upload_file"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -167,7 +167,7 @@ Le troisième critère va plus loin que le RGESN : plutôt que de refuser une im
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.11 dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), et en traite les deux sens :
 
@@ -182,7 +182,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent le volet téléchargement dans la fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « Labels and choice » :
 
@@ -244,7 +244,7 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 
 [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** pour le volet téléchargement : « L'utilisateur peut télécharger le fichier Word correspondant à l'arrêté. Le poids maximum et le format sont indiqués. » L'arrêté est généré à la demande et son poids exact n'est pas connu à l'avance. Indiquer un poids **maximum** correspond au cas des documents générés évoqué par les Designers Éthiques, qui proposent pour leur part un poids approximatif.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque lui aussi ce critère **« Validé »**, avec une justification instructive parce qu'elle reconnaît une limite : « Le service numérique limite les formats pour le téléversement de pièces jointes, côté client. Mais l'information à l'utilisateur n'est pas directe sur le formulaire. » La déclaration précise que le poids est limité à 3 Mo, que cette limite est contrôlée, et que l'utilisateur est prévenu si son fichier est trop lourd.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque lui aussi ce critère **« Validé »**, avec une justification instructive parce qu'elle reconnaît une limite : « Le service numérique limite les formats pour le téléversement de pièces jointes, côté client. Mais l'information à l'utilisateur n'est pas directe sur le formulaire. » La déclaration précise que le poids est limité à 3 Mo, que cette limite est contrôlée, et que l'utilisateur est prévenu si son fichier est trop lourd.
 
 Le volet « limitation » est donc en place : le fichier trop lourd est arrêté avant d'être transféré. Mais l'utilisateur ne découvre les limites qu'après avoir choisi son fichier, alors que le moyen de test demande qu'elles soient « affichées clairement » et que la question du critère porte sur l'information **avant** le transfert. La validation se discute, et la correction est peu coûteuse : une ligne de texte d'aide sous le champ, comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 

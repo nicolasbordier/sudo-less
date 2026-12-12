@@ -4,7 +4,7 @@ title: "5.6 - Compression des contenus audio adaptée"
 description: "Critère 5.6 du RGESN : encoder les contenus audio avec un codec efficace (Opus, AAC), en mono pour la parole, rester sous 1 Mo par minute et documenter les codecs et débits utilisés."
 icon: "audiotrack"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,7 +73,7 @@ Le critère est validé si le service remplit les conditions suivantes :
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 **1. Encoder une fois, avant la mise en ligne** (fiche RWEB 0104), à partir du fichier original non compressé. Selon le contenu :
 
@@ -128,7 +128,7 @@ Testée le 20 octobre 2026 sur une source de test de 60 secondes (bruit et son s
 
 {{% tab tabName="Le seuil de 1 Mo par minute" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le seuil de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) se convertit en débit : 1 Mo par minute (1 000 000 octets) correspond à environ **133 kbit/s**. Le poids d'un fichier audio dépend presque uniquement de son débit et de sa durée. Pour une minute, au débit nominal :
 
@@ -182,7 +182,7 @@ Deux autres critères entrent dans le choix :
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une correspondance directe et explicitement étiquetée « RGESN 5.6 » : la fiche [**RWEB 0105 — « Adapter les sons aux contextes d'écoute »**](https://rweb.greenit.fr/fr/fiches/RWEB_0105-adapter-les-sons-aux-contextes-d-ecoute). C'est d'elle que vient le seuil du RGESN : son principe de validation compte les « pistes audio dont le ratio poids en méga octet/durée en minute est supérieur à 1 », avec un objectif de **zéro**.
 
@@ -201,7 +201,7 @@ La fiche [**RWEB 0104 — « Encoder les sons en dehors du CMS »**](https://rwe
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.6 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons), déjà présentée aux critères [5.3](../5-3_definition-videos/) à [5.5](../5-5_ecoute-seule/) : « Proposer des audios dont le mode de compression est efficace et adapté au contenu et au contexte d'écoute permet de valider le critère 5.6 ».
 
@@ -213,7 +213,7 @@ Il ajoute que « dans le secteur musical ou cinématographique, il sera préfér
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) consacre deux conseils au son. Le premier, [« Est-ce que la définition du son est adaptée ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-les-sons-diffuses-par-le-service-sont-fea704), dans la [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9), propose un test simple : « La qualité de son attendue est-elle spécifiée ? » Il énumère les leviers : « leurs durées, le nombre de répétitions, la qualité du son et enfin le type d'encodage (Codec) utilisé ». La **durée** reste le premier levier : à débit égal, un épisode deux fois plus court pèse deux fois moins.
 
@@ -251,7 +251,7 @@ Tous ces fichiers utilisent un codec efficace au sens du RGESN : la condition de
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 - le [critère 5.4](../5-4_compression-videos/) (compression des vidéos) renvoie au 5.6 pour la piste son des vidéos : mêmes codecs, même choix entre mono et stéréo ;
 - le [critère 5.5](../5-5_ecoute-seule/) (mode « écoute seule ») : seule la piste son est transférée, et son débit fixe le gain ;

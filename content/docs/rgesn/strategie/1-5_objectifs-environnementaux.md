@@ -84,7 +84,7 @@ Le **critère est validé** si l’empreinte environnementale du service a été
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
 
 **1. Choisir l'unité et le périmètre.** Chaque indicateur se suit en valeur absolue (par an) et en valeur relative (par utilisateur ou par visite), comme le précise la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère. Le périmètre couvre la fabrication et l'usage de l'hébergement, du réseau et des terminaux.
 
@@ -127,7 +127,7 @@ Les budgets techniques du [critère 6.1](../../frontend/6-1_poids-requetes-ecran
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
 
 Quand une ACV n'est pas envisagée en priorité, le guide des Designers Éthiques propose deux alternatives :
 

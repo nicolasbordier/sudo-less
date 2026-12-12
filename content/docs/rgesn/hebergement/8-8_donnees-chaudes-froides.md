@@ -71,7 +71,7 @@ Le [critère 7.2](../../backend/7-2_durees-conservation/) fixe **quand** une don
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte de bases de données`, `Administrateur Système`
+Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
 
 **1. Mesurer le volume** pour savoir si le critère s'applique : bases, fichiers déposés, sauvegardes et archives. En dessous de 10 To, il est non applicable.
 

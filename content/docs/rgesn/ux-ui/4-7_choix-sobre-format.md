@@ -144,7 +144,7 @@ Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification qui va au-delà du simple constat d'absence : « Les contenus apportés par le service numérique sont essentiellement textuels, et via des pièces jointes bureautique de taille modérée à moyenne. » Contrairement aux critères voisins 4.5 et 4.6 sur cette même déclaration — validés par absence totale de composants ou de médias concernés — celui-ci documente un choix positif (contenu textuel et pièces jointes de taille maîtrisée) plutôt qu'une simple absence de risque.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une justification qui va au-delà du simple constat d'absence : « Les contenus apportés par le service numérique sont essentiellement textuels, et via des pièces jointes bureautique de taille modérée à moyenne. » Contrairement aux critères voisins 4.5 et 4.6 sur cette même déclaration — validés par absence totale de composants ou de médias concernés — celui-ci documente un choix positif (contenu textuel et pièces jointes de taille maîtrisée) plutôt qu'une simple absence de risque.
 
 {{% /tab %}}
 

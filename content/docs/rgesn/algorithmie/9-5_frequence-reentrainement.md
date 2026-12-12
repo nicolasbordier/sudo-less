@@ -115,7 +115,7 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
 
 Dans la fiche sur l'IA, le critère « Environmental responsibilities » demande de mesurer les impacts sur tout le cycle de vie du modèle : chaque réentraînement en fait partie.
 

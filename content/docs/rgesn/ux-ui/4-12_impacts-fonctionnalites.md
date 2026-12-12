@@ -4,7 +4,7 @@ title: "4.12 - Information sur les fonctionnalités à fort impact environnement
 description: "Critère 4.12 du RGESN : comment identifier les fonctionnalités les plus coûteuses d'un service (vidéo haute qualité, export, gros téléchargement) et en informer l'utilisateur avant leur utilisation, avec des équivalences sourcées."
 icon: "eco"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -156,7 +156,7 @@ Le GR491 propose aussi des dispositifs plus ambitieux que le RGESN : un « compt
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée aux critères [4.9](../4-9_requetes-saisie-utilisateur/) à [4.11](../4-11_poids-formats-fichiers/), donne trois exemples concrets de fonctionnalités concernées dans sa rubrique **Interactions** : « Indiquer à l'utilisateur lorsqu'une fonctionnalité à des impacts environnementaux importants (ex : visionnage d'une vidéo en haute définition, export d'un grand volume de données, recherche sur une grande base…). Si des équivalences en impacts environnementaux sont citées par exemple, citer les sources et la méthodologie de calcul. »
 
@@ -168,7 +168,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), déjà citée aux critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
 
@@ -190,7 +190,7 @@ Ces deux phrases correspondent aux deux volets de la « Mise en œuvre » du RGE
 
 [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la première voie prévue par le moyen de test, l'absence de fonctionnalité concernée : « Le service ne contient pas de fonctionnalité avec un impact environnemental significatif, par rapport à d'autres : pas de vidéo ou autre média consommateur ni de téléchargements avec un poids élevé. » La justification nomme les catégories examinées (vidéo, médias, téléchargements) et raisonne par comparaison (« par rapport à d'autres »), comme le demande le critère. C'est ce qui la rend auditable par un tiers.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque lui aussi ce critère **« Validé »**, avec une nuance intéressante : « Aucune fonctionnalité ayant un impact environnemental significatif n'a été détectée, hormis les batchs qui [sont] exécutés sans lien avec l'utilisation du produit. » L'examen a donc bien identifié un poste coûteux, les traitements par lots, mais l'a écarté du critère parce qu'aucun utilisateur ne le déclenche. C'est cohérent avec le 4.12, qui porte sur l'information **avant l'utilisation** d'une fonctionnalité : l'impact des batchs relève plutôt des critères Backend et Hébergement du RGESN. Le fait de le mentionner rend néanmoins l'examen plus transparent pour un auditeur.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque lui aussi ce critère **« Validé »**, avec une nuance intéressante : « Aucune fonctionnalité ayant un impact environnemental significatif n'a été détectée, hormis les batchs qui [sont] exécutés sans lien avec l'utilisation du produit. » L'examen a donc bien identifié un poste coûteux, les traitements par lots, mais l'a écarté du critère parce qu'aucun utilisateur ne le déclenche. C'est cohérent avec le 4.12, qui porte sur l'information **avant l'utilisation** d'une fonctionnalité : l'impact des batchs relève plutôt des critères Backend et Hébergement du RGESN. Le fait de le mentionner rend néanmoins l'examen plus transparent pour un auditeur.
 
 {{% /tab %}}
 

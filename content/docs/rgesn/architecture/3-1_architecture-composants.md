@@ -121,7 +121,7 @@ Le critère 3.1 rejoint la [recommandation n°2 de la famille Back-end](https://
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Systèmes`
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) est la source la plus riche en correspondances sur ce critère (13 fiches au total). En voici trois particulièrement représentatives du critère 3.1 :
 
@@ -174,7 +174,7 @@ Un débit de requêtes plus élevé n'est pas strictement équivalent à une con
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, en nommant précisément sa stack technique : « Le développement du backend et frontend s'appuient sur Spring Boot (Java 8) et Angular 17. Aucune étude n'est disponible démontrant un engagement de ces frameworks dans une démarche d'écoconception. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, en nommant précisément sa stack technique : « Le développement du backend et frontend s'appuient sur Spring Boot (Java 8) et Angular 17. Aucune étude n'est disponible démontrant un engagement de ces frameworks dans une démarche d'écoconception. »
 
 Ce cas est révélateur : Spring Boot (Java) et Angular ne sont pas des choix technologiques déraisonnables d'un point de vue énergétique — Java se classe dans la moyenne haute du [classement Pereira et al.](#sources-etude-energie-par-langage), loin devant les langages interprétés — mais le critère ne porte pas sur la performance brute du langage : il exige une démarche documentée. FACE se retrouve donc « Non validé » non pas pour un mauvais choix technique, mais pour l'absence de comparatif formalisé dans la déclaration d'écoconception, exactement comme pour les critères [2.6](../../specifications/2-6_revue-conception-code/) et [2.7](../../specifications/2-7_maintenance-decommissionnement/) sur ce même service.
 

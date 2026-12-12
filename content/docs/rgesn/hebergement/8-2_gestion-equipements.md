@@ -120,7 +120,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.2 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), dont deux points relèvent des équipements : la gestion des déchets électroniques (DEEE) et la « politique d'achat responsable ». Elle ne mentionne pas la durée de vie, au cœur du 8.2.
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) en font un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) en font un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
 
 {{% /tab %}}
 

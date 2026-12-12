@@ -110,13 +110,13 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, avec la même justification que pour le [critère 2.10](../../specifications/2-10_services-tiers/) sur ce même service : « Le service tiers Chorus est nécessaire au fonctionnement du produit à des fins de vérifications réglementaires. » Chorus Pro, la plateforme interministérielle de facturation électronique, est ici traité comme une dépendance technique obligatoire plutôt qu'un choix optionnel de confort — l'utilisateur ne peut logiquement pas être mis en position de décider d'activer ou non un service tiers dont dépend une vérification réglementaire imposée par ailleurs.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, avec la même justification que pour le [critère 2.10](../../specifications/2-10_services-tiers/) sur ce même service : « Le service tiers Chorus est nécessaire au fonctionnement du produit à des fins de vérifications réglementaires. » Chorus Pro, la plateforme interministérielle de facturation électronique, est ici traité comme une dépendance technique obligatoire plutôt qu'un choix optionnel de confort — l'utilisateur ne peut logiquement pas être mis en position de décider d'activer ou non un service tiers dont dépend une vérification réglementaire imposée par ailleurs.
 
 {{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la protection des données`
+Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
 
 Ce critère est le pendant « activation » du [critère 2.10](../../specifications/2-10_services-tiers/) (impacts environnementaux des services tiers) : le 2.10 porte sur le **choix** du service tiers (comparer les alternatives, mesurer leur poids, se demander s'il est réellement nécessaire), tandis que le 4.4 porte sur la **temporalité de son activation** une fois ce choix fait — chargé pour tout le monde dès l'arrivée sur la page, ou seulement pour les utilisateurs qui en expriment le besoin. Un service tiers peut donc être parfaitement conforme au 2.10 (le plus sobre de sa catégorie) tout en restant non conforme au 4.4 s'il se charge systématiquement sans action de l'utilisateur, et inversement.
 

@@ -178,7 +178,7 @@ Le critère [« Est-ce que le framework ou la technologie utilisée ne bloque pa
 
 Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
 
-La fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) détaille le critère de succès « Client-side caching » plus précisément que le RGESN :
+La fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) détaille le critère de succès « Client-side caching » plus précisément que le RGESN :
 
 - « use cache-friendly approaches such as versioned filenames for resources that change over time » : des noms de fichiers **versionnés**, la condition d'un cache long sans risque ;
 - « Verify caching behavior using both initial and repeat visits to ensure that resources are reused where intended without causing stale or inconsistent content or broken functionality » : le test du RGESN, complété du risque inverse, un contenu périmé ;

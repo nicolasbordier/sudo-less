@@ -78,7 +78,7 @@ Le critère est **non applicable** si le service n'a pas recours à un mécanism
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Développeur`
+Profil(s) métier concerné(s) : `Expert en sécurité informatique`
 
 **1. Lister les mécanismes au-delà du HTTPS** : fichiers ou colonnes chiffrés en base, sauvegardes chiffrées, signatures, archives. S'il n'y en a aucun, le critère est non applicable (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)). La configuration de TLS relève du [critère 3.3](../../architecture/3-3_evolution-protocoles/).
 
@@ -131,7 +131,7 @@ L'empreinte de 64 caractères permet de vérifier plus tard qu'un document prés
 
 {{% tab tabName="Tableau comparatif" %}}
 
-Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Expert en sécurité informatique`
 
 Trois familles d'algorithmes se combinent dans un service numérique, chacune avec un compromis sécurité/performance/poids différent. Le tableau ci-dessous synthétise les tailles de clé conformes au référentiel ANSSI-PG-083 et leur cas d'usage type :
 
@@ -176,7 +176,7 @@ Ce guide fixe, pour chaque famille de mécanisme (chiffrement symétrique, asym�
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, évaluation du 30 janvier 2025, score global 48 %) illustre le cas le plus fréquent en pratique : le critère est marqué **« Non applicable »**, avec la justification suivante consignée dans la déclaration — « Aucun mécanisme de chiffrement, hormis l'accès HTTPS n'a été identifié. » Pour un service qui ne va pas au-delà du chiffrement de transport standard, ce critère n'appelle donc ni sur-ingénierie ni justification complexe : il suffit de documenter honnêtement ce constat de non-applicabilité dans la déclaration d'écoconception.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025, score global 48 %) illustre le cas le plus fréquent en pratique : le critère est marqué **« Non applicable »**, avec la justification suivante consignée dans la déclaration — « Aucun mécanisme de chiffrement, hormis l'accès HTTPS n'a été identifié. » Pour un service qui ne va pas au-delà du chiffrement de transport standard, ce critère n'appelle donc ni sur-ingénierie ni justification complexe : il suffit de documenter honnêtement ce constat de non-applicabilité dans la déclaration d'écoconception.
 
 Ce critère prend tout son sens dès qu'un service va plus loin (chiffrement de données au repos, signature électronique, preuve documentaire, partitions chiffrées…) — voir aussi l'onglet [« CNIL »](../1-6_collecte-donnees/#sources-cnil) du critère 1.6, qui détaille la tension entre obligations de chiffrement et sobriété numérique.
 
@@ -184,7 +184,7 @@ Ce critère prend tout son sens dès qu'un service va plus loin (chiffrement de 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Responsable de la protection des données`
+Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Responsable de la protection de données`
 
 - le [critère 1.6](../1-6_collecte-donnees/) (collecte de données) : ne pas collecter une donnée évite de devoir la chiffrer ;
 - le [critère 3.3](../../architecture/3-3_evolution-protocoles/) (évolution des protocoles) : les versions de TLS et les protocoles chiffrés à prendre en charge ;

@@ -126,7 +126,7 @@ Profil(s) métier concerné(s) : `Responsable de la protection des données`, `D
 
 Le rapport cité par le RGESN est le neuvième cahier Innovation et prospective de la CNIL, [**« Données, empreinte et libertés »**](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) (juin 2023). Il montre que plusieurs principes du RGPD réduisent aussi l'empreinte : la **minimisation** des données, la limitation des **durées de conservation** et la limitation des **finalités**. Le **responsable de la protection des données** et le data scientist poursuivent donc ici le même but.
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) le demandent dans le critère « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : des jeux de données « no larger than necessary for the task ».
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) le demandent dans le critère « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : des jeux de données « no larger than necessary for the task ».
 
 {{% /tab %}}
 {{< /tabs >}}

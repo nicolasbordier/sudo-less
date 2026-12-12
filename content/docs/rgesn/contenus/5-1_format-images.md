@@ -4,7 +4,7 @@ title: "5.1 - Format de fichier adapté à chaque image"
 description: "Critère 5.1 du RGESN : choisir le bon format pour chaque image (SVG, WebP, AVIF, JPEG XL), prévoir un format de repli pour les navigateurs non compatibles et vérifier le seuil de 75 % d'images dans un format efficace."
 icon: "image"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -157,7 +157,7 @@ Ce repli rejoint le [critère 2.4](../../specifications/2-4_anciennes-versions-o
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le critère 5.1 a une correspondance directe dans la [recommandation n°2 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), « Réduire l'empreinte des contenus statiques ». Son critère [« Est-ce que les images ont été compressées en amont dans un format adapté pour sa visualisation ? »](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) est classé **incontournable**, en priorité **High**. Son premier test recoupe la règle du double format du RGESN : « Chaque image utilise-t-elle un format standard du web et propose une alternative pour certains formats optimisés qui ne seraient pas disponibles sur tous les environnements ? »
 
@@ -169,7 +169,7 @@ Dans la famille Frontend, le critère [« Les différents formats d'images dispo
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches explicitement étiquetées « RGESN 5.1 », toutes deux notées **4/5** sur l'échelle d'impact environnemental.
 
@@ -192,7 +192,7 @@ Une troisième fiche, [**RWEB 0100 — « Optimiser les images vectorielles »**
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.1 dans sa section [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images). Il rappelle l'enjeu : d'après les données du HTTP Archive qu'il cite, les images représentaient en 2022 « en moyenne 44 % du poids d'une page web ».
 
@@ -216,7 +216,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** : « La plupart des images sont au format svg et webp. Certaines sont en PNG mais elles sont très légères et comprises entre 1 et 4 Ko. » La justification combine les deux leviers du critère : le vectoriel (SVG) quand c'est possible, un format matriciel efficace (WebP) sinon. Les quelques PNG restants ne remettent pas en cause la validation, puisque le seuil porte sur la **proportion** d'images (plus de 75 %) et non sur leur poids.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) le marque **« Non applicable »** : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » Le RGESN ne prévoit toutefois la non-applicabilité que si le service « n'utilise pas d'image matricielle ». Si ces logos et bannières sont des images matricielles, le critère s'applique au sens strict. Leur faible poids justifie de ne pas en faire une priorité, pas de déclarer le critère non applicable.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non applicable »** : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » Le RGESN ne prévoit toutefois la non-applicabilité que si le service « n'utilise pas d'image matricielle ». Si ces logos et bannières sont des images matricielles, le critère s'applique au sens strict. Leur faible poids justifie de ne pas en faire une priorité, pas de déclarer le critère non applicable.
 
 Deux sites déjà analysés pour le [critère 4.15](../../ux-ui/4-15_controle-usages/) appliquent la règle du double format (constaté le 20 octobre 2026). [Niji](https://www.niji.fr/fr/) sert ses photos dans un `<picture>` en AVIF, puis WebP, puis JPEG en dernier recours. Le [Low-tech Lab](https://lowtechlab.org/fr/actualites-blog) propose les images de ses articles en WebP, avec un repli en PNG.
 
@@ -224,7 +224,7 @@ Deux sites déjà analysés pour le [critère 4.15](../../ux-ui/4-15_controle-us
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le critère 5.1 intervient **après** deux questions traitées par d'autres critères :
 

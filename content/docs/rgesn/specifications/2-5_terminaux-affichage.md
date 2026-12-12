@@ -115,7 +115,7 @@ La condition a été vérifiée le 12 décembre 2026 dans Chromium 158 sur trois
 
 {{% tab tabName="Patterns UX" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : `Designer`, `Développeur`
 
 Des patterns de navigation éprouvés permettent de concevoir « mobile first » sans dupliquer l'interface par terminal :
 
@@ -131,12 +131,12 @@ Profil(s) métier concerné(s) : `Développeur`
 
 Côté implémentation, quatre techniques permettent de construire un site réellement adaptatif plutôt que d'empiler des correctifs par terminal :
 
-- **Media queries en mobile first** (`min-width`) : écrire d'abord le CSS de base pour le petit écran, puis surcharger progressivement pour les écrans plus grands, plutôt que l'inverse (`max-width` en partant du desktop). Le navigateur mobile ne télécharge et n'applique alors que le strict nécessaire, sans règles pensées pour desktop à annuler.
+- **Media queries en mobile first** (`min-width`) : écrire d'abord le CSS de base pour le petit écran, puis surcharger progressivement pour les écrans plus grands, plutôt que l'inverse (`max-width` en partant du desktop). Le petit écran n'applique alors que les règles de base, sans règles pensées pour le bureau à annuler. La feuille est en revanche téléchargée en entier, quelle que soit la taille de l'écran : les media queries n'allègent pas le transfert.
 - **Unités relatives et layouts flexibles** (`%`, `rem`, `clamp()`, Flexbox, CSS Grid) plutôt que des dimensions fixes en pixels : le contenu se réorganise nativement selon l'espace disponible, sans dupliquer les règles à chaque nouveau palier de largeur.
 - **[Images responsives](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images)** (`srcset`, `sizes`, `<picture>`) : servir une image dimensionnée pour l'écran réel de l'utilisateur plutôt qu'une seule image lourde pour tous les terminaux — un gain de bande passante qui rejoint directement la sobriété visée au [critère 2.3](../2-3_connexion-bas-debit/).
 - La balise **[`meta viewport`](https://developer.mozilla.org/fr/docs/Web/HTML/Viewport_meta_tag)** (`<meta name="viewport" content="width=device-width, initial-scale=1">`) reste un prérequis technique : sans elle, un navigateur mobile affiche par défaut une page pensée pour desktop réduite à l'échelle, rendant les media queries inopérantes.
 
-Une technique plus récente, les **[container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)**, permet d'adapter un composant à la taille de son conteneur plutôt qu'à celle de l'écran entier — utile pour un composant réutilisé dans des contextes différents (barre latérale, pleine largeur), au prix d'une compatibilité navigateur plus récente à vérifier via [Can I Use](https://caniuse.com/).
+Les **[container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)** adaptent un composant à la taille de son conteneur plutôt qu'à celle de l'écran, ce qui sert pour un composant réutilisé dans des contextes différents (barre latérale, pleine largeur). Tous les navigateurs principaux les gèrent depuis février 2023 (Firefox 110), donc toutes les versions qu'exige le [critère 2.4](../2-4_anciennes-versions-os/).
 
 {{% /tab %}}
 
@@ -144,10 +144,10 @@ Une technique plus récente, les **[container queries](https://developer.mozilla
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
-Pour vérifier concrètement les seuils chiffrés du critère (1 200 x 800 px, 720 px de hauteur) :
+Pour vérifier concrètement les seuils chiffrés du critère (1 200 px de large, 720 px de haut) :
 
 - Le **mode responsive des DevTools** (Chrome, Firefox, Edge — gratuit) permet de simuler n'importe quelle taille d'écran en local, y compris les seuils exacts du critère.
-- Pour **automatiser ce test en CI/CD**, [Playwright](https://playwright.dev/) (open source) permet de fixer une taille de fenêtre précise par script (`page.setViewportSize({ width: 1200, height: 800 })`) et de vérifier automatiquement, à chaque pull request, l'absence de débordement ou de perte de fonctionnalité — plutôt que de rejouer ce test manuellement à chaque changement d'interface.
+- Pour **automatiser ce test en CI/CD**, le test [Playwright](https://playwright.dev/) de l'étape 2 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) s'exécute à chaque pull request.
 - [BrowserStack](https://www.browserstack.com/), déjà cité aux critères [2.2](../2-2_anciens-terminaux/) et [2.4](../2-4_anciennes-versions-os/), complète ces tests automatisés par une vérification manuelle sur de vrais terminaux (tactile, résolutions réelles de smartphones anciens).
 
 {{% /tab %}}
@@ -158,12 +158,12 @@ Pour vérifier concrètement les seuils chiffrés du critère (1 200 x 800 px, 7
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : `Designer`, `Développeur`
 
-Le chapitre [« Concevoir en mobile first »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/5-concevoir-en-mobile-first) du guide des Designers Éthiques cite explicitement ce critère : « Concevoir un service **responsive**, autrement dit s'adaptant à différents types de terminaux d'affichage, permet de valider le critère 2.5 ». 
+Le chapitre [« Concevoir en mobile first »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/5-concevoir-en-mobile-first) du guide des Designers Éthiques cite explicitement ce critère : « Concevoir un service **responsive**, autrement dit s'adaptant à différents types de terminaux d'affichage, permet de valider le critère 2.5 ».
 
 Concevoir d'abord pour mobile plutôt que pour desktop contraint l'équipe à se concentrer sur l'essentiel dès la conception, ce qui réduit à la fois les fonctionnalités superflues et l'empreinte environnementale — plutôt que d'ajouter après coup une adaptation mobile à une interface pensée pour desktop.
 
@@ -171,13 +171,19 @@ Concevoir d'abord pour mobile plutôt que pour desktop contraint l'équipe à se
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable IT`
+Profil(s) métier concerné(s) : `Designer`, `Responsable IT`
 
-Le critère 2.5 recoupe partiellement la [recommandation n°3 de la famille UX-UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Rendre disponible et accessible le service numérique au plus grand nombre d'utilisateurs » : une stratégie de compatibilité avec les terminaux est-elle définie ? 
-
-Les versions cibles (appareils, OS, navigateurs) sont-elles précisées dans les personas ? 
+Le critère 2.5 recoupe partiellement la [recommandation n°3 de la famille UX-UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Rendre disponible et accessible le service numérique au plus grand nombre d'utilisateurs » : une stratégie de compatibilité avec les terminaux est-elle définie ? Les versions cibles (appareils, OS, navigateurs) sont-elles précisées dans les personas ?
 
 Cette recommandation élargit la question au-delà du seul responsive design, en la reliant à l'inclusivité générale d'accès au service.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère dans [**« Ensure layouts work for different devices and requirements »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-layouts-work-for-different-devices-and-requirements). Le critère de succès « Device-adaptable » demande un affichage qui fonctionne « across devices and screen sizes such as phones, tablets, laptops, desktops, TVs, and emerging platforms ». « Progressive enhancement » demande de partir d'une base en HTML, sans dépendre du style ni de l'interaction pour les fonctions essentielles, ce qui rejoint le [critère 2.4](../2-4_anciennes-versions-os/).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -192,9 +198,9 @@ Cette recommandation élargit la question au-delà du seul responsive design, en
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) illustre un cas de **non-conformité documentée**, plutôt qu'une réussite : « Le service numérique web propose un affichage qui adapte les dimensions des composants sans être réellement responsive [...] Sur une configuration de 1200 x 800, le composant "Notes" en jaune déborde hors de la fenêtre horizontalement [...] Le composant "Notes" s'affiche correctement qu'à partir d'environ 1760 pixels, donc sur une configuration de type 1080p ou supérieur. »
 
-Ce cas est cité ici comme « Non validé » — précisément sur le seuil de 1 200 pixels fixé par le critère — et montre qu'une adaptation partielle des dimensions (fluid layout) ne suffit pas si un composant isolé reste conçu pour une largeur bien supérieure au seuil testé.
+FACE marque elle-même ce critère « Non validé », précisément sur le seuil de 1 200 pixels du moyen de test. Adapter les dimensions des composants ne suffit pas si un composant isolé reste conçu pour une largeur bien supérieure.
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec des tests sur des terminaux réels plutôt que des seules simulations : écran TV LG M2362DP 23 pouces, iPhone 5SE (320×568), iPad sous iOS 14.7 (1080×810) et Mac Pro M1 13 pouces, chacun avec une capture d'écran à l'appui. La déclaration reste honnête sur les limites malgré la validation globale : en « Évolutions potentielles », elle note un problème d'accessibilité identifié sur les tablettes en format portrait, au niveau des boutons du menu — un défaut mineur documenté plutôt que dissimulé derrière un statut « Validé » sans nuance.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec des tests sur des terminaux réels plutôt que des seules simulations : écran TV LG M2362DP 23 pouces, iPhone SE (320×568), iPad sous iOS 14.7 (1080×810) et MacBook Pro M1 13 pouces, chacun avec une capture d'écran à l'appui. La déclaration reste honnête sur les limites malgré la validation globale : en « Évolutions potentielles », elle note un problème d'accessibilité identifié sur les tablettes en format portrait, au niveau des boutons du menu — un défaut mineur documenté plutôt que dissimulé derrière un statut « Validé » sans nuance.
 
 {{% /tab %}}
 

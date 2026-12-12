@@ -86,7 +86,7 @@ Le critère est validé si le choix des protocoles nécessaires au fonctionnemen
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Administrateur Système`
+Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 **1. Vérifier l'adressage IPv6 de chaque domaine**, y compris ceux des API et services tiers appelés, puisque le moyen de test exclut tout service tiers IPv4-only :
 
@@ -228,7 +228,7 @@ La même fiche propose une architecture événementielle plutôt que des API syn
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, mais leur justification montre une conformité partielle plutôt qu'un rejet global : « Le service numérique repose sur le protocole HTTPS. La version de TLS utilisée prend en charge la version la plus récente (...) : TLS v1.3. Cependant, à ce jour, le service numérique n'est pas accessible en IPv6. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, mais leur justification montre une conformité partielle plutôt qu'un rejet global : « Le service numérique repose sur le protocole HTTPS. La version de TLS utilisée prend en charge la version la plus récente (...) : TLS v1.3. Cependant, à ce jour, le service numérique n'est pas accessible en IPv6. »
 
 Ce cas illustre bien la structure du critère : les trois volets (adressage, chiffrement, échange de données) sont évalués indépendamment, et il suffit qu'un seul ne soit pas respecté — ici l'IPv6 — pour que le critère dans son ensemble soit marqué « Non validé », même si les deux autres volets (HTTPS, TLS 1.3) sont pleinement conformes.
 

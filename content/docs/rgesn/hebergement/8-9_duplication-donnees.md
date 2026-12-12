@@ -164,7 +164,7 @@ Un conseil de la recommandation n°6 tire en sens inverse : disposer de [plusieu
 
 Profil(s) métier concerné(s) : `Ingénieur en stockage de données`, `Responsable de la sécurité informatique`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) traitent les sauvegardes dans la fiche [**« Back up critical data at routine intervals »**](https://www.w3.org/TR/web-sustainability-guidelines/#back-up-critical-data-at-routine-intervals). Son critère « Data backups » demande des sauvegardes « secure and incremental », à l'accès limité, et des mécanismes qui évitent de conserver longtemps des informations permettant d'identifier les utilisateurs.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) traitent les sauvegardes dans la fiche [**« Back up critical data at routine intervals »**](https://www.w3.org/TR/web-sustainability-guidelines/#back-up-critical-data-at-routine-intervals). Son critère « Data backups » demande des sauvegardes « secure and incremental », à l'accès limité, et des mécanismes qui évitent de conserver longtemps des informations permettant d'identifier les utilisateurs.
 
 {{% /tab %}}
 {{< /tabs >}}

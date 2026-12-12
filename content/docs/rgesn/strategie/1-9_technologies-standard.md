@@ -73,7 +73,7 @@ Le critère est **validé** si le service s'appuie sur des **standards interopé
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Développeur`
 
 **1. Vérifier le statut Baseline d'une API avant de l'adopter.** Le W3C WebDX Community Group publie les statuts de toutes les fonctionnalités web dans le paquet [web-features](https://github.com/web-platform-dx/web-features), lisible sans Node.js :
 
@@ -126,7 +126,7 @@ Testé le 30 octobre 2026 dans Chromium 155 sous Linux, qui n'a pas `navigator.s
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Développeur`
 
 Pour vérifier concrètement qu'une API ou une fonctionnalité web est « standard et bien supportée » avant de l'adopter :
 
@@ -152,7 +152,7 @@ Si une application réellement native reste nécessaire, éviter de fixer un `mi
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 
 Le critère 1.9 du RGESN correspond directement à la [recommandation n°4 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR) : « Réduire les effets d'obsolescence », dont le premier critère est classé **« Incontournable »**. Elle pousse le questionnement au-delà du simple choix web/natif :
 
@@ -166,7 +166,7 @@ La [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_rec
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Développeur`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions, et de maintenir cette compatibilité « for as long as reasonably possible ». Elles demandent aussi de tester le service sur des connexions lentes ou instables et sur des terminaux anciens ou peu puissants, comme les critères [2.2](../../specifications/2-2_anciens-terminaux/) et [2.3](../../specifications/2-3_connexion-bas-debit/).
 
@@ -181,7 +181,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, évaluation de janvier 2025) valide ce critère avec une justification simple et directement transposable : « Le service numérique est une application web qui s'appuie sur des standards interopérables communs aux principaux écosystèmes (terminaux, systèmes d'exploitation, navigateurs…). »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) valide ce critère avec une justification simple et directement transposable : « Le service numérique est une application web qui s'appuie sur des standards interopérables communs aux principaux écosystèmes (terminaux, systèmes d'exploitation, navigateurs…). »
 
 Ce cas illustre bien la logique du critère : contrairement à d'autres critères de cette famille (1.7, 1.8) où la conformité demande un effort dédié, le choix d'une **architecture web standard dès la conception** rend ce critère 1.9 quasiment automatique — alors qu'une application native nécessiterait, a posteriori, de justifier ce choix et d'en documenter les limites de compatibilité dans la déclaration d'écoconception.
 

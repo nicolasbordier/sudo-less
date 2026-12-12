@@ -4,7 +4,7 @@ title: "4.13 - Limitation des notifications"
 description: "Critère 4.13 du RGESN : pourquoi et comment limiter les notifications (push, e-mail, SMS, pop-in), éviter leur multiplication sur plusieurs canaux et permettre à l'utilisateur de les désactiver simplement."
 icon: "notifications_off"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -168,7 +168,7 @@ Le flux RSS inverse la logique de la notification. Ce n'est plus le service qui 
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.13 dans sa section [**7.8 Interactions**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-8-interactions), sous le titre « Repenser les notifications » : « Entre tenir informer et solliciter en continu, la frontière peut être ténue. Encore une fois, éco-conception et éthique se rejoignent. » Il propose plusieurs pistes :
 
@@ -218,7 +218,7 @@ Le principe de validation de la fiche 0103 est plus strict que le RGESN : il por
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Non validé »**. C'est le seul critère « Prioritaire » non validé de sa famille UX/UI. La justification montre précisément ce qui manque : « Les notifications sont présentes dans l'application, de manière non intrusive (pas de notification navigateur), et par e-mail. Les notifications par e-mail ne sont pas désactivables. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**. C'est le seul critère « Prioritaire » non validé de sa famille UX/UI. La justification montre précisément ce qui manque : « Les notifications sont présentes dans l'application, de manière non intrusive (pas de notification navigateur), et par e-mail. Les notifications par e-mail ne sont pas désactivables. »
 
 Le service limite pourtant déjà ses notifications : rien dans le navigateur, et des notifications discrètes dans l'application. C'est la seconde condition du critère qui fait défaut, la possibilité de désactiver ou de réduire. Si certains e-mails sont nécessaires au déroulement d'une demande de subvention, la solution n'est pas forcément de les rendre désactivables un par un. Proposer de les regrouper en un récapitulatif quotidien ou hebdomadaire répond aussi au critère (« choisir la fréquence de réception »).
 

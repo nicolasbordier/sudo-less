@@ -77,7 +77,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Partenariat
 
 **1. Lister les services tiers réellement chargés.** Dans l'onglet **Réseau** des outils de développement de Chrome, le filtre `-domain:exemple.fr -domain:*.exemple.fr` masque les requêtes du site : la barre d'état donne alors le nombre de requêtes et le poids transféré des seuls services tiers. Recommencer sur chaque modèle de page, puis après acceptation des cookies, car certains services ne se chargent qu'à ce moment-là. Request Map Generator (onglet [« Outils de mesure »](#complement-outils-de-mesure)) montre en plus les appels en cascade.
 
-**2. Mesurer chaque service avec et sans lui**, la comparaison que suggère la mise en œuvre. Dans Chrome, le panneau **Network request blocking** des outils de développement retire un domaine sans toucher au code ; dans un test Playwright, `page.route(/youtube\.com/, route => route.abort())` fait de même. L'écart de poids, de requêtes et de temps processeur entre les deux mesures donne le coût du service.
+**2. Mesurer chaque service avec et sans lui**, la comparaison que suggère la mise en œuvre. Dans Chrome, le panneau **Request conditions** (« Network request blocking » avant Chrome 144) des outils de développement bloque un domaine sans toucher au code ; dans un test Playwright, `page.route(/youtube\.com/, route => route.abort())` fait de même. L'écart de poids, de requêtes et de temps processeur entre les deux mesures donne le coût du service.
 
 **3. Vérifier les critères que liste le moyen de test**, selon le type de service, et noter l'état de chacun. La plupart des fournisseurs ne publient aucune déclaration d'écoconception : l'écrire tel quel, et fonder la décision sur le coût mesuré. Par exemple, pour un service fictif :
 
@@ -102,13 +102,13 @@ Pour les familles de services tiers les plus courantes, des alternatives plus so
 - **Vidéo** : un lecteur YouTube embarqué classique charge environ 1,3 Mo dès l'affichage de la page, contre une centaine de Ko pour [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (Paul Irish), qui n'affiche qu'une vignette cliquable et ne charge le lecteur complet qu'au clic — un audit cité par Frontend Masters a mesuré jusqu'à 9,7 Mo attribuables aux lecteurs YouTube embarqués sur une page de 20 Mo.
 - **Captcha** : [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) et [hCaptcha](https://www.hcaptcha.com/) sont plus légers que reCAPTCHA et ne reposent pas sur le profilage comportemental publicitaire de Google.
 
-Ces alternatives rejoignent directement la logique du [GR491](#sources-inr-gr491) : avant de comparer plusieurs services tiers entre eux, il est souvent possible de choisir une alternative structurellement plus légère pour la même fonction.
+Ces alternatives rejoignent la logique de l'onglet [« INR - GR491 »](#sources-inr-gr491) : avant de comparer plusieurs services tiers entre eux, il est souvent possible de choisir une alternative structurellement plus légère pour la même fonction.
 
 {{% /tab %}}
 
 {{% tab tabName="Outils de mesure" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
 Pour objectiver le poids réel des services tiers déjà en place plutôt que de le découvrir a posteriori, [Request Map Generator](https://requestmap.webperf.tools/) (Simon Hearne, basé sur l'API WebPageTest) génère une carte interactive de toutes les requêtes déclenchées par une page, en distinguant les domaines internes des domaines tiers et les requêtes que ces derniers déclenchent à leur tour en cascade — utile pour visualiser concrètement l'ampleur des services tiers avant de statuer sur leur maintien au regard du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
@@ -135,14 +135,12 @@ Cette question précède logiquement celle du critère 2.10 : avant même de com
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une correspondance directe avec ce critère : la fiche [**RWEB 0059 — « Remplacer les boutons officiels de partage des réseaux sociaux »**](https://rweb.greenit.fr/fr/fiches/RWEB_0059-remplacer-les-boutons-officiels-de-partage-des-reseaux-sociaux) constate que les plug-ins officiels Facebook, X ou Pinterest sont des bibliothèques JavaScript lourdes à télécharger et génératrices de nombreuses requêtes, et recommande de les remplacer par un lien HTML direct vers la page de partage, par exemple :
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une correspondance directe avec ce critère : la fiche [**RWEB 0059 — « Remplacer les boutons officiels de partage des réseaux sociaux »**](https://rweb.greenit.fr/fr/fiches/RWEB_0059-remplacer-les-boutons-officiels-de-partage-des-reseaux-sociaux) constate que les plug-ins officiels Facebook, X ou Pinterest sont des bibliothèques JavaScript lourdes à télécharger et génératrices de nombreuses requêtes, et recommande de les remplacer par un lien direct vers la page de partage. Le plus simple reste un lien HTML, sans JavaScript :
 
 ```html
-<button type="button" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=XXXXX', '', 'menubar=no, toolbar=no, resizable=yes, scrollbars=yes, height=500, width=700')">
-    Je partage cette page sur Facebook
-</button>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fexemple.fr%2Fpage">Partager cette page sur Facebook</a>
 ```
 
 La fiche précise elle-même que cette bonne pratique « ne se limite pas aux réseaux sociaux » — le même principe (lien direct plutôt que widget embarqué) s'applique aux autres services tiers de l'onglet [« Alternatives légères »](#complement-alternatives-legeres).
@@ -151,19 +149,19 @@ La fiche précise elle-même que cette bonne pratique « ne se limite pas aux r�
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
 Le chapitre [« 7.5 Plugins et widgets (service tiers) »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-5-plugins-et-widgets) du guide des Designers Éthiques cite explicitement les critères **2.10 et 4.4** du RGESN. Il recommande de limiter l'utilisation de widgets et plugins (icônes de réseaux sociaux, Google Maps, vidéos incrustées…) et donne un exemple chiffré parlant : le plugin Google Maps pèse à lui seul environ 1 Mo, à comparer avec la valeur réelle qu'il apporte à l'utilisateur.
 
-Trois questions posées par le guide, directement transposables en checklist : Est-ce que tous les utilisateurs ont besoin de cette carte ? Sa valeur ajoutée justifie-t-elle son poids ? Un simple lien ne suffirait-il pas pour les utilisateurs réellement intéressés ? Comme alternative à Google Maps, le guide suggère un lien vers [OpenStreetMap](https://www.openstreetmap.org/) ou Qwant Maps plutôt qu'un plugin intégré.
+Trois questions posées par le guide, directement transposables en checklist : Est-ce que tous les utilisateurs ont besoin de cette carte ? Sa valeur ajoutée justifie-t-elle son poids ? Un simple lien ne suffirait-il pas pour les utilisateurs réellement intéressés ? Comme alternative à Google Maps, le guide suggère un lien vers [OpenStreetMap](https://www.openstreetmap.org/) plutôt qu'un plugin intégré (il cite aussi Qwant Maps, fermé en juin 2024).
 
 {{% /tab %}}
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont une recommandation qui recoupe le critère 2.10 presque point par point, [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : passer en revue les contenus et services tiers (plugins, widgets, feeds, cartes, carrousels, scripts de tracking) dès la conception, en utiliser le moins possible en préférant les options les plus légères, et exiger des fournisseurs tiers les mêmes standards de conformité, sécurité et rétention de données que pour le code interne.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une recommandation qui recoupe le critère 2.10 presque point par point, [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : passer en revue les contenus et services tiers (plugins, widgets, feeds, cartes, carrousels, scripts de tracking) dès la conception, en utiliser le moins possible en préférant les options les plus légères, et exiger des fournisseurs tiers les mêmes standards de conformité, sécurité et rétention de données que pour le code interne.
 
 La guideline ajoute deux points concrets qui recoupent les autres onglets de cette fiche : ne charger le contenu tiers qu'au moment où l'utilisateur interagit avec lui (plutôt qu'au chargement de la page), et privilégier des alternatives simples comme un lien vers un formulaire plutôt que d'embarquer un widget complet.
 
@@ -178,13 +176,13 @@ La guideline ajoute deux points concrets qui recoupent les autres onglets de cet
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »** — une évaluation différente des « Non validé » habituels sur ce même service. Leur justification : « Le service numérique s'appuie sur le service tiers interne Chorus (par API), pour : Batchs, Vérifications diverses. Aucune étude d'impact environnementale n'existe à ce jour sur ce service tiers. Cependant, ce service n'est pas public et fournit des informations détenues uniquement par lui. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »** : « Le service numérique s'appuie sur le service tiers interne Chorus (par API), pour : Batchs, Vérifications diverses. Aucune étude d'impact environnementale n'existe à ce jour sur ce service tiers. Cependant, ce service n'est pas public et fournit des informations détenues uniquement par lui. »
 
-Ce cas illustre une zone grise du critère : Chorus (plateforme interministérielle de facturation) est un service tiers au sens technique (externe à l'équipe projet), mais interne à l'État au sens organisationnel, sans étude d'impact publique disponible et sans levier réel pour en changer. FACE en conclut logiquement une non-applicabilité plutôt qu'une non-conformité — à la différence d'un service tiers commercial (analytics, vidéo, réseau social) où un choix alternatif reste possible.
+Le critère n'est pourtant non applicable que si le service ne repose sur aucun service tiers. Chorus, le système d'information financière de l'État, est imposé et sans alternative, mais il reste un service tiers : le moyen de test demande de le lister avec son avancement au regard des critères 1.4 et 1.5. Un « Non validé » qui l'explique aurait été plus juste qu'une non-applicabilité.
 
-[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) marque quant à lui ce critère **« Non validé »** de façon nette, en nommant précisément les deux services tiers en cause : « L'intégration de deux services tiers impactants sont à questionner : Google Tag Manager, Calculateur d'impact impactco2.fr. » Ce cas complète directement le [critère 2.9](../2-9_composants-interface/) sur ce même service, où le même calculateur impactco2.fr est identifié comme mal optimisé (66 requêtes, 2 Mo) — les deux critères convergent ici vers le même composant tiers problématique, illustrant qu'un seul widget mal intégré peut faire échouer plusieurs critères RGESN à la fois.
+[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) marque ce critère **« Non validé »** en nommant les deux services tiers en cause : « L'intégration de deux services tiers impactants sont à questionner : Google Tag Manager, Calculateur d'impact impactco2.fr. » L'audit chiffre le second : le calculateur « n'est pas optimisé (66 requêtes au chargement + 2 Mo de données) et alourdit considérablement l'impact environnemental de la page », et conclut que « les modalités d'intégration de ce service sont à revoir ». Un seul widget mal intégré pèse ainsi sur deux critères, le 2.10 et le [2.9](../2-9_composants-interface/).
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un périmètre volontairement restreint à deux services tiers, chacun justifié individuellement : Matomo, auto-hébergé sur leur propre serveur avec l'option d'archivage activée pour éviter toute surcharge de la base de données, et Mailchimp, sollicité uniquement via un appel API ponctuel lorsqu'un·e visiteur·se s'inscrit à la newsletter. Un nombre de services tiers réduit à l'essentiel, plutôt qu'une accumulation progressive et non questionnée — la même logique que celle défendue par le [GR491](#sources-inr-gr491).
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un périmètre volontairement restreint à deux services tiers, chacun justifié individuellement : Matomo, auto-hébergé sur leur propre serveur avec l'option d'archivage activée pour éviter toute surcharge de la base de données, et Mailchimp, sollicité uniquement via un appel API ponctuel lorsqu'un·e visiteur·se s'inscrit à la newsletter. Un nombre de services tiers réduit à l'essentiel, plutôt qu'une accumulation progressive et non questionnée — la même logique que celle de l'onglet [« INR - GR491 »](#sources-inr-gr491). La déclaration ne précise pas en revanche l'avancement de ces services au regard des critères 1.4 et 1.5, que demande le moyen de test.
 
 {{% /tab %}}
 
@@ -192,10 +190,12 @@ Ce cas illustre une zone grise du critère : Chorus (plateforme interministérie
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
-Le « Moyen de test » du critère 2.10 renvoie vers une dizaine d'autres critères RGESN, ce qui en fait l'un des critères les plus transversaux du référentiel :
+- le [critère 4.4](../../ux-ui/4-4_activation-service-tiers/) (activation d'un service tiers) : ne charger un service tiers qu'à la demande de l'utilisateur ;
+- le [critère 2.8](../2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : la même exigence, posée dans les contrats ;
+- le [critère 2.9](../2-9_composants-interface/) (composants d'interface) : l'évaluation des composants prêts à l'emploi ;
+- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte de données) : la mesure d'audience, le service tiers le plus courant.
 
-- Pour **tout** service tiers : les critères [1.4](../../strategie/1-4_revue-ecoconception/) (revue d'écoconception) et [1.5](../../strategie/1-5_objectifs-environnementaux/) (objectifs environnementaux) s'appliquent systématiquement — le service tiers doit être traité comme une brique du service numérique à part entière, pas comme une boîte noire externe qu'on peut ignorer.
-- Selon le **type** de service tiers, des critères UX/UI et médias supplémentaires s'appliquent (vidéo : [4.4](../../ux-ui/4-4_activation-service-tiers/), [4.11](../../ux-ui/4-11_poids-formats-fichiers/), [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), [4.15](../../ux-ui/4-15_controle-usages/), [5.3](../../contenus/5-3_definition-videos/), [5.4](../../contenus/5-4_compression-videos/), [5.5](../../contenus/5-5_ecoute-seule/) ; réseau social : [4.1](../../ux-ui/4-1_lecture-automatique/), [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/), [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), [4.13](../../ux-ui/4-13_notifications/), [4.15](../../ux-ui/4-15_controle-usages/) ; générateur d'image : [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.11](../../ux-ui/4-11_poids-formats-fichiers/), [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), [4.13](../../ux-ui/4-13_notifications/), [4.15](../../ux-ui/4-15_controle-usages/)). Ces critères portent notamment sur la lecture automatique, le chargement différé et le poids des médias.
+Les critères à vérifier pour chaque type de service tiers sont listés dans le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
 {{% /tab %}}
 {{< /tabs >}}

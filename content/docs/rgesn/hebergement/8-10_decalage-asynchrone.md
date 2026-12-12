@@ -171,7 +171,7 @@ Le décalage ne réduit pas non plus la quantité de calcul. Il est complémenta
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.10 deux fiches, [RWEB 0017](https://rweb.greenit.fr/fr/fiches/RWEB_0017-eviter-le-transfert-d-une-grande-quantite-de-donnees-pour-realiser-un-traitement) (traiter les données dans la base plutôt que de les transférer) et [RWEB 0025](https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing) (regrouper les appels à un service tiers). Elles réduisent le volume des transferts, mais ne disent rien de leur moment, qui est le sujet du 8.10.
 

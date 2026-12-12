@@ -4,7 +4,7 @@ title: "4.8 - Limitation des polices de caractères téléchargées"
 description: "Critère 4.8 du RGESN : pourquoi et comment limiter le nombre et le poids des polices de caractères téléchargées, en privilégiant les polices nativement disponibles."
 icon: "font_download"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -147,7 +147,7 @@ Sous WordPress, la déclinaison [RWP](https://rwp.greenit.fr/) traite le cas des
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement et avec les mêmes seuils numériques** le critère 4.8 dans sa section [**7.4 Polices**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-4-polices) : 
 
@@ -159,7 +159,7 @@ Le guide recommande de se limiter à 1 ou 2 polices (par exemple une pour les ti
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont une fiche dédiée, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), déjà mentionnée au [critère 2.9](../../specifications/2-9_composants-interface/) : « Limit the number and complexity of downloaded fonts. When using variable fonts, restrict supported axes and ranges to only those required by the project to reduce file size. » 
 
@@ -180,7 +180,7 @@ Le W3C a constaté que Patch Subset est globalement plus efficace que Range Requ
 
 {{% tab tabName="Gauthier Roussilhe" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/FONT.html) (accompagnement de la startup d'État « Territoires en Transitions », 2020-2022) recommande, dans sa fiche dédiée aux polices, un trio suffisant pour la quasi-totalité des besoins : « un trio regular + italique + gras, combiné à une gamme restreinte de corps typographiques et de couleurs, suffisent amplement ». 
 
@@ -197,7 +197,7 @@ Le guide met en avant la stratégie du **System Font Stack** (utiliser en priori
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une précision intéressante : « L'analyse montre que seules deux polices sont téléchargées et concerne uniquement des icônes : Fontawesome, Prime Icons (Angular). » Ce cas illustre une nuance que le critère ne traite pas explicitement : les deux « polices » comptabilisées ne sont pas des polices de texte à proprement parler, mais des **polices d'icônes** ([Font Awesome](https://fontawesome.com/), PrimeIcons).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une précision intéressante : « L'analyse montre que seules deux polices sont téléchargées et concerne uniquement des icônes : Fontawesome, Prime Icons (Angular). » Ce cas illustre une nuance que le critère ne traite pas explicitement : les deux « polices » comptabilisées ne sont pas des polices de texte à proprement parler, mais des **polices d'icônes** ([Font Awesome](https://fontawesome.com/), PrimeIcons).
 
 À nuancer toutefois : ce n'est pas Font Awesome en tant que tel qui pose problème, mais le **mode de livraison** choisi ici — le webfont CSS classique, qui télécharge l'intégralité du jeu d'icônes pour n'en afficher qu'une poignée. Font Awesome propose lui-même une alternative plus sobre, son mode **SVG + JS**, qui permet, avec un bundler compatible (Webpack, Rollup) et des imports ES6 explicites (`import { faCoffee } from '@fortawesome/free-solid-svg-icons'`), de ne charger dans le bundle final que les icônes réellement importées — un *tree-shaking* qui atteint le même objectif de sobriété que des SVG à la demande, sans changer de bibliothèque.
 

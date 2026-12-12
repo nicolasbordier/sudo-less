@@ -188,7 +188,7 @@ Sa recommandation pratique, formulée sans détour : « Il est plus important d'
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification simple : « Le service numérique n'intègre pas de contenu vidéo, audio et animé. » Comme pour le critère voisin 4.5 sur cette même déclaration, il s'agit d'une conformité obtenue par l'absence du risque plutôt que par un arbitrage explicite entre contenu décoratif et contenu informatif — cohérent avec un service de consultation de données principalement textuel et graphique (histogrammes, camemberts, tableaux).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une justification simple : « Le service numérique n'intègre pas de contenu vidéo, audio et animé. » Comme pour le critère voisin 4.5 sur cette même déclaration, il s'agit d'une conformité obtenue par l'absence du risque plutôt que par un arbitrage explicite entre contenu décoratif et contenu informatif — cohérent avec un service de consultation de données principalement textuel et graphique (histogrammes, camemberts, tableaux).
 
 {{% /tab %}}
 

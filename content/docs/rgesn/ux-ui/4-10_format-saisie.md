@@ -4,7 +4,7 @@ title: "4.10 - Information sur le format de saisie attendu"
 description: "Critère 4.10 du RGESN : pourquoi et comment indiquer le format de saisie attendu et valider les formulaires côté client, pour éviter les soumissions en erreur et les allers-retours inutiles avec le serveur."
 icon: "fact_check"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -154,7 +154,7 @@ Les précisions du critère en résument le mécanisme environnemental : « Si l
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.10 dans sa section [**7.7 Formulaires**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-7-formulaires) : « Informer l'utilisateur du format de saisie attendu avant la soumission du formulaire permet de valider le critère 4.10 ». Il en explique le mécanisme du point de vue de l'utilisateur : « Si l'utilisateur ne sait pas à l'avance le format de saisie attendu, il risque de répondre de façon incorrecte et de soumettre le formulaire à plusieurs reprises, générant ainsi des requêtes superflues. » Et recommande de :
 
@@ -193,7 +193,7 @@ Les deux approches ne sont pas incompatibles : il est possible de valider **côt
 
 [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec une justification qui applique exactement la recommandation des Designers Éthiques : « Les champs sont accompagnés d'une description avec un exemple de format attendu, en dessous du label quand cela est nécessaire. » La précision « quand cela est nécessaire » est intéressante : tous les champs n'ont pas besoin d'un texte d'aide (un nom, une ville), et en ajouter partout alourdirait le formulaire sans bénéfice.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque également ce critère **« Validé »**, avec une justification qui couvre les deux volets du critère : « Les formulaires sont basés sur des listes de choix, cases à cocher, dates et textes libres. Les formats de date sont précisés ainsi que les longueur de texte. Une validation côté client est effectuée avant envoi de requête. » La première phrase montre un levier que le RGESN range parmi les « formats par défaut contraints » : chaque liste de choix ou case à cocher remplace un champ libre, et supprime à la source les erreurs de format possibles.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque également ce critère **« Validé »**, avec une justification qui couvre les deux volets du critère : « Les formulaires sont basés sur des listes de choix, cases à cocher, dates et textes libres. Les formats de date sont précisés ainsi que les longueur de texte. Une validation côté client est effectuée avant envoi de requête. » La première phrase montre un levier que le RGESN range parmi les « formats par défaut contraints » : chaque liste de choix ou case à cocher remplace un champ libre, et supprime à la source les erreurs de format possibles.
 
 Enfin, le [guide des Designers Éthiques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-7-formulaires) rapporte leur propre cas, qui illustre l'option la plus radicale : sur leur site, « le formulaire de contact Wordpress a été remplacé par une simple adresse e-mail ». Effet de bord notable : le nombre de spams reçus « est passé d'une dizaine par jour à quelques-uns par semaine », les robots visant probablement ce plugin de formulaire très répandu. Sans formulaire, le critère devient non applicable — et il n'y a plus aucune soumission en erreur à éviter.
 

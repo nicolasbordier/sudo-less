@@ -172,7 +172,7 @@ Pour aller plus loin, MiNumEco a publié une série de vidéos où des référen
 
 {{% tab tabName="Référentiel de compétences" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable IT`
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
 
 Pour outiller la prise de poste d'un référent (ou objectiver les compétences déjà présentes dans l'équipe), la DINUM a publié un [référentiel de compétences numérique éco-responsable (beta, décembre 2024)](https://ecoresponsable.numerique.gouv.fr/actualites/referentiel-competences-beta/), sous forme de fichier Excel téléchargeable.
 

@@ -4,7 +4,7 @@ title: "8.6 - Localisation de l'hébergement"
 description: "Critère 8.6 du RGESN : héberger le service dans un pays dont l'électricité émet moins de 100 gCO2eq/kWh, de préférence près des utilisateurs, vérifier où sont réellement les serveurs et citer la source de l'intensité carbone."
 icon: "location_on"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -69,7 +69,7 @@ Documenter dans la déclaration d'écoconception, la localisation (pays, ville) 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Administrateur Système`
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 
 **1. Situer les utilisateurs**, avec la mesure d'audience du service : pays et, si besoin, région.
 
@@ -133,7 +133,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable L
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) ajoute un argument propre au **responsable logistique** : [« Le datacenter est-il situé à proximité de l'activité principale ? »](https://gr491.isit-europe.org/crit.php?id=2-hebergement-les-deplacements-physiques-sur-les-datacenters-sont-d74b7a). Les équipes techniques doivent parfois se rendre sur place, et la distance « doit être minimisée pour réduire les impacts de ces déplacements ». Un conseil voisin demande si les trajets sont possibles « en transport en commun ou mobilité douce ».
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). Pour un public local, la fiche sur les CDN conseille aussi un hébergement proche plutôt qu'une distribution mondiale (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). Pour un public local, la fiche sur les CDN conseille aussi un hébergement proche plutôt qu'une distribution mondiale (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
 
 {{% /tab %}}
 {{< /tabs >}}

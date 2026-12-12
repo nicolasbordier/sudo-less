@@ -4,7 +4,7 @@ title: "6.4 - Dimensions des images adaptées à l'affichage"
 description: "Critère 6.4 du RGESN : classer les images (vectorielles, à taille fixe, fluides), régler srcset et sizes en tenant compte de la densité de l'écran, redimensionner à l'envoi les images des contributeurs et contrôler le résultat sur plusieurs contextes d'affichage."
 icon: "photo_size_select_large"
 date: "2026-10-21T00:00:00+01:00"
-lastmod: "2026-10-21T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,7 +73,7 @@ Si le service numérique permet à un contributeur d'ajouter des images, un redi
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 **1. Classer les images selon les trois catégories du moyen de test.**
 
@@ -191,7 +191,7 @@ Ces durées sont courtes sur un ordinateur récent, mais se répètent à chaque
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 6.4 ». La plus proche, déjà présentée au [critère 5.2](../../contenus/5-2_compression-images/), est [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur) (priorité 5/5) : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ». Elle apporte :
 
@@ -205,7 +205,7 @@ Pour les images vectorielles, [**RWEB 0038 — « Eviter d'utiliser des images m
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Développeur`
 
 La [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) du [GR491](https://gr491.isit-europe.org/) (INR) demande : [« Les alternatives de formats d'images sont-elles mises à disposition via srcset ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-la-selection-des-differentes-tailles-dimages-disponibles-acd0d6) Elle ajoute une réserve : « Cette technique n'est pas toujours la plus efficace du point de vue NR », d'où son test : « Les gains ont-ils été mesurés avec l'utilisation de srcset ? »
 
@@ -232,7 +232,7 @@ Le guide renvoie aussi à [« La petite clinique des images responsives »](http
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
 
 Les mots « user needs » vont plus loin que le RGESN : une personne qui agrandit la page pour la lire a besoin d'images plus nettes. Plafonner la résolution des images (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)) est donc un choix à faire en connaissance de cause.
 

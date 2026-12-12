@@ -154,7 +154,7 @@ Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware li
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="Data Act (UE)" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`, `Responsable Juridique`
+Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`
 
 Pour les objets connectés, ce critère rejoint en partie une **obligation légale européenne** : le Data Act porte sur l'accès aux données, pas sur l'ouverture des API de pilotage ni des pilotes. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), entré en application le **12 septembre 2025**, impose aux fabricants et fournisseurs de services connectés que les données générées par un objet connecté soient rendues **directement accessibles** à l'utilisateur et aux tiers, dans un **format structuré, couramment utilisé et lisible par machine** (JSON, XML ou CSV, par exemple), ce qui passe souvent par une **API documentée**.
 

@@ -80,7 +80,7 @@ Pour valider ce critère :
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
 
 **1. Classer chaque modification dès le commit.** La convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) préfixe chaque message : `fix:` pour une correction, `feat:` pour une fonctionnalité, `BREAKING CHANGE` pour une rupture de compatibilité. Ces préfixes correspondent aux niveaux du [« Semantic Versioning »](#complement-semantic-versioning) : `fix` donne une version PATCH, `feat` une version MINOR. Des outils comme [release-please](https://github.com/googleapis/release-please) ou [semantic-release](https://github.com/semantic-release/semantic-release) en déduisent le numéro de version et génèrent le [« Changelog »](#complement-changelog), corrections et nouveautés séparées : le premier point du moyen de test est rempli sans saisie manuelle.
 
@@ -124,7 +124,7 @@ Une forte hausse des `feat` d'une année à l'autre est un signal d'obésiciel �
 
 {{% tab tabName="Semantic Versioning" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
 
 Le critère précise lui-même être « en particulier pertinent pour un service numérique de type API / composants / bibliothèque / framework / outils open source » — c'est exactement le terrain du [Semantic Versioning](https://semver.org/lang/fr/) (SemVer), la convention de numérotation `MAJOR.MINOR.PATCH` devenue standard de facto dans l'écosystème open source (npm, la plupart des gestionnaires de paquets) :
 
@@ -184,7 +184,7 @@ Le signal à retenir : une politique « LTS » n'est pas un standard universel �
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — cohérent avec la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère elle-même, qui précise qu'il concerne « plus rarement » les services destinés aux utilisateurs finaux comme FACE, et davantage les API, bibliothèques et frameworks.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — cohérent avec la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère elle-même, qui précise qu'il concerne « plus rarement » les services destinés aux utilisateurs finaux comme FACE, et davantage les API, bibliothèques et frameworks.
 
 {{% /tab %}}
 

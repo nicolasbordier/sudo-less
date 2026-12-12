@@ -4,7 +4,7 @@ title: "5.3 - Définition vidéo adaptée au contenu et au terminal"
 description: "Critère 5.3 du RGESN : plafonner la définition des vidéos par défaut selon le terminal (480p à 1440p), proposer un mode « sobriété énergétique » mémorisé et documenter ces choix dans la déclaration d'écoconception."
 icon: "hd"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -169,7 +169,7 @@ const v = document.querySelector('video');
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une fiche explicitement étiquetée « RGESN 5.3 » : [**RWEB 0107 — « Adapter les vidéos aux contextes de visualisation »**](https://rweb.greenit.fr/fr/fiches/RWEB_0107-adapter-les-videos-aux-contextes-de-visualisation). Elle recommande de « prévoir plusieurs formats (taille, frame rate, compression audio, etc.) selon le contexte de lecture des vidéos », optimisés « idéalement lors de la postproduction ». Son exemple, une aide utilisateur de 15 secondes tournée en 1 680 × 1 050 :
 
@@ -185,7 +185,7 @@ Son principe de validation : **aucune** vidéo en 1080p ou plus sur smartphone, 
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Porteur de projet`
+Profil(s) métier concerné(s) : `Porteur de projet`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.3 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Il ajoute un critère de choix, le **type de contenu** : « pour une conférence, une interview ou un MOOC, 480p est suffisant pour un tutoriel, préférer 720p ».
 
@@ -197,7 +197,7 @@ Sa ressource [« RGESN, ce que doivent faire les designers »](https://designers
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
 
 La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demande : « Ensure users can control playback and resolution » et « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives ». Le RGESN va plus loin : des plafonds chiffrés, un mode sobre **mémorisé** et une définition **par défaut** déjà plafonnée.
 
@@ -218,7 +218,7 @@ L'Arcom ne fixe pas de définition maximale : le RGESN la complète avec ses pla
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Contributeur`
+Profil(s) métier concerné(s) : `Porteur de projet`
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« Est-ce que la durée des vidéos ayant été validées comme nécessaires est optimisée ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-limpact-des-flux-video-est-lie-a-8fef04) (priorité **High**), que « l'impact des flux vidéo est lié à la durée de la vidéo, à la qualité des images et du son, au nombre de diffusion ». La définition n'est qu'un levier : raccourcir le montage réduit aussi le volume transféré.
 

@@ -4,7 +4,7 @@ title: "5.7 - Format de fichier adapté à chaque document"
 description: "Critère 5.7 du RGESN : choisir le format adapté à l'usage (HTML, PDF, vectoriel), compresser les documents à la source sans perdre leur accessibilité et documenter sa stratégie de compression."
 icon: "description"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -69,7 +69,7 @@ Avoir notamment recours à un format de fichier optimisé pour une visualisation
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 **1. Choisir le format selon l'usage**, avant de compresser :
 
@@ -154,7 +154,7 @@ La leçon : la compression des images se règle **à la source**, au moment de l
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches explicitement étiquetées « RGESN 5.7 ».
 
@@ -168,7 +168,7 @@ La fiche [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) consacre au sujet un critère **incontournable** de la [recommandation n°5 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=5), en priorité **High** : [« Les documents à télécharger sont-ils compressés, optimisés et accessibles ? »](https://gr491.isit-europe.org/crit.php?id=5-contenus-les-documents-disponibles-pour-lutilisateur-dans-le-c66540) Ses tests : « Tous vos documents sont-ils compressés ? » et « Les tailles et formats des fichiers sont-ils connus de l'utilisateur avant son opération de téléchargement ? » Sa règle d'évaluation donne un indicateur simple : « Documents compressés / Documents disponibles ».
 
@@ -184,7 +184,7 @@ Le conseil [« Dans le cas d'un long document de type PDF, est-il possible de le
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.7 dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), déjà présentée au [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids : « Compresser les documents et choisir le format de fichier adapté à l'usage permet de valider le critère 5.7 ».
 
@@ -199,9 +199,9 @@ Sur le format, le guide reprend l'analyse de Praticable ([« Le pdf, ce format e
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
-La fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), déjà citée au [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
+La fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), déjà citée au [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
 
 - **Optimized documents** : « Optimize and compress downloadable documents, provide them in accessible formats that suit different user needs, and choose open, widely supported formats (such as HTML) over proprietary file formats. »
 - **Optimized delivery** : « When a document is reused, generate and store it once on the server so it can be reused efficiently ».
@@ -228,7 +228,7 @@ Le premier point associe, comme le GR491, compression et **accessibilité**, et 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Ce critère est le pendant, pour les documents, de plusieurs autres critères :
 

@@ -4,7 +4,7 @@ title: "6.1 - Poids maximum et limite de requêtes par écran"
 description: "Critère 6.1 du RGESN : calculer un budget de poids et de requêtes à partir de la connexion visée, le mesurer sans oublier workers et iframes, l'automatiser dans l'intégration continue et le publier dans la déclaration d'écoconception."
 icon: "speed"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -144,7 +144,7 @@ Le calcul permet aussi de vérifier qu'un budget publié tient ses promesses. La
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche sur le poids des pages étiquetée « RGESN 6.1 », mais trois fiches sur les requêtes :
 
@@ -180,7 +180,7 @@ Parmi les questions à se poser, la dernière donne le sens du critère : « Qui
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
 
-La fiche [**« Set goals based on performance and energy impact »**](https://www.w3.org/TR/web-sustainability-guidelines/#set-goals-based-on-performance-and-energy-impact) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande, dans son critère de succès « Performance goals », de « Set clear performance and environmental goals for the project, including limits on requests, elements rendered, or other measurable resource use ».
+La fiche [**« Set goals based on performance and energy impact »**](https://www.w3.org/TR/web-sustainability-guidelines/#set-goals-based-on-performance-and-energy-impact) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demande, dans son critère de succès « Performance goals », de « Set clear performance and environmental goals for the project, including limits on requests, elements rendered, or other measurable resource use ».
 
 Le W3C retient les mêmes limites que le RGESN (requêtes, ressources consommées) et en ajoute une : le nombre d'**éléments affichés**. Une page peut rester légère à transférer et coûter cher au terminal si elle comporte des milliers d'éléments à mettre en page. Le second critère de la fiche, « Energy intensity », va dans le même sens : les rendus complexes, riches en scripts et en médias, « increase the computational complexity of rendering ».
 

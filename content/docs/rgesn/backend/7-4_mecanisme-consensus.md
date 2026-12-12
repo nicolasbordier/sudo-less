@@ -4,7 +4,7 @@ title: "7.4 - Mécanisme de consensus sobre"
 description: "Critère 7.4 du RGESN : se demander d'abord si une blockchain est nécessaire, écarter la preuve de travail, choisir la preuve d'enjeu ou d'autorité, régler la fréquence des blocs et mesurer la consommation des nœuds."
 icon: "token"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -171,7 +171,7 @@ Aucune fiche de RWEB, aucune recommandation du GR491 ni des Web Sustainability G
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="Réglementation MiCA" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
+Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 Le règlement européen sur les marchés de crypto-actifs (MiCA, règlement (UE) 2023/1114) oblige les prestataires de services sur crypto-actifs à publier, sur leur site, les principales incidences négatives sur le climat et l'environnement du mécanisme de consensus de chaque crypto-actif proposé (article 66, paragraphe 5). Les émetteurs le font dans leur livre blanc.
 

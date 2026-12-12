@@ -119,9 +119,8 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
 Pour tester réellement sur un équipement ancien plutôt que de se fier à une émulation :
 
-- Le réseau [Ordi3.0](http://www.ordi3-0.fr/) (200 structures labellisées de réemploi informatique) est une source concrète pour se procurer un poste ancien à moindre coût, dans l'esprit de la fiche [Fin de vie](../../../outils/par-phase-projet/fin-de-vie/).
+- Le réseau [Ordi3.0](https://www.ordi3-0.fr/) (302 structures labellisées de réemploi informatique en 2025) est une source concrète pour se procurer un poste ancien à moindre coût, dans l'esprit de la fiche [Fin de vie](../../../outils/par-phase-projet/fin-de-vie/).
 - [BrowserStack](https://www.browserstack.com/) (payant) donne un accès distant à un catalogue de terminaux et versions d'OS réels, utile lorsqu'aucun appareil ancien n'est disponible en interne — à défaut d'émulateur, qui ne reproduit pas fidèlement les limites réelles d'un microprocesseur ancien.
-- L'onglet **Network des DevTools Firefox** (gratuit, intégré au navigateur) permet de simuler une connexion dégradée en complément des tests sur matériel ancien : ouvrir les outils de développement (`F12`), aller dans l'onglet **Réseau**, puis choisir un profil dans le menu déroulant de débit (par défaut sur « Sans limitation ») — par exemple **GPRS** ou **Bas débit** pour reproduire les conditions d'une connexion mobile dégradée ou d'une zone mal couverte. Le menu permet aussi de créer un **profil personnalisé** (débit montant/descendant et latence définis manuellement) pour coller au plus près d'un contexte réseau réel.
 
 **Point de méthode à ne pas négliger** ([RWEB 0058](https://rweb.greenit.fr/fr/fiches/RWEB_0058-assurer-la-compatibilite-avec-les-plus-anciens-appareils-et-logiciels-du-parc) : les statistiques de trafic ne suffisent pas à justifier l'abandon d'un ancien appareil ou navigateur, à cause du **biais du survivant** — les utilisateurs qui n'arrivent déjà plus à accéder au service à cause de leur configuration n'apparaissent, par définition, pas dans ces statistiques. Une recherche terrain reste nécessaire pour connaître les équipements réellement utilisés par les cibles du service.
 
@@ -133,7 +132,7 @@ Pour tester réellement sur un équipement ancien plutôt que de se fier à une 
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
@@ -151,6 +150,14 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 Le guide rappelle le coût très concret de l'inaction : en 2021, **37 % des Français** ont changé de smartphone parce que l'ancien ne fonctionnait plus correctement ou que son système d'exploitation n'était plus à jour — une obsolescence largement induite par le logiciel plutôt que par une panne matérielle réelle.
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) traitent ce critère dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support). Elles demandent d'éviter l'obsolescence programmée (« Avoid planned obsolescence ») et de tester dans des conditions variées, dont les terminaux anciens ou peu puissants (« older or low-performance devices »).
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -161,11 +168,9 @@ Le guide rappelle le coût très concret de l'inaction : en 2021, **37 % des Fra
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 30 janvier 2025) documente précisément le test attendu par ce critère : « Le service numérique est un produit web. Il a été testé avec succès sur un **ordinateur portable de 10 ans** sur un système **Linux Debian**. Aucune caractéristique ne montre de risques de non-utilisabilité sur un ancien terminal, quel que soit son système d'exploitation. » — un test qui correspond exactement au seuil de 10 ans fixé par le critère pour les services fonctionnant sur navigateur web, et qui illustre au passage qu'un OS libre (Debian) permet de faire tourner un service moderne sur un microprocesseur ancien là où un OS propriétaire récent aurait pu l'en empêcher (voir le [critère 1.9](../../strategie/1-9_technologies-standard/)).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) écrit : « Le service numérique est un produit web. Il a été testé avec succès sur un **ordinateur portable de 10 ans** sur un système **Linux Debian**. » Le test atteint le seuil de 10 ans du critère, mais la déclaration ne donne ni le processeur, ni la mémoire, ni la version du navigateur, que le moyen de test demande. Ces caractéristiques figurent seulement dans sa ligne 2.1, sous forme de profil minimum (voir les [« Retours d'expériences »](../2-1_profils-materiels/#plus-loin-retours-dexperiences) du critère 2.1).
 
-La [déclaration d'écoconception de « Les entreprises s'engagent »](https://lesentreprises-sengagent.gouv.fr/eco-conception) (dernière mise à jour le 25 novembre 2022) formule cet objectif dès la conception plutôt qu'a posteriori : « l'usage mobile a été priorisé afin d'assurer un accès, même bas débit, avec une rétrocompatibilité de cinq ans pour éviter de contribuer au renouvellement des équipements numériques. » Cette déclaration s'appuie sur la version 1 du RGESN (79 critères) et non sur la v2 utilisée dans ce guide, mais l'intention rejoint directement l'objectif du critère : réduire la contribution du service au renouvellement prématuré des terminaux.
-
-La [déclaration d'écoconception d'Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto, RGESN v1) documente de très loin la matrice de test la plus détaillée croisée dans ce guide : compatibilité visée avec « tout équipement mobile datant de 2014 (année N-10) ou plus », vérifiée avec des configurations réelles via BrowserStack — Windows 7 + Firefox 115/Chrome 109 (PC estimés compatibles 10 ans et plus), Galaxy Tab S7 (4 ans), Galaxy A11 (4 ans), iPhone X1 + Safari (5 ans), Windows 10 + IE11, et même **Windows XP + Chrome 49 ou Opera 36** (compatibilité théorique PC 15 ans et plus). Au-delà du test sur navigateur, l'audit va jusqu'à émuler un terminal réellement faible en puissance avec un **Raspberry Pi 3 sous RPiOS et Chromium 90** (écran 1024×768) : le site reste utilisable, y compris son calculateur d'empreinte CO2, avec seulement un ralentissement au chargement.
+La [déclaration d'écoconception d'Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto, RGESN v1) vise « tout équipement mobile datant de 2014 (année N-10) ou plus ». L'audit vérifie cette compatibilité sur des configurations réelles via BrowserStack, dont une Galaxy Tab S7 et un Galaxy A11 de quatre ans, puis sur un terminal réellement peu puissant : un **Raspberry Pi 3 sous RPiOS et Chromium 90** (écran 1024×768). Le site reste utilisable, y compris son calculateur d'empreinte CO2, avec seulement un ralentissement au chargement. Ses tests de navigateurs anciens figurent au [critère 2.4](../2-4_anciennes-versions-os/#plus-loin-retours-dexperiences).
 
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) documentent des tests tout aussi concrets, avec vidéos de test à l'appui : un **Samsung J3 de 2017 sous Android 7** et un **Samsung Galaxy S5 sous Android 6.0.1**, ainsi que Windows XP, 7 et 10 — le test Windows XP étant réalisé via un émulateur UTM sur Mac M1, configuré volontairement avec seulement **512 Mo de RAM et un CPU à 1 GHz**. Fait rare et précieux : la déclaration ne conclut pas à une réussite totale mais documente honnêtement la dégradation constatée — « le service est opérationnel sur d'anciens terminaux, mais le confort d'utilisation est dégradé : les emojis ne sont pas interprétés et l'accessibilité est dégradée car le texte ne s'adapte pas parfaitement sur d'anciens navigateurs. »
 

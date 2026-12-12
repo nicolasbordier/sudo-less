@@ -4,7 +4,7 @@ title: "5.2 - Niveau de compression adapté à chaque image"
 description: "Critère 5.2 du RGESN : redimensionner les images, régler leur qualité de compression d'après le rendu plutôt qu'avec une valeur fixe, proposer plusieurs résolutions et documenter sa politique de qualité."
 icon: "compress"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -80,7 +80,7 @@ Pour le mode de compression avec perte, documenter dans la déclaration d'écoco
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 **1. Redimensionner d'abord.** C'est le levier le plus important (voir l'onglet [Designers Éthiques](#sources-designers-ethiques)). Aucune image ne devrait être plus large que sa plus grande taille d'affichage, multipliée au besoin par la densité d'écran visée.
 
@@ -134,7 +134,7 @@ La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `siz
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le critère 5.2 prolonge le [critère incontournable du GR491](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) déjà cité au [critère 5.1](../5-1_format-images/), dont le second test porte précisément sur la compression : « Chaque image utilise-t-elle un degré de compression adapté au rendu de l'image sur le service numérique ? »
 
@@ -147,7 +147,7 @@ Deux critères de la [recommandation n°9 de la famille Frontend](https://gr491.
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche image étiquetée « RGESN 5.2 », mais la fiche [**RWEB 0048 — « Ne pas redimensionner les images côté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur), notée **4/5** en impact environnemental, couvre le second levier du critère : les résolutions multiples. Elle part d'un principe simple : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ».
 
@@ -159,7 +159,7 @@ Son principe de validation donne un seuil chiffré que le RGESN ne fixe pas : le
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.2 dans sa section [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images). Il décompose l'optimisation d'une photo de 2800 × 3823 pixels, étape par étape :
 
@@ -193,7 +193,7 @@ Le second critère de succès fait écho à l'exigence documentaire du RGESN («
 
 {{% tab tabName="D'où viennent les valeurs de référence ?" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 Les valeurs du tableau de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) (70 % en JPEG, 72 % en WebP, 56 % en AVIF) viennent d'un [article de Malte Ubl publié en février 2021](https://www.industrialempathy.com/posts/avif-webp-quality-settings/). Sa méthode explique à la fois leur intérêt et leurs limites :
 
@@ -221,7 +221,7 @@ Ces valeurs sont un bon **point de départ**, en particulier pour convertir une 
 - « Présence de résolutions multiples : certaines images sont retirées en vue mobile car elle perdrait en visibilité. » Pour une image qui ne serait pas lisible sur un petit écran, la meilleure résolution mobile est parfois l'absence d'image.
 - « Politique de paramétrage de la qualité, lors de l'enregistrement des images : N/A côté entrée utilisateur, oui côté images statiques. » La déclaration distingue les images du service, dont la qualité est maîtrisée, des images envoyées par les utilisateurs, qui ne sont pas retraitées. Elle indique en revanche qu'une politique existe sans en donner les valeurs. Publier le tableau de cette politique (format, qualité, taille maximale), comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), rendrait la déclaration vérifiable.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) le marque **« Non applicable »**, avec la même justification qu'au critère 5.1 : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » La même réserve s'applique : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle (voir le [critère 5.1](../5-1_format-images/)).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non applicable »**, avec la même justification qu'au critère 5.1 : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » La même réserve s'applique : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle (voir le [critère 5.1](../5-1_format-images/)).
 
 Sur le site de [Niji](https://www.niji.fr/fr/), déjà cité aux critères [4.15](../../ux-ui/4-15_controle-usages/) et 5.1, chaque photo de la page d'accueil est proposée en deux largeurs (375 et 768 pixels) dans chacun des trois formats (AVIF, WebP, JPEG), avec un attribut `sizes` qui laisse le navigateur choisir (constaté le 20 octobre 2026).
 
@@ -229,7 +229,7 @@ Sur le site de [Niji](https://www.niji.fr/fr/), déjà cité aux critères [4.15
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 Ce critère forme une paire avec le [critère 5.1](../5-1_format-images/) (format de fichier adapté). Le 5.1 porte sur le **format** (AVIF, WebP, SVG…), le 5.2 sur la **taille** et la **qualité** d'encodage. Les deux se cumulent : un bon format mal dimensionné reste lourd, une bonne compression dans un format ancien aussi.
 

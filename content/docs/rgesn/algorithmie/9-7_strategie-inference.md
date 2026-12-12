@@ -4,7 +4,7 @@ title: "9.7 - Stratégie d'inférence sobre"
 description: "Critère 9.7 du RGESN : choisir le plus petit modèle qui suffit, limiter la longueur des réponses, le contexte envoyé et le nombre de requêtes, réutiliser les réponses identiques, héberger l'inférence là où l'électricité est peu carbonée et estimer l'énergie de chaque réponse."
 icon: "query_stats"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -137,7 +137,7 @@ Un jeton lu coûte donc environ quatre fois moins qu'un jeton produit. Mais un s
 
 {{% tab tabName="Informer l'utilisateur" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Designer`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
 
 Le 9.7 porte aussi sur le nombre de requêtes, et l'utilisateur en décide une partie. Afficher un ordre de grandeur de l'énergie de chaque réponse, comme compar:IA, aide à choisir un modèle plus petit ou une question plus précise. Le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) demande d'informer l'utilisateur des fonctionnalités à fort impact ; une génération longue par un grand modèle en est une.
 
@@ -154,7 +154,7 @@ Le 9.7 porte aussi sur le nombre de requêtes, et l'utilisateur en décide une p
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
 
 L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
 

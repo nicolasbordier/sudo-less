@@ -125,17 +125,12 @@ Cette revue en deux temps s'outille différemment selon la phase :
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="Empreinte Projet (ADEME)" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
-Le texte officiel du critère renvoie explicitement à cette méthodologie pour construire l'**arbre des conséquences par fonctionnalité** attendu par le « Moyen de test ou de contrôle ». L'ADEME met à disposition :
-
-- l'[outil web Empreinte Projet™ (niveau 1, gratuit et sans inscription)](https://base-empreinte.ademe.fr/empreinte-projet), qui guide pas à pas la comparaison entre un scénario « avec projet » et un scénario de référence « sans projet », fonctionnalité par fonctionnalité ;
-- le [guide méthodologique complet « Empreinte projet : évaluer l'empreinte environnementale d'un projet » (PDF, 2021)](https://librairie.ademe.fr/industrie-et-production-durable/5040-empreinte-projet-evaluer-l-empreinte-environnementale-d-un-projet.html), qui détaille les 5 niveaux de la méthode.
-
-Contrairement au [critère 1.1](../../strategie/1-1_evaluation-utilite/), qui questionne l'utilité du service dans son ensemble en amont du projet, ce critère applique la même logique d'arbre des conséquences à **chaque fonctionnalité individuellement**, lors de la revue de conception.
+Le moyen de test renvoie à cette méthode pour construire l'**arbre des conséquences** de chaque fonctionnalité. Les outils sont ceux du critère 1.1 : l'outil web Empreinte Projet de l'ADEME et son guide méthodologique (onglet [« Empreinte Projet (ADEME) »](../../strategie/1-1_evaluation-utilite/#sources-empreinte-projet-ademe) du critère 1.1). Seul le périmètre change : le [critère 1.1](../../strategie/1-1_evaluation-utilite/) questionne l'utilité du service dans son ensemble, en amont du projet ; le 2.6 applique le même arbre à **chaque fonctionnalité**, lors de la revue de conception.
 
 {{% /tab %}}
 
@@ -143,13 +138,15 @@ Contrairement au [critère 1.1](../../strategie/1-1_evaluation-utilite/), qui qu
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
 
-Le critère 2.6 rejoint la [recommandation n°1 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR), « Valider le périmètre et la couverture fonctionnelle du projet », qui pousse la question au-delà du seul arbre des conséquences : chaque fonction est-elle appréhendée en regard de son importance réelle ? 
+Le critère 2.6 rejoint la [recommandation n°1 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR), « Valider le périmètre et la couverture fonctionnelle du projet », qui pousse la question au-delà du seul arbre des conséquences : chaque fonction est-elle appréhendée en regard de son importance réelle ? Les fonctions secondaires ont-elles un impact moindre que les fonctions principales ? Les données d'analyse de cycle de vie sont-elles réutilisées en cas d'adaptation d'un service existant plutôt que recalculées à chaque fois ? Est-ce la fonctionnalité qui guide les choix techniques, plutôt que l'attrait d'une technologie à la mode ?
 
-Les fonctions secondaires ont-elles un impact moindre que les fonctions principales ? 
+{{% /tab %}}
 
-Les données d'analyse de cycle de vie sont-elles réutilisées en cas d'adaptation d'un service existant plutôt que recalculées à chaque fois ? 
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Est-ce la fonctionnalité qui guide les choix techniques, plutôt que l'attrait d'une technologie à la mode ?
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) placent cette revue dès l'idéation, dans [**« Integrate sustainability into every stage of the ideation process »**](https://www.w3.org/TR/web-sustainability-guidelines/#integrate-sustainability-into-every-stage-of-the-ideation-process). Le critère de succès « Wireframes and prototypes » demande de tester les idées tôt, avec des maquettes et des prototypes rapides, pour « avoid unnecessary development work and resource use ». « Environmental ideation » demande de prendre en compte les limites planétaires dès cette phase, par exemple avec des récits utilisateur propres au climat (« climate-specific user stories »).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -162,13 +159,13 @@ Est-ce la fonctionnalité qui guide les choix techniques, plutôt que l'attrait 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification en une seule phrase : « Aucune revue de conception identifiée à ce jour. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification en une seule phrase : « Aucune revue de conception identifiée à ce jour. »
 
-Ce cas illustre une limite pratique très fréquente : la revue de code (critère plus proche du [1.4](../../strategie/1-4_revue-ecoconception/)) est une pratique déjà répandue dans beaucoup d'équipes, alors que la **revue de conception en amont**, spécifiquement centrée sur l'empreinte environnementale de chaque fonctionnalité, reste rarement formalisée — même sur un service par ailleurs plutôt avancé dans sa démarche RGESN.
+Une revue de code ne suffit pas non plus à elle seule : pour compter dans ce critère, elle doit, comme la revue de conception, viser explicitement l'empreinte environnementale du service.
 
-Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une situation intermédiaire entre les deux volets du critère : « En cours de validation », avec la justification suivante — « une revue de conception a bien été effectuée sous la forme d'une revue de design sur les maquettes du site » — mais sans mention d'une revue de code équivalente en aval. C'est l'inverse exact du constat habituel sur ce critère (revue de code répandue, revue de conception rare) : ici la revue de conception a été faite, la revue de code reste à formaliser.
+Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une situation intermédiaire entre les deux volets du critère : « En cours de validation », avec la justification suivante — « une revue de conception a bien été effectuée sous la forme d'une revue de design sur les maquettes du site » — mais sans mention d'une revue de code équivalente en aval. Ici, la revue de conception a été faite et la revue de code reste à formaliser.
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Non validé »**, avec une justification qui nuance le constat habituel plutôt que de simplement l'ignorer : « par défaut, nous éco-concevons chaque fonctionnalité, mais nous n'avons pas de revue humaine externe dédiée pour chaque ajout. » Ce cas illustre une distinction implicite mais importante du critère : concevoir avec des réflexes d'écoconception au fil de l'eau ne suffit pas à valider le critère sans un **processus de revue formalisé et externe**, même si la pratique de fond est bonne.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Non validé »** : « par défaut, nous éco-concevons chaque fonctionnalité, mais nous n'avons pas de revue humaine externe dédiée pour chaque ajout. » Le critère ne demande pourtant pas de revue externe, mais une revue de conception menée avec l'ensemble de l'équipe, puis une revue de code. Des réflexes d'écoconception au fil de l'eau ne suffisent pas ; une revue formalisée, même interne, permettrait de valider le critère.
 
 {{% /tab %}}
 

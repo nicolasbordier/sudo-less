@@ -108,7 +108,7 @@ Revoir ce profil à chaque revue du [critère 1.4](../../strategie/1-4_revue-eco
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Responsable RSE/Numérique soutenable`
@@ -126,12 +126,21 @@ Le critère 2.1 du RGESN rejoint la [recommandation n°5 de la famille Spécific
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
 
-Pour définir un profil matériel réaliste plutôt qu'arbitraire, le [Baromètre du numérique](https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/barometre-du-numerique/le-barometre-du-numerique-edition-2026.html) (enquête annuelle Arcep/CRÉDOC/ANCT/Arcom, données ouvertes depuis 2007) donne une photographie chiffrée et actualisée du parc d'équipements réel en France — utile pour objectiver un choix de compatibilité plutôt que de se caler sur les derniers modèles disponibles :
+Pour fonder le profil sur le parc réel plutôt que sur les derniers modèles, le [Baromètre du numérique](https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/barometre-du-numerique/le-barometre-du-numerique-edition-2026.html) (Arcep, Arcom, CGE et ANCT, enquête du CRÉDOC auprès de 4 145 personnes, édition de février 2026) donne l'équipement des Français en 2025 :
 
-- Le taux d'équipement en smartphone atteint 91 % de la population de 12 ans et plus en 2024, mais avec un **écart net selon l'âge** : 96 % chez les 12-39 ans, contre 80 % chez les 60-69 ans et seulement 62 % chez les 70 ans et plus.
-- 82 % de la population se connecte quotidiennement à internet — une part significative reste donc en dehors de ce socle, avec des équipements et usages hétérogènes.
+- 91 % des 12 ans et plus ont un smartphone, mais les 70 ans et plus restent les moins équipés (73 %), comme les retraités (79 %) ;
+- 20 % de la population a acquis un smartphone d'occasion ou reconditionné, un taux stable depuis 2022 ;
+- 38 % ont fait réparer au moins un équipement numérique au cours des trois dernières années.
 
-Exclure les équipements anciens revient ainsi, de façon disproportionnée, à exclure les **populations les plus âgées** — un angle mort fréquent si le profil matériel est calé sur l'équipe projet elle-même plutôt que sur la base d'utilisateurs réelle ou visée.
+Un profil calé sur le matériel de l'équipe projet exclut d'abord ces terminaux d'occasion, réparés ou gardés longtemps.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions (« Document supported devices, operating systems, and browsers, including version ranges »), et de revoir cette liste à chaque nouvelle version. C'est le profil minimum que le critère 2.1 demande d'afficher dans la déclaration d'écoconception.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -144,9 +153,9 @@ Exclure les équipements anciens revient ainsi, de façon disproportionnée, à 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 30 janvier 2025) valide ce critère avec une justification concise : « Le produit FACE utilise les standards du web et ne présente pas d'algorithme sur-consommant du CPU. » Ce cas illustre le lien direct entre ce critère et le choix de technologies standard du [critère 1.9](../../strategie/1-9_technologies-standard/) : une application web standard, sans exigence matérielle spécifique, valide quasi automatiquement le critère 2.1 — à l'inverse d'une application native qui devrait documenter explicitement ses versions minimales d'OS.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) publie un profil complet. Son produit, « destiné à des professionnels en situation bureautique standard », demande un processeur à 2 cœurs à 2 GHz, 4 Go de mémoire vive et un écran de 1 200 × 800, et la déclaration précise que « l'affichage n'est pas adapté aux smartphones ». Elle donne aussi les versions minimales de navigateurs, Firefox 109, Chromium 110 et Safari 14.1, testées « soit en direct, soit par émulation/virtualisation ». Une application web standard ne valide donc pas le critère d'office : elle doit, comme FACE, publier son profil minimum.
 
-C'est justement ce que fait [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) (Pôle ministériel Écologie), avec le niveau de précision attendu par ce critère : sa déclaration d'écoconception indique noir sur blanc « **Appareil mobile Android 6.0 ou plus (terminaux mobile de 2015 ou plus)** » et « **Appareil mobile IOS 10.3 ou plus (terminaux de 2012 ou plus)** ». À noter : SPOTE reste une application web (accessible par navigateur mobile) et non une application native — mais la déclaration documente malgré tout un profil matériel précis, avec version d'OS **et** année de terminal, exactement dans l'esprit de l'exemple donné par le texte officiel du critère (« iOS 11 minimum, Android à partir de 2015… »).
+[SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) (Pôle ministériel Écologie), une application web elle aussi, publie un profil mobile : « **Appareil mobile Android 6.0 ou plus (terminaux mobile de 2015 ou plus)** » et « **Appareil mobile IOS 10.3 ou plus (terminaux de 2012 ou plus)** ». Donner à la fois la version du système et l'année des terminaux permet de choisir le terminal de test du [critère 2.2](../2-2_anciens-terminaux/).
 
 {{% /tab %}}
 

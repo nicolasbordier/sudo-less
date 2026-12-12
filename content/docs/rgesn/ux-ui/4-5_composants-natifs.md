@@ -4,7 +4,7 @@ title: "4.5 - Composants fonctionnels natifs"
 description: "Critère 4.5 du RGESN : pourquoi et comment privilégier les composants fonctionnels natifs du système d'exploitation, du navigateur ou du langage, plutôt que des composants développés en surcouche."
 icon: "layers_clear"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-07-16T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -107,8 +107,8 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère à travers deux recommandations complémentaires :
 
-- [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : « Favor native components and file systems over WYSIWYG editors, visual page builders, or heavy frameworks. Be mindful of the performance, maintenance, and environmental impact of third-party solutions. » La même fiche recommande de livrer du contenu statique plutôt que dynamique lorsque c'est possible, et de privilégier les générateurs de site statique (SSG) lorsqu'une génération de code reste nécessaire — par exemple [Hugo](https://gohugo.io/) (le générateur utilisé par ce site même, en Go, connu pour la rapidité de ses builds), [Eleventy](https://www.11ty.dev/) (zéro JavaScript côté client par défaut, sans imposer de framework) ou [Astro](https://astro.build/) (architecture en « îlots » : zéro JS par défaut, seuls les composants explicitement interactifs sont hydratés côté client) — ce dernier illustre particulièrement bien le « ne charger les composants que lorsqu'ils sont effectivement utilisés » demandé par la « Mise en œuvre » du critère RGESN.
-- [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : « Limit the use of external libraries and frameworks to what is necessary, as this reduces the amount of code that must be downloaded and parsed by the browser. Prioritize plain code where possible. »
+- [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : « Favor native components and file systems over WYSIWYG editors, visual page builders, or heavy frameworks. Be mindful of the performance, maintenance, security, and environmental impact of third-party solutions. » La même fiche recommande de livrer du contenu statique plutôt que dynamique lorsque c'est possible, et de privilégier les générateurs de site statique (SSG) lorsqu'une génération de code reste nécessaire — par exemple [Hugo](https://gohugo.io/) (le générateur utilisé par ce site même, en Go, connu pour la rapidité de ses builds), [Eleventy](https://www.11ty.dev/) (zéro JavaScript côté client par défaut, sans imposer de framework) ou [Astro](https://astro.build/) (architecture en « îlots » : zéro JS par défaut, seuls les composants explicitement interactifs sont hydratés côté client) — ce dernier illustre particulièrement bien le « ne charger les composants que lorsqu'ils sont effectivement utilisés » demandé par la « Mise en œuvre » du critère RGESN.
+- [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : « Limit the use of external libraries and frameworks to what is necessary, as this reduces the amount of code that must be downloaded and parsed by the browser. […] Prioritize plain code where possible. »
 
 {{% /tab %}}
 
@@ -131,13 +131,13 @@ Sa recommandation pratique rejoint néanmoins directement le « Moyen de test »
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification concise : « Aucun recours à des composants non natifs n'ont été détectés pour ce service numérique web. » Un des rares critères de cette déclaration validé sans nuance ni réserve, ce qui en dit aussi long sur la simplicité fonctionnelle du service audité (principalement des pages de consultation de données) que sur un effort de conception spécifique autour de ce critère.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une justification concise : « Aucun recours à des composants non natifs n'ont été détectés pour ce service numérique web. » Un des rares critères de cette déclaration validé sans nuance ni réserve, ce qui en dit aussi long sur la simplicité fonctionnelle du service audité (principalement des pages de consultation de données) que sur un effort de conception spécifique autour de ce critère.
 
 {{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : `Développeur`
 
 Ce critère est le pendant « composant par composant » du [critère 2.9](../../specifications/2-9_composants-interface/) (composants d'interface prêts à l'emploi) : le 2.9 porte sur la **comparaison des impacts environnementaux** entre plusieurs composants ou design systems équivalents une fois le choix fait de ne pas utiliser de solution native, tandis que le 4.5 porte sur l'étape logiquement antérieure — se demander si un composant natif ne suffirait pas avant même d'envisager cette comparaison. Un design system peut être le plus sobre de sa catégorie au sens du critère 2.9, tout en restant non conforme au 4.5 s'il remplace systématiquement des éléments qu'un simple HTML natif aurait suffi à couvrir.
 

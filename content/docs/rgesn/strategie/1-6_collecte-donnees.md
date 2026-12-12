@@ -79,7 +79,7 @@ Ne pas collecter des métadonnées servant au profilage de l'utilisateur, sauf s
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
+Profil(s) métier concerné(s) : `Data Scientist`, `Responsable Juridique`
 
 **1. Tenir l'inventaire des données collectées**, versionné avec le code : une ligne par donnée, personnelle ou non, métadonnées comprises.
 
@@ -141,7 +141,7 @@ Testé le 30 octobre 2026 dans Chromium 155, avant tout choix dans les bandeaux 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
+Profil(s) métier concerné(s) : `Data Scientist`
 
 Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) donnent des règles de validation concrètes et chiffrées pour ce critère :
 
@@ -167,7 +167,7 @@ Le critère 1.6 du RGESN fait écho à la [recommandation n°1 de la famille Bac
 
 {{% tab tabName="CNIL" %}}
 
-Profil(s) métier concerné(s) : `Responsable Juridique`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : `Responsable Juridique`
 
 Le [Cahier IP n°9 « Données, empreinte et libertés »](https://linc.cnil.fr/cahier-ip9-donnees-empreinte-et-libertes) (LINC - CNIL, 2023), déjà cité dans la fiche RGESN de ce critère, documente en détail où convergent — et où **s'opposent** — protection des données et sobriété numérique :
 
@@ -180,7 +180,7 @@ Le guide pratique de la CNIL [Minimiser les données collectées](https://www.cn
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable Juridique`, `Développeur`
+Profil(s) métier concerné(s) : `Responsable Juridique`, `Data Scientist`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : ne collecter et ne conserver une donnée personnelle que pour une finalité définie, et pas plus longtemps que nécessaire (« for a defined purpose and for no longer than necessary »). La recommandation demande aussi que la suppression et le retrait du consentement s'appliquent partout, sauvegardes et caches compris, et que les contenus et données périmés soient archivés ou supprimés selon un calendrier publié.
 

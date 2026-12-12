@@ -146,7 +146,7 @@ Pour automatiser la revue :
 
 {{% tab tabName="Application mobile" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le poids d'une page ne suffit pas pour une application native : il faut mesurer la **consommation réelle sur le terminal** (processeur, batterie, réseau).
 
@@ -173,7 +173,7 @@ Pour la revue du code lui-même, les extensions SonarQube [creedengo](https://gi
 
 {{% tab tabName="Application Backend (API, batch …)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Développeur`
 
 Pour une API ou un traitement batch, il faut mesurer la consommation **au niveau du processus**, pas seulement de la machine.
 
@@ -185,7 +185,7 @@ Pour une API ou un traitement batch, il faut mesurer la consommation **au niveau
 
 {{% tab tabName="Infrastructure / Architecture" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : `Responsable IT`
 
 Pour une revue régulière de l'infrastructure :
 
@@ -198,7 +198,7 @@ Pour une revue régulière de l'infrastructure :
 
 {{% tab tabName="Déclaration d'écoconception" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
 
 La déclaration d'écoconception sert de preuve pour ce critère (revue documentée) et pour le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs suivis dans le temps). L'Arcep et l'Arcom en proposent des **gabarits officiels** :
 

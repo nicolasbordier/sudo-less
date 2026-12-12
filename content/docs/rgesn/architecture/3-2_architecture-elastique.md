@@ -149,7 +149,7 @@ Pour vérifier dans la durée que ces mécanismes fonctionnent, voir les outils 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Responsable IT`
+Profil(s) métier concerné(s) : `Architecte Système`
 
 Le critère 3.2 rejoint la [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Adapter l'utilisation des équipements techniques aux besoins » — déjà citée aux pages [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) et [Outils > Run](../../../outils/par-phase-projet/run/). Ses critères sont directement transposables en tests pour ce critère : « Le provisionning/déprovisionning est-il dynamique en fonction de la charge ? », « Le nombre de cœurs attribués est-il fonction de l'usage réel ? », « Les cœurs inutilisés sont-ils désactivés ? », « La taille du parc physique est-elle en adéquation avec le volume de machines virtuelles à exécuter ? »
 
@@ -157,7 +157,7 @@ Le critère 3.2 rejoint la [recommandation n°3 de la famille Hébergement](http
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Administrateur Systèmes`
+Profil(s) métier concerné(s) : `Architecte Système`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a trois fiches qui couvrent chacune une facette différente du critère 3.2 :
 
@@ -171,7 +171,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a trois f
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont une recommandation qui correspond littéralement au « Moyen de test » du critère, dans la fiche [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely) : « Use autoscaling to adjust server capacity based on demand. Implement buffering and throttling to manage load pressures. Scale resources up during high demand and scale down when demand drops to avoid overprovisioning. »
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont une recommandation qui correspond au « Moyen de test » du critère, dans le critère de succès « Automated scaling » de la fiche [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely) : « Regularly review infrastructure utilization and reduce allocated capacity when resources are consistently underused. […] Use autoscaling, buffering, throttling and other techniques to scale resource utilization to avoid overprovisioning. »
 
 Une seconde recommandation, [**« Avoid maintaining unnecessary virtualized environments or containers »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-maintaining-unnecessary-virtualized-environments-or-containers), recoupe la fiche [RWEB 0092](#sources-rweb-greenit) : désactiver ou retirer les environnements virtualisés (conteneurs, VM) redondants ou inutilisés, sans dégrader les garanties de sécurité, d'isolation ou de conformité requises.
 
@@ -186,7 +186,7 @@ Une seconde recommandation, [**« Avoid maintaining unnecessary virtualized envi
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification concise mais révélatrice : « L'hébergement est assuré par le Ministère via l'offre ECO en mode Legacy à base de machine virtuelle, sans élasticité. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification concise mais révélatrice : « L'hébergement est assuré par le Ministère via l'offre ECO en mode Legacy à base de machine virtuelle, sans élasticité. »
 
 Ce cas illustre une situation fréquente dans les organisations publiques : l'hébergement dépend d'une offre interne mutualisée (ici « ECO » côté ministériel), sur laquelle l'équipe projet n'a pas nécessairement la main pour activer un mécanisme d'élasticité — la non-conformité relève alors autant d'une décision d'infrastructure organisationnelle que d'un choix technique de l'équipe produit.
 

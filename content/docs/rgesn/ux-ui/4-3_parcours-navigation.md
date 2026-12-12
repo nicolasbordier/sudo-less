@@ -177,7 +177,7 @@ Exemples concrets cités :
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Designer`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement le critère 4.3** dans sa section [**4. Simplifier le parcours et fluidifier l'expérience**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/4-simplifier-le-parcours-et-fluidifier-l-experience) : « Optimiser le parcours de navigation pour chaque fonctionnalité principale permet de valider le critère 4.3 » du RGESN. 
 
@@ -219,7 +219,7 @@ Contrairement aux critères précédents de cette catégorie, celui-ci trouve un
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification très concise : « Aucune analyse UX du produit en production n'a été identifiée à ce jour. » Ce cas illustre un profil différent des critères voisins 4.1 et 4.2 de cette même fiche, plus faciles à valider par une simple inspection du service : celui-ci demande une démarche organisationnelle continue (études UX, suivi de statistiques dans la durée) qui ne peut pas se déduire d'un simple examen technique du produit fini — d'où une évaluation « Non validé » qui reflète une absence de démarche documentée plutôt qu'un défaut du service lui-même.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification très concise : « Aucune analyse UX du produit en production n'a été identifiée à ce jour. » Ce cas illustre un profil différent des critères voisins 4.1 et 4.2 de cette même fiche, plus faciles à valider par une simple inspection du service : celui-ci demande une démarche organisationnelle continue (études UX, suivi de statistiques dans la durée) qui ne peut pas se déduire d'un simple examen technique du produit fini — d'où une évaluation « Non validé » qui reflète une absence de démarche documentée plutôt qu'un défaut du service lui-même.
 
 {{% /tab %}}
 

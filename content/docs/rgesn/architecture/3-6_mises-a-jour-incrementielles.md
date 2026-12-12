@@ -65,7 +65,7 @@ Il faut utiliser, lorsque cela est possible, un mécanisme de mise à jour qui n
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
 
 **1. Mesurer ce qu'une mise à jour fait retélécharger.** Pour un service web, un visiteur qui revient ne retélécharge que les fichiers dont l'adresse a changé, si leur nom contient une empreinte de leur contenu (`app.33cc.js`) et s'ils sont mis en cache longtemps ([critère 6.2](../../frontend/6-2_cache-navigateur/)). Comparer les fichiers produits par deux versions successives donne la taille du différentiel :
 
@@ -159,7 +159,7 @@ Le contexte visé par le W3C est le chargement initial (charger uniquement les m
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — le même niveau d'information minimal que pour les critères voisins 3.4 et 3.5 sur cette même déclaration. FACE étant un service web sans mécanisme de mise à jour binaire distribuée (contrairement à une application mobile ou un logiciel installé), l'absence de justification détaillée est cohérente avec la nature même du service.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — le même niveau d'information minimal que pour les critères voisins 3.4 et 3.5 sur cette même déclaration. FACE étant un service web sans mécanisme de mise à jour binaire distribuée (contrairement à une application mobile ou un logiciel installé), l'absence de justification détaillée est cohérente avec la nature même du service.
 
 {{% /tab %}}
 

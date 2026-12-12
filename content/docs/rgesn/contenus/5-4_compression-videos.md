@@ -4,7 +4,7 @@ title: "5.4 - Mode de compression des vidéos efficace et adapté"
 description: "Critère 5.4 du RGESN : encoder les vidéos de 720p et plus avec un codec efficace (AV1, VP9 ou HEVC) et H.264 en repli, en débit variable plafonné, vérifier leur décodage matériel et adapter l'encodage audio."
 icon: "video_settings"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -83,7 +83,7 @@ Le critère est validé si le service remplit les conditions suivantes :
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 **1. Encoder une fois, avant la mise en ligne.** En reprenant la vidéo 720p du [critère 5.3](../5-3_definition-videos/), avec FFmpeg :
 
@@ -186,7 +186,7 @@ Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repl
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Contributeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.4 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Son exemple : HandBrake réduit « une vidéo HD de 1mn35 en 720p » de 38 %. Ce gain vient surtout du passage au 720p, c'est-à-dire de la **définition**, qui relève du [critère 5.3](../5-3_definition-videos/). Le 5.4 porte sur un autre levier, à définition égale : le **codec** et son **réglage**. Les deux se cumulent.
 
@@ -196,7 +196,7 @@ Le guide parle de « compression sans perte de qualité perceptible ». Tous les
 
 {{% tab tabName="The Shift Project" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le guide [**« Comment réduire en 5 minutes le poids d'une vidéo tout en gardant une bonne qualité »**](https://theshiftproject.org/guide-reduire-poids-video-5-minutes/), de Gauthier Roussilhe et The Shift Project (2019), détaille un réglage du logiciel libre [HandBrake](https://handbrake.fr/) :
 
@@ -213,7 +213,7 @@ La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-A
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
 
@@ -225,7 +225,7 @@ Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importa
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) rejoint le 5.4 :
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) rejoint le 5.4 :
 
 - « Use widely supported, efficient formats that enable native presentation or playback where possible. »
 - « Use hardware-accelerated playback when available and compatible with security requirements. »
@@ -236,7 +236,7 @@ Un lecteur qui décode lui-même la vidéo, en JavaScript ou en WebAssembly, se 
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur les codecs vidéo. Son conseil sur l'audio, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4) ([recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=3)), pose pourtant le compromis au cœur du 5.4 : la compression réduit les données échangées, mais demande « plus de ressources CPU pour décoder ».
 
@@ -261,7 +261,7 @@ Netflix indique, dans un [billet de son blog technique](https://netflixtechblog.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le 5.4 forme une paire avec le [critère 5.3](../5-3_definition-videos/) : le 5.3 porte sur la **définition**, le 5.4 sur le **codec**. Sous 720p, le moyen de test du 5.4 accepte H.264 seul, à condition d'un encodage en débit variable.
 

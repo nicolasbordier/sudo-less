@@ -77,7 +77,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
 | Profil | Descendant | Montant | Latence |
 |---|---|---|---|
-| 3G, profil `3g` de [sitespeed.io](https://www.npmjs.com/package/@sitespeed.io/throttle) | 1,6 Mbit/s | 768 kbit/s | 150 ms |
+| 3G, profil « Regular 3G » des outils de développement de Firefox | 750 kbit/s | 250 kbit/s | 100 ms |
 | Fixe bas débit | 512 kbit/s | 256 kbit/s | 100 ms |
 
 **2. Calculer le temps minimal** avant de tester : le poids transféré fixe un plancher. À 512 kbit/s, chaque Mo transféré demande au moins 16 secondes (8 000 kbit ÷ 512), latence non comprise : un parcours qui transfère 3 Mo ne descend pas sous 47 secondes. C'est le budget du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) qui rend un service utilisable à bas débit.
@@ -94,13 +94,13 @@ docker run --cap-add=NET_ADMIN --rm sitespeedio/sitespeed.io \
 
 **5. Prévoir une version dégradée** des contenus lourds, comme le permet la mise en œuvre : images plus petites, vidéo en définition réduite ([critère 5.3](../../contenus/5-3_definition-videos/)), chargement à la demande. Le choix peut revenir à l'utilisateur : l'API Network Information (`navigator.connection`), qui estime le débit, n'existe que dans les navigateurs basés sur Chromium.
 
-**6. Pour une application native, tester le mode hors ligne** (onglet [« Mode Hors Ligne »](#complement-mode-hors-ligne)) en mode avion, sur chaque fonctionnalité qui peut s'en passer.
+**6. Pour une application native, tester le mode hors ligne** (onglet [« Mode hors ligne »](#complement-mode-hors-ligne)) en mode avion, sur chaque fonctionnalité qui peut s'en passer.
 
 **7. Documenter** dans la déclaration d'écoconception : les profils testés (débits et latence), la date, le résultat et la durée de chaque parcours critique, et ce qui fonctionne sans connexion.
 
 {{% /tab %}}
 
-{{% tab tabName="Mode Hors Ligne" %}}
+{{% tab tabName="Mode hors ligne" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
@@ -120,9 +120,9 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
 Pour tester ce critère, trois approches complémentaires :
 
-- Les **DevTools des navigateurs** (Chrome, Edge, Firefox — gratuits) permettent de simuler un débit réseau directement en local, sans matériel ni configuration réseau particulière. Voir le détail de la manipulation pour Firefox sur la fiche [critère 2.2](../2-2_anciens-terminaux/#complement-outils-de-test), onglet « Outils de test ».
-- [WebPageTest](https://www.webpagetest.org/) (gratuit) va plus loin : il exécute le test depuis de vrais serveurs répartis dans le monde, sur un choix de profils de connexion réels (dont 3G), et restitue un temps de chargement mesuré plutôt que simulé localement.
-- Pour **automatiser ce test en CI/CD** plutôt que de le rejouer manuellement, [sitespeed.io](https://www.sitespeed.io/documentation/sitespeed.io/connectivity/) (open source) propose une option de connectivité dédiée : `sitespeed.io -c 3g https://mon-service.fr` simule directement un débit 3G, avec une image Docker documentée pour l'exécuter dans un pipeline (`docker run --network=3g sitespeedio/sitespeed.io -c 3g ...`). [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (déjà utilisé pour les budgets de performance en page [Implémentation](../../../outils/par-phase-projet/implementation/)) permet aussi de définir un débit personnalisé via `settings.throttling`, pour les équipes qui l'utilisent déjà.
+- Les **outils de développement des navigateurs** (gratuits) simulent un débit réduit en local. Dans Firefox, ouvrir les outils (`F12`), aller dans l'onglet **Réseau** et choisir un profil dans le menu de limitation du débit, par exemple **Regular 3G** (750 kbit/s), le profil 3G de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre). Chrome et Edge permettent en plus d'y créer un profil personnalisé, par exemple le profil fixe à 512 kbit/s.
+- [WebPageTest](https://www.webpagetest.org/) (gratuit) exécute le test depuis de vrais serveurs répartis dans le monde, avec des profils de connexion prédéfinis (dont 3G), et mesure le temps de chargement au lieu de le simuler en local.
+- Pour **automatiser ce test en CI/CD** : [sitespeed.io](https://www.sitespeed.io/documentation/sitespeed.io/connectivity/), avec la commande de l'étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), ou [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci), qui accepte un débit personnalisé via `settings.throttling` (voir la page [Implémentation](../../../outils/par-phase-projet/implementation/)).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -132,7 +132,7 @@ Pour tester ce critère, trois approches complémentaires :
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable RSE/Numérique soutenable`
@@ -148,6 +148,17 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/8-tester-evaluer-et-maintenir) du guide des Designers Éthiques cite explicitement ce critère 2.3, avec une recommandation directement actionnable : « vérifier que le service fonctionne bien sur des connexions dégradées, par exemple 3G ». L'objectif rappelé est le même que celui du RGESN : éviter que les utilisateurs se sentent contraints de renouveler leur matériel ou leur abonnement pour accéder au service.
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent les deux volets du critère :
+
+- [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support) demande de tester avec des connexions lentes, limitées ou instables (« slow, restricted or unstable connections ») ;
+- [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access) demande de garder les contenus et fonctions essentiels disponibles pendant une coupure du réseau (« Keep essential content and functionality available during network interruptions »), par exemple avec une Progressive Web App et un Service Worker. Elle étend ainsi au web le mode hors ligne que le RGESN recommande aux applications natives.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -158,7 +169,7 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 30 janvier 2025) documente précisément le test attendu par ce critère, avec des chiffres concrets : « La page d'accueil non authentifiée, d'un poids total d'environ 1,35 Mo de données transférées (compressées), met environ 15 secondes pour être chargée complètement, et être utilisable, sur un profil de connexion **Regular 3G (750 kbps)**. » — un profil de connexion directement paramétrable dans les DevTools de l'onglet [« Outils de test »](#complement-outils-de-test). Le service étant construit comme une SPA (Single Page Application), la déclaration précise aussi que les pages suivant ce premier chargement restent, elles, nettement plus réactives.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) chiffre son test : « La page d'accueil non authentifiée, d'un poids total d'environ 1,35 Mo de données transférées (compressées), met environ 15 secondes pour être chargée complètement, et être utilisable, sur un profil de connexion **Regular 3G** (750 kbps). » La page authentifiée donne le même résultat, et les pages suivantes sont plus rapides, le service étant une application monopage (SPA). La déclaration ne teste pas en revanche le profil fixe à 512 kbit/s que demande aussi le moyen de test.
 
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) documentent un test allant plus loin que la seule simulation en DevTools : testé sous Firefox en 2G Regular après vidage du cache, puis validé en conditions réelles **en train, y compris dans des tunnels et lors de coupures réseau** (vidéo à l'appui). Grâce à Next.js et une architecture PWA, le texte se charge en priorité, les images suivent en lazy loading, et un système de cache permet une consultation hors connexion des contenus déjà chargés — « ce qui est pratique dans le train par exemple. »
 

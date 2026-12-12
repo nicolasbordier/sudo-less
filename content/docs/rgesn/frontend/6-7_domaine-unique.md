@@ -149,7 +149,7 @@ Dans la [recommandation n°6 de la famille Frontend](https://gr491.isit-europe.o
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) couvrent les deux conditions du critère :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent les deux conditions du critère :
 
 - le critère de succès « Protocol efficiency » de la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing), déjà cité au [critère 3.3](../../architecture/3-3_evolution-protocoles/), demande d'« adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead » ;
 - la fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) touche la seconde, car un CDN sert souvent les ressources statiques depuis un domaine à part. Le W3C ne le recommande « only where it provides clear benefits », et pour un public uniquement local, conseille de « prefer geographically close hosting instead ».

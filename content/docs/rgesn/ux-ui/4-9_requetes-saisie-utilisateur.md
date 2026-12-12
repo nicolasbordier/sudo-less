@@ -4,7 +4,7 @@ title: "4.9 - Limitation des requêtes serveur lors de la saisie utilisateur"
 description: "Critère 4.9 du RGESN : pourquoi et comment limiter les requêtes envoyées au serveur pendant la saisie, en encadrant l'autocomplétion (3 caractères, 500 ms, activation au choix de l'utilisateur)."
 icon: "keyboard"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -146,7 +146,7 @@ Pour le **contrôle**, les outils de développement du navigateur suffisent :
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : `Développeur`
 
 Le critère 4.9 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « "Barebone Iteration" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs », via son [critère consacré aux moteurs de recherche internes](https://gr491.isit-europe.org/crit.php?id=7-uxui-lutilisation-des-moteurs-de-recherches-internes-au-cfd836) : « Est-ce que les recherches les plus fréquentes ont été étudiées et adressées pour qu'elles soient ou mises en cache ou affichées à l'utilisateur sans envoi de requête ou clics inutiles ? »
 
@@ -183,7 +183,7 @@ La fiche [**RWEB 0047 — « Limiter le nombre de requêtes HTTP »**](https://r
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`
 
 La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée au [critère 4.7](../4-7_choix-sobre-format/), consacre au critère 4.9 trois lignes de la rubrique **Formulaires**, dans la phase de **prototypage** :
 
@@ -217,7 +217,7 @@ La première phrase correspond au cœur du critère 4.9 (ne pas interroger le se
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Validé »** avec une justification d'une seule ligne : « Le service ne propose pas d'autocomplétion. » C'est le premier cas de validation prévu par le moyen de test du RGESN (« s'assurer que le service ne propose pas d'autocomplétion »), et le plus simple : sans mécanisme de suggestion, il n'y a ni délai ni seuil à vérifier.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** avec une justification d'une seule ligne : « Le service ne propose pas d'autocomplétion. » C'est le premier cas de validation prévu par le moyen de test du RGESN (« s'assurer que le service ne propose pas d'autocomplétion »), et le plus simple : sans mécanisme de suggestion, il n'y a ni délai ni seuil à vérifier.
 
 [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) illustre le cas inverse, plus instructif : le service propose une autocomplétion et marque lui aussi le critère **« Validé »**, en précisant : « Les requêtes sont limitées lors de la saisie notamment en initiant l'autocomplétion à 3 caractères, avec une exception à 2 caractères pour les routes nationales et départementales. » Cette exception montre que le seuil de trois caractères — présenté comme un exemple (« par exemple ») dans la « Mise en œuvre » du RGESN — doit être adapté au vocabulaire du service : un identifiant de route comme « N7 » ne compte que deux caractères, et un seuil de trois empêcherait tout simplement de le trouver. À noter toutefois que le moyen de test du RGESN, lui, demande « au moins 3 caractères saisis » : une telle exception mérite d'être justifiée dans la déclaration, comme DiaLog le fait ici.
 

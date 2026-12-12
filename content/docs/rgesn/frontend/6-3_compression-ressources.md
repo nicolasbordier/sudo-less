@@ -220,7 +220,7 @@ La [recommandation n°6](https://gr491.isit-europe.org/?famille=frontend&num_rec
 
 Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
 
-La fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande de compresser les réponses du serveur « while balancing processing costs ». Son exemple Apache est utile à lire de près :
+La fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demande de compresser les réponses du serveur « while balancing processing costs ». Son exemple Apache est utile à lire de près :
 
 - il liste les types à compresser, dont `image/svg+xml` et `application/json`, et omet les formats déjà compressés (JPEG, PNG, WOFF2) ;
 - il rétablit l'en-tête `Accept-Encoding` que certains proxys ou antivirus altèrent : un cas concret de la compression « de bout en bout » du RGESN ;

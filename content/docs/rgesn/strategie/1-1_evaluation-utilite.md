@@ -116,7 +116,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numériqu
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
 Deux outils gratuits donnent une première estimation des impacts :
 
@@ -139,7 +139,7 @@ Deux méthodes d'atelier :
 {{< tabs tabTotal="9" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : `Porteur de projet`
 
 Pour décider s'il faut numériser un service, les Designers Éthiques proposent un **arbre de décision** ([version Figma](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6) ou [version PDF, 364 Ko](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf)). Il conseille d'envisager l'écoconception du service si toutes ces conditions sont remplies, et de ne pas le développer sinon :
 
@@ -196,7 +196,7 @@ Les chiffres d'émissions évitées publiés par GeSI (SMARTer 2030) ou la GSMA 
 
 {{% tab tabName="AFNOR SPEC 2201" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Porteur de projet`
+Profil(s) métier concerné(s) : `Porteur de projet`
 
 Le guide [AFNOR SPEC 2201 « Écoconception des services numériques »](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315) (avril 2022, consultation gratuite) rassemble 32 fiches pratiques. La norme internationale ISO/IEC TS 20125-1 en est issue (voir l'onglet [« Normes internationales »](#plus-loin-normes-internationales)).
 

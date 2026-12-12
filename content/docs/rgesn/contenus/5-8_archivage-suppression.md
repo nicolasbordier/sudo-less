@@ -164,7 +164,7 @@ Après un `DELETE`, PostgreSQL ne rend pas l'espace au système : le `VACUUM` st
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Contributeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une fiche explicitement étiquetée « RGESN 5.8 » : [**RWEB 0114 — « Avoir une stratégie de fin de vie des contenus »**](https://rweb.greenit.fr/fr/fiches/RWEB_0114-avoir-une-strategie-de-fin-de-vie-des-contenus). Elle vise les contenus **dépubliés**, à supprimer des supports actifs, ou à conserver si besoin « sur des supports de stockage froids ». Son principe de validation : **aucun** contenu stocké et non accessible sur les pages web.
 
@@ -178,7 +178,7 @@ Trois autres fiches complètent le dispositif :
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Contributeur`
+Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angles.
 
@@ -194,7 +194,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angl
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la sécurité informatique`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
 
 > « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
 
@@ -204,7 +204,7 @@ La fiche [**« Store data according to the needs of users »**](https://www.w3.o
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Porteur de projet`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques demande d'« identifier les durées requises de conservation des contenus pour les utilisateurs : brouillons, posts, historique... » dès la phase de recherche, car il « vaut mieux fixer les règles de gestion en amont de la collecte des données ». Trois questions à trancher :
 

@@ -4,7 +4,7 @@ title: "4.15 - Moyen de contrôle des usages et mode sobre"
 description: "Critère 4.15 du RGESN : informer l'utilisateur sur l'empreinte environnementale de ses usages et lui proposer un mode d'affichage et d'usage sobre, documenté et mesuré."
 icon: "tune"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -146,7 +146,7 @@ Il ajoute un argument social : les services qui exploitent les terminaux récent
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques donne trois exemples de mode sobre : « résolution plus faible des vidéos, affichage des images au clic, actualisation de la boîte de réception espacée… ». Le dernier montre qu'un mode sobre peut aussi réduire les échanges avec le serveur, sans rien changer de visible.
 

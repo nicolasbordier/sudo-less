@@ -31,7 +31,7 @@ Les **outils prioritaires** sont à mettre en place en premier : gratuits, utile
 | [Murena](https://murena.com/your-fairphone-3-isnt-obsolete-heres-what-to-do-when-android-support-ends/) / [/e/OS](https://murena.com/) | OS mobile open source | Prolonge la durée de vie d'un smartphone au-delà de la fin de support officielle du fabricant | Oui/Payant selon modèle |
 | [Règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act) | Référentiel légal | Impose des API ouvertes pour les objets connectés, condition légale pour éviter une fin de vie forcée | Oui (référentiel) |
 | [GR491](https://gr491.isit-europe.org/crit.php?id=1-8006-hebergement-le-traitement-des-dechets-generes-par-un) — Hébergement n°1 | Critère « Incontournable » | Vérifie que les déchets matériels issus d'un datacenter sont valorisés ou recyclés plutôt qu'enfouis | Oui |
-| [Ordi3.0](http://www.ordi3-0.fr/) | Réseau de réemploi | 300 000 ordinateurs reconditionnés par an (200 structures labellisées), avec logiciels libres pour prolonger leur durée de vie jusqu'à 18 ans | Oui (réseau associatif) |
+| [Ordi3.0](https://www.ordi3-0.fr/) | Réseau de réemploi | 300 000 ordinateurs reconditionnés par an (302 structures labellisées en 2025), avec logiciels libres pour prolonger leur durée de vie jusqu'à 18 ans | Oui (réseau associatif) |
 | [Emmabuntüs](https://emmabuntus.org/) | Distribution GNU/Linux libre | Conçue pour simplifier le reconditionnement d'ordinateurs usagés par des associations, elle prolonge la durée de vie d'un parc matériel ([critère 1.8](../../../rgesn/strategie/1-8_efforts-open-source/)) | Oui |
 
 ---

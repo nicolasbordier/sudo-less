@@ -175,7 +175,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec la justification la plus simple possible : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Un cas qui rappelle que la meilleure façon de respecter ce critère reste, comme souvent en écoconception, de ne pas avoir à se poser la question : un service de consultation de données textuelles n'a simplement pas ce risque à gérer, contrairement à un site à forte dimension éditoriale ou marketing.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec la justification la plus simple possible : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Un cas qui rappelle que la meilleure façon de respecter ce critère reste, comme souvent en écoconception, de ne pas avoir à se poser la question : un service de consultation de données textuelles n'a simplement pas ce risque à gérer, contrairement à un site à forte dimension éditoriale ou marketing.
 
 {{% /tab %}}
 
