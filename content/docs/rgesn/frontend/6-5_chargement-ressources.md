@@ -66,108 +66,7 @@ Vérifier le contenu des ressources chargées et leur utilisation effective en s
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-
-{{< tabs tabTotal="8" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache six fiches au critère 6.5 :
-
-- [**RWEB 0051 — « Utiliser le chargement paresseux »**](https://rweb.greenit.fr/fr/fiches/RWEB_0051-utiliser-le-chargement-paresseux) (priorité 5/5) : `loading="lazy"` sur les images et iframes « en dessous de la ligne de flottaison » ;
-- [**RWEB 0046 — « Ne charger des données ou du code que lorsque c'est indispensable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0046-ne-charger-des-donneesdu-code-que-lorsqu-elles-sontil-est-necessaire) : pas de `preload`, `prefetch` ou `preconnect` pour une ressource « utilisée uniquement sous certaines conditions » ;
-- [**RWEB 0015 — « N'utilisez que les portions indispensables des bibliothèques JavaScript et frameworks CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0015-n-utilisez-que-les-portions-indispensables-des-bibliotheques-javascript-et-frameworks-css) (priorité 5/5). Les « 17 Ko » économisés par la version « slim » de jQuery sont non compressés : l'écart n'est que de 6 Ko en gzip ;
-- [**RWEB 0035 — « Limiter le nombre de CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0035-limiter-le-nombre-de-css) (priorité 5/5) : une feuille par media query, que le navigateur « dépriorise ». Il la télécharge quand même : dans Chromium 155 et Firefox 158, une feuille `media="print"` est téléchargée à chaque chargement ;
-- [**RWEB 0069 — « Bien choisir son thème et limiter les extensions dans un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0069-bien-choisir-son-theme-et-limiter-le-nombre-d-extensions-dans-un-cms) et [**RWEB 0022 — « Favoriser un développement sur-mesure à l'usage d'un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0022-favoriser-un-developpement-sur-mesure-a-l-usage-d-un-cms), car « chaque extension ajoute ses données en base, ses fichiers CSS et JavaScript ». Sous WordPress, le [RWP](https://rwp.greenit.fr/) conseille de supprimer les extensions inutilisées ([RWP 3.05](https://rwp.greenit.fr/fr/fiches/RWP_3.05-limiter-le-nombre-d_extensions)) et, dès l'installation, ce qui ne sert pas, comme le script des émojis ajouté à chaque page ([RWP 1.02](https://rwp.greenit.fr/fr/fiches/RWP_1.02-nettoyer-des-l-installation), dont le code pour les dégradés utilise une fonction obsolète depuis WordPress 6.3).
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-Dans la famille Frontend du [GR491](https://gr491.isit-europe.org/) (INR) :
-
-- la [recommandation n°9](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) demande : [« Est-ce que le lazy load apporte un gain (poids de la page, ressource CPU) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-lors-du-chargement-du-service-sur-le-29fe88) Elle estime qu'il agit « sans vraiment réduire le volume de chargement ». Il le réduit pourtant pour chaque visiteur qui ne fait pas défiler toute la page : 528 Ko au Musée d'arts de Nantes ;
-- la [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) contient deux critères en priorité **High** : [« Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-bien-souvent-les-composants-issus-de-bibliotheques-83dc17) et [« Les dépendances non utilisées sont-elles identifiées et retirées ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-les-arbres-de-dependance-donnent-la-cartographie-d4ea50), à contrôler avec « CHROME : console / coverage ».
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
-
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques en traite dans trois rubriques :
-
-- [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images) : « Différer le chargement des images » avec `loading="lazy"`, mais jamais celles visibles à l'ouverture, qu'il retarde ;
-- [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons) : un lecteur HTML5 qui « ne charge la vidéo qu'une fois que l'utilisateur appuie sur le bouton play ». Ce n'est vrai qu'avec `preload="none"` : sinon, Chromium lit le début et la fin du fichier avant tout clic ;
-- [**7.5 Plugins et widgets**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-5-plugins-et-widgets) : « Tous les utilisateurs ont-ils besoin de charger la carte ? » La question vaut aussi pour son code, comme le montre DiaLog.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) :
-
-- [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) : des modules « that load only when needed », sans découpage excessif, qui « can increase overhead, reduce caching efficiency » ;
-- [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) : « Identify and remove unused or dead code » ;
-- [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) et [**« Treat third parties the same as first parties »**](https://www.w3.org/TR/web-sustainability-guidelines/#treat-third-parties-the-same-as-first-parties) : une façade pour les médias lourds et les contenus tiers.
-
-Attention à l'exemple de [**« Defer the loading of non-critical resources »**](https://www.w3.org/TR/web-sustainability-guidelines/#defer-the-loading-of-non-critical-resources) : son `<link rel="prefetch">` fait télécharger une page à chaque visiteur, qu'il l'ouvre ou non. Le niveau `conservative` des Speculation Rules, utilisé par [WordPress 6.8](https://make.wordpress.org/core/2025/03/06/speculative-loading-in-6-8/), ne précharge qu'au début du clic.
-
-{{% /tab %}}
-
-{{% tab tabName="Le chargement différé" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-**Le navigateur charge d'avance.** Une image en `loading="lazy"` est téléchargée quand elle approche de l'écran. Testé le 30 octobre 2026, Chromium 155 charge tout ce qui se trouve à moins de cette distance sous l'écran, comme le prévoit son [code source](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/frame/settings.json5) :
-
-| Connexion estimée par Chromium | Images | Iframes |
-|---|---:|---:|
-| 4G et plus rapide | 1 250 px | 2 500 px |
-| 3G | 2 500 px | 3 500 px |
-| 2G | 6 000 px | 6 000 px |
-
-Firefox 158 s'en tient à environ 600 pixels. Sur une page de deux ou trois écrans, l'attribut ne change donc presque rien dans Chromium.
-
-**Jamais sur l'image principale.** Elle ne serait demandée qu'après les feuilles de style : testé dans Chromium 155, 0,65 s après la page au lieu de 7 ms. D'après le [Web Almanac 2025](https://almanac.httparchive.org/en/2025/performance#lcp-lazy-loading), 16 à 17 % des pages font cette erreur.
-
-**Vidéos et services tiers.** `preload="none"` pour une vidéo (voir le [critère 4.1](../../ux-ui/4-1_lecture-automatique/)), une façade pour le lecteur ou la carte d'un service tiers (voir les critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/)).
-
-**À vérifier dans l'onglet Réseau.** Lighthouse ne contrôle plus le chargement différé depuis sa [version 13](https://developer.chrome.com/blog/moving-lighthouse-to-insights) : comparer le poids de la page à l'ouverture et après défilement complet.
-
-{{% /tab %}}
-
-{{% tab tabName="Téléchargé sans être affiché" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Une variante de logo pour le mode sombre ou le contenu d'une fenêtre fermée peuvent être téléchargés sans jamais s'afficher. Testé le 30 octobre 2026, avec le même résultat dans Chromium 155 et Firefox 158 :
-
-| Élément masqué | Téléchargé ? |
-|---|---|
-| `<img>` en `display: none` ou `visibility: hidden` | Oui |
-| `<img loading="lazy">` en `display: none` | **Non** |
-| Image d'arrière-plan CSS d'un élément en `display: none` | Non |
-| Image d'arrière-plan CSS dans une media query qui ne s'applique pas | Non |
-| `<picture>` avec plusieurs `<source media="…">` | Seulement la source retenue |
-| SVG externe appelé par `<use href="…">`, même dans un `<dialog>` fermé | **Oui** |
-
-D'où trois règles :
-
-- une variante détectable par media query (mode sombre, largeur d'écran) : `<picture>` et `media` ;
-- une image masquée par `display: none` : `loading="lazy"` ;
-- une fenêtre rarement ouverte : insérer son contenu à l'ouverture.
-
-Exemple : la fenêtre « Paramètres d'affichage » du DSFR, fermée, appelle ses trois pictogrammes par `<use href>`. Chaque visiteur les télécharge : 11,5 Ko sur le site du RGESN, 22,2 Ko sur SPOTE.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -239,16 +138,108 @@ console.log(`${lignes.length} image(s) téléchargée(s) sans élément visible`
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Le chargement différé" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Le 6.5 complète les leviers du budget fixé par le [critère 6.1](../6-1_poids-requetes-ecran/) : le cache ([6.2](../6-2_cache-navigateur/)), la compression ([6.3](../6-3_compression-ressources/)) et le redimensionnement ([6.4](../6-4_dimensions-images/)) allègent une ressource, le 6.5 la retire. Voir aussi :
+**Le navigateur charge d'avance.** Une image en `loading="lazy"` est téléchargée quand elle approche de l'écran. Testé le 30 octobre 2026, Chromium 155 charge tout ce qui se trouve à moins de cette distance sous l'écran, comme le prévoit son [code source](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/frame/settings.json5) :
 
-- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) : `preload="none"` pour les vidéos et les sons ;
-- le [critère 4.2](../../ux-ui/4-2_defilement-infini/) : la pagination plutôt que le défilement infini ;
-- les critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/) : la façade pour les services tiers ;
-- les critères [2.9](../../specifications/2-9_composants-interface/) et [3.1](../../architecture/3-1_architecture-composants/) : choisir des bibliothèques modulaires avant le développement.
+| Connexion estimée par Chromium | Images | Iframes |
+|---|---:|---:|
+| 4G et plus rapide | 1 250 px | 2 500 px |
+| 3G | 2 500 px | 3 500 px |
+| 2G | 6 000 px | 6 000 px |
+
+Firefox 158 s'en tient à environ 600 pixels. Sur une page de deux ou trois écrans, l'attribut ne change donc presque rien dans Chromium.
+
+**Jamais sur l'image principale.** Elle ne serait demandée qu'après les feuilles de style : testé dans Chromium 155, 0,65 s après la page au lieu de 7 ms. D'après le [Web Almanac 2025](https://almanac.httparchive.org/en/2025/performance#lcp-lazy-loading), 16 à 17 % des pages font cette erreur.
+
+**Vidéos et services tiers.** `preload="none"` pour une vidéo (voir le [critère 4.1](../../ux-ui/4-1_lecture-automatique/)), une façade pour le lecteur ou la carte d'un service tiers (voir les critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/)).
+
+**À vérifier dans l'onglet Réseau.** Lighthouse ne contrôle plus le chargement différé depuis sa [version 13](https://developer.chrome.com/blog/moving-lighthouse-to-insights) : comparer le poids de la page à l'ouverture et après défilement complet.
+
+{{% /tab %}}
+
+{{% tab tabName="Téléchargé sans être affiché" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Une variante de logo pour le mode sombre ou le contenu d'une fenêtre fermée peuvent être téléchargés sans jamais s'afficher. Testé le 30 octobre 2026, avec le même résultat dans Chromium 155 et Firefox 158 :
+
+| Élément masqué | Téléchargé ? |
+|---|---|
+| `<img>` en `display: none` ou `visibility: hidden` | Oui |
+| `<img loading="lazy">` en `display: none` | **Non** |
+| Image d'arrière-plan CSS d'un élément en `display: none` | Non |
+| Image d'arrière-plan CSS dans une media query qui ne s'applique pas | Non |
+| `<picture>` avec plusieurs `<source media="…">` | Seulement la source retenue |
+| SVG externe appelé par `<use href="…">`, même dans un `<dialog>` fermé | **Oui** |
+
+D'où trois règles :
+
+- une variante détectable par media query (mode sombre, largeur d'écran) : `<picture>` et `media` ;
+- une image masquée par `display: none` : `loading="lazy"` ;
+- une fenêtre rarement ouverte : insérer son contenu à l'ouverture.
+
+Exemple : la fenêtre « Paramètres d'affichage » du DSFR, fermée, appelle ses trois pictogrammes par `<use href>`. Chaque visiteur les télécharge : 11,5 Ko sur le site du RGESN, 22,2 Ko sur SPOTE.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache six fiches au critère 6.5 :
+
+- [**RWEB 0051 — « Utiliser le chargement paresseux »**](https://rweb.greenit.fr/fr/fiches/RWEB_0051-utiliser-le-chargement-paresseux) (priorité 5/5) : `loading="lazy"` sur les images et iframes « en dessous de la ligne de flottaison » ;
+- [**RWEB 0046 — « Ne charger des données ou du code que lorsque c'est indispensable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0046-ne-charger-des-donneesdu-code-que-lorsqu-elles-sontil-est-necessaire) : pas de `preload`, `prefetch` ou `preconnect` pour une ressource « utilisée uniquement sous certaines conditions » ;
+- [**RWEB 0015 — « N'utilisez que les portions indispensables des bibliothèques JavaScript et frameworks CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0015-n-utilisez-que-les-portions-indispensables-des-bibliotheques-javascript-et-frameworks-css) (priorité 5/5). Les « 17 Ko » économisés par la version « slim » de jQuery sont non compressés : l'écart n'est que de 6 Ko en gzip ;
+- [**RWEB 0035 — « Limiter le nombre de CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0035-limiter-le-nombre-de-css) (priorité 5/5) : une feuille par media query, que le navigateur « dépriorise ». Il la télécharge quand même : dans Chromium 155 et Firefox 158, une feuille `media="print"` est téléchargée à chaque chargement ;
+- [**RWEB 0069 — « Bien choisir son thème et limiter les extensions dans un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0069-bien-choisir-son-theme-et-limiter-le-nombre-d-extensions-dans-un-cms) et [**RWEB 0022 — « Favoriser un développement sur-mesure à l'usage d'un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0022-favoriser-un-developpement-sur-mesure-a-l-usage-d-un-cms), car « chaque extension ajoute ses données en base, ses fichiers CSS et JavaScript ». Sous WordPress, le [RWP](https://rwp.greenit.fr/) conseille de supprimer les extensions inutilisées ([RWP 3.05](https://rwp.greenit.fr/fr/fiches/RWP_3.05-limiter-le-nombre-d_extensions)) et, dès l'installation, ce qui ne sert pas, comme le script des émojis ajouté à chaque page ([RWP 1.02](https://rwp.greenit.fr/fr/fiches/RWP_1.02-nettoyer-des-l-installation), dont le code pour les dégradés utilise une fonction obsolète depuis WordPress 6.3).
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+Dans la famille Frontend du [GR491](https://gr491.isit-europe.org/) (INR) :
+
+- la [recommandation n°9](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) demande : [« Est-ce que le lazy load apporte un gain (poids de la page, ressource CPU) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-lors-du-chargement-du-service-sur-le-29fe88) Elle estime qu'il agit « sans vraiment réduire le volume de chargement ». Il le réduit pourtant pour chaque visiteur qui ne fait pas défiler toute la page : 528 Ko au Musée d'arts de Nantes ;
+- la [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) contient deux critères en priorité **High** : [« Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-bien-souvent-les-composants-issus-de-bibliotheques-83dc17) et [« Les dépendances non utilisées sont-elles identifiées et retirées ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-les-arbres-de-dependance-donnent-la-cartographie-d4ea50), à contrôler avec « CHROME : console / coverage ».
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques en traite dans trois rubriques :
+
+- [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images) : « Différer le chargement des images » avec `loading="lazy"`, mais jamais celles visibles à l'ouverture, qu'il retarde ;
+- [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons) : un lecteur HTML5 qui « ne charge la vidéo qu'une fois que l'utilisateur appuie sur le bouton play ». Ce n'est vrai qu'avec `preload="none"` : sinon, Chromium lit le début et la fin du fichier avant tout clic ;
+- [**7.5 Plugins et widgets**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-5-plugins-et-widgets) : « Tous les utilisateurs ont-ils besoin de charger la carte ? » La question vaut aussi pour son code, comme le montre DiaLog.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) :
+
+- [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) : des modules « that load only when needed », sans découpage excessif, qui « can increase overhead, reduce caching efficiency » ;
+- [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) : « Identify and remove unused or dead code » ;
+- [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) et [**« Treat third parties the same as first parties »**](https://www.w3.org/TR/web-sustainability-guidelines/#treat-third-parties-the-same-as-first-parties) : une façade pour les médias lourds et les contenus tiers.
+
+Attention à l'exemple de [**« Defer the loading of non-critical resources »**](https://www.w3.org/TR/web-sustainability-guidelines/#defer-the-loading-of-non-critical-resources) : son `<link rel="prefetch">` fait télécharger une page à chaque visiteur, qu'il l'ouvre ou non. Le niveau `conservative` des Speculation Rules, utilisé par [WordPress 6.8](https://make.wordpress.org/core/2025/03/06/speculative-loading-in-6-8/), ne précharge qu'au début du clic.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -258,8 +249,7 @@ Le 6.5 complète les leviers du budget fixé par le [critère 6.1](../6-1_poids-
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Quatre pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155, sans cache ni consentement aux cookies, sur un écran de 1 366 × 768 pixels, puis après défilement complet. Le code non utilisé est mesuré comme le fait le panneau Coverage.
@@ -283,4 +273,16 @@ Ces proportions sont courantes (voir l'étape 6 de l'onglet [« Mise en œuvre �
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Le 6.5 complète les leviers du budget fixé par le [critère 6.1](../6-1_poids-requetes-ecran/) : le cache ([6.2](../6-2_cache-navigateur/)), la compression ([6.3](../6-3_compression-ressources/)) et le redimensionnement ([6.4](../6-4_dimensions-images/)) allègent une ressource, le 6.5 la retire. Voir aussi :
+
+- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) : `preload="none"` pour les vidéos et les sons ;
+- le [critère 4.2](../../ux-ui/4-2_defilement-infini/) : la pagination plutôt que le défilement infini ;
+- les critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/) : la façade pour les services tiers ;
+- les critères [2.9](../../specifications/2-9_composants-interface/) et [3.1](../../architecture/3-1_architecture-composants/) : choisir des bibliothèques modulaires avant le développement.
+
+{{% /tab %}}
 {{< /tabs >}}

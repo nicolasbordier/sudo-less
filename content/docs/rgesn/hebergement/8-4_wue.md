@@ -68,20 +68,18 @@ La méthodologie de calcul et le type de WUE – réel ou by design – calculé
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="GR491, RWEB et W3C" %}}
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+**1. Demander le WUE réel du site** qui héberge le service, avec sa méthode, sa période et son dénominateur (énergie informatique ou totale). Comme le PUE, il fait partie des indicateurs que les centres de données de 500 kW ou plus déclarent chaque année (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
 
-La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) regarde l'eau sous plusieurs angles :
+**2. Demander le type de refroidissement** et l'origine de l'eau : réseau d'eau potable, forage, eau de pluie ou eau industrielle.
 
-- [« Est-ce que le WUE (Water Usage Effectivness) est disponible ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-la-quantite-deau-consommee-par-le-datacenter-f915ce), en priorité **High**, avec un seuil de **1 L/kWh**, deux fois et demie moins exigeant que les 0,4 L/kWh du RGESN ;
-- [« L'eau utilisée ne provient-elle pas du réseau d'eau potable ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-il-ny-a-pas-de-traitement-superflu-92d198) : refroidir avec de l'eau potable, c'est la traiter pour rien ;
-- deux conseils sur les nappes phréatiques et la qualité de l'eau rejetée.
+**3. Comparer à l'objectif de 0,4 L/kWh**, en tenant compte du PUE du même site ([critère 8.3](../8-3_pue/)) et du stress hydrique local.
 
-[RWEB 0096](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), rattachée au 8.4, et le critère « Provider selection » des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) du W3C demandent de privilégier les hébergeurs qui publient leur WUE, sans fixer de seuil.
+**4. Documenter** dans la déclaration d'écoconception : la valeur, réelle ou « by design », la méthode, la période et le lien vers la publication de l'hébergeur. Si le WUE n'est pas suivi, l'écrire, avec la date à laquelle l'hébergeur prévoit de le publier.
 
 {{% /tab %}}
 
@@ -106,28 +104,25 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable R
 **Le lieu compte.** Un même WUE pèse plus là où l'eau manque. Le RGESN note qu'il existe « peu ou pas de données ouvertes » sur le stress hydrique local : l'atlas Aqueduct du World Resources Institute en donne une estimation par bassin versant, à demander à l'hébergeur de confirmer pour son site.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+###
+### Ce qu'en disent d'autres sources
 
-**1. Demander le WUE réel du site** qui héberge le service, avec sa méthode, sa période et son dénominateur (énergie informatique ou totale). Comme le PUE, il fait partie des indicateurs que les centres de données de 500 kW ou plus déclarent chaque année (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="GR491, RWEB et W3C" %}}
 
-**2. Demander le type de refroidissement** et l'origine de l'eau : réseau d'eau potable, forage, eau de pluie ou eau industrielle.
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
 
-**3. Comparer à l'objectif de 0,4 L/kWh**, en tenant compte du PUE du même site ([critère 8.3](../8-3_pue/)) et du stress hydrique local.
+La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) regarde l'eau sous plusieurs angles :
 
-**4. Documenter** dans la déclaration d'écoconception : la valeur, réelle ou « by design », la méthode, la période et le lien vers la publication de l'hébergeur. Si le WUE n'est pas suivi, l'écrire, avec la date à laquelle l'hébergeur prévoit de le publier.
+- [« Est-ce que le WUE (Water Usage Effectivness) est disponible ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-la-quantite-deau-consommee-par-le-datacenter-f915ce), en priorité **High**, avec un seuil de **1 L/kWh**, deux fois et demie moins exigeant que les 0,4 L/kWh du RGESN ;
+- [« L'eau utilisée ne provient-elle pas du réseau d'eau potable ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-il-ny-a-pas-de-traitement-superflu-92d198) : refroidir avec de l'eau potable, c'est la traiter pour rien ;
+- deux conseils sur les nappes phréatiques et la qualité de l'eau rejetée.
 
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
-
-- le [critère 8.3](../8-3_pue/) (PUE) : à lire avec le WUE, car le refroidissement les fait varier en sens inverse ;
-- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : la consommation d'eau est l'un des quatre indicateurs que l'hébergeur doit suivre ;
-- le [critère 8.6](../8-6_localisation/) (localisation) : le stress hydrique dépend du lieu du centre de données.
+[RWEB 0096](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), rattachée au 8.4, et le critère « Provider selection » des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) du W3C demandent de privilégier les hébergeurs qui publient leur WUE, sans fixer de seuil.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -137,8 +132,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -157,4 +151,13 @@ Pour ces trois services, la loi de 2025 change la donne : si leurs centres de do
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+
+- le [critère 8.3](../8-3_pue/) (PUE) : à lire avec le WUE, car le refroidissement les fait varier en sens inverse ;
+- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : la consommation d'eau est l'un des quatre indicateurs que l'hébergeur doit suivre ;
+- le [critère 8.6](../8-6_localisation/) (localisation) : le stress hydrique dépend du lieu du centre de données.
+
+{{% /tab %}}
 {{< /tabs >}}

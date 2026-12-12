@@ -74,9 +74,35 @@ Le critère est validé si le service ne repose pas sur une fonctionnalité de l
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+Pour appliquer concrètement les seuils du critère (contrôles obligatoires au-delà de 4 secondes pour une animation visuelle, 2 secondes pour un son) :
+
+- **Respecter la préférence système de l'utilisateur** via la media query CSS `prefers-reduced-motion`, citée par le [W3C](#sources-w3c-web-sustainability-guidelines) :
+  ```css
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  ```
+- **Ne jamais déclencher un média sans action explicite**, en combinant l'absence d'`autoplay` et `preload="none"` ([RWEB 0106](#sources-rweb-greenit)) — la mise en pause hors du champ de vision peut se faire simplement via l'[Intersection Observer API](https://developer.mozilla.org/fr/docs/Web/API/Intersection_Observer_API), native au navigateur, sans bibliothèque tierce, pour répondre au critère GR491 sur les vidéos hors zone active.
+- **S'appuyer sur un standard d'accessibilité existant plutôt que de réinventer un seuil** : le [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html) (niveau A, obligatoire pour tout site public en France au titre du RGAA) impose déjà un mécanisme de pause/arrêt/masquage pour tout contenu en mouvement de plus de 5 secondes présenté en parallèle d'autre contenu — un contrôle d'accessibilité déjà en place peut donc, à quelques secondes de seuil près, couvrir une bonne partie de l'exigence d'écoconception du critère 4.1.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -139,25 +165,17 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 - [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) : recommande d'exploiter la media query CSS `prefers-reduced-motion`, qui permet de désactiver ou d'atténuer automatiquement les animations pour les utilisateurs ayant explicitement demandé cette préférence au niveau du système d'exploitation — une mise en œuvre technique directe du contrôle utilisateur demandé par le critère.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-Pour appliquer concrètement les seuils du critère (contrôles obligatoires au-delà de 4 secondes pour une animation visuelle, 2 secondes pour un son) :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- **Respecter la préférence système de l'utilisateur** via la media query CSS `prefers-reduced-motion`, citée par le W3C ci-contre :
-  ```css
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-  ```
-- **Ne jamais déclencher un média sans action explicite**, en combinant l'absence d'`autoplay` et `preload="none"` (RWEB 0106 ci-contre) — la mise en pause hors du champ de vision peut se faire simplement via l'[Intersection Observer API](https://developer.mozilla.org/fr/docs/Web/API/Intersection_Observer_API), native au navigateur, sans bibliothèque tierce, pour répondre au critère GR491 sur les vidéos hors zone active.
-- **S'appuyer sur un standard d'accessibilité existant plutôt que de réinventer un seuil** : le [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html) (niveau A, obligatoire pour tout site public en France au titre du RGAA) impose déjà un mécanisme de pause/arrêt/masquage pour tout contenu en mouvement de plus de 5 secondes présenté en parallèle d'autre contenu — un contrôle d'accessibilité déjà en place peut donc, à quelques secondes de seuil près, couvrir une bonne partie de l'exigence d'écoconception du critère 4.1.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec la justification la plus simple possible : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Un cas qui rappelle que la meilleure façon de respecter ce critère reste, comme souvent en écoconception, de ne pas avoir à se poser la question : un service de consultation de données textuelles n'a simplement pas ce risque à gérer, contrairement à un site à forte dimension éditoriale ou marketing.
 
 {{% /tab %}}
 
@@ -171,19 +189,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 - le [critère 4.4](../4-4_activation-service-tiers/) (activation d'un service tiers) : un lecteur vidéo tiers ne se charge qu'à la demande.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec la justification la plus simple possible : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Un cas qui rappelle que la meilleure façon de respecter ce critère reste, comme souvent en écoconception, de ne pas avoir à se poser la question : un service de consultation de données textuelles n'a simplement pas ce risque à gérer, contrairement à un site à forte dimension éditoriale ou marketing.
-
-{{% /tab %}}
-
 {{< /tabs >}}

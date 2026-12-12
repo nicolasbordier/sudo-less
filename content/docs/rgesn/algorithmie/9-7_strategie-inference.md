@@ -66,42 +66,39 @@ Le critère est validé si le service numérique démontre dans sa déclaration 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="3" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
-{{% tab tabName="W3C et état de l'art" %}}
+Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+**1. Choisir le plus petit modèle qui atteint le niveau de satisfaction** du [critère 9.1](../9-1_necessite-entrainement/), en comparant plusieurs tailles sur des questions réelles du service. Pour une tâche de classement ou d'extraction, essayer d'abord un modèle spécialisé ([critère 9.2](../9-2_methode-apprentissage/)).
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
+**2. Limiter la longueur des réponses et du contexte envoyé** : un plafond de jetons (`max_tokens` dans la plupart des API) adapté au besoin, et une consigne de concision dans les instructions du modèle. En entrée, n'envoyer que les passages utiles d'un document plutôt que le document entier. Pour une longue conversation, résumer ou tronquer l'historique plutôt que de le renvoyer en entier à chaque question (voir l'onglet « Ordres de grandeur »).
 
-L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
+**3. N'appeler le modèle que sur une action de l'utilisateur**, jamais à chaque frappe ([critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/)).
 
-{{% /tab %}}
+**4. Réutiliser les réponses aux questions identiques**, avec un cache à durée limitée ([critère 7.1](../../backend/7-1_cache-serveur/)), comme le fait compar:IA (voir les retours d'expériences).
 
-{{% tab tabName="RIA (GreenIT)" %}}
+**5. Fixer des quotas** par utilisateur ou par adresse, pour écarter les usages automatisés.
 
-Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
+**6. Héberger l'inférence en France**, ou dans un pays dont l'électricité est peu carbonée ([critère 8.6](../../hebergement/8-6_localisation/)), sur des modèles compressés si possible ([critère 9.6](../9-6_compression-modeles/)).
 
-Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, référentiel de bonnes pratiques pour l'utilisation de l'IA générative, couvre la plupart des étapes de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) :
+**7. Estimer l'énergie de chaque réponse**, à partir des jetons produits que le service journalise déjà. Avec EcoLogits :
 
-| Étape | Fiches RIA |
-|---|---|
-| 1. Plus petit modèle | [0003](https://ria.greenit.fr/fr/fiches/RIA_0003-choisir-le-modele-le-plus-leger) : le modèle le plus léger qui répond au besoin, choisi par comparaison |
-| 2. Longueur des réponses | [0009 « Minimiser la taille des réponses »](https://ria.greenit.fr/fr/fiches/RIA_0009-minimiser-la-taille-des-reponses) |
-| 3. Appel sur action de l'utilisateur | [0014](https://ria.greenit.fr/fr/fiches/RIA_0014-optimiser-par-defaut-le-nombre-d-appels-et-le-modele.) et [0015](https://ria.greenit.fr/fr/fiches/RIA_0015-permettre-a-l%27utilisateur-d%27eviter-les-appels-a-l-ia.) : un appel déclenché par l'utilisateur, sur un bouton qui annonce le recours à l'IA |
-| 4. Cache des réponses | [0008](https://ria.greenit.fr/fr/fiches/RIA_0008-mettre-en-cache-les-resultats-des-requetes), qui pointe la difficulté : trouver la clé du cache dans une question en langage naturel |
-| 5. Quotas | [0017](https://ria.greenit.fr/fr/fiches/RIA_0017-mettre-en-place-un-mecanisme-de-quota) : par exemple 420 appels par jour pour un outil qu'on interroge au plus une fois par minute |
-| 6. Hébergement | [0004](https://ria.greenit.fr/fr/fiches/RIA_0004-choisir-un-modele-heberge-ou-le-kwh-a-un-impact-minimal), [0005](https://ria.greenit.fr/fr/fiches/RIA_0005-choisir-centre-de-donnees-avec-une-bonne-performance-environnementale) et [0006](https://ria.greenit.fr/fr/fiches/RIA_0006-choisir-un-hebergeur-avec-des-engagements-ambitieux) : électricité, PUE et WUE, engagements de l'hébergeur |
-| 7. Estimer l'énergie | [0016](https://ria.greenit.fr/fr/fiches/RIA_0016-reporter-les-impacts-environnementaux-generes-par-l-ia) : afficher après chaque appel une estimation de ses impacts |
+```python
+from ecologits.tracers.utils import llm_impacts
 
-Il ajoute trois leviers :
+impacts = llm_impacts(provider="mistralai", model_name="mistral-small-latest",
+                      output_token_count=400, request_latency=5.0,
+                      electricity_mix_zone="FRA")
+print(impacts.energy.value, impacts.gwp.value)   # kWh, kgCO2eq
+```
 
-- [0013](https://ria.greenit.fr/fr/fiches/RIA_0013-maximiser-le-prompt-caching), la mise en cache des prompts : répéter à l'identique les instructions communes, au même endroit du prompt, pour que le fournisseur les garde en cache ;
-- [0010](https://ria.greenit.fr/fr/fiches/RIA_0010-regrouper-les-taches-a-effectuer) : regrouper plusieurs tâches en une seule requête, au prix d'un cache moins efficace ;
-- [0011](https://ria.greenit.fr/fr/fiches/RIA_0011-eviter-de-generer-des-images) et [0012](https://ria.greenit.fr/fr/fiches/RIA_0012-eviter-de-generer-des-videos) : éviter de générer des images et des vidéos, bien plus coûteuses que du texte.
+Testé le 30 octobre 2026 : 0,099 Wh et 0,007 gCO2eq pour cette réponse. Pour un modèle dont l'architecture n'est pas publiée, EcoLogits renvoie une fourchette. Il ne compte pas les jetons lus : journaliser aussi leur nombre permet de suivre la taille du contexte envoyé.
 
-Le RIA rattache certaines fiches à des critères web plutôt qu'à la famille 9 : il relie par exemple la mise en cache au 6.2, le cache du navigateur, alors qu'elle relève du [critère 7.1](../../backend/7-1_cache-serveur/).
+**8. Rapporter l'énergie à la satisfaction**, comme le demande le RGESN : par exemple, l'énergie par réponse jugée utile par l'utilisateur, plutôt que par requête.
+
+**9. Documenter** dans la déclaration d'écoconception : modèle et taille, lieu d'hébergement, plafond de jetons, cache, quotas, et énergie estimée par réponse avec sa méthode.
 
 {{% /tab %}}
 
@@ -138,41 +135,6 @@ Un jeton lu coûte donc environ quatre fois moins qu'un jeton produit. Mais un s
 
 {{% /tab %}}
 
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
-
-**1. Choisir le plus petit modèle qui atteint le niveau de satisfaction** du [critère 9.1](../9-1_necessite-entrainement/), en comparant plusieurs tailles sur des questions réelles du service. Pour une tâche de classement ou d'extraction, essayer d'abord un modèle spécialisé ([critère 9.2](../9-2_methode-apprentissage/)).
-
-**2. Limiter la longueur des réponses et du contexte envoyé** : un plafond de jetons (`max_tokens` dans la plupart des API) adapté au besoin, et une consigne de concision dans les instructions du modèle. En entrée, n'envoyer que les passages utiles d'un document plutôt que le document entier. Pour une longue conversation, résumer ou tronquer l'historique plutôt que de le renvoyer en entier à chaque question (voir l'onglet « Ordres de grandeur »).
-
-**3. N'appeler le modèle que sur une action de l'utilisateur**, jamais à chaque frappe ([critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/)).
-
-**4. Réutiliser les réponses aux questions identiques**, avec un cache à durée limitée ([critère 7.1](../../backend/7-1_cache-serveur/)), comme le fait compar:IA (voir les retours d'expériences).
-
-**5. Fixer des quotas** par utilisateur ou par adresse, pour écarter les usages automatisés.
-
-**6. Héberger l'inférence en France**, ou dans un pays dont l'électricité est peu carbonée ([critère 8.6](../../hebergement/8-6_localisation/)), sur des modèles compressés si possible ([critère 9.6](../9-6_compression-modeles/)).
-
-**7. Estimer l'énergie de chaque réponse**, à partir des jetons produits que le service journalise déjà. Avec EcoLogits :
-
-```python
-from ecologits.tracers.utils import llm_impacts
-
-impacts = llm_impacts(provider="mistralai", model_name="mistral-small-latest",
-                      output_token_count=400, request_latency=5.0,
-                      electricity_mix_zone="FRA")
-print(impacts.energy.value, impacts.gwp.value)   # kWh, kgCO2eq
-```
-
-Testé le 30 octobre 2026 : 0,099 Wh et 0,007 gCO2eq pour cette réponse. Pour un modèle dont l'architecture n'est pas publiée, EcoLogits renvoie une fourchette. Il ne compte pas les jetons lus : journaliser aussi leur nombre permet de suivre la taille du contexte envoyé.
-
-**8. Rapporter l'énergie à la satisfaction**, comme le demande le RGESN : par exemple, l'énergie par réponse jugée utile par l'utilisateur, plutôt que par requête.
-
-**9. Documenter** dans la déclaration d'écoconception : modèle et taille, lieu d'hébergement, plafond de jetons, cache, quotas, et énergie estimée par réponse avec sa méthode.
-
-{{% /tab %}}
-
 {{% tab tabName="Informer l'utilisateur" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Designer`
@@ -180,16 +142,47 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Designer`
 Le 9.7 porte aussi sur le nombre de requêtes, et l'utilisateur en décide une partie. Afficher un ordre de grandeur de l'énergie de chaque réponse, comme compar:IA, aide à choisir un modèle plus petit ou une question plus précise. Le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) demande d'informer l'utilisateur des fonctionnalités à fort impact ; une génération longue par un grand modèle en est une.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
+###
+### Ce qu'en disent d'autres sources
 
-- le [critère 9.1](../9-1_necessite-entrainement/) (nécessité) : la question du besoin vaut aussi pour l'inférence ;
-- le [critère 9.6](../9-6_compression-modeles/) (compression) : un modèle compressé occupe moins de cartes ;
-- le [critère 7.1](../../backend/7-1_cache-serveur/) (cache serveur) : une réponse réutilisée ne coûte presque rien ;
-- le [critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/) (requêtes pendant la saisie) : pas d'appel au modèle à chaque frappe ;
-- le [critère 8.6](../../hebergement/8-6_localisation/) (localisation) : le lieu de l'inférence fixe l'intensité carbone de l'électricité.
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="W3C et état de l'art" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
+
+L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
+
+{{% /tab %}}
+
+{{% tab tabName="RIA (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
+
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, référentiel de bonnes pratiques pour l'utilisation de l'IA générative, couvre la plupart des étapes de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) :
+
+| Étape | Fiches RIA |
+|---|---|
+| 1. Plus petit modèle | [0003](https://ria.greenit.fr/fr/fiches/RIA_0003-choisir-le-modele-le-plus-leger) : le modèle le plus léger qui répond au besoin, choisi par comparaison |
+| 2. Longueur des réponses | [0009 « Minimiser la taille des réponses »](https://ria.greenit.fr/fr/fiches/RIA_0009-minimiser-la-taille-des-reponses) |
+| 3. Appel sur action de l'utilisateur | [0014](https://ria.greenit.fr/fr/fiches/RIA_0014-optimiser-par-defaut-le-nombre-d-appels-et-le-modele.) et [0015](https://ria.greenit.fr/fr/fiches/RIA_0015-permettre-a-l%27utilisateur-d%27eviter-les-appels-a-l-ia.) : un appel déclenché par l'utilisateur, sur un bouton qui annonce le recours à l'IA |
+| 4. Cache des réponses | [0008](https://ria.greenit.fr/fr/fiches/RIA_0008-mettre-en-cache-les-resultats-des-requetes), qui pointe la difficulté : trouver la clé du cache dans une question en langage naturel |
+| 5. Quotas | [0017](https://ria.greenit.fr/fr/fiches/RIA_0017-mettre-en-place-un-mecanisme-de-quota) : par exemple 420 appels par jour pour un outil qu'on interroge au plus une fois par minute |
+| 6. Hébergement | [0004](https://ria.greenit.fr/fr/fiches/RIA_0004-choisir-un-modele-heberge-ou-le-kwh-a-un-impact-minimal), [0005](https://ria.greenit.fr/fr/fiches/RIA_0005-choisir-centre-de-donnees-avec-une-bonne-performance-environnementale) et [0006](https://ria.greenit.fr/fr/fiches/RIA_0006-choisir-un-hebergeur-avec-des-engagements-ambitieux) : électricité, PUE et WUE, engagements de l'hébergeur |
+| 7. Estimer l'énergie | [0016](https://ria.greenit.fr/fr/fiches/RIA_0016-reporter-les-impacts-environnementaux-generes-par-l-ia) : afficher après chaque appel une estimation de ses impacts |
+
+Il ajoute trois leviers :
+
+- [0013](https://ria.greenit.fr/fr/fiches/RIA_0013-maximiser-le-prompt-caching), la mise en cache des prompts : répéter à l'identique les instructions communes, au même endroit du prompt, pour que le fournisseur les garde en cache ;
+- [0010](https://ria.greenit.fr/fr/fiches/RIA_0010-regrouper-les-taches-a-effectuer) : regrouper plusieurs tâches en une seule requête, au prix d'un cache moins efficace ;
+- [0011](https://ria.greenit.fr/fr/fiches/RIA_0011-eviter-de-generer-des-images) et [0012](https://ria.greenit.fr/fr/fiches/RIA_0012-eviter-de-generer-des-videos) : éviter de générer des images et des vidéos, bien plus coûteuses que du texte.
+
+Le RIA rattache certaines fiches à des critères web plutôt qu'à la famille 9 : il relie par exemple la mise en cache au 6.2, le cache du navigateur, alors qu'elle relève du [critère 7.1](../../backend/7-1_cache-serveur/).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -199,8 +192,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 La déclaration et le [code source](https://github.com/betagouv/languia) de compar:IA ont été consultés le 30 octobre 2026. DiaLog, le Musée d'arts de Nantes et FACE déclarent le critère non applicable : ils n'utilisent pas de modèle.
@@ -221,4 +213,15 @@ La déclaration reconnaît aussi ses limites : le matériel et le centre de donn
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
+
+- le [critère 9.1](../9-1_necessite-entrainement/) (nécessité) : la question du besoin vaut aussi pour l'inférence ;
+- le [critère 9.6](../9-6_compression-modeles/) (compression) : un modèle compressé occupe moins de cartes ;
+- le [critère 7.1](../../backend/7-1_cache-serveur/) (cache serveur) : une réponse réutilisée ne coûte presque rien ;
+- le [critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/) (requêtes pendant la saisie) : pas d'appel au modèle à chaque frappe ;
+- le [critère 8.6](../../hebergement/8-6_localisation/) (localisation) : le lieu de l'inférence fixe l'intensité carbone de l'électricité.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -64,9 +64,27 @@ Le critère est validé si le design du service numérique repose sur un chargem
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+Deux implémentations distinctes répondent au critère, selon le contexte :
+
+- **Pagination classique**, avec une URL différente par page (`?page=2`) : chaque page est un lien `<a href>` réel, donc crawlable par les moteurs de recherche, accessible au clavier, et permet à l'utilisateur de revenir directement à une page précise via l'historique du navigateur — contrairement à un défilement infini où la position de lecture se perd au moindre retour en arrière.
+- **Bouton « Voir plus »**, pour les cas où une continuité de lecture est réellement utile (fil d'actualité, résultats de recherche) : le chargement suivant reste déclenché par une action explicite de l'utilisateur (clic ou activation clavier sur un `<button>`), plutôt que par la seule position de défilement. C'est la différence essentielle avec le défilement infini automatique : la page ne charge du contenu supplémentaire que si l'utilisateur en fait la demande, ce qui correspond exactement au « chargement à la demande » exigé par le « Moyen de test » du critère.
+
+Dans les deux cas, le point commun est de conserver un **élément d'interface standard** (lien ou bouton) comme déclencheur, plutôt qu'un événement de défilement — c'est précisément ce qui manque au défilement infini et qui explique à la fois son impact environnemental (chargement continu non borné) et son problème d'accessibilité (absence de point d'arrêt ou de contrôle explicite).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Designer`, `Concepteur UX / UI`, `Développeur`
@@ -104,17 +122,17 @@ Le défilement infini pose un problème d'accessibilité documenté, indépendam
 Ce constat renforce l'intérêt d'une pagination classique ou d'un bouton « Voir plus » : ces deux mécanismes, contrairement au défilement infini, s'appuient sur des liens ou des boutons **nativement accessibles au clavier et aux lecteurs d'écran**, sans nécessiter de développement d'accessibilité spécifique.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-Deux implémentations distinctes répondent au critère, selon le contexte :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- **Pagination classique**, avec une URL différente par page (`?page=2`) : chaque page est un lien `<a href>` réel, donc crawlable par les moteurs de recherche, accessible au clavier, et permet à l'utilisateur de revenir directement à une page précise via l'historique du navigateur — contrairement à un défilement infini où la position de lecture se perd au moindre retour en arrière.
-- **Bouton « Voir plus »**, pour les cas où une continuité de lecture est réellement utile (fil d'actualité, résultats de recherche) : le chargement suivant reste déclenché par une action explicite de l'utilisateur (clic ou activation clavier sur un `<button>`), plutôt que par la seule position de défilement. C'est la différence essentielle avec le défilement infini automatique : la page ne charge du contenu supplémentaire que si l'utilisateur en fait la demande, ce qui correspond exactement au « chargement à la demande » exigé par le « Moyen de test » du critère.
-
-Dans les deux cas, le point commun est de conserver un **élément d'interface standard** (lien ou bouton) comme déclencheur, plutôt qu'un événement de défilement — c'est précisément ce qui manque au défilement infini et qui explique à la fois son impact environnemental (chargement continu non borné) et son problème d'accessibilité (absence de point d'arrêt ou de contrôle explicite).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification factuelle et vérifiable : « Les contenus audités de ce service numérique sont paginés et aucun défilement infini n'a été détecté. » Un cas simple qui illustre bien le « Moyen de test » du critère : contrairement à d'autres critères plus qualitatifs de cette fiche, celui-ci se prête à une vérification quasi binaire — la présence ou l'absence de pagination sur les listes de contenu du service.
 
 {{% /tab %}}
 
@@ -128,19 +146,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 - le [critère 4.14](../4-14_dark-patterns/) (procédés manipulatoires) : le défilement infini sert souvent à capter l'attention.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification factuelle et vérifiable : « Les contenus audités de ce service numérique sont paginés et aucun défilement infini n'a été détecté. » Un cas simple qui illustre bien le « Moyen de test » du critère : contrairement à d'autres critères plus qualitatifs de cette fiche, celui-ci se prête à une vérification quasi binaire — la présence ou l'absence de pagination sur les listes de contenu du service.
-
-{{% /tab %}}
-
 {{< /tabs >}}

@@ -66,39 +66,7 @@ Documenter dans la déclaration d'écoconception, la localisation (pays, ville) 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="GR491 et W3C" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable Logistique`
-
-Le [GR491](https://gr491.isit-europe.org/) (INR) ajoute un argument propre au **responsable logistique** : [« Le datacenter est-il situé à proximité de l'activité principale ? »](https://gr491.isit-europe.org/crit.php?id=2-hebergement-les-deplacements-physiques-sur-les-datacenters-sont-d74b7a). Les équipes techniques doivent parfois se rendre sur place, et la distance « doit être minimisée pour réduire les impacts de ces déplacements ». Un conseil voisin demande si les trajets sont possibles « en transport en commun ou mobilité douce ».
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). Pour un public local, la fiche sur les CDN conseille aussi un hébergement proche plutôt qu'une distribution mondiale (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
-
-{{% /tab %}}
-
-{{% tab tabName="Quelle intensité carbone ?" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
-
-Le seuil de 100 gCO2eq/kWh s'applique à la moyenne annuelle du pays. Pour la France, les sources donnent des valeurs différentes, selon ce qu'elles comptent :
-
-| Source | Année | Ce qui est compté | Intensité |
-|---|---|---|---:|
-| [Electricity Maps](https://www.electricitymaps.com/grid-in-review-2025/france) | 2024 | Électricité consommée, importations comprises | 33,5 g |
-| Electricity Maps | 2025 | Électricité consommée, importations comprises | 32,0 g |
-| [RTE](https://analysesetdonnees.rte-france.com/en/annual-review-2025/ghg-emissions) | 2025 | Électricité produite, émissions directes | 19,6 g |
-| RTE | 2025 | Électricité produite, cycle de vie | 29,0 g |
-| Base Empreinte de l'ADEME, [reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone) | 2025 | Électricité consommée, amont des combustibles et construction des centrales compris | 46,1 g |
-
-Toutes sont très en dessous du seuil de 100 g, et du seuil de 80 g qui s'appliquera à partir de 2030. L'écart entre elles compte quand on compare des pays : il faut comparer des valeurs de la même source, de la même année et de la même méthode.
-
-Le lien du RGESN vers le guide du SBTi, à l'origine de ces seuils, commence par `chrome-extension://` : il ne s'ouvre que dans le navigateur de la personne qui l'a copié. L'adresse directe est donnée dans l'onglet « Moyen de test ou de contrôle » ci-dessus.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Administrateur Système`
@@ -122,6 +90,26 @@ La requête RDAP a été testée le 30 octobre 2026 sur les sites des retours d'
 
 {{% /tab %}}
 
+{{% tab tabName="Quelle intensité carbone ?" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
+
+Le seuil de 100 gCO2eq/kWh s'applique à la moyenne annuelle du pays. Pour la France, les sources donnent des valeurs différentes, selon ce qu'elles comptent :
+
+| Source | Année | Ce qui est compté | Intensité |
+|---|---|---|---:|
+| [Electricity Maps](https://www.electricitymaps.com/grid-in-review-2025/france) | 2024 | Électricité consommée, importations comprises | 33,5 g |
+| Electricity Maps | 2025 | Électricité consommée, importations comprises | 32,0 g |
+| [RTE](https://analysesetdonnees.rte-france.com/en/annual-review-2025/ghg-emissions) | 2025 | Électricité produite, émissions directes | 19,6 g |
+| RTE | 2025 | Électricité produite, cycle de vie | 29,0 g |
+| Base Empreinte de l'ADEME, [reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone) | 2025 | Électricité consommée, amont des combustibles et construction des centrales compris | 46,1 g |
+
+Toutes sont très en dessous du seuil de 100 g, et du seuil de 80 g qui s'appliquera à partir de 2030. L'écart entre elles compte quand on compare des pays : il faut comparer des valeurs de la même source, de la même année et de la même méthode.
+
+Le lien du RGESN vers le guide du SBTi, à l'origine de ces seuils, commence par `chrome-extension://` : il ne s'ouvre que dans le navigateur de la personne qui l'a copié. L'adresse directe est donnée dans l'onglet « Moyen de test ou de contrôle » ci-dessus.
+
+{{% /tab %}}
+
 {{% tab tabName="Proche des utilisateurs" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`
@@ -131,15 +119,21 @@ La proximité est secondaire pour la validation, mais elle reste utile. Pour un 
 La proximité ne doit pas l'emporter sur l'intensité carbone. Un centre de données voisin, dans un pays dont l'électricité émet 300 g/kWh, émet dix fois plus qu'un centre plus éloigné à 30 g, pour le même travail.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+###
+### Ce qu'en disent d'autres sources
 
-- le [critère 8.5](../8-5_electricite-renouvelable/) (électricité renouvelable) : une électricité bas carbone n'est pas forcément renouvelable ;
-- le [critère 8.4](../8-4_wue/) (WUE) : le stress hydrique dépend aussi du lieu ;
-- le [critère 6.7](../../frontend/6-7_domaine-unique/) (domaine unique) : un CDN n'est utile que s'il apporte un bénéfice clair ;
-- le [critère 8.10](../8-10_decalage-asynchrone/) (traitements décalés) : au-delà du lieu, le moment du calcul fait aussi varier l'intensité carbone.
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="GR491 et W3C" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable Logistique`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) ajoute un argument propre au **responsable logistique** : [« Le datacenter est-il situé à proximité de l'activité principale ? »](https://gr491.isit-europe.org/crit.php?id=2-hebergement-les-deplacements-physiques-sur-les-datacenters-sont-d74b7a). Les équipes techniques doivent parfois se rendre sur place, et la distance « doit être minimisée pour réduire les impacts de ces déplacements ». Un conseil voisin demande si les trajets sont possibles « en transport en commun ou mobilité douce ».
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). Pour un public local, la fiche sur les CDN conseille aussi un hébergement proche plutôt qu'une distribution mondiale (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -149,8 +143,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues et les adresses des sites vérifiées le 30 octobre 2026.
@@ -171,4 +164,14 @@ Les déclarations ont été relues et les adresses des sites vérifiées le 30 o
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+
+- le [critère 8.5](../8-5_electricite-renouvelable/) (électricité renouvelable) : une électricité bas carbone n'est pas forcément renouvelable ;
+- le [critère 8.4](../8-4_wue/) (WUE) : le stress hydrique dépend aussi du lieu ;
+- le [critère 6.7](../../frontend/6-7_domaine-unique/) (domaine unique) : un CDN n'est utile que s'il apporte un bénéfice clair ;
+- le [critère 8.10](../8-10_decalage-asynchrone/) (traitements décalés) : au-delà du lieu, le moment du calcul fait aussi varier l'intensité carbone.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -79,9 +79,36 @@ Documenter dans la déclaration d'écoconception du service l'empreinte environn
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+
+**1. Remonter la chaîne d'hébergement.** Un service sur une plateforme (PaaS) dépend souvent de trois acteurs : la plateforme, le fournisseur d'infrastructure (IaaS) et l'exploitant du bâtiment. Chez DiaLog : Scalingo, puis 3DS Outscale, puis les centres de données que loue Outscale. Les indicateurs du 8.1 viennent du dernier maillon, les engagements de chacun.
+
+**2. Demander les éléments que le moyen de test exige**, avec la méthode et la période :
+
+| Élément | Ce qu'il faut obtenir | Point de vigilance |
+|---|---|---|
+| Émissions de GES | Valeurs *location-based* et *market-based* | La seconde intègre les achats de certificats et peut être bien plus basse |
+| Énergie, eau, ressources abiotiques | Valeurs annuelles, par site | Une moyenne de groupe masque les écarts entre sites |
+| Code de conduite européen | Le nom du site dans la liste des participants du JRC | L'adhésion d'une maison mère ne couvre pas tous ses sites |
+| ISO 14001, ISO 50001 | Le certificat et son périmètre | Le certificat doit couvrir le site qui héberge le service |
+| « Neutralité carbone » | La part de réduction et la part de compensation | Sans vérification par un tiers, le RGESN y voit un risque d'écoblanchiment |
+
+**3. Inscrire ces demandes dans le marché.** Pour un achat public, ces éléments peuvent figurer parmi les critères de sélection. L'obligation de publication rend ces valeurs disponibles pour les grands centres de données.
+
+**4. Documenter** dans la déclaration d'écoconception : chaque acteur de la chaîne, ses engagements, les cadres qu'il suit et la date des données.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
@@ -128,39 +155,6 @@ Depuis la directive européenne 2023/1791 sur l'efficacité énergétique, une p
 Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison de ne pas fournir son PUE, son WUE et sa part d'électricité renouvelable : il les déclare déjà.
 
 {{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
-
-**1. Remonter la chaîne d'hébergement.** Un service sur une plateforme (PaaS) dépend souvent de trois acteurs : la plateforme, le fournisseur d'infrastructure (IaaS) et l'exploitant du bâtiment. Chez DiaLog : Scalingo, puis 3DS Outscale, puis les centres de données que loue Outscale. Les indicateurs du 8.1 viennent du dernier maillon, les engagements de chacun.
-
-**2. Demander les éléments que le moyen de test exige**, avec la méthode et la période :
-
-| Élément | Ce qu'il faut obtenir | Point de vigilance |
-|---|---|---|
-| Émissions de GES | Valeurs *location-based* et *market-based* | La seconde intègre les achats de certificats et peut être bien plus basse |
-| Énergie, eau, ressources abiotiques | Valeurs annuelles, par site | Une moyenne de groupe masque les écarts entre sites |
-| Code de conduite européen | Le nom du site dans la liste des participants du JRC | L'adhésion d'une maison mère ne couvre pas tous ses sites |
-| ISO 14001, ISO 50001 | Le certificat et son périmètre | Le certificat doit couvrir le site qui héberge le service |
-| « Neutralité carbone » | La part de réduction et la part de compensation | Sans vérification par un tiers, le RGESN y voit un risque d'écoblanchiment |
-
-**3. Inscrire ces demandes dans le marché.** Pour un achat public, ces éléments peuvent figurer parmi les critères de sélection. L'obligation de publication rend ces valeurs disponibles pour les grands centres de données.
-
-**4. Documenter** dans la déclaration d'écoconception : chaque acteur de la chaîne, ses engagements, les cadres qu'il suit et la date des données.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
-
-- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : la même démarche, appliquée à tous les fournisseurs ;
-- les critères [8.3](../8-3_pue/) (PUE), [8.4](../8-4_wue/) (WUE) et [8.5](../8-5_electricite-renouvelable/) (électricité) : les indicateurs à obtenir, un par un ;
-- le [critère 8.2](../8-2_gestion-equipements/) (équipements) : les ressources abiotiques viennent surtout de la fabrication du matériel ;
-- le [critère 8.7](../8-7_chaleur-fatale/) (chaleur) : la récupération de chaleur fait partie des cadres listés par le RGESN.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -168,8 +162,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable d
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -188,4 +181,14 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+
+- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : la même démarche, appliquée à tous les fournisseurs ;
+- les critères [8.3](../8-3_pue/) (PUE), [8.4](../8-4_wue/) (WUE) et [8.5](../8-5_electricite-renouvelable/) (électricité) : les indicateurs à obtenir, un par un ;
+- le [critère 8.2](../8-2_gestion-equipements/) (équipements) : les ressources abiotiques viennent surtout de la fabrication du matériel ;
+- le [critère 8.7](../8-7_chaleur-fatale/) (chaleur) : la récupération de chaleur fait partie des cadres listés par le RGESN.
+
+{{% /tab %}}
 {{< /tabs >}}

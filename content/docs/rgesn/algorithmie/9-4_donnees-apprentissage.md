@@ -72,16 +72,22 @@ Le critère est validé si le service utilise, dès que cela est possible, des b
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="CNIL et W3C" %}}
+Profil(s) métier concerné(s) : `Data Scientist`, `Développeur`
 
-Profil(s) métier concerné(s) : `Responsable de la protection des données`, `Data Scientist`
+**1. Chercher des données existantes avant d'en collecter** : jeux ouverts de [data.gouv.fr](https://www.data.gouv.fr/), catalogues de jeux de données pour l'apprentissage, données déjà détenues par le service.
 
-Le rapport cité par le RGESN est le neuvième cahier Innovation et prospective de la CNIL, [**« Données, empreinte et libertés »**](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) (juin 2023). Il montre que plusieurs principes du RGPD réduisent aussi l'empreinte : la **minimisation** des données, la limitation des **durées de conservation** et la limitation des **finalités**. Le **responsable de la protection des données** et le data scientist poursuivent donc ici le même but.
+**2. Tracer la courbe d'apprentissage** de l'onglet [« Combien de données suffisent ? »](#complement-combien-de-donnees-suffisent), pour connaître la quantité utile.
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) le demandent dans le critère « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : des jeux de données « no larger than necessary for the task ».
+**3. Ne collecter que les champs qui servent au modèle**, avec le [critère 1.6](../../strategie/1-6_collecte-donnees/) et le responsable de la protection des données. Un champ qui n'améliore pas la précision n'a rien à faire dans le jeu d'entraînement.
+
+**4. Télécharger une fois, réutiliser ensuite.** Les bibliothèques gardent les jeux de données en cache local : `data_home` dans scikit-learn, `HF_HOME` pour les bibliothèques de Hugging Face. Partager ce cache entre les essais et les membres de l'équipe évite de télécharger les mêmes données à chaque entraînement ([critère 7.1](../../backend/7-1_cache-serveur/)).
+
+**5. Compresser et dater les jeux d'entraînement** : un format compressé comme Parquet pour le stockage, une durée de conservation pour chaque version, et la suppression des versions qui ne servent plus ([critère 7.2](../../backend/7-2_durees-conservation/)).
+
+**6. Documenter** dans la déclaration d'écoconception : les jeux réutilisés, les données collectées et pourquoi, la quantité retenue et la règle de conservation.
 
 {{% /tab %}}
 
@@ -106,32 +112,21 @@ Cette courbe d'apprentissage se trace avant toute nouvelle collecte, sur les don
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT le demande aussi, dans sa fiche [0020 « Minimiser la taille des jeux de données d'entraînement »](https://ria.greenit.fr/fr/fiches/RIA_0020-minimiser-la-taille-des-jeux-de-donnees-d-entrainement) : aucun entraînement sans avoir qualifié la taille et la qualité du jeu. Elle cite des jeux ouverts à réutiliser avant de collecter (Kaggle, Hugging Face, portail open data de l'ADEME).
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Développeur`
+###
+### Ce qu'en disent d'autres sources
 
-**1. Chercher des données existantes avant d'en collecter** : jeux ouverts de [data.gouv.fr](https://www.data.gouv.fr/), catalogues de jeux de données pour l'apprentissage, données déjà détenues par le service.
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="CNIL et W3C" %}}
 
-**2. Tracer la courbe d'apprentissage** de l'onglet précédent, pour connaître la quantité utile.
+Profil(s) métier concerné(s) : `Responsable de la protection des données`, `Data Scientist`
 
-**3. Ne collecter que les champs qui servent au modèle**, avec le [critère 1.6](../../strategie/1-6_collecte-donnees/) et le responsable de la protection des données. Un champ qui n'améliore pas la précision n'a rien à faire dans le jeu d'entraînement.
+Le rapport cité par le RGESN est le neuvième cahier Innovation et prospective de la CNIL, [**« Données, empreinte et libertés »**](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) (juin 2023). Il montre que plusieurs principes du RGPD réduisent aussi l'empreinte : la **minimisation** des données, la limitation des **durées de conservation** et la limitation des **finalités**. Le **responsable de la protection des données** et le data scientist poursuivent donc ici le même but.
 
-**4. Télécharger une fois, réutiliser ensuite.** Les bibliothèques gardent les jeux de données en cache local : `data_home` dans scikit-learn, `HF_HOME` pour les bibliothèques de Hugging Face. Partager ce cache entre les essais et les membres de l'équipe évite de télécharger les mêmes données à chaque entraînement ([critère 7.1](../../backend/7-1_cache-serveur/)).
-
-**5. Compresser et dater les jeux d'entraînement** : un format compressé comme Parquet pour le stockage, une durée de conservation pour chaque version, et la suppression des versions qui ne servent plus ([critère 7.2](../../backend/7-2_durees-conservation/)).
-
-**6. Documenter** dans la déclaration d'écoconception : les jeux réutilisés, les données collectées et pourquoi, la quantité retenue et la règle de conservation.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable de la protection des données`
-
-- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte des données) : la même minimisation, pour tout le service ;
-- les critères [7.1](../../backend/7-1_cache-serveur/) (cache) et [7.2](../../backend/7-2_durees-conservation/) (durées de conservation), que le 9.4 demande d'appliquer aux données d'entraînement ;
-- le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : moins de données, c'est aussi moins de calcul.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) le demandent dans le critère « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : des jeux de données « no larger than necessary for the task ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -141,8 +136,7 @@ Profil(s) métier concerné(s) : `Data Scientist`, `Responsable de la protection
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -157,4 +151,13 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Responsable de la protection des données`
+
+- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte des données) : la même minimisation, pour tout le service ;
+- les critères [7.1](../../backend/7-1_cache-serveur/) (cache) et [7.2](../../backend/7-2_durees-conservation/) (durées de conservation), que le 9.4 demande d'appliquer aux données d'entraînement ;
+- le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : moins de données, c'est aussi moins de calcul.
+
+{{% /tab %}}
 {{< /tabs >}}

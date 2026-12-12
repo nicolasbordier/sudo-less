@@ -70,9 +70,38 @@ Les services tiers utilisés sont à lister, en renseignant leur avancement au r
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Alternatives légères" %}}
 
-{{< tabs tabTotal="7" id="complement" >}}
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+
+Pour les familles de services tiers les plus courantes, des alternatives plus sobres et souvent plus respectueuses de la vie privée existent :
+
+- **Analytics** : [Matomo](https://matomo.org/) (open source, auto-hébergeable, conforme RGPD nativement) reste plus lourd (~22 Ko gzippé) que [Plausible](https://plausible.io/) (~2,5 Ko gzippé, sans cookies) ou [Umami](https://umami.is/) (open source, auto-hébergeable, minimaliste) — un facteur x9 sur le seul script de suivi, avant même de compter les requêtes réseau évitées par l'absence de bannière cookie.
+- **Vidéo** : un lecteur YouTube embarqué classique charge environ 1,3 Mo dès l'affichage de la page, contre une centaine de Ko pour [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (Paul Irish), qui n'affiche qu'une vignette cliquable et ne charge le lecteur complet qu'au clic — un audit cité par Frontend Masters a mesuré jusqu'à 9,7 Mo attribuables aux lecteurs YouTube embarqués sur une page de 20 Mo.
+- **Captcha** : [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) et [hCaptcha](https://www.hcaptcha.com/) sont plus légers que reCAPTCHA et ne reposent pas sur le profilage comportemental publicitaire de Google.
+
+Ces alternatives rejoignent directement la logique du [GR491](#sources-inr-gr491) : avant de comparer plusieurs services tiers entre eux, il est souvent possible de choisir une alternative structurellement plus légère pour la même fonction.
+
+{{% /tab %}}
+
+{{% tab tabName="Outils de mesure" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+
+Pour objectiver le poids réel des services tiers déjà en place plutôt que de le découvrir a posteriori, [Request Map Generator](https://requestmap.webperf.tools/) (Simon Hearne, basé sur l'API WebPageTest) génère une carte interactive de toutes les requêtes déclenchées par une page, en distinguant les domaines internes des domaines tiers et les requêtes que ces derniers déclenchent à leur tour en cascade — utile pour visualiser concrètement l'ampleur des services tiers avant de statuer sur leur avancement au regard des critères ci-dessus.
+
+Pour une application Android, les services tiers sont des bibliothèques embarquées dans l'application elle-même : mesure d'audience, publicité, rapports de plantage. La plateforme [εxodus](https://reports.exodus-privacy.eu.org/fr/) de l'association Exodus Privacy liste les pisteurs et les permissions des applications publiées sur Google Play. Son outil [exodus-standalone](https://github.com/Exodus-Privacy/exodus-standalone) fait la même analyse sur un fichier APK, en quelques secondes, et s'intègre à la chaîne de livraison : son code de sortie est le nombre de pisteurs détectés, ce qui fait échouer le build dès qu'un pisteur apparaît. L'option `-i` permet d'ignorer ceux dont l'équipe a accepté la présence. OCTO en donne un [exemple d'intégration dans GitLab](https://blog.octo.com/detectez-les-pisteurs-sur-android-avec-exodus-standalone). L'analyse est statique : elle repère le code d'un pisteur, sans savoir s'il s'exécute. Exodus Privacy n'analyse pas les applications iOS, protégées par le chiffrement d'Apple.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
@@ -118,28 +147,23 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 La guideline ajoute deux points concrets qui recoupent les autres onglets de cette fiche : ne charger le contenu tiers qu'au moment où l'utilisateur interagit avec lui (plutôt qu'au chargement de la page), et privilégier des alternatives simples comme un lien vers un formulaire plutôt que d'embarquer un widget complet.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Alternatives légères" %}}
+---
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+###
+### Pour aller plus loin :
 
-Pour les familles de services tiers les plus courantes, des alternatives plus sobres et souvent plus respectueuses de la vie privée existent :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- **Analytics** : [Matomo](https://matomo.org/) (open source, auto-hébergeable, conforme RGPD nativement) reste plus lourd (~22 Ko gzippé) que [Plausible](https://plausible.io/) (~2,5 Ko gzippé, sans cookies) ou [Umami](https://umami.is/) (open source, auto-hébergeable, minimaliste) — un facteur x9 sur le seul script de suivi, avant même de compter les requêtes réseau évitées par l'absence de bannière cookie.
-- **Vidéo** : un lecteur YouTube embarqué classique charge environ 1,3 Mo dès l'affichage de la page, contre une centaine de Ko pour [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (Paul Irish), qui n'affiche qu'une vignette cliquable et ne charge le lecteur complet qu'au clic — un audit cité par Frontend Masters a mesuré jusqu'à 9,7 Mo attribuables aux lecteurs YouTube embarqués sur une page de 20 Mo.
-- **Captcha** : [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) et [hCaptcha](https://www.hcaptcha.com/) sont plus légers que reCAPTCHA et ne reposent pas sur le profilage comportemental publicitaire de Google.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »** — une évaluation différente des « Non validé » habituels sur ce même service. Leur justification : « Le service numérique s'appuie sur le service tiers interne Chorus (par API), pour : Batchs, Vérifications diverses. Aucune étude d'impact environnementale n'existe à ce jour sur ce service tiers. Cependant, ce service n'est pas public et fournit des informations détenues uniquement par lui. »
 
-Ces alternatives rejoignent directement la logique du GR491 ci-contre : avant de comparer plusieurs services tiers entre eux, il est souvent possible de choisir une alternative structurellement plus légère pour la même fonction.
+Ce cas illustre une zone grise du critère : Chorus (plateforme interministérielle de facturation) est un service tiers au sens technique (externe à l'équipe projet), mais interne à l'État au sens organisationnel, sans étude d'impact publique disponible et sans levier réel pour en changer. FACE en conclut logiquement une non-applicabilité plutôt qu'une non-conformité — à la différence d'un service tiers commercial (analytics, vidéo, réseau social) où un choix alternatif reste possible.
 
-{{% /tab %}}
+[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) marque quant à lui ce critère **« Non validé »** de façon nette, en nommant précisément les deux services tiers en cause : « L'intégration de deux services tiers impactants sont à questionner : Google Tag Manager, Calculateur d'impact impactco2.fr. » Ce cas complète directement le [critère 2.9](../2-9_composants-interface/) sur ce même service, où le même calculateur impactco2.fr est identifié comme mal optimisé (66 requêtes, 2 Mo) — les deux critères convergent ici vers le même composant tiers problématique, illustrant qu'un seul widget mal intégré peut faire échouer plusieurs critères RGESN à la fois.
 
-{{% tab tabName="Outils de mesure" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
-
-Pour objectiver le poids réel des services tiers déjà en place plutôt que de le découvrir a posteriori, [Request Map Generator](https://requestmap.webperf.tools/) (Simon Hearne, basé sur l'API WebPageTest) génère une carte interactive de toutes les requêtes déclenchées par une page, en distinguant les domaines internes des domaines tiers et les requêtes que ces derniers déclenchent à leur tour en cascade — utile pour visualiser concrètement l'ampleur des services tiers avant de statuer sur leur avancement au regard des critères ci-dessus.
-
-Pour une application Android, les services tiers sont des bibliothèques embarquées dans l'application elle-même : mesure d'audience, publicité, rapports de plantage. La plateforme [εxodus](https://reports.exodus-privacy.eu.org/fr/) de l'association Exodus Privacy liste les pisteurs et les permissions des applications publiées sur Google Play. Son outil [exodus-standalone](https://github.com/Exodus-Privacy/exodus-standalone) fait la même analyse sur un fichier APK, en quelques secondes, et s'intègre à la chaîne de livraison : son code de sortie est le nombre de pisteurs détectés, ce qui fait échouer le build dès qu'un pisteur apparaît. L'option `-i` permet d'ignorer ceux dont l'équipe a accepté la présence. OCTO en donne un [exemple d'intégration dans GitLab](https://blog.octo.com/detectez-les-pisteurs-sur-android-avec-exodus-standalone). L'analyse est statique : elle repère le code d'un pisteur, sans savoir s'il s'exécute. Exodus Privacy n'analyse pas les applications iOS, protégées par le chiffrement d'Apple.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un périmètre volontairement restreint à deux services tiers, chacun justifié individuellement : Matomo, auto-hébergé sur leur propre serveur avec l'option d'archivage activée pour éviter toute surcharge de la base de données, et Mailchimp, sollicité uniquement via un appel API ponctuel lorsqu'un·e visiteur·se s'inscrit à la newsletter. Un nombre de services tiers réduit à l'essentiel, plutôt qu'une accumulation progressive et non questionnée — la même logique que celle défendue par le [GR491](#sources-inr-gr491).
 
 {{% /tab %}}
 
@@ -153,25 +177,4 @@ Le « Moyen de test » du critère 2.10 renvoie vers une dizaine d'autres critè
 - Selon le **type** de service tiers, des critères UX/UI et médias supplémentaires s'appliquent (vidéo : [4.4](../../ux-ui/4-4_activation-service-tiers/), [4.11](../../ux-ui/4-11_poids-formats-fichiers/), [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), [4.15](../../ux-ui/4-15_controle-usages/), [5.3](../../contenus/5-3_definition-videos/), [5.4](../../contenus/5-4_compression-videos/), [5.5](../../contenus/5-5_ecoute-seule/) ; réseau social : [4.1](../../ux-ui/4-1_lecture-automatique/), [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/), [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), [4.13](../../ux-ui/4-13_notifications/), [4.15](../../ux-ui/4-15_controle-usages/) ; générateur d'image : [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.11](../../ux-ui/4-11_poids-formats-fichiers/), [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), [4.13](../../ux-ui/4-13_notifications/), [4.15](../../ux-ui/4-15_controle-usages/)). Ces critères portent notamment sur la lecture automatique, le chargement différé et le poids des médias.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »** — une évaluation différente des « Non validé » habituels sur ce même service. Leur justification : « Le service numérique s'appuie sur le service tiers interne Chorus (par API), pour : Batchs, Vérifications diverses. Aucune étude d'impact environnementale n'existe à ce jour sur ce service tiers. Cependant, ce service n'est pas public et fournit des informations détenues uniquement par lui. »
-
-Ce cas illustre une zone grise du critère : Chorus (plateforme interministérielle de facturation) est un service tiers au sens technique (externe à l'équipe projet), mais interne à l'État au sens organisationnel, sans étude d'impact publique disponible et sans levier réel pour en changer. FACE en conclut logiquement une non-applicabilité plutôt qu'une non-conformité — à la différence d'un service tiers commercial (analytics, vidéo, réseau social) où un choix alternatif reste possible.
-
-[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) marque quant à lui ce critère **« Non validé »** de façon nette, en nommant précisément les deux services tiers en cause : « L'intégration de deux services tiers impactants sont à questionner : Google Tag Manager, Calculateur d'impact impactco2.fr. » Ce cas complète directement le [critère 2.9](../2-9_composants-interface/) sur ce même service, où le même calculateur impactco2.fr est identifié comme mal optimisé (66 requêtes, 2 Mo) — les deux critères convergent ici vers le même composant tiers problématique, illustrant qu'un seul widget mal intégré peut faire échouer plusieurs critères RGESN à la fois.
-
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un périmètre volontairement restreint à deux services tiers, chacun justifié individuellement : Matomo, auto-hébergé sur leur propre serveur avec l'option d'archivage activée pour éviter toute surcharge de la base de données, et Mailchimp, sollicité uniquement via un appel API ponctuel lorsqu'un·e visiteur·se s'inscrit à la newsletter. Un nombre de services tiers réduit à l'essentiel, plutôt qu'une accumulation progressive et non questionnée — la même logique que celle défendue par le GR491 ci-contre.
-
-{{% /tab %}}
-
 {{< /tabs >}}

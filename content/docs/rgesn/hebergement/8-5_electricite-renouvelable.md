@@ -72,29 +72,18 @@ La provenance de l'électricité consommée par l'hébergement sera documentée 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT) et GR491" %}}
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
+**1. Demander à l'hébergeur la quantité annuelle d'électricité contractée**, répartie entre les trois moyens de l'onglet [« Bas carbone n'est pas renouvelable »](#complement-bas-carbone-nest-pas-renouvelable), comme l'exige le moyen de test. Une mention « contrat énergie verte » ne suffit pas : c'est généralement un contrat adossé à des garanties d'origine.
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.5 la fiche [**RWEB 0095 — « Privilégier un fournisseur d'électricité écoresponsable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0095-privilegier-un-fournisseur-d-electricite-ecoresponsable). Elle reconnaît qu'« il n'existe pas de mécanisme solide » pour garantir l'origine de l'électricité consommée. Son principe de validation se contente pourtant de la preuve d'achat de garanties d'origine. Le RGESN va plus loin : il place les PPA avant les garanties d'origine, et demande, pour ces dernières, de prouver l'additionnalité.
+**2. Demander les justificatifs** : contrat de PPA, ou certificats de garanties d'origine avec leur pays et leur année de production.
 
-Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans sa [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) : « L'électricité provient-elle d'énergies renouvelables ? »
+**3. Vérifier la part majoritaire** sur l'électricité du site qui héberge le service, pas sur les bureaux de l'hébergeur.
 
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
-
-Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), deux critères de succès encadrent le 8.5 :
-
-- « Low-carbon electricity » demande de mesurer l'intensité carbone avec les données du réseau local (*location-based*), avant tout achat de certificats ;
-- « Remaining emissions » accepte les certificats pour les émissions restantes, à condition qu'ils correspondent « the time and location of the electricity used », et qu'ils ne soient pas comptés deux fois.
-
-Une garantie d'origine annuelle, achetée dans un autre pays, ne respecte pas cette correspondance de lieu et de moment.
+**4. Documenter** dans la déclaration d'écoconception : la part renouvelable, sa répartition par moyen et le lien vers la documentation de l'hébergeur. Si la part n'est pas majoritaire, le dire, comme FACE (voir les retours d'expériences).
 
 {{% /tab %}}
 
@@ -122,28 +111,34 @@ Pour atteindre une part majoritaire, l'hébergeur dispose de trois moyens, du pl
 L'indicateur REF de la norme ISO/IEC 30134-3 donne la part renouvelable, mais pas le moyen employé : un REF de 100 % obtenu par des garanties d'origine ne finance pas forcément de nouvelle production.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+###
+### Ce qu'en disent d'autres sources
 
-**1. Demander à l'hébergeur la quantité annuelle d'électricité contractée**, répartie entre les trois moyens de l'onglet précédent, comme l'exige le moyen de test. Une mention « contrat énergie verte » ne suffit pas : c'est généralement un contrat adossé à des garanties d'origine.
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT) et GR491" %}}
 
-**2. Demander les justificatifs** : contrat de PPA, ou certificats de garanties d'origine avec leur pays et leur année de production.
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
 
-**3. Vérifier la part majoritaire** sur l'électricité du site qui héberge le service, pas sur les bureaux de l'hébergeur.
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.5 la fiche [**RWEB 0095 — « Privilégier un fournisseur d'électricité écoresponsable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0095-privilegier-un-fournisseur-d-electricite-ecoresponsable). Elle reconnaît qu'« il n'existe pas de mécanisme solide » pour garantir l'origine de l'électricité consommée. Son principe de validation se contente pourtant de la preuve d'achat de garanties d'origine. Le RGESN va plus loin : il place les PPA avant les garanties d'origine, et demande, pour ces dernières, de prouver l'additionnalité.
 
-**4. Documenter** dans la déclaration d'écoconception : la part renouvelable, sa répartition par moyen et le lien vers la documentation de l'hébergeur. Si la part n'est pas majoritaire, le dire, comme FACE (voir les retours d'expériences).
+Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans sa [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) : « L'électricité provient-elle d'énergies renouvelables ? »
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
 
-- le [critère 8.6](../8-6_localisation/) (localisation) : l'intensité carbone du pays, à ne pas confondre avec la part renouvelable ;
-- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : les émissions *market-based* tiennent compte des certificats, les *location-based* non ;
-- le [critère 8.10](../8-10_decalage-asynchrone/) (traitements décalés) : déplacer un calcul vers les heures où le réseau est le moins carboné agit sur l'électricité réellement produite.
+Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), deux critères de succès encadrent le 8.5 :
+
+- « Low-carbon electricity » demande de mesurer l'intensité carbone avec les données du réseau local (*location-based*), avant tout achat de certificats ;
+- « Remaining emissions » accepte les certificats pour les émissions restantes, à condition qu'ils correspondent « the time and location of the electricity used », et qu'ils ne soient pas comptés deux fois.
+
+Une garantie d'origine annuelle, achetée dans un autre pays, ne respecte pas cette correspondance de lieu et de moment.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -153,8 +148,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -173,4 +167,13 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+
+- le [critère 8.6](../8-6_localisation/) (localisation) : l'intensité carbone du pays, à ne pas confondre avec la part renouvelable ;
+- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : les émissions *market-based* tiennent compte des certificats, les *location-based* non ;
+- le [critère 8.10](../8-10_decalage-asynchrone/) (traitements décalés) : déplacer un calcul vers les heures où le réseau est le moins carboné agit sur l'électricité réellement produite.
+
+{{% /tab %}}
 {{< /tabs >}}

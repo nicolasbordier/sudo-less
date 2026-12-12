@@ -66,9 +66,33 @@ De plus, dans l'éventualité du recours à des composants non natifs, il convie
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="5" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+Quelques équivalents HTML natifs, souvent ignorés au profit d'une bibliothèque JavaScript, pour les composants d'interface les plus courants :
+
+| Besoin | Composant non natif courant | Équivalent natif |
+|---|---|---|
+| Fenêtre modale | Bibliothèque de modales (React Modal, etc.) | [`<dialog>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog) |
+| Contenu repliable / accordéon | Composant accordéon JS | [`<details>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/details) / `<summary>` |
+| Auto-complétion de champ | Bibliothèque d'autocomplete | [`<datalist>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/datalist) |
+| Barre de progression | Composant JS animé | [`<progress>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/progress) |
+| Sélecteur de date | Datepicker JS | `<input type="date">` |
+| Validation de formulaire | Bibliothèque de validation | attributs natifs `required`, `pattern`, `min`/`max` |
+
+Pour les cas où un vrai composant réutilisable est nécessaire et qu'aucun élément HTML natif ne convient, les [**Web Components**](https://developer.mozilla.org/fr/docs/Web/API/Web_components) (Custom Elements, Shadow DOM, HTML Templates) permettent d'obtenir la réutilisabilité d'un framework sans en payer le poids : le support natif de ces trois specs atteint aujourd'hui 98,7 % des navigateurs, et le Shadow DOM déclaratif permet désormais un rendu initial sans JavaScript côté client. C'est une option à considérer avant d'ajouter un framework complet pour un besoin de composant isolé.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -97,23 +121,17 @@ Le sujet est traité de façon plus nuancée que le RGESN dans le [guide d'écoc
 Sa recommandation pratique rejoint néanmoins directement le « Moyen de test » du critère RGESN sur le recours documenté aux composants non natifs : lorsqu'une bibliothèque est malgré tout utilisée, vérifier si elle propose un découpage permettant de n'importer que les modules effectivement nécessaires plutôt que la bibliothèque dans son ensemble.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-Quelques équivalents HTML natifs, souvent ignorés au profit d'une bibliothèque JavaScript, pour les composants d'interface les plus courants :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-| Besoin | Composant non natif courant | Équivalent natif |
-|---|---|---|
-| Fenêtre modale | Bibliothèque de modales (React Modal, etc.) | [`<dialog>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog) |
-| Contenu repliable / accordéon | Composant accordéon JS | [`<details>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/details) / `<summary>` |
-| Auto-complétion de champ | Bibliothèque d'autocomplete | [`<datalist>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/datalist) |
-| Barre de progression | Composant JS animé | [`<progress>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/progress) |
-| Sélecteur de date | Datepicker JS | `<input type="date">` |
-| Validation de formulaire | Bibliothèque de validation | attributs natifs `required`, `pattern`, `min`/`max` |
-
-Pour les cas où un vrai composant réutilisable est nécessaire et qu'aucun élément HTML natif ne convient, les [**Web Components**](https://developer.mozilla.org/fr/docs/Web/API/Web_components) (Custom Elements, Shadow DOM, HTML Templates) permettent d'obtenir la réutilisabilité d'un framework sans en payer le poids : le support natif de ces trois specs atteint aujourd'hui 98,7 % des navigateurs, et le Shadow DOM déclaratif permet désormais un rendu initial sans JavaScript côté client. C'est une option à considérer avant d'ajouter un framework complet pour un besoin de composant isolé.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification concise : « Aucun recours à des composants non natifs n'ont été détectés pour ce service numérique web. » Un des rares critères de cette déclaration validé sans nuance ni réserve, ce qui en dit aussi long sur la simplicité fonctionnelle du service audité (principalement des pages de consultation de données) que sur un effort de conception spécifique autour de ce critère.
 
 {{% /tab %}}
 
@@ -124,19 +142,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Designer`
 Ce critère est le pendant « composant par composant » du [critère 2.9](../../specifications/2-9_composants-interface/) (composants d'interface prêts à l'emploi) : le 2.9 porte sur la **comparaison des impacts environnementaux** entre plusieurs composants ou design systems équivalents une fois le choix fait de ne pas utiliser de solution native, tandis que le 4.5 porte sur l'étape logiquement antérieure — se demander si un composant natif ne suffirait pas avant même d'envisager cette comparaison. Un design system peut être le plus sobre de sa catégorie au sens du critère 2.9, tout en restant non conforme au 4.5 s'il remplace systématiquement des éléments qu'un simple HTML natif aurait suffi à couvrir.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification concise : « Aucun recours à des composants non natifs n'ont été détectés pour ce service numérique web. » Un des rares critères de cette déclaration validé sans nuance ni réserve, ce qui en dit aussi long sur la simplicité fonctionnelle du service audité (principalement des pages de consultation de données) que sur un effort de conception spécifique autour de ce critère.
-
-{{% /tab %}}
-
 {{< /tabs >}}

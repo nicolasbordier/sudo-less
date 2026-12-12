@@ -64,72 +64,7 @@ Le critère est validé si un mécanisme d'alerte et de consentement s'enclenche
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="7" id="complement" >}}
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « Limiter les utilisations de composants hardware ou capteurs sur les terminaux utilisateurs », ajoute un argument que le RGESN ne donne pas : la sollicitation des capteurs « peut entraîner une usure prématurée et en cas de panne pousser au renouvellement du périphérique ». Elle contient :
-
-- [« Les capteurs sont-ils sollicités au besoin réel, plutôt qu'en permanence ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-les-operations-techniques-realisees-sur-le-front-6a9fb3), en priorité **Medium**, à revoir à chaque mise à jour ;
-- [« Les fonctions de mise en pause sont-elles disponibles ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-loptimisation-des-utilisations-des-composants-physiques-du-e35f50) ;
-- le conseil [« Des algorithmes prédictifs sont-ils mis en place pour éviter l'utilisation de capteurs physiques ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-les-capteurs-physiques-fournissent-des-donnees-reputees-235fca), dont le test aide à objectiver le besoin : « Quelle perte de précision est acceptée par les métiers ? » ;
-- le conseil [« L'inaccessibilité d'un capteur […] est-elle traitée pour permettre au service d'être néanmoins fonctionnel (si possible) ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-linaccessibilite-de-composants-physiques-du-peripherique-utilisateur-aa442f) : un service qui fonctionne sans capteur reste utilisable sur un terminal ancien ou dont le capteur est en panne.
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Concepteur UX / UI`
-
-La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques cite le critère 6.6 : « Éviter de recourir à des capteurs des terminaux utilisateurs. » Ses trois exemples sont autant d'alternatives à prévoir dès la conception :
-
-- « géolocaliser l'utilisateur n'est pas forcément requis si une simple recherche par code postal est disponible » ;
-- « éviter d'utiliser la webcam pour la double authentification si le SMS peut suffire » ;
-- « privilégier l'écriture à l'usage du microphone ».
-
-C'est le « mode dégradé » du RGESN : l'usage essentiel reste possible sans capteur, ce qui sert aussi les personnes qui refusent l'accès ou n'ont pas le capteur.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) ne parlent pas des capteurs, mais deux critères de succès s'y appliquent :
-
-- « API requests », dans la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) : « Only call client-side or server-side APIs when needed » ;
-- « Data ownership », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : « Only collect and retain personal data for a defined purpose and for no longer than necessary ».
-
-Une position, une image ou un son sont des données personnelles : l'objectif du 6.6 rejoint ici le RGPD et le [critère 1.6](../../strategie/1-6_collecte-donnees/).
-
-{{% /tab %}}
-
-{{% tab tabName="Permissions du navigateur" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-**L'autorisation du navigateur ne suffit pas.** Géolocalisation, caméra et micro ne fonctionnent qu'après l'accord de l'utilisateur, donné dans une fenêtre du navigateur. Cette fenêtre ne dit pas pourquoi le service a besoin du capteur, et si l'accès est accordé durablement, le navigateur ne le redemande plus. L'information et le déclenchement au bon moment restent donc à la charge du service.
-
-**L'en-tête `Permissions-Policy` désactive ce qui ne sert pas.** Testé le 30 octobre 2026 dans Chromium 155, sur une page qui demande la position, autorisation accordée :
-
-| Configuration | Résultat |
-|---|---|
-| Sans en-tête | Position obtenue |
-| `Permissions-Policy: geolocation=()` | Refus immédiat, sans fenêtre : « Geolocation has been disabled in this document by permissions policy » |
-| `Permissions-Policy: geolocation=(self)` | Position obtenue |
-| iframe d'une autre origine, sans attribut `allow` | Refus immédiat |
-| iframe d'une autre origine, avec `allow="geolocation"` | Position obtenue |
-| Même iframe, page en `geolocation=(self)` | Refus immédiat |
-
-Les iframes d'autres origines sont donc protégées par défaut. L'en-tête verrouille surtout les scripts tiers chargés dans la page elle-même, et documente les capteurs que le service utilise. D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy), une liste vide `()` désactive la fonctionnalité « in top-level and nested browsing contexts ».
-
-**Le code d'un capteur n'est pas son usage.** Chercher `geolocation` dans le JavaScript d'un service ne suffit pas : celui de DiaLog contient tout le code de géolocalisation de MapLibre, sans jamais l'appeler (voir les retours d'expériences). Le contrôle porte sur les appels réels.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -189,6 +124,29 @@ Un service qui géolocalise ses utilisateurs remplace `geolocation=()` par `geol
 
 {{% /tab %}}
 
+{{% tab tabName="Permissions du navigateur" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+**L'autorisation du navigateur ne suffit pas.** Géolocalisation, caméra et micro ne fonctionnent qu'après l'accord de l'utilisateur, donné dans une fenêtre du navigateur. Cette fenêtre ne dit pas pourquoi le service a besoin du capteur, et si l'accès est accordé durablement, le navigateur ne le redemande plus. L'information et le déclenchement au bon moment restent donc à la charge du service.
+
+**L'en-tête `Permissions-Policy` désactive ce qui ne sert pas.** Testé le 30 octobre 2026 dans Chromium 155, sur une page qui demande la position, autorisation accordée :
+
+| Configuration | Résultat |
+|---|---|
+| Sans en-tête | Position obtenue |
+| `Permissions-Policy: geolocation=()` | Refus immédiat, sans fenêtre : « Geolocation has been disabled in this document by permissions policy » |
+| `Permissions-Policy: geolocation=(self)` | Position obtenue |
+| iframe d'une autre origine, sans attribut `allow` | Refus immédiat |
+| iframe d'une autre origine, avec `allow="geolocation"` | Position obtenue |
+| Même iframe, page en `geolocation=(self)` | Refus immédiat |
+
+Les iframes d'autres origines sont donc protégées par défaut. L'en-tête verrouille surtout les scripts tiers chargés dans la page elle-même, et documente les capteurs que le service utilise. D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy), une liste vide `()` désactive la fonctionnalité « in top-level and nested browsing contexts ».
+
+**Le code d'un capteur n'est pas son usage.** Chercher `geolocation` dans le JavaScript d'un service ne suffit pas : celui de DiaLog contient tout le code de géolocalisation de MapLibre, sans jamais l'appeler (voir les retours d'expériences). Le contrôle porte sur les appels réels.
+
+{{% /tab %}}
+
 {{% tab tabName="Applications natives" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
@@ -205,16 +163,51 @@ Les mêmes règles valent pour une application Android ou iOS. Le référentiel 
 **Ces défauts se détectent dans le code.** Les extensions SonarQube [creedengo](https://github.com/green-code-initiative/creedengo-rules-specifications/blob/main/RULES.md) signalent, sur Android et iOS, un capteur ou une localisation jamais arrêtés (règles GCI514 et GCI513) et une précision de géolocalisation trop élevée (GCI524) ; sur Android seulement, des événements non regroupés (GCI500). Les exemples Android du référentiel ont en partie vieilli : l'API `Camera` qu'il cite est dépréciée depuis Android 5.0, au profit de `camera2` ([documentation](https://developer.android.com/reference/android/hardware/Camera)).
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte de données) : une position, une image ou un son sont des données personnelles ;
-- le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : un service qui fonctionne sans capteur reste utilisable quand le capteur manque ou ne fonctionne plus ;
-- les critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/) (services tiers) : un script tiers ne doit pas déclencher de capteur, ce que l'en-tête `Permissions-Policy` empêche ;
-- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) (lecture automatique) : comme une vidéo, un capteur ne démarre pas sans action de l'utilisateur ;
-- le [critère 6.5](../6-5_chargement-ressources/) (ressources utiles) : le code d'un capteur jamais utilisé est aussi une ressource chargée pour rien.
+La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « Limiter les utilisations de composants hardware ou capteurs sur les terminaux utilisateurs », ajoute un argument que le RGESN ne donne pas : la sollicitation des capteurs « peut entraîner une usure prématurée et en cas de panne pousser au renouvellement du périphérique ». Elle contient :
+
+- [« Les capteurs sont-ils sollicités au besoin réel, plutôt qu'en permanence ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-les-operations-techniques-realisees-sur-le-front-6a9fb3), en priorité **Medium**, à revoir à chaque mise à jour ;
+- [« Les fonctions de mise en pause sont-elles disponibles ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-loptimisation-des-utilisations-des-composants-physiques-du-e35f50) ;
+- le conseil [« Des algorithmes prédictifs sont-ils mis en place pour éviter l'utilisation de capteurs physiques ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-les-capteurs-physiques-fournissent-des-donnees-reputees-235fca), dont le test aide à objectiver le besoin : « Quelle perte de précision est acceptée par les métiers ? » ;
+- le conseil [« L'inaccessibilité d'un capteur […] est-elle traitée pour permettre au service d'être néanmoins fonctionnel (si possible) ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-linaccessibilite-de-composants-physiques-du-peripherique-utilisateur-aa442f) : un service qui fonctionne sans capteur reste utilisable sur un terminal ancien ou dont le capteur est en panne.
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`
+
+La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques cite le critère 6.6 : « Éviter de recourir à des capteurs des terminaux utilisateurs. » Ses trois exemples sont autant d'alternatives à prévoir dès la conception :
+
+- « géolocaliser l'utilisateur n'est pas forcément requis si une simple recherche par code postal est disponible » ;
+- « éviter d'utiliser la webcam pour la double authentification si le SMS peut suffire » ;
+- « privilégier l'écriture à l'usage du microphone ».
+
+C'est le « mode dégradé » du RGESN : l'usage essentiel reste possible sans capteur, ce qui sert aussi les personnes qui refusent l'accès ou n'ont pas le capteur.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) ne parlent pas des capteurs, mais deux critères de succès s'y appliquent :
+
+- « API requests », dans la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) : « Only call client-side or server-side APIs when needed » ;
+- « Data ownership », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : « Only collect and retain personal data for a defined purpose and for no longer than necessary ».
+
+Une position, une image ou un son sont des données personnelles : l'objectif du 6.6 rejoint ici le RGPD et le [critère 1.6](../../strategie/1-6_collecte-donnees/).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -224,8 +217,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les pages ont été relevées le 30 octobre 2026 dans Chromium 155, en émulation smartphone. Les appels aux API de capteurs (géolocalisation, caméra, micro, orientation, mouvement) ont été surveillés dès le chargement, puis pendant le défilement.
@@ -241,4 +233,15 @@ Les pages ont été relevées le 30 octobre 2026 dans Chromium 155, en émulatio
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte de données) : une position, une image ou un son sont des données personnelles ;
+- le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : un service qui fonctionne sans capteur reste utilisable quand le capteur manque ou ne fonctionne plus ;
+- les critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/) (services tiers) : un script tiers ne doit pas déclencher de capteur, ce que l'en-tête `Permissions-Policy` empêche ;
+- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) (lecture automatique) : comme une vidéo, un capteur ne démarre pas sans action de l'utilisateur ;
+- le [critère 6.5](../6-5_chargement-ressources/) (ressources utiles) : le code d'un capteur jamais utilisé est aussi une ressource chargée pour rien.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -80,9 +80,28 @@ Les **caractéristiques matérielles et logicielles** de l'équipement ancien te
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Outils de test" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
+Pour tester réellement sur un équipement ancien plutôt que de se fier à une émulation :
+
+- Le réseau [Ordi3.0](http://www.ordi3-0.fr/) (200 structures labellisées de réemploi informatique) est une source concrète pour se procurer un poste ancien à moindre coût, dans l'esprit de la fiche [Fin de vie](../../../outils/par-phase-projet/fin-de-vie/).
+- [BrowserStack](https://www.browserstack.com/) (payant) donne un accès distant à un catalogue de terminaux et versions d'OS réels, utile lorsqu'aucun appareil ancien n'est disponible en interne — à défaut d'émulateur, qui ne reproduit pas fidèlement les limites réelles d'un microprocesseur ancien.
+- L'onglet **Network des DevTools Firefox** (gratuit, intégré au navigateur) permet de simuler une connexion dégradée en complément des tests sur matériel ancien : ouvrir les outils de développement (`F12`), aller dans l'onglet **Réseau**, puis choisir un profil dans le menu déroulant de débit (par défaut sur « Sans limitation ») — par exemple **GPRS** ou **Bas débit** pour reproduire les conditions d'une connexion mobile dégradée ou d'une zone mal couverte. Le menu permet aussi de créer un **profil personnalisé** (débit montant/descendant et latence définis manuellement) pour coller au plus près d'un contexte réseau réel.
+
+**Point de méthode à ne pas négliger** ([RWEB 0058](https://rweb.greenit.fr/fr/fiches/RWEB_0058-assurer-la-compatibilite-avec-les-plus-anciens-appareils-et-logiciels-du-parc) : les statistiques de trafic ne suffisent pas à justifier l'abandon d'un ancien appareil ou navigateur, à cause du **biais du survivant** — les utilisateurs qui n'arrivent déjà plus à accéder au service à cause de leur configuration n'apparaissent, par définition, pas dans ces statistiques. Une recherche terrain reste nécessaire pour connaître les équipements réellement utilisés par les cibles du service.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
@@ -100,32 +119,6 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 Le guide rappelle le coût très concret de l'inaction : en 2021, **37 % des Français** ont changé de smartphone parce que l'ancien ne fonctionnait plus correctement ou que son système d'exploitation n'était plus à jour — une obsolescence largement induite par le logiciel plutôt que par une panne matérielle réelle.
 
 {{% /tab %}}
-
-{{% tab tabName="Outils de test" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
-
-Pour tester réellement sur un équipement ancien plutôt que de se fier à une émulation :
-
-- Le réseau [Ordi3.0](http://www.ordi3-0.fr/) (200 structures labellisées de réemploi informatique) est une source concrète pour se procurer un poste ancien à moindre coût, dans l'esprit de la fiche [Fin de vie](../../../outils/par-phase-projet/fin-de-vie/).
-- [BrowserStack](https://www.browserstack.com/) (payant) donne un accès distant à un catalogue de terminaux et versions d'OS réels, utile lorsqu'aucun appareil ancien n'est disponible en interne — à défaut d'émulateur, qui ne reproduit pas fidèlement les limites réelles d'un microprocesseur ancien.
-- L'onglet **Network des DevTools Firefox** (gratuit, intégré au navigateur) permet de simuler une connexion dégradée en complément des tests sur matériel ancien : ouvrir les outils de développement (`F12`), aller dans l'onglet **Réseau**, puis choisir un profil dans le menu déroulant de débit (par défaut sur « Sans limitation ») — par exemple **GPRS** ou **Bas débit** pour reproduire les conditions d'une connexion mobile dégradée ou d'une zone mal couverte. Le menu permet aussi de créer un **profil personnalisé** (débit montant/descendant et latence définis manuellement) pour coller au plus près d'un contexte réseau réel.
-
-**Point de méthode à ne pas négliger** ([RWEB 0058](https://rweb.greenit.fr/fr/fiches/RWEB_0058-assurer-la-compatibilite-avec-les-plus-anciens-appareils-et-logiciels-du-parc) : les statistiques de trafic ne suffisent pas à justifier l'abandon d'un ancien appareil ou navigateur, à cause du **biais du survivant** — les utilisateurs qui n'arrivent déjà plus à accéder au service à cause de leur configuration n'apparaissent, par définition, pas dans ces statistiques. Une recherche terrain reste nécessaire pour connaître les équipements réellement utilisés par les cibles du service.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
-
-- le [critère 2.1](../2-1_profils-materiels/) (profils de matériels) : les terminaux anciens à retenir ;
-- le [critère 2.4](../2-4_anciennes-versions-os/) (anciennes versions d'OS et de navigateurs) : un terminal ancien a souvent un système ancien ;
-- le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : un écran léger reste utilisable sur un terminal modeste ;
-- le [critère 6.5](../../frontend/6-5_chargement-ressources/) (chargement des seules ressources utiles) : moins de code à exécuter sur un processeur lent ;
-- le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : les mises à jour qui prolongent la vie du terminal.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -133,8 +126,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 30 janvier 2025) documente précisément le test attendu par ce critère : « Le service numérique est un produit web. Il a été testé avec succès sur un **ordinateur portable de 10 ans** sur un système **Linux Debian**. Aucune caractéristique ne montre de risques de non-utilisabilité sur un ancien terminal, quel que soit son système d'exploitation. » — un test qui correspond exactement au seuil de 10 ans fixé par le critère pour les services fonctionnant sur navigateur web, et qui illustre au passage qu'un OS libre (Debian) permet de faire tourner un service moderne sur un microprocesseur ancien là où un OS propriétaire récent aurait pu l'en empêcher (voir le [critère 1.9](../../strategie/1-9_technologies-standard/)).
@@ -149,4 +141,15 @@ L'[analyse de cycle de vie de la messagerie Treebal](https://gauthierroussilhe.c
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+
+- le [critère 2.1](../2-1_profils-materiels/) (profils de matériels) : les terminaux anciens à retenir ;
+- le [critère 2.4](../2-4_anciennes-versions-os/) (anciennes versions d'OS et de navigateurs) : un terminal ancien a souvent un système ancien ;
+- le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : un écran léger reste utilisable sur un terminal modeste ;
+- le [critère 6.5](../../frontend/6-5_chargement-ressources/) (chargement des seules ressources utiles) : moins de code à exécuter sur un processeur lent ;
+- le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : les mises à jour qui prolongent la vie du terminal.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -70,68 +70,7 @@ Expliquer la stratégie de gestion de cache côté serveur dans la déclaration 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="6" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache trois fiches au critère 7.1 :
-
-- [**RWEB 0071 — « Utiliser tous les niveaux de cache du serveur d'application / CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0071-utiliser-tous-les-niveaux-de-cache-du-cms) cite les extensions de cache de WordPress (WP Super Cache, W3 Total Cache…). Elle conseille aussi d'« activer la mise en cache des requêtes SQL » : MySQL a [supprimé](https://dev.mysql.com/doc/refman/8.0/en/mysql-nutshell.html) ce cache dans sa version 8.0. Le résultat d'une requête coûteuse se met désormais en cache dans l'application ;
-- [**RWEB 0073 — « Mettre les caches entièrement en RAM »**](https://rweb.greenit.fr/fr/fiches/RWEB_0073-mettre-les-caches-entierement-en-ram-opcode-et-kvs) : Memcached, Varnish ou APCu évitent les lectures sur disque ;
-- [**RWEB 0016 — « Mettre en cache les données calculées souvent utilisées »**](https://rweb.greenit.fr/fr/fiches/RWEB_0016-mettre-en-cache-les-donnees-calculees-souvent-utilisees), rattachée aux critères [6.2](../../frontend/6-2_cache-navigateur/) et 7.1, prend l'exemple du nombre de contenus d'une catégorie, recalculé à chaque affichage alors qu'il change rarement.
-
-[**RWEB 0074 — « Utiliser un cache HTTP »**](https://rweb.greenit.fr/fr/fiches/RWEB_0074-utiliser-un-cache-http) n'est rattachée à aucun critère, mais relève du 7.1 : un proxy inverse (Varnish, Nginx) sert les pages déjà calculées sans solliciter l'application.
-
-La déclinaison WordPress de RWEB, le [RWP](https://rwp.greenit.fr/), reprend les deux niveaux : [**RWP 7.02 — « Utiliser un système de cache »**](https://rwp.greenit.fr/fr/fiches/RWP_7.02-utiliser-un-systeme-de-cache) pour les pages, par une extension, et [**RWP 4.01 — « Mettre des données en cache »**](https://rwp.greenit.fr/fr/fiches/RWP_4.01-mettre-des-donnees-en-cache) pour les calculs (étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre)). Contrairement à ce qu'indique RWP 7.02, `define('WP_CACHE', true)` n'active aucun cache : la constante charge seulement le fichier `advanced-cache.php` que fournit l'extension ([documentation](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/)).
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
-
-Dans la [recommandation n°2 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), le critère [« Les interactions entre les composants bénéficient-ils de systèmes de cache ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-la-reduction-des-volumes-dechanges-des-operations-dfb3ce), en priorité **High**, demande un dossier technique qui identifie « les caches et la stratégie de cache utilisée pour chaque type de flux ». Il en précise l'arbitrage : « Plus le cache est proche du demandeur […], plus le volume de données en transit » est faible ; plus il est proche de la source, « plus il peut être mutualisé ».
-
-Dans la [recommandation n°1](https://gr491.isit-europe.org/?famille=backend&num_reco=1), le critère [« Est-ce que les données souvent accédées sont disponibles en RAM ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-la-consommation-de-ressources-de-traitement-est-bc0308) (priorité **Medium**) propose un indicateur : le « taux d'accès physique aux données ».
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) ont un critère de succès « Server-side caching » dans la fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access). Il reprend le 7.1 (« Ensure cached content is invalidated and/or refreshed when the underlying content changes ») et ajoute deux réserves :
-
-- n'appliquer le cache que là où il apporte « a clear benefit », car un cache se maintient ;
-- quand une copie dépend des droits de l'utilisateur, la réserver aux personnes autorisées, et seulement tant qu'elles le restent.
-
-Dans la fiche [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Reuse of retrieved data » s'applique à l'échelle d'une seule requête : lire une donnée une fois et la réutiliser, au lieu de répéter la requête.
-
-{{% /tab %}}
-
-{{% tab tabName="Que mettre en cache ?" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
-
-Le moyen de test demande des règles d'expiration adaptées à chaque fonctionnalité. Un exemple, à adapter :
-
-| Réponse | Cache | Durée | Rafraîchissement |
-|---|---|---|---|
-| Pages publiques (actualités, fiches) | Page entière, par le proxy inverse ou le CMS | 10 min à 24 h | Purge à la publication |
-| Calculs partagés coûteux (comptages, tuiles de carte, exports) | Applicatif, en mémoire | Rythme de mise à jour des données | Régénération planifiée ou invalidation à la modification |
-| Réponses d'une API tierce (géocodage, référentiels) | Applicatif | Selon son en-tête `Cache-Control` et ses conditions d'usage | Expiration |
-| Données en temps réel | Aucun, ou une à quelques secondes | — | Expiration |
-| Pages d'un utilisateur connecté | Aucun cache partagé | — | — |
-
-**Les plus utilisées d'abord.** Une page servie mille fois par jour en 1 s coûte plus qu'une page servie dix fois en 5 s. On classe donc les réponses par temps total, c'est-à-dire leur coût multiplié par leur fréquence (étape 1 de l'onglet suivant).
-
-**Un site statique** (Hugo, Jekyll, Eleventy) pousse ce cache à l'extrême : chaque page est calculée une seule fois, au déploiement. Le critère porte alors sur le reste, comme une recherche ou une API.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
@@ -220,14 +159,69 @@ L'en-tête `X-Cache-Status: HIT` de l'étape 2 confirme une réponse servie depu
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Que mettre en cache ?" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
 
-- le [critère 6.2](../../frontend/6-2_cache-navigateur/) (cache navigateur) : l'en-tête `Cache-Control` règle les deux caches à la fois, `max-age` pour le navigateur, `s-maxage` pour les caches partagés ;
-- le [critère 3.2](../../architecture/3-2_architecture-elastique/) (architecture élastique) : un cache absorbe les pics de visites sans ajouter de serveur ;
-- le [critère 2.10](../../specifications/2-10_services-tiers/) (services tiers) : garder en cache les réponses d'une API tierce lui évite des appels répétés ;
-- le [critère 7.3](../7-3_traitement-arriere-plan/) (traitement en arrière-plan) : un calcul trop long pour un cache relève souvent d'une tâche asynchrone.
+Le moyen de test demande des règles d'expiration adaptées à chaque fonctionnalité. Un exemple, à adapter :
+
+| Réponse | Cache | Durée | Rafraîchissement |
+|---|---|---|---|
+| Pages publiques (actualités, fiches) | Page entière, par le proxy inverse ou le CMS | 10 min à 24 h | Purge à la publication |
+| Calculs partagés coûteux (comptages, tuiles de carte, exports) | Applicatif, en mémoire | Rythme de mise à jour des données | Régénération planifiée ou invalidation à la modification |
+| Réponses d'une API tierce (géocodage, référentiels) | Applicatif | Selon son en-tête `Cache-Control` et ses conditions d'usage | Expiration |
+| Données en temps réel | Aucun, ou une à quelques secondes | — | Expiration |
+| Pages d'un utilisateur connecté | Aucun cache partagé | — | — |
+
+**Les plus utilisées d'abord.** Une page servie mille fois par jour en 1 s coûte plus qu'une page servie dix fois en 5 s. On classe donc les réponses par temps total, c'est-à-dire leur coût multiplié par leur fréquence (étape 1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)).
+
+**Un site statique** (Hugo, Jekyll, Eleventy) pousse ce cache à l'extrême : chaque page est calculée une seule fois, au déploiement. Le critère porte alors sur le reste, comme une recherche ou une API.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache trois fiches au critère 7.1 :
+
+- [**RWEB 0071 — « Utiliser tous les niveaux de cache du serveur d'application / CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0071-utiliser-tous-les-niveaux-de-cache-du-cms) cite les extensions de cache de WordPress (WP Super Cache, W3 Total Cache…). Elle conseille aussi d'« activer la mise en cache des requêtes SQL » : MySQL a [supprimé](https://dev.mysql.com/doc/refman/8.0/en/mysql-nutshell.html) ce cache dans sa version 8.0. Le résultat d'une requête coûteuse se met désormais en cache dans l'application ;
+- [**RWEB 0073 — « Mettre les caches entièrement en RAM »**](https://rweb.greenit.fr/fr/fiches/RWEB_0073-mettre-les-caches-entierement-en-ram-opcode-et-kvs) : Memcached, Varnish ou APCu évitent les lectures sur disque ;
+- [**RWEB 0016 — « Mettre en cache les données calculées souvent utilisées »**](https://rweb.greenit.fr/fr/fiches/RWEB_0016-mettre-en-cache-les-donnees-calculees-souvent-utilisees), rattachée aux critères [6.2](../../frontend/6-2_cache-navigateur/) et 7.1, prend l'exemple du nombre de contenus d'une catégorie, recalculé à chaque affichage alors qu'il change rarement.
+
+[**RWEB 0074 — « Utiliser un cache HTTP »**](https://rweb.greenit.fr/fr/fiches/RWEB_0074-utiliser-un-cache-http) n'est rattachée à aucun critère, mais relève du 7.1 : un proxy inverse (Varnish, Nginx) sert les pages déjà calculées sans solliciter l'application.
+
+La déclinaison WordPress de RWEB, le [RWP](https://rwp.greenit.fr/), reprend les deux niveaux : [**RWP 7.02 — « Utiliser un système de cache »**](https://rwp.greenit.fr/fr/fiches/RWP_7.02-utiliser-un-systeme-de-cache) pour les pages, par une extension, et [**RWP 4.01 — « Mettre des données en cache »**](https://rwp.greenit.fr/fr/fiches/RWP_4.01-mettre-des-donnees-en-cache) pour les calculs (étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre)). Contrairement à ce qu'indique RWP 7.02, `define('WP_CACHE', true)` n'active aucun cache : la constante charge seulement le fichier `advanced-cache.php` que fournit l'extension ([documentation](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/)).
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+
+Dans la [recommandation n°2 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), le critère [« Les interactions entre les composants bénéficient-ils de systèmes de cache ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-la-reduction-des-volumes-dechanges-des-operations-dfb3ce), en priorité **High**, demande un dossier technique qui identifie « les caches et la stratégie de cache utilisée pour chaque type de flux ». Il en précise l'arbitrage : « Plus le cache est proche du demandeur […], plus le volume de données en transit » est faible ; plus il est proche de la source, « plus il peut être mutualisé ».
+
+Dans la [recommandation n°1](https://gr491.isit-europe.org/?famille=backend&num_reco=1), le critère [« Est-ce que les données souvent accédées sont disponibles en RAM ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-la-consommation-de-ressources-de-traitement-est-bc0308) (priorité **Medium**) propose un indicateur : le « taux d'accès physique aux données ».
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) ont un critère de succès « Server-side caching » dans la fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access). Il reprend le 7.1 (« Ensure cached content is invalidated and/or refreshed when the underlying content changes ») et ajoute deux réserves :
+
+- n'appliquer le cache que là où il apporte « a clear benefit », car un cache se maintient ;
+- quand une copie dépend des droits de l'utilisateur, la réserver aux personnes autorisées, et seulement tant qu'elles le restent.
+
+Dans la fiche [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Reuse of retrieved data » s'applique à l'échelle d'une seule requête : lire une donnée une fois et la réutiliser, au lieu de répéter la requête.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -237,8 +231,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les pages ont été appelées le 30 octobre 2026 avec curl, plusieurs fois de suite. Le temps indiqué va jusqu'au premier octet de la réponse, hors ouverture de la connexion.
@@ -267,4 +260,14 @@ Les tuiles de la carte sont recalculées à chaque appel. Leur en-tête `Cache-C
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+- le [critère 6.2](../../frontend/6-2_cache-navigateur/) (cache navigateur) : l'en-tête `Cache-Control` règle les deux caches à la fois, `max-age` pour le navigateur, `s-maxage` pour les caches partagés ;
+- le [critère 3.2](../../architecture/3-2_architecture-elastique/) (architecture élastique) : un cache absorbe les pics de visites sans ajouter de serveur ;
+- le [critère 2.10](../../specifications/2-10_services-tiers/) (services tiers) : garder en cache les réponses d'une API tierce lui évite des appels répétés ;
+- le [critère 7.3](../7-3_traitement-arriere-plan/) (traitement en arrière-plan) : un calcul trop long pour un cache relève souvent d'une tâche asynchrone.
+
+{{% /tab %}}
 {{< /tabs >}}

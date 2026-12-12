@@ -77,9 +77,61 @@ Pour le mode de compression avec perte, documenter dans la déclaration d'écoco
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="7" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`, `Contributeur`, `Designer`
+
+**1. Redimensionner d'abord.** C'est le levier le plus important (voir l'onglet [Designers Éthiques](#sources-designers-ethiques)). Aucune image ne devrait être plus large que sa plus grande taille d'affichage, multipliée au besoin par la densité d'écran visée.
+
+**2. Régler la qualité d'après le rendu, avec [Squoosh](https://squoosh.app/).** Squoosh, déjà présenté au [critère 5.1](../5-1_format-images/), affiche côte à côte l'original et l'image compressée, avec un curseur de comparaison et le poids obtenu en direct. Plutôt que d'appliquer une valeur fixe, on cherche pour chaque image la qualité la plus basse qui reste visuellement acceptable :
+
+1. Ouvrir l'image et la **redimensionner** dans Squoosh à sa taille d'affichage réelle. Les défauts de compression ne se jugent qu'à cette taille : agrandis, ils paraissent toujours plus graves.
+2. Choisir le format (AVIF ou WebP) et partir de la valeur de référence du RGESN (56 en AVIF, 72 en WebP).
+3. Baisser la qualité progressivement en observant les zones les plus sensibles : **visages, texte, dégradés de ciel, contours nets**. C'est là que les défauts apparaissent en premier (aplats qui se forment, bavures autour des contours).
+4. Dès qu'un défaut devient visible, remonter d'un ou deux crans, et noter la valeur et le poids obtenus.
+
+Pour une illustration en aplats ou une capture d'écran compressée sans perte, l'option **« Reduce palette »** de Squoosh applique la réduction de palette recommandée par le RGESN pour les formats sans perte.
+
+**3. Calibrer, puis automatiser.** Régler chaque image à la main reste réservé aux visuels importants (bannière, page d'accueil). Pour le reste, on calibre une fois par **catégorie d'images** :
+
+- choisir 3 à 5 images représentatives de chaque catégorie (photos de personnes, paysages, captures d'écran avec du texte, illustrations…) ;
+- trouver leur qualité avec Squoosh comme ci-dessus ;
+- retenir pour la catégorie la valeur de l'image la plus exigeante, puis l'appliquer automatiquement à la conversion.
+
+On obtient une **politique de qualité** propre au service, qui répond directement à l'exigence documentaire du moyen de test. Par exemple, à adapter :
+
+| Catégorie | Format | Qualité retenue | Taille maximale |
+|---|---|---:|---:|
+| Photos d'illustration | AVIF (repli WebP) | à calibrer (référence RGESN : 56) | 1 200 px |
+| Photos de produit (« contractuelles ») | AVIF (repli WebP) | à calibrer, plus élevée | 1 600 px |
+| Captures d'écran avec texte | WebP sans perte, palette réduite | — | 1 200 px |
+
+**4. Produire plusieurs résolutions au build**, et non à la demande (voir l'onglet [GR491](#sources-inr-gr491)). Avec Hugo, par exemple :
+
+```go-html-template
+{{ $photo := resources.Get "images/photo.jpg" }}
+{{ $petite := $photo.Resize "480x webp q72" }}
+{{ $grande := $photo.Resize "960x webp q72" }}
+<img src="{{ $petite.RelPermalink }}"
+     srcset="{{ $petite.RelPermalink }} 480w, {{ $grande.RelPermalink }} 960w"
+     sizes="(min-width: 60rem) 960px, 100vw"
+     width="{{ $petite.Width }}" height="{{ $petite.Height }}" alt="…">
+```
+
+La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `sizes`, le navigateur choisit lui-même la version adaptée à la largeur d'affichage et à la densité de l'écran. L'image reste fluide : le responsive design n'est pas remis en cause.
+
+**5. Contrôler sur différents terminaux**, comme le demande le moyen de test. Dans les outils de développement, le mode d'émulation des terminaux permet de simuler un mobile. En survolant une image dans l'onglet **Éléments**, on compare sa taille affichée (*rendered size*) à sa taille réelle (*intrinsic size*) : un écart important signale une image trop grande pour son affichage. Un contrôle final sur un vrai smartphone reste utile pour juger le rendu.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
@@ -154,51 +206,24 @@ L'auteur le dit lui-même : « Results with different encoders may vary », et s
 Ces valeurs sont un bon **point de départ**, en particulier pour convertir une qualité JPEG connue vers WebP ou AVIF. Elles ne remplacent pas un réglage sur les images du service lui-même, d'autant que le GR491 rappelle qu'une illustration et une photo de produit n'ont pas les mêmes besoins. C'est la démarche proposée dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`, `Designer`
+###
+### Pour aller plus loin :
 
-**1. Redimensionner d'abord.** C'est le levier le plus important (voir l'onglet Designers Éthiques). Aucune image ne devrait être plus large que sa plus grande taille d'affichage, multipliée au besoin par la densité d'écran visée.
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-**2. Régler la qualité d'après le rendu, avec [Squoosh](https://squoosh.app/).** Squoosh, déjà présenté au [critère 5.1](../5-1_format-images/), affiche côte à côte l'original et l'image compressée, avec un curseur de comparaison et le poids obtenu en direct. Plutôt que d'appliquer une valeur fixe, on cherche pour chaque image la qualité la plus basse qui reste visuellement acceptable :
+[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec deux éléments :
 
-1. Ouvrir l'image et la **redimensionner** dans Squoosh à sa taille d'affichage réelle. Les défauts de compression ne se jugent qu'à cette taille : agrandis, ils paraissent toujours plus graves.
-2. Choisir le format (AVIF ou WebP) et partir de la valeur de référence du RGESN (56 en AVIF, 72 en WebP).
-3. Baisser la qualité progressivement en observant les zones les plus sensibles : **visages, texte, dégradés de ciel, contours nets**. C'est là que les défauts apparaissent en premier (aplats qui se forment, bavures autour des contours).
-4. Dès qu'un défaut devient visible, remonter d'un ou deux crans, et noter la valeur et le poids obtenus.
+- « Présence de résolutions multiples : certaines images sont retirées en vue mobile car elle perdrait en visibilité. » Pour une image qui ne serait pas lisible sur un petit écran, la meilleure résolution mobile est parfois l'absence d'image.
+- « Politique de paramétrage de la qualité, lors de l'enregistrement des images : N/A côté entrée utilisateur, oui côté images statiques. » La déclaration distingue les images du service, dont la qualité est maîtrisée, des images envoyées par les utilisateurs, qui ne sont pas retraitées. Elle indique en revanche qu'une politique existe sans en donner les valeurs. Publier le tableau de cette politique (format, qualité, taille maximale), comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), rendrait la déclaration vérifiable.
 
-Pour une illustration en aplats ou une capture d'écran compressée sans perte, l'option **« Reduce palette »** de Squoosh applique la réduction de palette recommandée par le RGESN pour les formats sans perte.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) le marque **« Non applicable »**, avec la même justification qu'au critère 5.1 : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » La même réserve s'applique : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle (voir le [critère 5.1](../5-1_format-images/)).
 
-**3. Calibrer, puis automatiser.** Régler chaque image à la main reste réservé aux visuels importants (bannière, page d'accueil). Pour le reste, on calibre une fois par **catégorie d'images** :
-
-- choisir 3 à 5 images représentatives de chaque catégorie (photos de personnes, paysages, captures d'écran avec du texte, illustrations…) ;
-- trouver leur qualité avec Squoosh comme ci-dessus ;
-- retenir pour la catégorie la valeur de l'image la plus exigeante, puis l'appliquer automatiquement à la conversion.
-
-On obtient une **politique de qualité** propre au service, qui répond directement à l'exigence documentaire du moyen de test. Par exemple, à adapter :
-
-| Catégorie | Format | Qualité retenue | Taille maximale |
-|---|---|---:|---:|
-| Photos d'illustration | AVIF (repli WebP) | à calibrer (référence RGESN : 56) | 1 200 px |
-| Photos de produit (« contractuelles ») | AVIF (repli WebP) | à calibrer, plus élevée | 1 600 px |
-| Captures d'écran avec texte | WebP sans perte, palette réduite | — | 1 200 px |
-
-**4. Produire plusieurs résolutions au build**, et non à la demande (voir l'onglet GR491). Avec Hugo, par exemple :
-
-```go-html-template
-{{ $photo := resources.Get "images/photo.jpg" }}
-{{ $petite := $photo.Resize "480x webp q72" }}
-{{ $grande := $photo.Resize "960x webp q72" }}
-<img src="{{ $petite.RelPermalink }}"
-     srcset="{{ $petite.RelPermalink }} 480w, {{ $grande.RelPermalink }} 960w"
-     sizes="(min-width: 60rem) 960px, 100vw"
-     width="{{ $petite.Width }}" height="{{ $petite.Height }}" alt="…">
-```
-
-La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `sizes`, le navigateur choisit lui-même la version adaptée à la largeur d'affichage et à la densité de l'écran. L'image reste fluide : le responsive design n'est pas remis en cause.
-
-**5. Contrôler sur différents terminaux**, comme le demande le moyen de test. Dans les outils de développement, le mode d'émulation des terminaux permet de simuler un mobile. En survolant une image dans l'onglet **Éléments**, on compare sa taille affichée (*rendered size*) à sa taille réelle (*intrinsic size*) : un écart important signale une image trop grande pour son affichage. Un contrôle final sur un vrai smartphone reste utile pour juger le rendu.
+Sur le site de [Niji](https://www.niji.fr/fr/), déjà cité aux critères [4.15](../../ux-ui/4-15_controle-usages/) et 5.1, chaque photo de la page d'accueil est proposée en deux largeurs (375 et 768 pixels) dans chacun des trois formats (AVIF, WebP, JPEG), avec un attribut `sizes` qui laisse le navigateur choisir (constaté le 20 octobre 2026).
 
 {{% /tab %}}
 
@@ -215,26 +240,4 @@ Enfin, un niveau de compression plus fort peut faire partie d'un mode sobre au s
 Le RGESN demande de ne pas confondre ce critère avec le [critère 6.3](../../frontend/6-3_compression-ressources/), qui porte sur la compression des fichiers texte pendant le transfert (gzip, Brotli). Une image JPEG ou WebP, déjà compressée, n'y gagne rien ; une image SVG, qui est un fichier texte, en relève.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec deux éléments :
-
-- « Présence de résolutions multiples : certaines images sont retirées en vue mobile car elle perdrait en visibilité. » Pour une image qui ne serait pas lisible sur un petit écran, la meilleure résolution mobile est parfois l'absence d'image.
-- « Politique de paramétrage de la qualité, lors de l'enregistrement des images : N/A côté entrée utilisateur, oui côté images statiques. » La déclaration distingue les images du service, dont la qualité est maîtrisée, des images envoyées par les utilisateurs, qui ne sont pas retraitées. Elle indique en revanche qu'une politique existe sans en donner les valeurs. Publier le tableau de cette politique (format, qualité, taille maximale), comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), rendrait la déclaration vérifiable.
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) le marque **« Non applicable »**, avec la même justification qu'au critère 5.1 : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » La même réserve s'applique : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle (voir le [critère 5.1](../5-1_format-images/)).
-
-Sur le site de [Niji](https://www.niji.fr/fr/), déjà cité aux critères [4.15](../../ux-ui/4-15_controle-usages/) et 5.1, chaque photo de la page d'accueil est proposée en deux largeurs (375 et 768 pixels) dans chacun des trois formats (AVIF, WebP, JPEG), avec un attribut `sizes` qui laisse le navigateur choisir (constaté le 20 octobre 2026).
-
-{{% /tab %}}
-
 {{< /tabs >}}

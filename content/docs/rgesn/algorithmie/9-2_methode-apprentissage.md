@@ -66,9 +66,48 @@ Le critère est validé si le choix de la méthode d'apprentissage est l'alterna
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="5" id="complement" >}}
+Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+
+**1. Établir une référence simple** : régression logistique ou linéaire, Naive Bayes, arbre de décision. Elle s'entraîne en quelques secondes sur un ordinateur ordinaire.
+
+**2. Comparer au niveau de satisfaction** fixé au [critère 9.1](../9-1_necessite-entrainement/). Si la référence l'atteint, s'arrêter.
+
+**3. Augmenter la complexité par paliers** : forêt d'arbres, petit réseau, puis apprentissage profond. À chaque palier, mesurer la précision gagnée et l'énergie dépensée, avec CodeCarbon par exemple ([critère 9.3](../9-3_quantite-entrainement/)).
+
+**4. Garder le tableau des essais**, comme celui de l'onglet [« Un test : simple ou réseau de neurones »](#complement-un-test-simple-ou-reseau-de-neurones) : méthode, précision, durée, énergie. Il rend le choix « auditable par un tiers », comme l'exige le moyen de test.
+
+**5. Documenter** dans la déclaration d'écoconception : la méthode retenue, les alternatives testées et la référence de l'état de l'art si la méthode est complexe.
+
+{{% /tab %}}
+
+{{% tab tabName="Un test : simple ou réseau de neurones" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`
+
+Testé le 30 octobre 2026 avec scikit-learn 1.9.1, sur le jeu de données public **20 Newsgroups**. Il s'agit de classer des messages en 20 thèmes : 11 314 textes d'entraînement, 7 532 de test, représentés par 39 423 termes (TF-IDF). L'énergie est l'estimation de CodeCarbon 3.3.2, à partir de la charge d'un processeur AMD Ryzen 7 7735HS.
+
+| Méthode | Précision | Entraînement | Énergie estimée |
+|---|---:|---:|---:|
+| Naive Bayes (ComplementNB) | **71,4 %** | moins de 0,1 s | moins de 0,001 Wh |
+| Régression logistique | 69,0 % | 15 s | 0,31 Wh |
+| Réseau de neurones (une couche cachée de 256) | 70,8 % | 169 s | 1,6 Wh |
+
+**La méthode la plus simple est ici la plus précise.** Le réseau de neurones coûte cinq fois plus d'énergie que la régression logistique, et plus de mille fois plus de temps que Naive Bayes, pour une précision inférieure.
+
+Le résultat dépend du jeu de données : sur des images ou des textes longs et ambigus, un réseau peut faire mieux. C'est précisément ce que la mesure doit montrer, avant de choisir.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="AFNOR et W3C" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
@@ -90,38 +129,25 @@ Dans [**« Power Hungry Processing: Watts Driving the Cost of AI Deployment? »*
 Pour classer des textes, extraire des informations ou détecter un sujet, un modèle spécialisé est donc la référence de départ. Un grand modèle génératif, entraîné ou affiné pour une tâche simple, doit prouver ce qu'il apporte de plus.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Un test : simple ou réseau de neurones" %}}
+---
 
-Profil(s) métier concerné(s) : `Data Scientist`
+###
+### Pour aller plus loin :
 
-Testé le 30 octobre 2026 avec scikit-learn 1.9.1, sur le jeu de données public **20 Newsgroups**. Il s'agit de classer des messages en 20 thèmes : 11 314 textes d'entraînement, 7 532 de test, représentés par 39 423 termes (TF-IDF). L'énergie est l'estimation de CodeCarbon 3.3.2, à partir de la charge d'un processeur AMD Ryzen 7 7735HS.
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-| Méthode | Précision | Entraînement | Énergie estimée |
-|---|---:|---:|---:|
-| Naive Bayes (ComplementNB) | **71,4 %** | moins de 0,1 s | moins de 0,001 Wh |
-| Régression logistique | 69,0 % | 15 s | 0,31 Wh |
-| Réseau de neurones (une couche cachée de 256) | 70,8 % | 169 s | 1,6 Wh |
+Les déclarations ont été relues le 30 octobre 2026.
 
-**La méthode la plus simple est ici la plus précise.** Le réseau de neurones coûte cinq fois plus d'énergie que la régression logistique, et plus de mille fois plus de temps que Naive Bayes, pour une précision inférieure.
+| Site | Déclaration |
+|---|---|
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
+| [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
+| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
 
-Le résultat dépend du jeu de données : sur des images ou des textes longs et ambigus, un réseau peut faire mieux. C'est précisément ce que la mesure doit montrer, avant de choisir.
-
-{{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
-
-**1. Établir une référence simple** : régression logistique ou linéaire, Naive Bayes, arbre de décision. Elle s'entraîne en quelques secondes sur un ordinateur ordinaire.
-
-**2. Comparer au niveau de satisfaction** fixé au [critère 9.1](../9-1_necessite-entrainement/). Si la référence l'atteint, s'arrêter.
-
-**3. Augmenter la complexité par paliers** : forêt d'arbres, petit réseau, puis apprentissage profond. À chaque palier, mesurer la précision gagnée et l'énergie dépensée, avec CodeCarbon par exemple ([critère 9.3](../9-3_quantite-entrainement/)).
-
-**4. Garder le tableau des essais**, comme celui de l'onglet précédent : méthode, précision, durée, énergie. Il rend le choix « auditable par un tiers », comme l'exige le moyen de test.
-
-**5. Documenter** dans la déclaration d'écoconception : la méthode retenue, les alternatives testées et la référence de l'état de l'art si la méthode est complexe.
+Aucun des services relevés n'entraîne de modèle : le critère ne s'applique pas. Le test de l'onglet [« Un test : simple ou réseau de neurones »](#complement-un-test-simple-ou-reseau-de-neurones) montre la démarche attendue d'un service qui en entraînerait un.
 
 {{% /tab %}}
 
@@ -134,27 +160,4 @@ Profil(s) métier concerné(s) : `Data Scientist`
 - le [critère 9.7](../9-7_strategie-inference/) (inférence) : un modèle simple coûte aussi moins cher à chaque utilisation.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-Les déclarations ont été relues le 30 octobre 2026.
-
-| Site | Déclaration |
-|---|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
-| [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
-| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
-
-Aucun des services relevés n'entraîne de modèle : le critère ne s'applique pas. Le test de l'onglet « Un test : simple ou réseau de neurones » montre la démarche attendue d'un service qui en entraînerait un.
-
-{{% /tab %}}
-
 {{< /tabs >}}

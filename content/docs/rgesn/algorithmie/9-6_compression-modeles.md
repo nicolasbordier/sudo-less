@@ -73,9 +73,23 @@ Le critère est validé si le service numérique justifie de la mise en œuvre d
 
 La compression se fait pendant ou après l'entraînement, mais c'est surtout l'**inférence** qui en profite : un modèle plus petit demande moins de mémoire, moins de calcul et souvent moins de cartes graphiques, à chaque utilisation ([critère 9.7](../9-7_strategie-inference/)).
 
-Via ces différentes sources :
+{{< tabs tabTotal="3" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
+Profil(s) métier concerné(s) : `Data Scientist`
+
+**1. Mesurer la référence** avant toute compression : qualité sur le jeu de test, taille du modèle, temps de réponse, mémoire occupée.
+
+**2. Essayer d'abord la quantification après entraînement**, la plus simple : 8 bits, puis 4 bits. Les principaux outils de déploiement la proposent (PyTorch, ONNX Runtime, llama.cpp, vLLM).
+
+**3. Mesurer la qualité à chaque étape**, sur le même jeu de test, et s'arrêter quand elle passe sous le niveau de satisfaction du [critère 9.1](../9-1_necessite-entrainement/).
+
+**4. Si le modèle reste trop gros**, envisager la distillation vers un modèle plus petit, ou l'élagage. Elles demandent un entraînement supplémentaire, à mesurer comme au [critère 9.3](../9-3_quantite-entrainement/).
+
+**5. Documenter les gains**, comme l'exige le moyen de test : méthode, taille avant et après, qualité avant et après, et si possible énergie par inférence.
+
+{{% /tab %}}
+
 {{% tab tabName="Les méthodes" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
@@ -123,32 +137,6 @@ Le modèle pèse quatre fois moins, sans perte de précision.
 L'estimation ne tient compte que du nombre de cartes : elle ne dit rien de la qualité des réponses, qui peut baisser à 4 bits. C'est cette perte qu'il faut mesurer.
 
 {{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`
-
-**1. Mesurer la référence** avant toute compression : qualité sur le jeu de test, taille du modèle, temps de réponse, mémoire occupée.
-
-**2. Essayer d'abord la quantification après entraînement**, la plus simple : 8 bits, puis 4 bits. Les principaux outils de déploiement la proposent (PyTorch, ONNX Runtime, llama.cpp, vLLM).
-
-**3. Mesurer la qualité à chaque étape**, sur le même jeu de test, et s'arrêter quand elle passe sous le niveau de satisfaction du [critère 9.1](../9-1_necessite-entrainement/).
-
-**4. Si le modèle reste trop gros**, envisager la distillation vers un modèle plus petit, ou l'élagage. Elles demandent un entraînement supplémentaire, à mesurer comme au [critère 9.3](../9-3_quantite-entrainement/).
-
-**5. Documenter les gains**, comme l'exige le moyen de test : méthode, taille avant et après, qualité avant et après, et si possible énergie par inférence.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`
-
-- le [critère 9.7](../9-7_strategie-inference/) (inférence) : c'est là que la compression produit ses gains ;
-- le [critère 9.2](../9-2_methode-apprentissage/) (méthode) : un modèle plus simple n'a pas besoin d'être compressé ;
-- le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : la distillation et l'élagage ajoutent un entraînement.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -156,8 +144,7 @@ Profil(s) métier concerné(s) : `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -172,4 +159,13 @@ Aucun des services relevés n'entraîne de modèle. **compar:IA** utilise des mo
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`
+
+- le [critère 9.7](../9-7_strategie-inference/) (inférence) : c'est là que la compression produit ses gains ;
+- le [critère 9.2](../9-2_methode-apprentissage/) (méthode) : un modèle plus simple n'a pas besoin d'être compressé ;
+- le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : la distillation et l'élagage ajoutent un entraînement.
+
+{{% /tab %}}
 {{< /tabs >}}

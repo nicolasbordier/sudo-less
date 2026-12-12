@@ -66,83 +66,7 @@ Pour valider ce critère, vérifier l'existence d'une stratégie d'archivage et 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="7" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Contributeur`, `Architecte Logiciel`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une fiche explicitement étiquetée « RGESN 5.8 » : [**RWEB 0114 — « Avoir une stratégie de fin de vie des contenus »**](https://rweb.greenit.fr/fr/fiches/RWEB_0114-avoir-une-strategie-de-fin-de-vie-des-contenus). Elle vise les contenus **dépubliés**, à supprimer des supports actifs, ou à conserver si besoin « sur des supports de stockage froids ». Son principe de validation : **aucun** contenu stocké et non accessible sur les pages web.
-
-Trois autres fiches complètent le dispositif :
-
-- [**RWEB 0023 — « Réduire le volume de données stockées au strict nécessaire »**](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) donne un cycle complet : un rapport annuel sur SSD à sa sortie, archivé un mois plus tard, supprimé au bout de dix ans. Son délai de « 18 mois » pour respecter le RGPD n'a pas de valeur générale : chaque durée se déduit de la finalité du traitement ;
-- [**RWEB 0116 — « Entretenir son site régulièrement »**](https://rweb.greenit.fr/fr/fiches/RWEB_0116-entretenir-son-site-regulierement) apporte le volet **manuel** : zéro contenu non revu depuis plus d'**un an** ;
-- [**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees) affirme que « de nombreux SGBDR » gèrent une durée de vie nativement. Ce n'est pas le cas de PostgreSQL ni de MySQL, qui demandent un traitement planifié.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Contributeur`
-
-Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angles.
-
-**Les contenus.** [« Un planning d'archivage et une version allégée des contenus anciens consultables sont-ils mis en oeuvre ? »](https://gr491.isit-europe.org/crit.php?id=5-uxui-il-est-souvent-produit-une-quantite-non-e8402d) propose un indicateur, « Volume supprimé / Volume des contenus inactifs », et une piste entre conserver et supprimer : une **version allégée** des contenus anciens. Le conseil [« Chaque contenu vidéo est-il associé à une durée de vie ? »](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-videos-peuvent-etre-des-faits-dactualite-e65b59) rappelle que la date de fin est souvent connue « lors de la création ».
-
-**Les données.** Dans la [famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=1), deux critères en priorité **High** demandent si [les données ont une date d'expiration](https://gr491.isit-europe.org/crit.php?id=1-backend-les-specifications-font-apparaitre-des-collections-de-811aa4) et si [la suppression des données obsolètes est gérée](https://gr491.isit-europe.org/crit.php?id=1-backend-la-reglementation-impose-de-maitriser-le-cycle-46acee). Avant la suppression, le GR491 propose aussi de réduire la précision des données anciennes.
-
-**Le stockage.** [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f) : les données inactives ne justifient pas un stockage haute performance.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la sécurité informatique`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
-
-> « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
-
-La fiche [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Designer`, `Porteur de projet`
-
-La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques demande d'« identifier les durées requises de conservation des contenus pour les utilisateurs : brouillons, posts, historique... » dès la phase de recherche, car il « vaut mieux fixer les règles de gestion en amont de la collecte des données ». Trois questions à trancher :
-
-- « combien de temps garde-t-on ces données ? »
-- « quel process mettre en place pour se rappeler de les supprimer à expiration (si manuelle) ? »
-- « est-ce qu'on les archive ou est-ce qu'on les supprime à terme ? »
-
-La décision se prend en concevant les parcours ; la purge se programme ensuite.
-
-{{% /tab %}}
-
-{{% tab tabName="RGPD et archives publiques" %}}
-
-Profil(s) métier concerné(s) : `Responsable Juridique`, `Architecte Logiciel`
-
-Le **responsable juridique** est concerné par deux régimes, que le [guide de la CNIL sur les durées de conservation](https://www.cnil.fr/fr/les-durees-de-conservation-des-donnees) articule.
-
-**Le RGPD** ne fixe pas de durée : le responsable de traitement doit la déterminer « en fonction de la finalité du traitement ». La CNIL distingue trois phases :
-
-| Phase | Ce qu'elle recouvre |
-|---|---|
-| Base active | « Les données sont accessibles, dans l'environnement de travail immédiat » |
-| Archivage intermédiaire | Données qui ne servent plus à l'objectif fixé, mais encore utiles (contentieux) ou imposées par la loi, consultées « de manière ponctuelle et motivée par des personnes spécifiquement habilitées » |
-| Archivage définitif | Conservation sans limitation de durée, pour les seules archives d'intérêt public |
-
-C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
-
-**Les archives publiques.** Pour un service public, les données produites sont des archives publiques (Code du patrimoine, article L. 211-1), dont l'élimination est soumise à « l'autorisation d'élimination du responsable du contrôle scientifique et technique ». Un service public fixe donc ses durées avec son service d'archives ; la purge automatique applique ensuite des règles autorisées. Sans cette autorisation, c'est une élimination non autorisée.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Data Scientist`
@@ -230,19 +154,85 @@ Après un `DELETE`, PostgreSQL ne rend pas l'espace au système : le `VACUUM` st
 **8. Documenter** la stratégie dans la déclaration d'écoconception : le tableau de l'étape 1, les mécanismes automatiques (tâche, fréquence), le processus manuel (qui, quand) et la durée de conservation des sauvegardes.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
+###
+### Ce qu'en disent d'autres sources
 
-Le 5.8 traite la fin de vie des contenus. D'autres critères en traitent le début ou le contexte :
+{{< tabs tabTotal="5" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
 
-- le [critère 1.6](../../strategie/1-6_collecte-donnees/) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
-- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) : la fin de vie du **service** entier ;
-- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) : la limite de poids freine la croissance du stockage, la durée de vie l'arrête ;
-- le [critère 5.7](../5-7_format-documents/) : un document compressé reste stocké tant qu'il n'est pas supprimé.
+Profil(s) métier concerné(s) : `Contributeur`, `Architecte Logiciel`
 
-Le [critère 7.2](../../backend/7-2_durees-conservation/) du RGESN (durées de conservation), dans la famille Backend, en est le pendant côté données.
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une fiche explicitement étiquetée « RGESN 5.8 » : [**RWEB 0114 — « Avoir une stratégie de fin de vie des contenus »**](https://rweb.greenit.fr/fr/fiches/RWEB_0114-avoir-une-strategie-de-fin-de-vie-des-contenus). Elle vise les contenus **dépubliés**, à supprimer des supports actifs, ou à conserver si besoin « sur des supports de stockage froids ». Son principe de validation : **aucun** contenu stocké et non accessible sur les pages web.
+
+Trois autres fiches complètent le dispositif :
+
+- [**RWEB 0023 — « Réduire le volume de données stockées au strict nécessaire »**](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) donne un cycle complet : un rapport annuel sur SSD à sa sortie, archivé un mois plus tard, supprimé au bout de dix ans. Son délai de « 18 mois » pour respecter le RGPD n'a pas de valeur générale : chaque durée se déduit de la finalité du traitement ;
+- [**RWEB 0116 — « Entretenir son site régulièrement »**](https://rweb.greenit.fr/fr/fiches/RWEB_0116-entretenir-son-site-regulierement) apporte le volet **manuel** : zéro contenu non revu depuis plus d'**un an** ;
+- [**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees) affirme que « de nombreux SGBDR » gèrent une durée de vie nativement. Ce n'est pas le cas de PostgreSQL ni de MySQL, qui demandent un traitement planifié.
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Contributeur`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angles.
+
+**Les contenus.** [« Un planning d'archivage et une version allégée des contenus anciens consultables sont-ils mis en oeuvre ? »](https://gr491.isit-europe.org/crit.php?id=5-uxui-il-est-souvent-produit-une-quantite-non-e8402d) propose un indicateur, « Volume supprimé / Volume des contenus inactifs », et une piste entre conserver et supprimer : une **version allégée** des contenus anciens. Le conseil [« Chaque contenu vidéo est-il associé à une durée de vie ? »](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-videos-peuvent-etre-des-faits-dactualite-e65b59) rappelle que la date de fin est souvent connue « lors de la création ».
+
+**Les données.** Dans la [famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=1), deux critères en priorité **High** demandent si [les données ont une date d'expiration](https://gr491.isit-europe.org/crit.php?id=1-backend-les-specifications-font-apparaitre-des-collections-de-811aa4) et si [la suppression des données obsolètes est gérée](https://gr491.isit-europe.org/crit.php?id=1-backend-la-reglementation-impose-de-maitriser-le-cycle-46acee). Avant la suppression, le GR491 propose aussi de réduire la précision des données anciennes.
+
+**Le stockage.** [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f) : les données inactives ne justifient pas un stockage haute performance.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la sécurité informatique`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
+
+> « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
+
+La fiche [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Porteur de projet`
+
+La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques demande d'« identifier les durées requises de conservation des contenus pour les utilisateurs : brouillons, posts, historique... » dès la phase de recherche, car il « vaut mieux fixer les règles de gestion en amont de la collecte des données ». Trois questions à trancher :
+
+- « combien de temps garde-t-on ces données ? »
+- « quel process mettre en place pour se rappeler de les supprimer à expiration (si manuelle) ? »
+- « est-ce qu'on les archive ou est-ce qu'on les supprime à terme ? »
+
+La décision se prend en concevant les parcours ; la purge se programme ensuite.
+
+{{% /tab %}}
+
+{{% tab tabName="RGPD et archives publiques" %}}
+
+Profil(s) métier concerné(s) : `Responsable Juridique`, `Architecte Logiciel`
+
+Le **responsable juridique** est concerné par deux régimes, que le [guide de la CNIL sur les durées de conservation](https://www.cnil.fr/fr/les-durees-de-conservation-des-donnees) articule.
+
+**Le RGPD** ne fixe pas de durée : le responsable de traitement doit la déterminer « en fonction de la finalité du traitement ». La CNIL distingue trois phases :
+
+| Phase | Ce qu'elle recouvre |
+|---|---|
+| Base active | « Les données sont accessibles, dans l'environnement de travail immédiat » |
+| Archivage intermédiaire | Données qui ne servent plus à l'objectif fixé, mais encore utiles (contentieux) ou imposées par la loi, consultées « de manière ponctuelle et motivée par des personnes spécifiquement habilitées » |
+| Archivage définitif | Conservation sans limitation de durée, pour les seules archives d'intérêt public |
+
+C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
+
+**Les archives publiques.** Pour un service public, les données produites sont des archives publiques (Code du patrimoine, article L. 211-1), dont l'élimination est soumise à « l'autorisation d'élimination du responsable du contrôle scientifique et technique ». Un service public fixe donc ses durées avec son service d'archives ; la purge automatique applique ensuite des règles autorisées. Sans cette autorisation, c'est une élimination non autorisée.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -252,8 +242,7 @@ Le [critère 7.2](../../backend/7-2_durees-conservation/) du RGESN (durées de c
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/ecoconception) ([déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf)) marque le critère **« Non validé »** : « Une règle d'archivage automatique des brouillons après 6 mois est prévue et sera mise en place prochainement. » Son [code source](https://github.com/MTES-MCT/dialog), consulté le 20 octobre 2026, ne la contient pas encore. Le mécanisme existe pourtant pour un autre type de donnée : `cron.json` lance chaque nuit `app:user_tokens:purge`, qui supprime les jetons expirés. La règle des brouillons tient dans le même schéma.
@@ -271,4 +260,18 @@ L'historique de visionnage est une donnée personnelle, dont le RGPD impose de f
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
+
+Le 5.8 traite la fin de vie des contenus. D'autres critères en traitent le début ou le contexte :
+
+- le [critère 1.6](../../strategie/1-6_collecte-donnees/) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
+- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) : la fin de vie du **service** entier ;
+- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) : la limite de poids freine la croissance du stockage, la durée de vie l'arrête ;
+- le [critère 5.7](../5-7_format-documents/) : un document compressé reste stocké tant qu'il n'est pas supprimé.
+
+Le [critère 7.2](../../backend/7-2_durees-conservation/) du RGESN (durées de conservation), dans la famille Backend, en est le pendant côté données.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -62,29 +62,26 @@ Vérifier la mise en place d'un plan de gestion durable des équipements informa
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT) et W3C" %}}
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.2 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), dont deux points relèvent des équipements : la gestion des déchets électroniques (DEEE) et la « politique d'achat responsable ». Elle ne mentionne pas la durée de vie, au cœur du 8.2.
+**1. Demander le plan de gestion des équipements**, que le moyen de test exige de référencer. Il doit répondre à cinq questions :
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) en font un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
+| Question | Ce qu'il faut obtenir |
+|---|---|
+| Combien de temps les équipements restent-ils en service ? | La durée de vie moyenne par type (serveurs, stockage, réseau), et l'objectif |
+| Comment sont-ils achetés ? | Les critères d'achat : garantie, disponibilité des pièces, réparabilité |
+| Sont-ils réparés ? | Le taux de réparation, comme le demande le GR491 |
+| Que deviennent leurs composants ? | La part réemployée. OVHcloud, par exemple, [annonce](https://corporate.ovhcloud.com/en/newsroom/press-kit/sustainability/) 20 à 30 % de composants de serveurs réemployés chaque année |
+| Où finissent-ils ? | La filière de reconditionnement ou de recyclage, avec ses justificatifs |
 
-{{% /tab %}}
+**2. Comparer avec l'objectif de huit ans** du RGESN. Une durée moyenne qui n'est pas publiée, ou qui est inférieure à huit ans sans objectif, ne permet pas de valider le critère.
 
-{{% tab tabName="INR - GR491" %}}
+**3. Agir sur sa propre part.** Le service ne choisit pas les serveurs de l'hébergeur, mais il choisit combien il en occupe. Dimensionner les instances au besoin réel ([critère 3.2](../../architecture/3-2_architecture-elastique/)) et éteindre les environnements inutilisés ([critère 3.7](../../architecture/3-7_environnements-developpement-test/)) réduisent la part de matériel mobilisée.
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
-
-La [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR) suit le cycle de vie du matériel :
-
-- [« Les équipements sont-ils réparés plutôt que remplacés ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-la-reparabilite-des-materiels-et-le-taux-5bc85c) (priorité **Medium**), avec un test : « Le taux de réparation est-il communiqué ? » ;
-- [« Les équipements en fin de vie sont-ils revalorisés ( vente / don / recyclage ... ) ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-le-renouvellement-du-parc-technique-est-incontournable-f80f16), avec le test « La chaîne est-elle traçable ? ».
-
-Un troisième conseil semble aller dans l'autre sens : [« Est-ce que les serveurs et routeurs sont renouvelés lorsque les technologies permettent une meilleure efficacité énergétique ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-les-avancees-technologiques-et-lefficacite-des-composants-a0aa09). En France, où l'électricité est peu carbonée, un serveur plus efficace compense rarement la fabrication de son remplaçant (onglet suivant).
+**4. Documenter** dans la déclaration d'écoconception le lien vers le plan de l'hébergeur, la durée de vie annoncée et sa date.
 
 {{% /tab %}}
 
@@ -109,36 +106,34 @@ Sur 4 ans, la fabrication représente la moitié de l'empreinte du serveur. Le g
 Le calcul ne porte que sur le climat. La fabrication pèse plus encore sur l'épuisement des ressources abiotiques, que le [8.1](../8-1_demarche-hebergeur/) demande aussi de suivre.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT) et W3C" %}}
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-**1. Demander le plan de gestion des équipements**, que le moyen de test exige de référencer. Il doit répondre à cinq questions :
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.2 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), dont deux points relèvent des équipements : la gestion des déchets électroniques (DEEE) et la « politique d'achat responsable ». Elle ne mentionne pas la durée de vie, au cœur du 8.2.
 
-| Question | Ce qu'il faut obtenir |
-|---|---|
-| Combien de temps les équipements restent-ils en service ? | La durée de vie moyenne par type (serveurs, stockage, réseau), et l'objectif |
-| Comment sont-ils achetés ? | Les critères d'achat : garantie, disponibilité des pièces, réparabilité |
-| Sont-ils réparés ? | Le taux de réparation, comme le demande le GR491 |
-| Que deviennent leurs composants ? | La part réemployée. OVHcloud, par exemple, [annonce](https://corporate.ovhcloud.com/en/newsroom/press-kit/sustainability/) 20 à 30 % de composants de serveurs réemployés chaque année |
-| Où finissent-ils ? | La filière de reconditionnement ou de recyclage, avec ses justificatifs |
-
-**2. Comparer avec l'objectif de huit ans** du RGESN. Une durée moyenne qui n'est pas publiée, ou qui est inférieure à huit ans sans objectif, ne permet pas de valider le critère.
-
-**3. Agir sur sa propre part.** Le service ne choisit pas les serveurs de l'hébergeur, mais il choisit combien il en occupe. Dimensionner les instances au besoin réel ([critère 3.2](../../architecture/3-2_architecture-elastique/)) et éteindre les environnements inutilisés ([critère 3.7](../../architecture/3-7_environnements-developpement-test/)) réduisent la part de matériel mobilisée.
-
-**4. Documenter** dans la déclaration d'écoconception le lien vers le plan de l'hébergeur, la durée de vie annoncée et sa date.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) en font un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
 
-- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le plan de gestion des équipements en est une pièce ;
-- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : les mêmes questions, posées à tous les fournisseurs ;
-- le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : la même logique de durée de vie, côté utilisateur.
+La [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR) suit le cycle de vie du matériel :
+
+- [« Les équipements sont-ils réparés plutôt que remplacés ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-la-reparabilite-des-materiels-et-le-taux-5bc85c) (priorité **Medium**), avec un test : « Le taux de réparation est-il communiqué ? » ;
+- [« Les équipements en fin de vie sont-ils revalorisés ( vente / don / recyclage ... ) ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-le-renouvellement-du-parc-technique-est-incontournable-f80f16), avec le test « La chaîne est-elle traçable ? ».
+
+Un troisième conseil semble aller dans l'autre sens : [« Est-ce que les serveurs et routeurs sont renouvelés lorsque les technologies permettent une meilleure efficacité énergétique ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-les-avancees-technologiques-et-lefficacite-des-composants-a0aa09). En France, où l'électricité est peu carbonée, un serveur plus efficace compense rarement la fabrication de son remplaçant (onglet [« Pourquoi huit ans »](#complement-pourquoi-huit-ans)).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -148,8 +143,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable d
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -168,4 +162,13 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+
+- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le plan de gestion des équipements en est une pièce ;
+- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : les mêmes questions, posées à tous les fournisseurs ;
+- le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : la même logique de durée de vie, côté utilisateur.
+
+{{% /tab %}}
 {{< /tabs >}}

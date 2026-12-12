@@ -80,86 +80,7 @@ Le critère est validé si le service remplit les conditions suivantes :
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="8" id="complement" >}}
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Designer`, `Contributeur`
-
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.4 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Son exemple : HandBrake réduit « une vidéo HD de 1mn35 en 720p » de 38 %. Ce gain vient surtout du passage au 720p, c'est-à-dire de la **définition**, qui relève du [critère 5.3](../5-3_definition-videos/). Le 5.4 porte sur un autre levier, à définition égale : le **codec** et son **réglage**. Les deux se cumulent.
-
-Le guide parle de « compression sans perte de qualité perceptible ». Tous les codecs cités par le RGESN compressent pourtant **avec perte** : les régler consiste à choisir une perte qui ne se voit pas.
-
-{{% /tab %}}
-
-{{% tab tabName="The Shift Project" %}}
-
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
-
-Le guide [**« Comment réduire en 5 minutes le poids d'une vidéo tout en gardant une bonne qualité »**](https://theshiftproject.org/guide-reduire-poids-video-5-minutes/), de Gauthier Roussilhe et The Shift Project (2019), détaille un réglage du logiciel libre [HandBrake](https://handbrake.fr/) :
-
-| Réglage du guide | Valeur | Au regard du critère 5.4 |
-|---|---|---|
-| Encodeur vidéo | « H264 (x264) » | À partir de 720p, H.264 n'est plus accepté qu'en repli d'un codec plus efficace |
-| Qualité | « Constant Quality », valeur 22 (19 à 23 en 720p, 20 à 24 en 1080p) | Débit variable : conforme |
-| Dimensions | 1280 × 720 | Définition qui relève du [critère 5.3](../5-3_definition-videos/) |
-| Audio | Stéréo, débit d'origine conservé | À adapter : le RGESN demande le mono pour les dialogues |
-
-La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-AV1) depuis sa [version 1.6.0](https://github.com/HandBrake/HandBrake/blob/master/NEWS.markdown), mais la valeur 22 ne vaut que pour x264. Le guide se termine sur un constat qui dépasse la compression : réduire le poids de ses vidéos « m'a fait remettre en question l'utilité de leur présence. J'ai décidé d'en supprimer trois ».
-
-{{% /tab %}}
-
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
-
-Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importation sur un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0098-optimiser-et-generer-les-medias-avant-importation-sur-un-cms) (priorité 5/5) recommande d'encoder les médias avant de les importer, avec FFmpeg par exemple, plutôt que par des plugins de CMS « consommateurs en terme de CPU, de mémoire vive, de réseau et de stockage ».
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) rejoint le 5.4 :
-
-- « Use widely supported, efficient formats that enable native presentation or playback where possible. »
-- « Use hardware-accelerated playback when available and compatible with security requirements. »
-
-Un lecteur qui décode lui-même la vidéo, en JavaScript ou en WebAssembly, se prive du décodeur matériel du terminal.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
-
-Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur les codecs vidéo. Son conseil sur l'audio, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4) ([recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=3)), pose pourtant le compromis au cœur du 5.4 : la compression réduit les données échangées, mais demande « plus de ressources CPU pour décoder ».
-
-Le RGESN le tranche par l'accélération matérielle : un codec très efficace, mais décodé par le processeur, déplace l'impact du réseau vers le terminal.
-
-{{% /tab %}}
-
-{{% tab tabName="Codecs et décodage matériel" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repli. D'après [Can I use](https://caniuse.com/) (consulté le 20 octobre 2026), en part des navigateurs utilisés dans le monde, et la [documentation MDN sur les codecs vidéo](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs) :
-
-| Codec | Prise en charge | Décodage matériel | Rôle |
-|---|---:|---|---|
-| [AV1](https://caniuse.com/av1) | 79,04 % (+ 16,93 % partielle) | Terminaux récents. Safari ne lit AV1 qu'avec un décodeur matériel : Mac M3 et suivants, iPhone 15 Pro, iPhone 16 et suivants (MDN) | Codec principal, si le parc le décode matériellement |
-| VP9 ([WebM](https://caniuse.com/webm)) | 96,41 % (conteneur WebM) | « Assez courant » (MDN) | Codec efficace le plus largement lisible |
-| [HEVC](https://caniuse.com/hevc) | 19,99 % (+ 74,95 % partielle) | Dans Chrome, Edge et Firefox, prise en charge souvent limitée aux terminaux équipés d'un décodeur matériel | Codec breveté, soumis à licence (MDN) |
-| [H.264](https://caniuse.com/mpeg4) | 97,49 % | Très répandu (MDN) | Repli uniquement, à partir de 720p |
-
-**Lisible ne veut pas dire décodé matériellement.** Chrome et Firefox lisent AV1 sur tous les terminaux grâce à un décodeur logiciel (dav1d), donc par le processeur quand le terminal n'a pas de décodeur matériel. La condition « majorité du parc des terminaux » dépend du public : AV1 peut la remplir pour un outil interne utilisé sur des ordinateurs récents ; pour un service grand public, consulté aussi sur d'anciens terminaux (voir le [critère 2.1](../../specifications/2-1_profils-materiels/)), VP9 est le choix le plus sûr.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
@@ -239,6 +160,105 @@ Le plafond contient la scène complexe, au prix de sa qualité. Ce n'est pas une
 
 {{% /tab %}}
 
+{{% tab tabName="Codecs et décodage matériel" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repli. D'après [Can I use](https://caniuse.com/) (consulté le 20 octobre 2026), en part des navigateurs utilisés dans le monde, et la [documentation MDN sur les codecs vidéo](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs) :
+
+| Codec | Prise en charge | Décodage matériel | Rôle |
+|---|---:|---|---|
+| [AV1](https://caniuse.com/av1) | 79,04 % (+ 16,93 % partielle) | Terminaux récents. Safari ne lit AV1 qu'avec un décodeur matériel : Mac M3 et suivants, iPhone 15 Pro, iPhone 16 et suivants (MDN) | Codec principal, si le parc le décode matériellement |
+| VP9 ([WebM](https://caniuse.com/webm)) | 96,41 % (conteneur WebM) | « Assez courant » (MDN) | Codec efficace le plus largement lisible |
+| [HEVC](https://caniuse.com/hevc) | 19,99 % (+ 74,95 % partielle) | Dans Chrome, Edge et Firefox, prise en charge souvent limitée aux terminaux équipés d'un décodeur matériel | Codec breveté, soumis à licence (MDN) |
+| [H.264](https://caniuse.com/mpeg4) | 97,49 % | Très répandu (MDN) | Repli uniquement, à partir de 720p |
+
+**Lisible ne veut pas dire décodé matériellement.** Chrome et Firefox lisent AV1 sur tous les terminaux grâce à un décodeur logiciel (dav1d), donc par le processeur quand le terminal n'a pas de décodeur matériel. La condition « majorité du parc des terminaux » dépend du public : AV1 peut la remplir pour un outil interne utilisé sur des ordinateurs récents ; pour un service grand public, consulté aussi sur d'anciens terminaux (voir le [critère 2.1](../../specifications/2-1_profils-materiels/)), VP9 est le choix le plus sûr.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="5" id="sources" >}}
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Contributeur`
+
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.4 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Son exemple : HandBrake réduit « une vidéo HD de 1mn35 en 720p » de 38 %. Ce gain vient surtout du passage au 720p, c'est-à-dire de la **définition**, qui relève du [critère 5.3](../5-3_definition-videos/). Le 5.4 porte sur un autre levier, à définition égale : le **codec** et son **réglage**. Les deux se cumulent.
+
+Le guide parle de « compression sans perte de qualité perceptible ». Tous les codecs cités par le RGESN compressent pourtant **avec perte** : les régler consiste à choisir une perte qui ne se voit pas.
+
+{{% /tab %}}
+
+{{% tab tabName="The Shift Project" %}}
+
+Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+
+Le guide [**« Comment réduire en 5 minutes le poids d'une vidéo tout en gardant une bonne qualité »**](https://theshiftproject.org/guide-reduire-poids-video-5-minutes/), de Gauthier Roussilhe et The Shift Project (2019), détaille un réglage du logiciel libre [HandBrake](https://handbrake.fr/) :
+
+| Réglage du guide | Valeur | Au regard du critère 5.4 |
+|---|---|---|
+| Encodeur vidéo | « H264 (x264) » | À partir de 720p, H.264 n'est plus accepté qu'en repli d'un codec plus efficace |
+| Qualité | « Constant Quality », valeur 22 (19 à 23 en 720p, 20 à 24 en 1080p) | Débit variable : conforme |
+| Dimensions | 1280 × 720 | Définition qui relève du [critère 5.3](../5-3_definition-videos/) |
+| Audio | Stéréo, débit d'origine conservé | À adapter : le RGESN demande le mono pour les dialogues |
+
+La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-AV1) depuis sa [version 1.6.0](https://github.com/HandBrake/HandBrake/blob/master/NEWS.markdown), mais la valeur 22 ne vaut que pour x264. Le guide se termine sur un constat qui dépasse la compression : réduire le poids de ses vidéos « m'a fait remettre en question l'utilité de leur présence. J'ai décidé d'en supprimer trois ».
+
+{{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
+
+Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importation sur un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0098-optimiser-et-generer-les-medias-avant-importation-sur-un-cms) (priorité 5/5) recommande d'encoder les médias avant de les importer, avec FFmpeg par exemple, plutôt que par des plugins de CMS « consommateurs en terme de CPU, de mémoire vive, de réseau et de stockage ».
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) rejoint le 5.4 :
+
+- « Use widely supported, efficient formats that enable native presentation or playback where possible. »
+- « Use hardware-accelerated playback when available and compatible with security requirements. »
+
+Un lecteur qui décode lui-même la vidéo, en JavaScript ou en WebAssembly, se prive du décodeur matériel du terminal.
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Contributeur`, `Développeur`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur les codecs vidéo. Son conseil sur l'audio, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4) ([recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=3)), pose pourtant le compromis au cœur du 5.4 : la compression réduit les données échangées, mais demande « plus de ressources CPU pour décoder ».
+
+Le RGESN le tranche par l'accélération matérielle : un codec très efficace, mais décodé par le processeur, déplace l'impact du réseau vers le terminal.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf)) marque les critères [5.3](../5-3_definition-videos/), 5.4 et [5.5](../5-5_ecoute-seule/) **« Non-applicable »** : « Pas de vidéo », le cas prévu par le RGESN.
+
+Netflix indique, dans un [billet de son blog technique](https://netflixtechblog.com/av1-now-powering-30-of-netflix-streaming-02f592242d80) de décembre 2025 repris par [Streaming Media Blog](https://www.streamingmediablog.com/2025/12/netflix-av1.html), qu'AV1 représente environ **30 %** des visionnages, derrière H.264. Les sessions en AV1 consomment **un tiers de bande passante en moins**, avec **45 %** d'interruptions pour chargement en moins. **88 %** des téléviseurs et boîtiers certifiés entre 2021 et 2025 prennent en charge AV1. Netflix garde H.264 pour les autres terminaux : c'est le schéma du 5.4, un codec efficace accompagné d'un repli.
+
+{{% /tab %}}
+
 {{% tab tabName="Critère associé" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
@@ -251,21 +271,4 @@ Le 5.4 forme une paire avec le [critère 5.3](../5-3_definition-videos/) : le 5.
 - le [critère 2.3](../../specifications/2-3_connexion-bas-debit/) (bas débit) : le débit de référence pour choisir le plafond.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf)) marque les critères [5.3](../5-3_definition-videos/), 5.4 et [5.5](../5-5_ecoute-seule/) **« Non-applicable »** : « Pas de vidéo », le cas prévu par le RGESN.
-
-Netflix indique, dans un [billet de son blog technique](https://netflixtechblog.com/av1-now-powering-30-of-netflix-streaming-02f592242d80) de décembre 2025 repris par [Streaming Media Blog](https://www.streamingmediablog.com/2025/12/netflix-av1.html), qu'AV1 représente environ **30 %** des visionnages, derrière H.264. Les sessions en AV1 consomment **un tiers de bande passante en moins**, avec **45 %** d'interruptions pour chargement en moins. **88 %** des téléviseurs et boîtiers certifiés entre 2021 et 2025 prennent en charge AV1. Netflix garde H.264 pour les autres terminaux : c'est le schéma du 5.4, un codec efficace accompagné d'un repli.
-
-{{% /tab %}}
-
 {{< /tabs >}}

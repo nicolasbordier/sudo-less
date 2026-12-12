@@ -68,42 +68,7 @@ Le service numérique justifie dans la déclaration d'écoconception de la mise 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="W3C et RWEB" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.10 deux fiches, [RWEB 0017](https://rweb.greenit.fr/fr/fiches/RWEB_0017-eviter-le-transfert-d-une-grande-quantite-de-donnees-pour-realiser-un-traitement) (traiter les données dans la base plutôt que de les transférer) et [RWEB 0025](https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing) (regrouper les appels à un service tiers). Elles réduisent le volume des transferts, mais ne disent rien de leur moment, qui est le sujet du 8.10.
-
-{{% /tab %}}
-
-{{% tab tabName="Quand l'électricité est-elle la moins carbonée ?" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Architecte Logiciel`
-
-RTE publie chaque quart d'heure une estimation des émissions de la production française, en données ouvertes ([éCO2mix](https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/), champ `taux_co2`). Relevé du 24 au 30 octobre 2026, en heure de Paris :
-
-| Heures | Intensité moyenne |
-|---|---:|
-| 0 h – 9 h | 27 à 30 g/kWh |
-| 10 h – 15 h | 17 à 24 g/kWh, minimum entre 12 h et 14 h |
-| 16 h – 23 h | 29 à 33 g/kWh, maximum vers 19 h |
-
-Deux enseignements :
-
-- **la nuit n'est pas le moment le moins carboné**, du moins cette semaine-là : la production solaire fait baisser l'intensité en milieu de journée ;
-- **l'écart entre les jours dépasse l'écart entre les heures** : la moyenne quotidienne est passée de 14,5 g le 24 octobre à 39,8 g le 29 octobre.
-
-Une heure fixe ne suffit donc pas. Mieux vaut consulter la valeur du moment, avec un délai maximal. Le RGESN cite aussi l'API Ecowatt de RTE et de l'ADEME, qui signale les jours de tension sur le réseau ; elle demande une inscription sur le portail de RTE.
-
-Le pic du réseau internet, entre 19 h et 23 h selon le RGESN, et le pic de charge des serveurs restent à éviter dans tous les cas.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable de la programmation`, `Architecte Logiciel`
@@ -162,6 +127,29 @@ WorkManager.getInstance(context).enqueue(envoi)
 
 {{% /tab %}}
 
+{{% tab tabName="Quand l'électricité est-elle la moins carbonée ?" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Architecte Logiciel`
+
+RTE publie chaque quart d'heure une estimation des émissions de la production française, en données ouvertes ([éCO2mix](https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/), champ `taux_co2`). Relevé du 24 au 30 octobre 2026, en heure de Paris :
+
+| Heures | Intensité moyenne |
+|---|---:|
+| 0 h – 9 h | 27 à 30 g/kWh |
+| 10 h – 15 h | 17 à 24 g/kWh, minimum entre 12 h et 14 h |
+| 16 h – 23 h | 29 à 33 g/kWh, maximum vers 19 h |
+
+Deux enseignements :
+
+- **la nuit n'est pas le moment le moins carboné**, du moins cette semaine-là : la production solaire fait baisser l'intensité en milieu de journée ;
+- **l'écart entre les jours dépasse l'écart entre les heures** : la moyenne quotidienne est passée de 14,5 g le 24 octobre à 39,8 g le 29 octobre.
+
+Une heure fixe ne suffit donc pas. Mieux vaut consulter la valeur du moment, avec un délai maximal. Le RGESN cite aussi l'API Ecowatt de RTE et de l'ADEME, qui signale les jours de tension sur le réseau ; elle demande une inscription sur le portail de RTE.
+
+Le pic du réseau internet, entre 19 h et 23 h selon le RGESN, et le pic de charge des serveurs restent à éviter dans tous les cas.
+
+{{% /tab %}}
+
 {{% tab tabName="Ce qui ne se décale pas" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`
@@ -171,14 +159,21 @@ Le critère vise les traitements **qui peuvent attendre**. Une notification d'ur
 Le décalage ne réduit pas non plus la quantité de calcul. Il est complémentaire d'un traitement plus léger, d'un cache ([critère 7.1](../../backend/7-1_cache-serveur/)) ou d'une sauvegarde incrémentale ([critère 8.9](../8-9_duplication-donnees/)), qui réduisent ce qui est calculé ou transféré.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+###
+### Ce qu'en disent d'autres sources
 
-- le [critère 7.3](../../backend/7-3_traitement-arriere-plan/) (traitement en arrière-plan) : un traitement long passé en tâche de fond devient décalable ;
-- le [critère 8.6](../8-6_localisation/) (localisation) : le lieu du calcul fixe l'intensité carbone moyenne, le moment la fait varier ;
-- le [critère 8.5](../8-5_electricite-renouvelable/) (électricité renouvelable) : consommer quand le réseau est peu carboné agit sur l'électricité réellement produite.
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="W3C et RWEB" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.10 deux fiches, [RWEB 0017](https://rweb.greenit.fr/fr/fiches/RWEB_0017-eviter-le-transfert-d-une-grande-quantite-de-donnees-pour-realiser-un-traitement) (traiter les données dans la base plutôt que de les transférer) et [RWEB 0025](https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing) (regrouper les appels à un service tiers). Elles réduisent le volume des transferts, mais ne disent rien de leur moment, qui est le sujet du 8.10.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -188,8 +183,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues et le code source de DiaLog consulté le 30 octobre 2026.
@@ -212,4 +206,13 @@ Si le besoin métier le permet, l'import pourrait passer en milieu de journée, 
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`
+
+- le [critère 7.3](../../backend/7-3_traitement-arriere-plan/) (traitement en arrière-plan) : un traitement long passé en tâche de fond devient décalable ;
+- le [critère 8.6](../8-6_localisation/) (localisation) : le lieu du calcul fixe l'intensité carbone moyenne, le moment la fait varier ;
+- le [critère 8.5](../8-5_electricite-renouvelable/) (électricité renouvelable) : consommer quand le réseau est peu carboné agit sur l'électricité réellement produite.
+
+{{% /tab %}}
 {{< /tabs >}}

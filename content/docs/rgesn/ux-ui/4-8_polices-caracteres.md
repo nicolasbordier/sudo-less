@@ -67,9 +67,55 @@ Le nombre et le poids des polices de caractères utilisées sont à évaluer. Le
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="7" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+Pour synthétiser les recommandations citées plus bas en un exemple concret, une déclaration de police personnalisée conforme aux seuils du critère combine format compressé, sous-ensemble de caractères et stratégie de chargement non bloquante :
+
+```css
+@font-face {
+  font-family: "MaPolice";
+  src: url("mapolice-subset.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-00FF; /* sous-ensemble latin de base uniquement */
+}
+```
+
+- **`format("woff2")`** : le format le plus compressé, cité par les Designers Éthiques et Gauthier Roussilhe.
+- **`unicode-range`** : ne déclenche le téléchargement que si le texte affiché contient effectivement des caractères de la plage définie — mais cette déclaration seule ne réduit pas le poids du fichier lui-même, elle ne fait qu'indiquer au navigateur dans quel cas aller le chercher.
+- **`font-display: swap`** : affiche immédiatement le texte avec une police de repli (système) le temps que la police personnalisée se charge, plutôt que de bloquer l'affichage — la traduction technique du « mode de chargement non bloquant » demandé par la « Mise en œuvre » du critère RGESN.
+
+Pour que le fichier `mapolice-subset.woff2` soit réellement plus léger (et pas seulement déclaré comme tel), encore faut-il l'avoir généré par un **sous-ensemble (subset)** ne contenant que les glyphes réellement utilisés — l'usage du sous-ensemble de glyphes recommandé par le [W3C](#sources-w3c-web-sustainability-guidelines) et [Roussilhe](#sources-gauthier-roussilhe). Deux outils courants :
+
+- [**pyftsubset**](https://fonttools.readthedocs.io/en/latest/subset/) (module `fontTools`, Python — `pip install fonttools brotli`) génère directement un fichier ne contenant que les caractères demandés :
+  ```bash
+  pyftsubset police-complete.ttf \
+    --unicodes="U+0020-007E" \
+    --flavor=woff2 \
+    --output-file="mapolice-subset.woff2"
+  ```
+  La plage `U+0020-007E` correspond aux caractères ASCII imprimables de base (lettres non accentuées, chiffres, ponctuation) — à élargir selon la langue réelle du contenu (`U+00C0-00FF` pour les caractères accentués français, par exemple).
+- [**glyphhanger**](https://github.com/zachleat/glyphhanger) (créé par Zach Leatherman) automatise l'étape précédente en amont : il **analyse directement une ou plusieurs pages du service** pour détecter les caractères effectivement affichés, puis génère le sous-ensemble correspondant via pyftsubset en interne — évitant de deviner à la main la bonne plage `--unicodes`.
+
+Le sous-ensemble ainsi produit peut ensuite être servi avec la déclaration `unicode-range` correspondante : les deux mécanismes sont complémentaires, l'un réduit le poids du fichier, l'autre évite de le télécharger quand il n'est pas nécessaire.
+
+Et pour ne recourir à aucun téléchargement, la pile de polices système (« System Font Stack ») citée par RWEB et Gauthier Roussilhe :
+
+```css
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -141,45 +187,19 @@ Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l
 Le guide met en avant la stratégie du **System Font Stack** (utiliser en priorité les polices déjà installées par le système d'exploitation) comme valeur par défaut de `font-family`, recommande le format **WOFF2**, et rappelle le principe du sous-ensemble de glyphes : « Plus le nombre de glyphes sera faible, plus le fichier de police sera léger ». Il cite un exemple chiffré tiré d'une étude de cas Shopify : la seule mise en place du préchargement (`preload`) des polices a permis un gain de **50 %** sur la vitesse de chargement.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-Pour synthétiser les recommandations ci-contre en un exemple concret, une déclaration de police personnalisée conforme aux seuils du critère combine format compressé, sous-ensemble de caractères et stratégie de chargement non bloquante :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-```css
-@font-face {
-  font-family: "MaPolice";
-  src: url("mapolice-subset.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: U+0000-00FF; /* sous-ensemble latin de base uniquement */
-}
-```
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une précision intéressante : « L'analyse montre que seules deux polices sont téléchargées et concerne uniquement des icônes : Fontawesome, Prime Icons (Angular). » Ce cas illustre une nuance que le critère ne traite pas explicitement : les deux « polices » comptabilisées ne sont pas des polices de texte à proprement parler, mais des **polices d'icônes** ([Font Awesome](https://fontawesome.com/), PrimeIcons).
 
-- **`format("woff2")`** : le format le plus compressé, cité par les Designers Éthiques et Gauthier Roussilhe.
-- **`unicode-range`** : ne déclenche le téléchargement que si le texte affiché contient effectivement des caractères de la plage définie — mais cette déclaration seule ne réduit pas le poids du fichier lui-même, elle ne fait qu'indiquer au navigateur dans quel cas aller le chercher.
-- **`font-display: swap`** : affiche immédiatement le texte avec une police de repli (système) le temps que la police personnalisée se charge, plutôt que de bloquer l'affichage — la traduction technique du « mode de chargement non bloquant » demandé par la « Mise en œuvre » du critère RGESN.
-
-Pour que le fichier `mapolice-subset.woff2` soit réellement plus léger (et pas seulement déclaré comme tel), encore faut-il l'avoir généré par un **sous-ensemble (subset)** ne contenant que les glyphes réellement utilisés — l'usage du sous-ensemble de glyphes recommandé par le W3C et Roussilhe ci-contre. Deux outils courants :
-
-- [**pyftsubset**](https://fonttools.readthedocs.io/en/latest/subset/) (module `fontTools`, Python — `pip install fonttools brotli`) génère directement un fichier ne contenant que les caractères demandés :
-  ```bash
-  pyftsubset police-complete.ttf \
-    --unicodes="U+0020-007E" \
-    --flavor=woff2 \
-    --output-file="mapolice-subset.woff2"
-  ```
-  La plage `U+0020-007E` correspond aux caractères ASCII imprimables de base (lettres non accentuées, chiffres, ponctuation) — à élargir selon la langue réelle du contenu (`U+00C0-00FF` pour les caractères accentués français, par exemple).
-- [**glyphhanger**](https://github.com/zachleat/glyphhanger) (créé par Zach Leatherman) automatise l'étape précédente en amont : il **analyse directement une ou plusieurs pages du service** pour détecter les caractères effectivement affichés, puis génère le sous-ensemble correspondant via pyftsubset en interne — évitant de deviner à la main la bonne plage `--unicodes`.
-
-Le sous-ensemble ainsi produit peut ensuite être servi avec la déclaration `unicode-range` correspondante : les deux mécanismes sont complémentaires, l'un réduit le poids du fichier, l'autre évite de le télécharger quand il n'est pas nécessaire.
-
-Et pour ne recourir à aucun téléchargement, la pile de polices système (« System Font Stack ») citée par RWEB et Gauthier Roussilhe :
-
-```css
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-```
+À nuancer toutefois : ce n'est pas Font Awesome en tant que tel qui pose problème, mais le **mode de livraison** choisi ici — le webfont CSS classique, qui télécharge l'intégralité du jeu d'icônes pour n'en afficher qu'une poignée. Font Awesome propose lui-même une alternative plus sobre, son mode **SVG + JS**, qui permet, avec un bundler compatible (Webpack, Rollup) et des imports ES6 explicites (`import { faCoffee } from '@fortawesome/free-solid-svg-icons'`), de ne charger dans le bundle final que les icônes réellement importées — un *tree-shaking* qui atteint le même objectif de sobriété que des SVG à la demande, sans changer de bibliothèque.
 
 {{% /tab %}}
 
@@ -193,21 +213,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 - le [critère 6.5](../../frontend/6-5_chargement-ressources/) (chargement des seules ressources utiles) : ne charger que les variantes et les caractères utilisés.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une précision intéressante : « L'analyse montre que seules deux polices sont téléchargées et concerne uniquement des icônes : Fontawesome, Prime Icons (Angular). » Ce cas illustre une nuance que le critère ne traite pas explicitement : les deux « polices » comptabilisées ne sont pas des polices de texte à proprement parler, mais des **polices d'icônes** ([Font Awesome](https://fontawesome.com/), PrimeIcons).
-
-À nuancer toutefois : ce n'est pas Font Awesome en tant que tel qui pose problème, mais le **mode de livraison** choisi ici — le webfont CSS classique, qui télécharge l'intégralité du jeu d'icônes pour n'en afficher qu'une poignée. Font Awesome propose lui-même une alternative plus sobre, son mode **SVG + JS**, qui permet, avec un bundler compatible (Webpack, Rollup) et des imports ES6 explicites (`import { faCoffee } from '@fortawesome/free-solid-svg-icons'`), de ne charger dans le bundle final que les icônes réellement importées — un *tree-shaking* qui atteint le même objectif de sobriété que des SVG à la demande, sans changer de bibliothèque.
-
-{{% /tab %}}
-
 {{< /tabs >}}

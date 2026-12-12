@@ -65,29 +65,7 @@ Si le service numérique repose sur l'utilisation d'un terminal, équipement ou 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="Data Act (UE)" %}}
-
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`, `Responsable Juridique`
-
-Pour les objets connectés, ce critère rejoint désormais une **obligation légale européenne** plutôt qu'une simple bonne pratique. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), entré en application le **12 septembre 2025**, impose aux fabricants et fournisseurs de services connectés que les données générées par un objet connecté soient rendues **directement accessibles** à l'utilisateur et aux tiers, dans un **format structuré, couramment utilisé et lisible par machine** (JSON, XML ou CSV, par exemple), ce qui passe souvent par une **API documentée**.
-
-Une échéance clé s'applique en **septembre 2026** pour la conception des nouveaux objets connectés et de leurs services associés — un calendrier qui concerne directement les fabricants d'objets connectés, éditeurs de logiciels et intégrateurs. L'obligation porte sur les données mises à disposition des utilisateurs et des tiers, **pas** sur les formats internes du produit.
-
-{{% /tab %}}
-
-{{% tab tabName="Outils & cas concrets" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
-
-Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware libre** permet parfois de reprendre la main : [**Tasmota**](https://tasmota.github.io/docs/) (créé par Theo Arends) est un firmware open source qui remplace le firmware propriétaire de milliers de prises et interrupteurs connectés Wi-Fi (souvent basés sur des puces Tuya), pour les faire communiquer en **local**, sans dépendre du cloud du fabricant. [**Home Assistant**](https://www.home-assistant.io/), hub domotique open source, agrège ensuite ces appareils (via Tasmota, [ESPHome](https://esphome.io/) ou des intégrations tierces) dans une interface unique et pérenne.
-
-À nuancer cependant : depuis 2022, plusieurs fabricants ont **remplacé l'ESP8266** par d'autres puces (Beken BK7231, Realtek RTL8720), que Tasmota ne prend pas en charge. Des firmwares libres comme OpenBeken les gèrent, mais la manipulation est plus délicate. Le firmware libre reste donc un **contournement**, pas un substitut à une véritable ouverture des API dès la conception, celle que visent ce critère 1.10 et le Data Act.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
@@ -149,7 +127,7 @@ components:
         celsius: { type: number, minimum: 5, maximum: 30 }
 ```
 
-Avec une licence ouverte, cette description se reprend librement, par exemple pour générer un client. L'export en CSV répond à l'exigence du Data Act d'un format structuré, couramment utilisé et lisible par machine (onglet « Data Act (UE) »).
+Avec une licence ouverte, cette description se reprend librement, par exemple pour générer un client. L'export en CSV répond à l'exigence du Data Act d'un format structuré, couramment utilisé et lisible par machine (onglet [« Data Act (UE) »](#sources-data-act-ue)).
 
 **4. Prévoir la fin du support** dès la conception (voir le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/)) : une dernière version du logiciel qui active le mode local et, si possible, autorise l'installation d'un firmware libre. Bose a publié son API et mis à jour son application avant la fermeture, mais ses enceintes ne reçoivent plus de mise à jour de sécurité.
 
@@ -157,14 +135,30 @@ Avec une licence ouverte, cette description se reprend librement, par exemple po
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Outils & cas concrets" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
 
-- le [critère 1.9](../1-9_technologies-standard/) (technologies standard) : des interfaces standard, utilisables par d'autres logiciels ;
-- le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : un matériel documenté peut continuer d'être mis à jour ;
-- le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : la même volonté de prolonger la vie du matériel ;
-- le [critère 1.8](../1-8_efforts-open-source/) (open source) : le code qui pilote le matériel peut être publié.
+Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware libre** permet parfois de reprendre la main : [**Tasmota**](https://tasmota.github.io/docs/) (créé par Theo Arends) est un firmware open source qui remplace le firmware propriétaire de milliers de prises et interrupteurs connectés Wi-Fi (souvent basés sur des puces Tuya), pour les faire communiquer en **local**, sans dépendre du cloud du fabricant. [**Home Assistant**](https://www.home-assistant.io/), hub domotique open source, agrège ensuite ces appareils (via Tasmota, [ESPHome](https://esphome.io/) ou des intégrations tierces) dans une interface unique et pérenne.
+
+À nuancer cependant : depuis 2022, plusieurs fabricants ont **remplacé l'ESP8266** par d'autres puces (Beken BK7231, Realtek RTL8720), que Tasmota ne prend pas en charge. Des firmwares libres comme OpenBeken les gèrent, mais la manipulation est plus délicate. Le firmware libre reste donc un **contournement**, pas un substitut à une véritable ouverture des API dès la conception, celle que visent ce critère 1.10 et le Data Act.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="Data Act (UE)" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`, `Responsable Juridique`
+
+Pour les objets connectés, ce critère rejoint désormais une **obligation légale européenne** plutôt qu'une simple bonne pratique. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), entré en application le **12 septembre 2025**, impose aux fabricants et fournisseurs de services connectés que les données générées par un objet connecté soient rendues **directement accessibles** à l'utilisateur et aux tiers, dans un **format structuré, couramment utilisé et lisible par machine** (JSON, XML ou CSV, par exemple), ce qui passe souvent par une **API documentée**.
+
+Une échéance clé s'applique en **septembre 2026** pour la conception des nouveaux objets connectés et de leurs services associés — un calendrier qui concerne directement les fabricants d'objets connectés, éditeurs de logiciels et intégrateurs. L'obligation porte sur les données mises à disposition des utilisateurs et des tiers, **pas** sur les formats internes du produit.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -174,8 +168,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Le secteur de la domotique grand public documente, malheureusement en abondance, le scénario que ce critère cherche à éviter — des objets **matériellement fonctionnels rendus inutilisables** par la fermeture d'une API ou d'un service cloud propriétaire ([source](https://www.howtogeek.com/smart-home-brands-that-bricked-products/)) :
@@ -193,4 +186,14 @@ Ce risque ne se limite pas à la domotique — deux exemples touchant d'autres c
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+
+- le [critère 1.9](../1-9_technologies-standard/) (technologies standard) : des interfaces standard, utilisables par d'autres logiciels ;
+- le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : un matériel documenté peut continuer d'être mis à jour ;
+- le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : la même volonté de prolonger la vie du matériel ;
+- le [critère 1.8](../1-8_efforts-open-source/) (open source) : le code qui pilote le matériel peut être publié.
+
+{{% /tab %}}
 {{< /tabs >}}

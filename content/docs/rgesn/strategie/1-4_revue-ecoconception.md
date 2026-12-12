@@ -67,12 +67,64 @@ Pour valider ce critère, il convient de **mettre en œuvre une revue ou autoév
 
 ---
 
-### 
+###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-En fonction de chaque contexte :
+{{< tabs tabTotal="5" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+
+**1. Fixer le rythme.** Le critère ne fixe pas de fréquence. Un rythme courant : une auto-évaluation complète du RGESN chaque année et à chaque changement significatif (refonte, fonctionnalité majeure, changement d'hébergeur), et des mesures automatiques à chaque mise en production. Dans un système d'information qui compte de nombreux services, le [diagnostic rapide EROOM](https://boavizta.org/eroom/diagnostic-rapide) de Boavizta (16 questions, 10 à 15 minutes par service) aide à choisir lesquels revoir en premier, avant l'auto-évaluation complète.
+
+**2. Automatiser l'audit de performance** sur quelques parcours représentatifs, les plus consultés et les plus lourds. Les assertions Lighthouse CI du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) bloquent une version qui dépasse le budget. Pour repérer aussi la dérive due aux contenus ajoutés entre deux versions, lancer les mêmes mesures chaque semaine. Avec GitHub Actions :
+
+```yaml
+on:
+  release:
+    types: [published]   # à chaque mise en production
+  schedule:
+    - cron: "0 6 * * 1"  # et chaque lundi à 6 h UTC
+```
+
+**3. Ajouter un test de charge**, que demande aussi le critère. Avec [k6](https://grafana.com/docs/k6/latest/) (Grafana Labs, open source), le scénario s'écrit en JavaScript, avec des seuils qui font échouer le test :
+
+```js
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '1m', target: 50 },  // montée à 50 utilisateurs simultanés
+    { duration: '3m', target: 50 },
+    { duration: '1m', target: 0 },
+  ],
+  thresholds: {
+    http_req_duration: ['p(95)<500'],  // 95 % des réponses en moins de 500 ms
+    http_req_failed: ['rate<0.01'],    // moins de 1 % d'erreurs
+  },
+};
+
+export default function () {
+  const res = http.get(`${__ENV.BASE_URL}/carte`);
+  check(res, { 'statut 200': (r) => r.status === 200 });
+  sleep(1);
+}
+```
+
+```sh
+K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=charge-2026-10.html \
+  k6 run -e BASE_URL=https://recette.exemple.fr charge.js
+```
+
+Le rapport HTML exporté garde la trace de chaque revue. Le nombre d'utilisateurs simultanés se déduit du pic relevé par la mesure d'audience, pas d'un chiffre arbitraire. Le test se lance sur un environnement de recette ; sur la production, il se prévient auprès de l'hébergeur.
+
+**4. Trouver le goulot d'étranglement.** Pendant le test, relever le processeur et la mémoire de chaque conteneur (`docker stats`) ou la puissance par processus avec Scaphandre (onglet « Application Backend (API, batch …) »). La ressource qui sature la première désigne la prochaine optimisation : requête SQL lente, cache serveur absent ([critère 7.1](../../backend/7-1_cache-serveur/)), traitement à décaler.
+
+**5. Documenter** dans la déclaration d'écoconception : la date de la revue et le score RGESN, les parcours mesurés et leurs résultats, le scénario de charge et le goulot identifié, puis les actions envisagées, comme le demande la mise en œuvre.
+
+{{% /tab %}}
+
 {{% tab tabName="Site Web" %}}
 
 Le chapitre « **Evaluer l'impact du parcours utilisateur** » de la page [Evaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer) du guide des **Designers Éthiques** explique comment évaluer périodiquement l'empreinte d'un site avec [`GreenIT-Analysis`](https://github.com/cnumr/GreenIT-Analysis) ([Chrome](https://chromewebstore.google.com/detail/greenit-analysis/mofbfhffeklkbebfclfaiifefjflcpad?pli=1), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/greenit-analysis/)), l'extension du [Collectif GreenIT](https://collectif.greenit.fr/).
@@ -133,81 +185,14 @@ Pour une revue régulière de l'infrastructure :
 - côté hébergeurs européens, [OVHcloud Impact Tracker](https://www.ovhcloud.com/en/about-us/environmental-impact-tracker/) (scopes 1 à 3) et le [calculateur de Scaleway](https://www.scaleway.com/en/environmental-footprint-calculator/) (carbone **et** eau, méthode ADEME) détaillent l'empreinte par produit. [Infomaniak](https://www.infomaniak.com/en/ecology) l'affiche sur la facture.
 
 {{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
-
-**1. Fixer le rythme.** Le critère ne fixe pas de fréquence. Un rythme courant : une auto-évaluation complète du RGESN chaque année et à chaque changement significatif (refonte, fonctionnalité majeure, changement d'hébergeur), et des mesures automatiques à chaque mise en production. Dans un système d'information qui compte de nombreux services, le [diagnostic rapide EROOM](https://boavizta.org/eroom/diagnostic-rapide) de Boavizta (16 questions, 10 à 15 minutes par service) aide à choisir lesquels revoir en premier, avant l'auto-évaluation complète.
-
-**2. Automatiser l'audit de performance** sur quelques parcours représentatifs, les plus consultés et les plus lourds. Les assertions Lighthouse CI du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) bloquent une version qui dépasse le budget. Pour repérer aussi la dérive due aux contenus ajoutés entre deux versions, lancer les mêmes mesures chaque semaine. Avec GitHub Actions :
-
-```yaml
-on:
-  release:
-    types: [published]   # à chaque mise en production
-  schedule:
-    - cron: "0 6 * * 1"  # et chaque lundi à 6 h UTC
-```
-
-**3. Ajouter un test de charge**, que demande aussi le critère. Avec [k6](https://grafana.com/docs/k6/latest/) (Grafana Labs, open source), le scénario s'écrit en JavaScript, avec des seuils qui font échouer le test :
-
-```js
-import http from 'k6/http';
-import { check, sleep } from 'k6';
-
-export const options = {
-  stages: [
-    { duration: '1m', target: 50 },  // montée à 50 utilisateurs simultanés
-    { duration: '3m', target: 50 },
-    { duration: '1m', target: 0 },
-  ],
-  thresholds: {
-    http_req_duration: ['p(95)<500'],  // 95 % des réponses en moins de 500 ms
-    http_req_failed: ['rate<0.01'],    // moins de 1 % d'erreurs
-  },
-};
-
-export default function () {
-  const res = http.get(`${__ENV.BASE_URL}/carte`);
-  check(res, { 'statut 200': (r) => r.status === 200 });
-  sleep(1);
-}
-```
-
-```sh
-K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=charge-2026-10.html \
-  k6 run -e BASE_URL=https://recette.exemple.fr charge.js
-```
-
-Le rapport HTML exporté garde la trace de chaque revue. Le nombre d'utilisateurs simultanés se déduit du pic relevé par la mesure d'audience, pas d'un chiffre arbitraire. Le test se lance sur un environnement de recette ; sur la production, il se prévient auprès de l'hébergeur.
-
-**4. Trouver le goulot d'étranglement.** Pendant le test, relever le processeur et la mémoire de chaque conteneur (`docker stats`) ou la puissance par processus avec Scaphandre (onglet « Application Backend (API, batch …) »). La ressource qui sature la première désigne la prochaine optimisation : requête SQL lente, cache serveur absent ([critère 7.1](../../backend/7-1_cache-serveur/)), traitement à décaler.
-
-**5. Documenter** dans la déclaration d'écoconception : la date de la revue et le score RGESN, les parcours mesurés et leurs résultats, le scénario de charge et le goulot identifié, puis les actions envisagées, comme le demande la mise en œuvre.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable IT`
-
-- le [critère 1.3](../1-3_referent-ecoconception/) (référent écoconception) : la personne qui organise les revues ;
-- le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : chaque revue mesure l'écart aux objectifs ;
-- le [critère 2.6](../../specifications/2-6_revue-conception-code/) (revue de conception et de code) : la revue technique, au fil des développements ;
-- le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : des indicateurs simples à relever à chaque revue.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
 
-
-### 
+###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="2" id="plus-loin" >}}
-
+{{< tabs tabTotal="3" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [Territoires en Transitions](https://beta.gouv.fr/startups/territoires-en-transitions.html) (beta.gouv.fr, ADEME) intègre la revue au rythme de développement : « **Toutes les pages sont testées à la fin de chaque sprint (toutes les 2 semaines) pour suivre l'évolution du produit** », avec le poids de page, le nombre de requêtes et d'éléments DOM et des indicateurs de vitesse ([Retours d'expérience RGESN](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/)).
@@ -237,5 +222,15 @@ Un critère « Prioritaire », comme le 1.4, pèse donc plus qu'un critère « M
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable IT`
+
+- le [critère 1.3](../1-3_referent-ecoconception/) (référent écoconception) : la personne qui organise les revues ;
+- le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : chaque revue mesure l'écart aux objectifs ;
+- le [critère 2.6](../../specifications/2-6_revue-conception-code/) (revue de conception et de code) : la revue technique, au fil des développements ;
+- le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : des indicateurs simples à relever à chaque revue.
+
+{{% /tab %}}
 {{< /tabs >}}
 

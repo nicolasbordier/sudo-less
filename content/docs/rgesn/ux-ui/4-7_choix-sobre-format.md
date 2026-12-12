@@ -62,11 +62,9 @@ Le critère est validé si le service n'utilise pas de contenu vidéo, audio ou 
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Ce qu'en disent d'autres sources
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="4" id="complement" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Designer`, `Développeur`
@@ -90,6 +88,19 @@ Profil(s) métier concerné(s) : `Designer`, `Développeur`
 Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), distincte de leur guide d'écoconception général : elle traduit les 78 critères du RGESN en actions concrètes pour les designers, organisées par phase de projet. Le passage consacré au critère 4.7 reprend presque mot pour mot le RGESN, avec un exemple qui inverse volontairement la hiérarchie de sobriété habituelle pour illustrer le principe : « Privilégier le texte ou l'image au lieu de l'animation, la vidéo ou le son lorsque cela est possible. Choisir la solution au besoin utilisateur la plus sobre possible (texte plutôt qu'image, animation plutôt que vidéo par exemple). »
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification qui va au-delà du simple constat d'absence : « Les contenus apportés par le service numérique sont essentiellement textuels, et via des pièces jointes bureautique de taille modérée à moyenne. » Contrairement aux critères voisins 4.5 et 4.6 sur cette même déclaration — validés par absence totale de composants ou de médias concernés — celui-ci documente un choix positif (contenu textuel et pièces jointes de taille maîtrisée) plutôt qu'une simple absence de risque.
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -98,19 +109,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Designer`
 Ce critère est le prolongement direct du [critère 4.6](../4-6_contenu-porteur-information/) (contenu porteur d'information) : le 4.6 pose la question « ce média est-il utile ? » ; une fois la réponse « oui » établie, le 4.7 pose la question suivante, « une fois ce média jugé utile, quel est le format le plus léger capable de porter la même information ? ». Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C, déjà citées pour le 4.6 dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), couvrent d'ailleurs implicitement ce prolongement dans la même recommandation : « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives » — sans dédier de fiche séparée à la hiérarchie texte/image/audio/vidéo du RGESN.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification qui va au-delà du simple constat d'absence : « Les contenus apportés par le service numérique sont essentiellement textuels, et via des pièces jointes bureautique de taille modérée à moyenne. » Contrairement aux critères voisins 4.5 et 4.6 sur cette même déclaration — validés par absence totale de composants ou de médias concernés — celui-ci documente un choix positif (contenu textuel et pièces jointes de taille maîtrisée) plutôt qu'une simple absence de risque.
-
-{{% /tab %}}
-
 {{< /tabs >}}

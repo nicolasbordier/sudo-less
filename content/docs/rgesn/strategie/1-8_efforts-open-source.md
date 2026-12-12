@@ -70,33 +70,7 @@ Le critère est **validé** si le code du service est publié en licence libre, 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="code.gouv.fr / DINUM" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Juridique`
-
-Pour un acteur public français, l'ouverture du code source n'est pas qu'une bonne pratique d'écoconception : c'est une **obligation légale**. Depuis la loi pour une République numérique, le code source produit par une administration est un **document administratif communicable**, soumis aux mêmes obligations d'ouverture que les bases de données publiques.
-
-Le [Pôle open source et communs numériques de la DINUM](https://code.gouv.fr/fr/), qui pilote cette politique depuis la circulaire du Premier ministre du 27 avril 2021, propose plusieurs ressources directement actionnables :
-
-- [code.gouv.fr](https://code.gouv.fr/fr/) recense les codes sources et bibliothèques publiés par les administrations, pour favoriser leur **réutilisation** plutôt qu'un redéveloppement (cf. mise en œuvre du critère) ;
-- son [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) liste, pour un code source public, les licences reconnues à la fois par la FSF et l'OSI : permissives (**MIT**, **Apache 2.0**, **BSD**) ou à réciprocité (**GPL v3**, **AGPL v3**, **LGPL v3**, **MPL 2.0**, **EPL 2.0**, **EUPL 1.2**). Il y ajoute la famille française **CeCILL** (CEA, CNRS, Inria), reconnue par une seule des deux : la CeCILL 2.1 par l'OSI, les CeCILL-B et CeCILL-C par la FSF ;
-- le [Socle Interministériel des Logiciels Libres (SILL)](https://code.gouv.fr/sill/) référence les logiciels libres recommandés pour l'administration, à privilégier lors du choix de composants tiers.
-
-{{% /tab %}}
-
-{{% tab tabName="beta.gouv.fr" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`
-
-Le [Manifeste beta.gouv.fr](https://beta.gouv.fr/manifeste) fait de l'open source un principe fondateur plutôt qu'une option : « En contrepartie de cette autonomie, l'équipe assure une transparence la plus large possible sur son travail (**code source ouvert**, mesure de l'impact publique, budget ouvert, démonstrations fréquentes, documentation facilement accessible). » Toutes les startups d'État publient ainsi par défaut leur code sur l'organisation [github.com/betagouv](https://github.com/betagouv), qui compte plus de 700 dépôts publics.
-
-Cette politique de « open source par défaut » illustre concrètement l'esprit du critère 1.8 : l'ouverture du code n'est pas traitée comme un effort ponctuel à justifier a posteriori, mais comme une contrainte de conception dès le départ du projet.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
@@ -135,7 +109,7 @@ git filter-repo --sensitive-data-removal --replace-text secrets.txt
 
 Le fichier `secrets.txt` contient une chaîne par ligne, remplacée par `***REMOVED***`.
 
-**4. Indiquer la licence dans chaque fichier.** Après le choix de la licence (onglet « code.gouv.fr / DINUM »), l'outil [REUSE](https://reuse.software/) de la FSFE ajoute un en-tête SPDX à chaque fichier, télécharge le texte de la licence et vérifie que rien ne manque :
+**4. Indiquer la licence dans chaque fichier.** Après le choix de la licence (onglet [« code.gouv.fr / DINUM »](#sources-codegouvfr-dinum)), l'outil [REUSE](https://reuse.software/) de la FSFE ajoute un en-tête SPDX à chaque fichier, télécharge le texte de la licence et vérifie que rien ne manque :
 
 ```sh
 reuse annotate --copyright "Ministère de l'Exemple" --license EUPL-1.2 --recursive src/
@@ -150,15 +124,35 @@ reuse lint
 **7. Documenter** dans la déclaration d'écoconception : l'adresse du dépôt, la licence, et les parties non publiées avec leur raison (confidentialité, propriété intellectuelle de tiers), comme l'exige le moyen de test.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Développement`
+###
+### Ce qu'en disent d'autres sources
 
-- le [critère 1.9](../1-9_technologies-standard/) (technologies standard) : code ouvert et formats standard se renforcent ;
-- le [critère 1.10](../1-10_api-materiel/) (API ouvertes pour le matériel) : la même ouverture, appliquée au matériel ;
-- le [critère 3.1](../../architecture/3-1_architecture-composants/) (composants écoconçus) : réutiliser une brique libre plutôt que la développer ;
-- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) (maintenance et décommissionnement) : un code publié peut être repris après la fin du service.
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="code.gouv.fr / DINUM" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Juridique`
+
+Pour un acteur public français, l'ouverture du code source n'est pas qu'une bonne pratique d'écoconception : c'est une **obligation légale**. Depuis la loi pour une République numérique, le code source produit par une administration est un **document administratif communicable**, soumis aux mêmes obligations d'ouverture que les bases de données publiques.
+
+Le [Pôle open source et communs numériques de la DINUM](https://code.gouv.fr/fr/), qui pilote cette politique depuis la circulaire du Premier ministre du 27 avril 2021, propose plusieurs ressources directement actionnables :
+
+- [code.gouv.fr](https://code.gouv.fr/fr/) recense les codes sources et bibliothèques publiés par les administrations, pour favoriser leur **réutilisation** plutôt qu'un redéveloppement (cf. mise en œuvre du critère) ;
+- son [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) liste, pour un code source public, les licences reconnues à la fois par la FSF et l'OSI : permissives (**MIT**, **Apache 2.0**, **BSD**) ou à réciprocité (**GPL v3**, **AGPL v3**, **LGPL v3**, **MPL 2.0**, **EPL 2.0**, **EUPL 1.2**). Il y ajoute la famille française **CeCILL** (CEA, CNRS, Inria), reconnue par une seule des deux : la CeCILL 2.1 par l'OSI, les CeCILL-B et CeCILL-C par la FSF ;
+- le [Socle Interministériel des Logiciels Libres (SILL)](https://code.gouv.fr/sill/) référence les logiciels libres recommandés pour l'administration, à privilégier lors du choix de composants tiers.
+
+{{% /tab %}}
+
+{{% tab tabName="beta.gouv.fr" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`
+
+Le [Manifeste beta.gouv.fr](https://beta.gouv.fr/manifeste) fait de l'open source un principe fondateur plutôt qu'une option : « En contrepartie de cette autonomie, l'équipe assure une transparence la plus large possible sur son travail (**code source ouvert**, mesure de l'impact publique, budget ouvert, démonstrations fréquentes, documentation facilement accessible). » Toutes les startups d'État publient ainsi par défaut leur code sur l'organisation [github.com/betagouv](https://github.com/betagouv), qui compte plus de 700 dépôts publics.
+
+Cette politique de « open source par défaut » illustre concrètement l'esprit du critère 1.8 : l'ouverture du code n'est pas traitée comme un effort ponctuel à justifier a posteriori, mais comme une contrainte de conception dès le départ du projet.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -168,8 +162,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Développemen
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Le contraste entre deux déclarations d'écoconception publiques illustre bien les deux issues possibles de ce critère :
@@ -192,4 +185,14 @@ Ces exemples illustrent, en creux, pourquoi ce critère va au-delà de la seule 
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Développement`
+
+- le [critère 1.9](../1-9_technologies-standard/) (technologies standard) : code ouvert et formats standard se renforcent ;
+- le [critère 1.10](../1-10_api-materiel/) (API ouvertes pour le matériel) : la même ouverture, appliquée au matériel ;
+- le [critère 3.1](../../architecture/3-1_architecture-composants/) (composants écoconçus) : réutiliser une brique libre plutôt que la développer ;
+- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) (maintenance et décommissionnement) : un code publié peut être repris après la fin du service.
+
+{{% /tab %}}
 {{< /tabs >}}

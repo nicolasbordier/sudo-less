@@ -68,38 +68,7 @@ Par ailleurs, pour valider le critère, le service devrait avoir mis en place le
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="AFNOR et W3C" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
-
-L'[AFNOR Spec 2314](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) propose une méthode d'évaluation des impacts sur tout le cycle de vie du service d'IA, entraînement compris : c'est le cadre des indicateurs que le 9.3 demande de suivre.
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency » et de mesurer les impacts « throughout their lifecycle », y compris ceux des tiers, avec « credible estimates » à défaut de données directes.
-
-{{% /tab %}}
-
-{{% tab tabName="Réutiliser plutôt qu'entraîner" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
-
-Du moins coûteux au plus coûteux :
-
-| Approche | Ce qui est entraîné |
-|---|---|
-| Modèle pré-entraîné utilisé tel quel | Rien |
-| Affinage partiel (LoRA, dernières couches) | Une petite partie des paramètres |
-| Affinage complet d'un modèle pré-entraîné | Tous les paramètres, à partir d'un point de départ |
-| Entraînement depuis zéro | Tous les paramètres, depuis le hasard |
-
-**L'état de l'art se consulte avant de concevoir**, comme le demande le moyen de test : catalogues de modèles par tâche (le Hub de Hugging Face, par exemple), articles et modèles publiés par la communauté. Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT en fait sa fiche [0018 « Utiliser des modèles déjà entraînés »](https://ria.greenit.fr/fr/fiches/RIA_0018-utiliser-des-modeles-deja-entraines), qui cite aussi les catalogues de Kaggle et de TensorFlow.
-
-**L'affinage partiel change l'ordre de grandeur.** Pour GPT-3, les auteurs de [LoRA](https://arxiv.org/abs/2106.09685) indiquent que la méthode « can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times », par rapport à un affinage complet.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`
@@ -131,14 +100,39 @@ Testé le 30 octobre 2026 avec CodeCarbon 3.3.2 (voir le [critère 9.2](../9-2_m
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Réutiliser plutôt qu'entraîner" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
 
-- le [critère 9.2](../9-2_methode-apprentissage/) (méthode) : la méthode la plus simple d'abord ;
-- le [critère 9.4](../9-4_donnees-apprentissage/) (données) : moins de données, c'est aussi moins d'entraînement ;
-- le [critère 9.5](../9-5_frequence-reentrainement/) (réentraînement) : chaque nouvel entraînement repasse par la même mesure ;
-- le [critère 8.10](../../hebergement/8-10_decalage-asynchrone/) (traitements décalés) : un entraînement est un calcul asynchrone.
+Du moins coûteux au plus coûteux :
+
+| Approche | Ce qui est entraîné |
+|---|---|
+| Modèle pré-entraîné utilisé tel quel | Rien |
+| Affinage partiel (LoRA, dernières couches) | Une petite partie des paramètres |
+| Affinage complet d'un modèle pré-entraîné | Tous les paramètres, à partir d'un point de départ |
+| Entraînement depuis zéro | Tous les paramètres, depuis le hasard |
+
+**L'état de l'art se consulte avant de concevoir**, comme le demande le moyen de test : catalogues de modèles par tâche (le Hub de Hugging Face, par exemple), articles et modèles publiés par la communauté. Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT en fait sa fiche [0018 « Utiliser des modèles déjà entraînés »](https://ria.greenit.fr/fr/fiches/RIA_0018-utiliser-des-modeles-deja-entraines), qui cite aussi les catalogues de Kaggle et de TensorFlow.
+
+**L'affinage partiel change l'ordre de grandeur.** Pour GPT-3, les auteurs de [LoRA](https://arxiv.org/abs/2106.09685) indiquent que la méthode « can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times », par rapport à un affinage complet.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="AFNOR et W3C" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+
+L'[AFNOR Spec 2314](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) propose une méthode d'évaluation des impacts sur tout le cycle de vie du service d'IA, entraînement compris : c'est le cadre des indicateurs que le 9.3 demande de suivre.
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency » et de mesurer les impacts « throughout their lifecycle », y compris ceux des tiers, avec « credible estimates » à défaut de données directes.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -148,8 +142,7 @@ Profil(s) métier concerné(s) : `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -164,4 +157,14 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`
+
+- le [critère 9.2](../9-2_methode-apprentissage/) (méthode) : la méthode la plus simple d'abord ;
+- le [critère 9.4](../9-4_donnees-apprentissage/) (données) : moins de données, c'est aussi moins d'entraînement ;
+- le [critère 9.5](../9-5_frequence-reentrainement/) (réentraînement) : chaque nouvel entraînement repasse par la même mesure ;
+- le [critère 8.10](../../hebergement/8-10_decalage-asynchrone/) (traitements décalés) : un entraînement est un calcul asynchrone.
+
+{{% /tab %}}
 {{< /tabs >}}

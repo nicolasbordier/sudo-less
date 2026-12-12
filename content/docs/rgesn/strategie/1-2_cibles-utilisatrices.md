@@ -70,12 +70,10 @@ Pour valider ce critère, le **profil des cibles utilisatrices ainsi que l’ana
 
 ---
 
-### 
-### Complément pour appliquer concrètement cette recommandation ?
+###
+### Ce qu'en disent d'autres sources
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
@@ -125,27 +123,14 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 Les équipes peuvent également solliciter gratuitement l'accompagnement d'experts en recherche utilisateur via le dispositif [Commando UX](https://design.numerique.gouv.fr/commando-ux/).
 
 {{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
-
-- le [critère 1.1](../1-1_evaluation-utilite/) (évaluation de l'utilité) : les besoins des cibles fondent l'évaluation de l'utilité ;
-- le [critère 2.1](../../specifications/2-1_profils-materiels/) (profils de matériels) : les cibles déterminent les terminaux et les connexions à prendre en charge ;
-- le [critère 4.3](../../ux-ui/4-3_parcours-navigation/) (parcours de navigation) : les parcours se conçoivent à partir des besoins des cibles ;
-- le [critère 9.1](../../algorithmie/9-1_necessite-entrainement/) (nécessité d'un entraînement) : un apprentissage ne se justifie que par un besoin documenté de ces cibles.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
 
-### 
+###
 ### Pour aller plus loin :
 
-
-{{< tabs tabTotal="2" id="plus-loin" >}}
-
+{{< tabs tabTotal="3" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Exemple illustrant l'impact d'une définition claire (ou floue) des besoins sur la sobriété d'une interface :
@@ -166,4 +151,14 @@ La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard
 Cette norme donne une **portée internationale** à cette exigence, aujourd'hui portée en France par le RGESN et le GR491, et constitue une référence utile pour les organisations opérant à l'international.
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
+
+- le [critère 1.1](../1-1_evaluation-utilite/) (évaluation de l'utilité) : les besoins des cibles fondent l'évaluation de l'utilité ;
+- le [critère 2.1](../../specifications/2-1_profils-materiels/) (profils de matériels) : les cibles déterminent les terminaux et les connexions à prendre en charge ;
+- le [critère 4.3](../../ux-ui/4-3_parcours-navigation/) (parcours de navigation) : les parcours se conçoivent à partir des besoins des cibles ;
+- le [critère 9.1](../../algorithmie/9-1_necessite-entrainement/) (nécessité d'un entraînement) : un apprentissage ne se justifie que par un besoin documenté de ces cibles.
+
+{{% /tab %}}
 {{< /tabs >}}

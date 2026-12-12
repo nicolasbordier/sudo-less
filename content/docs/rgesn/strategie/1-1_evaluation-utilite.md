@@ -87,12 +87,35 @@ Par ailleurs, cette étude devrait inclure une analyse qualitative des impacts e
 
 ---
 
-### 
+###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Outils" %}}
 
-{{< tabs tabTotal="9" id="complement" >}}
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`, `UX Designer`
+
+Des outils gratuits pour évaluer l'utilité et les impacts d'un service :
+
+- [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (Adveris) : plugin Figma qui prédit le score EcoIndex d'une maquette, avant d'écrire du code ;
+- [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco) : extension navigateur pour s'auto-évaluer sur les critères du RGESN, avec un export à intégrer dans la déclaration d'écoconception ;
+- [monACVnumérique.fr](https://globalecoconcept.com/outil/) : ACV simplifiée d'un service en 10 questions, pour un premier ordre de grandeur des impacts ;
+- [NumEcoEval](https://spote.developpement-durable.gouv.fr/offre/numecoeval-outil-de-mesure-de-l-empreinte-environnementale-du-numerique) (MiNumEco) : empreinte d'un système d'information complet, plus adapté à un SI qu'à un seul service.
+
+Deux méthodes d'atelier :
+
+- [Impact Poker](https://www.suricats-consulting.com/impact-poker-agile-engage/) (Suricats Consulting, CC BY-SA) adapte le planning poker : chaque membre de l'équipe évalue l'impact d'une user story, puis l'équipe en discute. L'utilité se questionne ainsi **au fil de l'eau**, fonctionnalité par fonctionnalité ;
+- [Tarot Cards of Tech](https://tarotcardsoftech.artefactgroup.com/) (Artefact) révèle, au moment du cadrage, les conséquences involontaires d'un produit, pour anticiper les effets rebond.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="7" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
@@ -152,7 +175,7 @@ Méfiez-vous des chiffres d'émissions évitées publiés par GeSI (SMARTer 2030
 
 Profil(s) métier concerné(s) : `UX Designer`, `Porteur de projet`
 
-Le guide [AFNOR SPEC 2201 « Écoconception des services numériques »](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315) (avril 2022, consultation gratuite) rassemble 32 fiches pratiques. La norme internationale ISO/IEC TS 20125-1 en est issue (voir l'onglet « Normes internationales »).
+Le guide [AFNOR SPEC 2201 « Écoconception des services numériques »](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315) (avril 2022, consultation gratuite) rassemble 32 fiches pratiques. La norme internationale ISO/IEC TS 20125-1 en est issue (voir l'onglet [« Normes internationales »](#plus-loin-normes-internationales)).
 
 Pour questionner la pertinence du besoin, l'INR propose la **règle des 3U** ([Utile, Utilisable, Utilisé](https://fr.wiki.isit-europe.org/nr/Utile_Utilisable_Utilis%C3%A9)) :
 
@@ -203,45 +226,14 @@ Le programme [beta.gouv.fr](https://beta.gouv.fr/approche/) finance ses « start
 Si le service ne prouve pas son utilité, le comité peut arrêter son financement : dès la phase d'investigation, puisque, d'après le [bilan 2025 du programme](https://www.beta.gouv.fr/content/docs/betagouv_bilan_2025.pdf), « une investigation sur trois s'arrête », ou plus tard, comme pour [Talents numériques](https://beta.gouv.fr/startups/talents.numeriques.html). L'utilité d'un service ne se présuppose pas : elle se prouve et se réévalue dans la durée.
 
 {{% /tab %}}
-
-{{% tab tabName="Outils" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`, `UX Designer`
-
-Des outils gratuits pour évaluer l'utilité et les impacts d'un service :
-
-- [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (Adveris) : plugin Figma qui prédit le score EcoIndex d'une maquette, avant d'écrire du code ;
-- [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco) : extension navigateur pour s'auto-évaluer sur les critères du RGESN, avec un export à intégrer dans la déclaration d'écoconception ;
-- [monACVnumérique.fr](https://globalecoconcept.com/outil/) : ACV simplifiée d'un service en 10 questions, pour un premier ordre de grandeur des impacts ;
-- [NumEcoEval](https://spote.developpement-durable.gouv.fr/offre/numecoeval-outil-de-mesure-de-l-empreinte-environnementale-du-numerique) (MiNumEco) : empreinte d'un système d'information complet, plus adapté à un SI qu'à un seul service.
-
-Deux méthodes d'atelier :
-
-- [Impact Poker](https://www.suricats-consulting.com/impact-poker-agile-engage/) (Suricats Consulting, CC BY-SA) adapte le planning poker : chaque membre de l'équipe évalue l'impact d'une user story, puis l'équipe en discute. L'utilité se questionne ainsi **au fil de l'eau**, fonctionnalité par fonctionnalité ;
-- [Tarot Cards of Tech](https://tarotcardsoftech.artefactgroup.com/) (Artefact) révèle, au moment du cadrage, les conséquences involontaires d'un produit, pour anticiper les effets rebond.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
-
-- le [critère 1.2](../1-2_cibles-utilisatrices/) (cibles utilisatrices) : l'utilité se mesure au regard des besoins de cibles identifiées ;
-- le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : l'évaluation fournit la situation de départ des objectifs à fixer ;
-- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : la même question, posée à l'échelle d'une fonctionnalité ;
-- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) (maintenance et décommissionnement) : un service dont l'utilité n'est plus démontrée se décommissionne ;
-- le [critère 9.1](../../algorithmie/9-1_necessite-entrainement/) (nécessité d'un entraînement) : la même question, pour l'apprentissage automatique.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
 
-### 
+###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="3" id="plus-loin" >}}
-
+{{< tabs tabTotal="4" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Exemples d'**effets rebond** ou de services non questionnés :
@@ -276,5 +268,16 @@ La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard
 Cette norme donne une **portée internationale** au cadre aujourd'hui franco-français du RGESN et de l'AFNOR SPEC 2201, et constitue une référence utile pour les organisations opérant à l'international ou souhaitant anticiper de futures exigences réglementaires.
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+- le [critère 1.2](../1-2_cibles-utilisatrices/) (cibles utilisatrices) : l'utilité se mesure au regard des besoins de cibles identifiées ;
+- le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : l'évaluation fournit la situation de départ des objectifs à fixer ;
+- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : la même question, posée à l'échelle d'une fonctionnalité ;
+- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) (maintenance et décommissionnement) : un service dont l'utilité n'est plus démontrée se décommissionne ;
+- le [critère 9.1](../../algorithmie/9-1_necessite-entrainement/) (nécessité d'un entraînement) : la même question, pour l'apprentissage automatique.
+
+{{% /tab %}}
 {{< /tabs >}}
 

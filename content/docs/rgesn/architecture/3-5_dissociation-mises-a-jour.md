@@ -77,9 +77,7 @@ Pour valider ce critère :
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="4" id="complement" >}}
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Semantic Versioning" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
@@ -132,6 +130,19 @@ Le même principe existe aussi au niveau des systèmes d'exploitation, avec là 
 Le signal à retenir : une politique « LTS » n'est pas un standard universel — elle doit être définie et documentée pour le langage/framework/OS réellement utilisé, plutôt que supposée par analogie avec Node.js ou Ubuntu.
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — cohérent avec la « Mise en œuvre » du critère elle-même, qui précise qu'il concerne « plus rarement » les services destinés aux utilisateurs finaux comme FACE, et davantage les API, bibliothèques et frameworks.
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -142,19 +153,4 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
 - le [critère 2.4](../../specifications/2-4_anciennes-versions-os/) (anciennes versions d'OS et de navigateurs) : un correctif séparé reste installable sur une version ancienne.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — cohérent avec la « Mise en œuvre » du critère elle-même, qui précise qu'il concerne « plus rarement » les services destinés aux utilisateurs finaux comme FACE, et davantage les API, bibliothèques et frameworks.
-
-{{% /tab %}}
-
 {{< /tabs >}}

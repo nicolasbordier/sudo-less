@@ -68,9 +68,69 @@ Le critère est validé si le service numérique respecte les conditions cumulat
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+**Un bouton « Mode sobre »**, accessible en un clic comme le recommande l'Arcom, dont la valeur par défaut suit les préférences du navigateur quand elles existent :
+
+```html
+<button type="button" id="mode-sobre" aria-pressed="false">Mode sobre</button>
+<a href="/mode-sobre">Ce que change le mode sobre</a>
+
+<video controls preload="none" poster="conference.jpg"
+       data-src-sobre="conference-360p.mp4"
+       data-src-standard="conference-720p.mp4"></video>
+```
+
+```js
+const bouton = document.querySelector('#mode-sobre');
+const preferenceNavigateur = navigator.connection?.saveData === true;
+
+function appliquer(actif) {
+  document.documentElement.classList.toggle('sobre', actif);
+  bouton.setAttribute('aria-pressed', String(actif));
+  for (const video of document.querySelectorAll('video[data-src-sobre]')) {
+    video.src = actif ? video.dataset.srcSobre : video.dataset.srcStandard;
+  }
+}
+
+const choix = localStorage.getItem('mode-sobre');
+appliquer(choix === null ? preferenceNavigateur : choix === 'oui');
+
+bouton.addEventListener('click', () => {
+  const actif = !document.documentElement.classList.contains('sobre');
+  localStorage.setItem('mode-sobre', actif ? 'oui' : 'non');
+  appliquer(actif);
+});
+```
+
+```css
+.sobre *, .sobre *::before, .sobre *::after {
+  animation: none !important;
+  transition: none !important;
+}
+```
+
+- **`aria-pressed`** annonce l'état de l'interrupteur aux lecteurs d'écran.
+- **`localStorage`** conserve le choix dans le navigateur, sans compte, sans cookie et sans requête.
+- **`navigator.connection?.saveData`** active le mode sobre par défaut si le navigateur transmet une préférence d'économie de données (voir l'onglet [W3C](#sources-w3c-web-sustainability-guidelines)).
+- **Vidéos** : avec `preload="none"`, rien n'est téléchargé avant la lecture, et le mode sobre choisit la source en 360p.
+
+**Une limite pour les images.** Masquer une balise `<img>` par une classe CSS n'empêche pas son téléchargement (voir le [critère 6.5](../../frontend/6-5_chargement-ressources/)). Pour « l'affichage des images au clic », la version sobre doit être produite côté serveur, ou les images insérées par JavaScript à la demande, comme au Low-tech Lab (voir les retours d'expériences).
+
+**Documenter les gains**, comme l'exige le moyen de test : mesurer le poids transféré de chaque page principale dans les deux modes (onglet **Réseau**, cache désactivé), puis publier ces mesures dans la page « Ce que change le mode sobre » et dans la déclaration d'écoconception. Ne les convertir en CO2 ou en énergie qu'avec une méthode reconnue (voir l'onglet [« Arcom et RCP de l'ADEME »](#sources-arcom-et-rcp-de-lademe)).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -119,72 +179,7 @@ Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Conce
 
 Elle donne ainsi des repères que le RGESN ne chiffre pas : **un ou deux clics**, et **tous** les réglages sobres d'un coup.
 
-**Le RCP de l'ADEME.** Pour afficher une information environnementale, le RGESN demande une méthode reconnue, comme le [Référentiel par catégorie de produit (RCP) d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME. L'onglet « Équivalences » du [critère 4.12](../4-12_impacts-fonctionnalites/) montre pourquoi une information sans méthode reconnue peut induire en erreur.
-
-{{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-**Un bouton « Mode sobre »**, accessible en un clic comme le recommande l'Arcom, dont la valeur par défaut suit les préférences du navigateur quand elles existent :
-
-```html
-<button type="button" id="mode-sobre" aria-pressed="false">Mode sobre</button>
-<a href="/mode-sobre">Ce que change le mode sobre</a>
-
-<video controls preload="none" poster="conference.jpg"
-       data-src-sobre="conference-360p.mp4"
-       data-src-standard="conference-720p.mp4"></video>
-```
-
-```js
-const bouton = document.querySelector('#mode-sobre');
-const preferenceNavigateur = navigator.connection?.saveData === true;
-
-function appliquer(actif) {
-  document.documentElement.classList.toggle('sobre', actif);
-  bouton.setAttribute('aria-pressed', String(actif));
-  for (const video of document.querySelectorAll('video[data-src-sobre]')) {
-    video.src = actif ? video.dataset.srcSobre : video.dataset.srcStandard;
-  }
-}
-
-const choix = localStorage.getItem('mode-sobre');
-appliquer(choix === null ? preferenceNavigateur : choix === 'oui');
-
-bouton.addEventListener('click', () => {
-  const actif = !document.documentElement.classList.contains('sobre');
-  localStorage.setItem('mode-sobre', actif ? 'oui' : 'non');
-  appliquer(actif);
-});
-```
-
-```css
-.sobre *, .sobre *::before, .sobre *::after {
-  animation: none !important;
-  transition: none !important;
-}
-```
-
-- **`aria-pressed`** annonce l'état de l'interrupteur aux lecteurs d'écran.
-- **`localStorage`** conserve le choix dans le navigateur, sans compte, sans cookie et sans requête.
-- **`navigator.connection?.saveData`** active le mode sobre par défaut si le navigateur transmet une préférence d'économie de données (voir l'onglet W3C).
-- **Vidéos** : avec `preload="none"`, rien n'est téléchargé avant la lecture, et le mode sobre choisit la source en 360p.
-
-**Une limite pour les images.** Masquer une balise `<img>` par une classe CSS n'empêche pas son téléchargement (voir le [critère 6.5](../../frontend/6-5_chargement-ressources/)). Pour « l'affichage des images au clic », la version sobre doit être produite côté serveur, ou les images insérées par JavaScript à la demande, comme au Low-tech Lab (voir les retours d'expériences).
-
-**Documenter les gains**, comme l'exige le moyen de test : mesurer le poids transféré de chaque page principale dans les deux modes (onglet **Réseau**, cache désactivé), puis publier ces mesures dans la page « Ce que change le mode sobre » et dans la déclaration d'écoconception. Ne les convertir en CO2 ou en énergie qu'avec une méthode reconnue (voir l'onglet « Arcom et RCP de l'ADEME »).
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
-
-Ce critère généralise le [critère 4.12](../4-12_impacts-fonctionnalites/) : le 4.12 informe **au moment** d'utiliser une fonctionnalité coûteuse, le 4.15 donne une information **globale** et un réglage **durable** pour tout le service. Cette information suppose d'avoir évalué l'empreinte du service (voir le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/)).
-
-Un mode sobre peut désactiver la lecture automatique ([4.1](../4-1_lecture-automatique/)), privilégier les formats légers ([4.7](../4-7_choix-sobre-format/)) ou se passer des polices téléchargées ([4.8](../4-8_polices-caracteres/)). Un service qui applique déjà ces critères **par défaut** a moins à y gagner : c'est l'argument de DiaLog.
+**Le RCP de l'ADEME.** Pour afficher une information environnementale, le RGESN demande une méthode reconnue, comme le [Référentiel par catégorie de produit (RCP) d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME. L'onglet « Équivalences » du [critère 4.12](../4-12_impacts-fonctionnalites/#complement-equivalences-sources-et-methodologie) montre pourquoi une information sans méthode reconnue peut induire en erreur.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -194,8 +189,7 @@ Un mode sobre peut désactiver la lecture automatique ([4.1](../4-1_lecture-auto
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les deux déclarations publiques citées sur ce site marquent ce critère **« Non validé »**.
@@ -213,4 +207,13 @@ Aucun des deux ne publie de gain chiffré propre à son mode sobre, alors que le
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
+
+Ce critère généralise le [critère 4.12](../4-12_impacts-fonctionnalites/) : le 4.12 informe **au moment** d'utiliser une fonctionnalité coûteuse, le 4.15 donne une information **globale** et un réglage **durable** pour tout le service. Cette information suppose d'avoir évalué l'empreinte du service (voir le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/)).
+
+Un mode sobre peut désactiver la lecture automatique ([4.1](../4-1_lecture-automatique/)), privilégier les formats légers ([4.7](../4-7_choix-sobre-format/)) ou se passer des polices téléchargées ([4.8](../4-8_polices-caracteres/)). Un service qui applique déjà ces critères **par défaut** a moins à y gagner : c'est l'argument de DiaLog.
+
+{{% /tab %}}
 {{< /tabs >}}

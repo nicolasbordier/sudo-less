@@ -62,19 +62,7 @@ Il faut utiliser, lorsque cela est possible, un mécanisme de mise à jour qui n
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C n'ont pas de fiche dédiée aux mécanismes de mise à jour, mais la recommandation [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) recoupe le principe de fond du critère : « Split large or bandwidth-heavy components into smaller modules that load only when needed. Avoid excessive splitting, as it can increase overhead, reduce caching efficiency, and make code harder to maintain. »
-
-Le contexte visé par le W3C est le chargement initial (charger uniquement les modules nécessaires à l'usage courant), alors que le critère 3.6 porte spécifiquement sur les *mises à jour*. Le principe technique sous-jacent est néanmoins le même : un code découpé en modules indépendants permet de ne transférer, au chargement comme à la mise à jour, que les seules parties qui ont réellement changé — c'est exactement ce mécanisme de découpage qui rend possibles les mises à jour incrémentielles décrites ci-contre (Android App Bundle, iOS App Thinning). La mise en garde du W3C contre un découpage excessif s'applique aussi côté mise à jour : trop de petits modules multiplie les requêtes et les métadonnées de version à suivre, avec un gain marginal décroissant.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mises à jour applicatives (mobile)" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Porteur de projet`
@@ -110,12 +98,21 @@ Côté déploiement serveur, l'image de conteneur ([Docker](https://docs.docker.
 C'est une application directe, côté infrastructure, de la même logique que la « Mise en œuvre » du critère décrit pour le poste utilisateur : ne remplacer que les entités dont le code a réellement changé, pas l'ensemble du programme.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+###
+### Ce qu'en disent d'autres sources
 
-Ce critère est complémentaire du [critère 3.5](../3-5_dissociation-mises-a-jour/) (dissociation des mises à jour correctives et évolutives) : le 3.5 porte sur la **nature** de la mise à jour (corrective ou évolutive, et la possibilité de les installer indépendamment l'une de l'autre), tandis que le 3.6 porte sur le **volume de données transféré** pour livrer cette mise à jour, quelle que soit sa nature. Une même stratégie de gestion de versions (SemVer, changelog) peut documenter les deux à la fois : la nature du changement (3.5) et, si le mécanisme de livraison le permet, le fait qu'il ne transfère que les parties modifiées (3.6).
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C n'ont pas de fiche dédiée aux mécanismes de mise à jour, mais la recommandation [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) recoupe le principe de fond du critère : « Split large or bandwidth-heavy components into smaller modules that load only when needed. Avoid excessive splitting, as it can increase overhead, reduce caching efficiency, and make code harder to maintain. »
+
+Le contexte visé par le W3C est le chargement initial (charger uniquement les modules nécessaires à l'usage courant), alors que le critère 3.6 porte spécifiquement sur les *mises à jour*. Le principe technique sous-jacent est néanmoins le même : un code découpé en modules indépendants permet de ne transférer, au chargement comme à la mise à jour, que les seules parties qui ont réellement changé — c'est exactement ce mécanisme de découpage qui rend possibles les mises à jour incrémentielles décrites dans l'onglet [« Mises à jour applicatives (mobile) »](#complement-mises-a-jour-applicatives-mobile) (Android App Bundle, iOS App Thinning). La mise en garde du W3C contre un découpage excessif s'applique aussi côté mise à jour : trop de petits modules multiplie les requêtes et les métadonnées de version à suivre, avec un gain marginal décroissant.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -125,12 +122,18 @@ Ce critère est complémentaire du [critère 3.5](../3-5_dissociation-mises-a-jo
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — le même niveau d'information minimal que pour les critères voisins 3.4 et 3.5 sur cette même déclaration. FACE étant un service web sans mécanisme de mise à jour binaire distribuée (contrairement à une application mobile ou un logiciel installé), l'absence de justification détaillée est cohérente avec la nature même du service.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+
+Ce critère est complémentaire du [critère 3.5](../3-5_dissociation-mises-a-jour/) (dissociation des mises à jour correctives et évolutives) : le 3.5 porte sur la **nature** de la mise à jour (corrective ou évolutive, et la possibilité de les installer indépendamment l'une de l'autre), tandis que le 3.6 porte sur le **volume de données transféré** pour livrer cette mise à jour, quelle que soit sa nature. Une même stratégie de gestion de versions (SemVer, changelog) peut documenter les deux à la fois : la nature du changement (3.5) et, si le mécanisme de livraison le permet, le fait qu'il ne transfère que les parties modifiées (3.6).
+
+{{% /tab %}}
 {{< /tabs >}}

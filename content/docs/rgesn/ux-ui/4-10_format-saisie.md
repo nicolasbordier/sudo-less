@@ -66,59 +66,12 @@ Le critère est validé si l'utilisateur est informé des formats de saisie atte
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
-
-Le critère 4.10 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), « Faciliter la perception des contenus par l'utilisateur », via son [critère consacré aux formulaires](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-saisies-de-donnees-dans-les-formulaires-549d87) : « Est-ce que la validité des données est contrôlée avant la soumission du formulaire ? »
-
-Ses deux tests recoupent presque exactement les deux volets du critère RGESN — informer, puis contrôler :
-
-- « Avez-vous une plage de valeur, un format associé à chaque zone de saisie ? »
-- « Les données attendues dans chaque champ sont-elles clairement exprimées et contrôlées au plus tôt après leur saisie par l'utilisateur ? »
-
-Les précisions du critère en résument le mécanisme environnemental : « Si les données ne sont contrôlées qu'après soumission du formulaire, le nombre d'échanges va augmenter. Le contrôle du format des données attendues avant l'envoi au serveur permet de réduire les transferts de données et les traitements inutiles. » Le GR491 indique d'ailleurs comme moyen de vérification l'onglet **Network** des outils de développement de Chrome — celui-là même utilisé dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) ci-contre.
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
-
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.10 dans sa section [**7.7 Formulaires**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-7-formulaires) : « Informer l'utilisateur du format de saisie attendu avant la soumission du formulaire permet de valider le critère 4.10 ». Il en explique le mécanisme du point de vue de l'utilisateur : « Si l'utilisateur ne sait pas à l'avance le format de saisie attendu, il risque de répondre de façon incorrecte et de soumettre le formulaire à plusieurs reprises, générant ainsi des requêtes superflues. » Et recommande de :
-
-- « indiquer clairement les champs obligatoires (et en haut de page pour les lecteurs d'écran) » ;
-- « donner un exemple de saisie sur ou sous le champ (mettre un exemple dans le champ n'est pas accessible car il disparaît à la saisie) » ;
-- « contraindre, lorsque c'est possible et pertinent, le format de saisie (que des chiffres, format de la date, etc.) » ;
-- « afficher des messages d'erreur explicites en cas d'erreur de saisie, et à l'emplacement du champ concerné » ;
-- « valider les saisies sans requête serveur côté frontend (nécessite l'aide de développeurs) ».
-
-La deuxième recommandation apporte une précision que le RGESN ne donne pas : l'exemple de format ne doit pas être placé dans l'attribut `placeholder` du champ, qui s'efface dès que l'utilisateur commence à taper — au moment précis où il en a besoin. La même section rappelle aussi qu'avant d'optimiser un formulaire, il faut se demander s'il est utile (voir les retours d'expériences ci-dessous).
-
-La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée au [critère 4.9](../4-9_requetes-saisie-utilisateur/), reprend le critère dans sa rubrique **Formulaires** de la phase de prototypage : « Informer l'utilisateur du format de saisie attendu avant sa validation et indiquer les erreurs de saisie avant soumission du formulaire. »
-
-{{% /tab %}}
-
-{{% tab tabName="Accessibilité : au-delà de l'écoconception" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Le premier volet du critère 4.10 — informer l'utilisateur du format attendu — est aussi une **exigence d'accessibilité** à part entière. Le [critère 11.10 du RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.10) (« Dans chaque formulaire, le contrôle de saisie est-il utilisé de manière pertinente ? ») demande notamment, dans son test 11.10.5, qu'une indication du type de données ou du format obligatoire soit « visible dans l'étiquette ou le passage de texte associé au champ préalablement à la validation du formulaire ». Il s'appuie sur les critères WCAG [3.3.1 « Identification des erreurs »](https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html) et [3.3.2 « Étiquettes ou instructions »](https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html). Un formulaire conforme au RGAA sur ce point remplit donc déjà la moitié du critère RGESN.
-
-Le second volet — valider côté client — appelle en revanche une nuance. Le [GOV.UK Design System](https://design-system.service.gov.uk/patterns/validation/), système de design de l'administration britannique, recommande de désactiver la validation HTML5 native des navigateurs (« To turn off HTML5 validation, add 'novalidate' to your form tags »), parce que l'apparence et le contenu de ses bulles d'erreur ne peuvent pas être maîtrisés, et de n'ajouter une validation côté client que si un besoin utilisateur le justifie, en prévenant que « it's hard to tell the user about errors in a way that works reliably across different browsers and assistive technologies ». Il déconseille aussi de valider un champ dès que l'utilisateur le quitte, pour attendre qu'il clique sur « continuer » ou « envoyer ».
-
-Les deux approches ne sont pas incompatibles : il est possible de valider **côté client, au moment de la soumission**, en affichant ses propres messages d'erreur, persistants et associés au champ — ce qui évite à la fois la requête serveur visée par le RGESN et les limites des bulles natives relevées par GOV.UK. C'est l'approche de l'exemple de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
-
-{{% /tab %}}
-
+{{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Pour synthétiser les recommandations ci-contre en un exemple concret, voici un formulaire qui informe du format attendu et valide les saisies avant tout envoi au serveur :
+Pour synthétiser les recommandations citées plus bas en un exemple concret, voici un formulaire qui informe du format attendu et valide les saisies avant tout envoi au serveur :
 
 ```html
 <form id="inscription" action="/inscription" method="post" novalidate>
@@ -176,6 +129,75 @@ Comme le rappelle le RGESN, cette validation ne remplace pas celle du serveur, q
 Pour le **contrôle**, le moyen de test du RGESN se pratique directement dans les outils de développement du navigateur : onglet **Réseau** (Network) ouvert, soumettre le formulaire avec des champs vides ou mal remplis — **aucune requête ne doit apparaître**, et chaque champ en erreur doit afficher son message.
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
+
+Le critère 4.10 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), « Faciliter la perception des contenus par l'utilisateur », via son [critère consacré aux formulaires](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-saisies-de-donnees-dans-les-formulaires-549d87) : « Est-ce que la validité des données est contrôlée avant la soumission du formulaire ? »
+
+Ses deux tests recoupent presque exactement les deux volets du critère RGESN — informer, puis contrôler :
+
+- « Avez-vous une plage de valeur, un format associé à chaque zone de saisie ? »
+- « Les données attendues dans chaque champ sont-elles clairement exprimées et contrôlées au plus tôt après leur saisie par l'utilisateur ? »
+
+Les précisions du critère en résument le mécanisme environnemental : « Si les données ne sont contrôlées qu'après soumission du formulaire, le nombre d'échanges va augmenter. Le contrôle du format des données attendues avant l'envoi au serveur permet de réduire les transferts de données et les traitements inutiles. » Le GR491 indique d'ailleurs comme moyen de vérification l'onglet **Network** des outils de développement de Chrome — celui-là même utilisé dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Développeur`
+
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.10 dans sa section [**7.7 Formulaires**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-7-formulaires) : « Informer l'utilisateur du format de saisie attendu avant la soumission du formulaire permet de valider le critère 4.10 ». Il en explique le mécanisme du point de vue de l'utilisateur : « Si l'utilisateur ne sait pas à l'avance le format de saisie attendu, il risque de répondre de façon incorrecte et de soumettre le formulaire à plusieurs reprises, générant ainsi des requêtes superflues. » Et recommande de :
+
+- « indiquer clairement les champs obligatoires (et en haut de page pour les lecteurs d'écran) » ;
+- « donner un exemple de saisie sur ou sous le champ (mettre un exemple dans le champ n'est pas accessible car il disparaît à la saisie) » ;
+- « contraindre, lorsque c'est possible et pertinent, le format de saisie (que des chiffres, format de la date, etc.) » ;
+- « afficher des messages d'erreur explicites en cas d'erreur de saisie, et à l'emplacement du champ concerné » ;
+- « valider les saisies sans requête serveur côté frontend (nécessite l'aide de développeurs) ».
+
+La deuxième recommandation apporte une précision que le RGESN ne donne pas : l'exemple de format ne doit pas être placé dans l'attribut `placeholder` du champ, qui s'efface dès que l'utilisateur commence à taper — au moment précis où il en a besoin. La même section rappelle aussi qu'avant d'optimiser un formulaire, il faut se demander s'il est utile (voir les retours d'expériences ci-dessous).
+
+La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée au [critère 4.9](../4-9_requetes-saisie-utilisateur/), reprend le critère dans sa rubrique **Formulaires** de la phase de prototypage : « Informer l'utilisateur du format de saisie attendu avant sa validation et indiquer les erreurs de saisie avant soumission du formulaire. »
+
+{{% /tab %}}
+
+{{% tab tabName="Accessibilité : au-delà de l'écoconception" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Le premier volet du critère 4.10 — informer l'utilisateur du format attendu — est aussi une **exigence d'accessibilité** à part entière. Le [critère 11.10 du RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.10) (« Dans chaque formulaire, le contrôle de saisie est-il utilisé de manière pertinente ? ») demande notamment, dans son test 11.10.5, qu'une indication du type de données ou du format obligatoire soit « visible dans l'étiquette ou le passage de texte associé au champ préalablement à la validation du formulaire ». Il s'appuie sur les critères WCAG [3.3.1 « Identification des erreurs »](https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html) et [3.3.2 « Étiquettes ou instructions »](https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html). Un formulaire conforme au RGAA sur ce point remplit donc déjà la moitié du critère RGESN.
+
+Le second volet — valider côté client — appelle en revanche une nuance. Le [GOV.UK Design System](https://design-system.service.gov.uk/patterns/validation/), système de design de l'administration britannique, recommande de désactiver la validation HTML5 native des navigateurs (« To turn off HTML5 validation, add 'novalidate' to your form tags »), parce que l'apparence et le contenu de ses bulles d'erreur ne peuvent pas être maîtrisés, et de n'ajouter une validation côté client que si un besoin utilisateur le justifie, en prévenant que « it's hard to tell the user about errors in a way that works reliably across different browsers and assistive technologies ». Il déconseille aussi de valider un champ dès que l'utilisateur le quitte, pour attendre qu'il clique sur « continuer » ou « envoyer ».
+
+Les deux approches ne sont pas incompatibles : il est possible de valider **côté client, au moment de la soumission**, en affichant ses propres messages d'erreur, persistants et associés au champ — ce qui évite à la fois la requête serveur visée par le RGESN et les limites des bulles natives relevées par GOV.UK. C'est l'approche de l'exemple de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec une justification qui applique exactement la recommandation des Designers Éthiques : « Les champs sont accompagnés d'une description avec un exemple de format attendu, en dessous du label quand cela est nécessaire. » La précision « quand cela est nécessaire » est intéressante : tous les champs n'ont pas besoin d'un texte d'aide (un nom, une ville), et en ajouter partout alourdirait le formulaire sans bénéfice.
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque également ce critère **« Validé »**, avec une justification qui couvre les deux volets du critère : « Les formulaires sont basés sur des listes de choix, cases à cocher, dates et textes libres. Les formats de date sont précisés ainsi que les longueur de texte. Une validation côté client est effectuée avant envoi de requête. » La première phrase montre un levier que le RGESN range parmi les « formats par défaut contraints » : chaque liste de choix ou case à cocher remplace un champ libre, et supprime à la source les erreurs de format possibles.
+
+Enfin, le [guide des Designers Éthiques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-7-formulaires) rapporte leur propre cas, qui illustre l'option la plus radicale : sur leur site, « le formulaire de contact Wordpress a été remplacé par une simple adresse e-mail ». Effet de bord notable : le nombre de spams reçus « est passé d'une dizaine par jour à quelques-uns par semaine », les robots visant probablement ce plugin de formulaire très répandu. Sans formulaire, le critère devient non applicable — et il n'y a plus aucune soumission en erreur à éviter.
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -188,23 +210,4 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas d
 Le [critère 4.11](../4-11_poids-formats-fichiers/) (informer l'utilisateur des poids et formats de fichier attendus), qui le suit directement dans le RGESN, applique la même logique aux champs de transfert de fichier, où une erreur de format coûte bien plus cher : c'est alors le fichier entier qui a été envoyé pour rien.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec une justification qui applique exactement la recommandation des Designers Éthiques : « Les champs sont accompagnés d'une description avec un exemple de format attendu, en dessous du label quand cela est nécessaire. » La précision « quand cela est nécessaire » est intéressante : tous les champs n'ont pas besoin d'un texte d'aide (un nom, une ville), et en ajouter partout alourdirait le formulaire sans bénéfice.
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque également ce critère **« Validé »**, avec une justification qui couvre les deux volets du critère : « Les formulaires sont basés sur des listes de choix, cases à cocher, dates et textes libres. Les formats de date sont précisés ainsi que les longueur de texte. Une validation côté client est effectuée avant envoi de requête. » La première phrase montre un levier que le RGESN range parmi les « formats par défaut contraints » : chaque liste de choix ou case à cocher remplace un champ libre, et supprime à la source les erreurs de format possibles.
-
-Enfin, le [guide des Designers Éthiques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-7-formulaires) rapporte leur propre cas, qui illustre l'option la plus radicale : sur leur site, « le formulaire de contact Wordpress a été remplacé par une simple adresse e-mail ». Effet de bord notable : le nombre de spams reçus « est passé d'une dizaine par jour à quelques-uns par semaine », les robots visant probablement ce plugin de formulaire très répandu. Sans formulaire, le critère devient non applicable — et il n'y a plus aucune soumission en erreur à éviter.
-
-{{% /tab %}}
-
 {{< /tabs >}}

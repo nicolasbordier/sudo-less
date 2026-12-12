@@ -75,9 +75,82 @@ Le critère est validé si le service numérique :
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="7" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+**1. Une page de préférences par type de notification**, avec un seul canal activé par défaut pour ce qui est utile, et tout ce qui est optionnel désactivé :
+
+```html
+<form id="preferences-notifications">
+  <fieldset>
+    <legend>Réponse à l'une de vos demandes</legend>
+    <label><input type="checkbox" name="demande-email" checked> Par e-mail</label>
+    <label><input type="checkbox" name="demande-navigateur"> Dans le navigateur</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Nouveautés du service</legend>
+    <label><input type="radio" name="nouveautes" value="jamais" checked> Jamais</label>
+    <label><input type="radio" name="nouveautes" value="mensuel"> Un récapitulatif par mois</label>
+  </fieldset>
+
+  <button type="submit">Enregistrer mes préférences</button>
+</form>
+```
+
+- **Un seul canal par défaut** pour chaque type : l'e-mail pour la réponse à une demande, pas l'e-mail **et** le navigateur. C'est la « multiplication sur différents canaux redondants » que le RGESN demande d'éviter.
+- **Optionnel = désactivé** : les nouveautés du service sont sur « Jamais » par défaut, conformément à la règle d'opt-in du W3C.
+- **Un récapitulatif plutôt qu'un flux** : proposer une fréquence (immédiate, quotidienne, mensuelle) répond au « choisir la fréquence de réception » du RGESN, et regroupe plusieurs notifications en un seul envoi.
+
+**2. Ne demander l'autorisation du navigateur qu'au moment où l'utilisateur la choisit** :
+
+```js
+const caseNavigateur = document.querySelector('[name="demande-navigateur"]');
+
+caseNavigateur.addEventListener('change', async () => {
+  if (!caseNavigateur.checked) return;
+  const permission = await Notification.requestPermission();
+  if (permission !== 'granted') caseNavigateur.checked = false;
+});
+```
+
+La demande n'apparaît que si l'utilisateur coche lui-même la case, jamais au chargement de la page. Si l'utilisateur refuse l'autorisation, la case est décochée : l'interface reste cohérente avec ce que le navigateur autorise réellement.
+
+**3. Rendre la désactivation visible**, comme le demande le moyen de test (« un bouton directement visible sur l'interface utilisateur ») : un lien « Gérer mes notifications » dans l'en-tête du compte, et **dans chaque e-mail envoyé**, qui mène directement à cette page.
+
+**4. Mesurer**, pour suivre l'objectif chiffré demandé par le moyen de test. Si chaque envoi est enregistré, une requête suffit à repérer les utilisateurs qui dépassent le seuil :
+
+```sql
+SELECT utilisateur_id, DATE(envoyee_le) AS jour, COUNT(*) AS nb_notifications
+FROM notifications_envoyees
+GROUP BY utilisateur_id, DATE(envoyee_le)
+HAVING COUNT(*) >= 5;
+```
+
+{{% /tab %}}
+
+{{% tab tabName="Permissions des plateformes" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+Les systèmes d'exploitation et les navigateurs ont eux-mêmes durci l'accès aux notifications. Ils appliquent désormais par défaut une partie de ce que demande le critère :
+
+- **Android** : depuis Android 13 (API 33), les notifications d'une application nouvellement installée sont **désactivées par défaut** ; l'application doit demander la permission `POST_NOTIFICATIONS` et attendre l'accord de l'utilisateur ([documentation Android](https://developer.android.com/develop/ui/views/notifications/notification-permission)). Google recommande de déclencher cette demande à partir d'une action de l'utilisateur, par exemple quand il « tape sur un bouton "cloche d'alerte" », et « dans le bon contexte, pour qu'il soit explicitement clair à quoi servent les notifications ».
+- **Web** : la [documentation MDN de `Notification.requestPermission()`](https://developer.mozilla.org/fr/docs/Web/API/Notification/requestPermission_static) précise que demander l'autorisation en réponse à un geste de l'utilisateur n'est « pas seulement une bonne pratique » : Firefox bloque les demandes non déclenchées par un geste de l'utilisateur depuis sa version 72.
+
+Ces garde-fous ne couvrent qu'une partie du critère. Ils encadrent l'**autorisation** initiale, mais pas le **nombre** de notifications envoyées une fois l'autorisation accordée. Et ils ne s'appliquent ni aux e-mails, ni aux SMS, ni aux notifications d'interface. Le seuil « inférieur à cinq par jour » et la possibilité de régler la fréquence restent de la responsabilité du service.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
@@ -135,72 +208,21 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas d
 Le principe de validation de la fiche 0103 est plus strict que le RGESN : il porte sur **chaque** e-mail envoyé, là où le RGESN se contente d'un nombre limité par défaut et d'une possibilité de désactivation.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Permissions des plateformes" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-Les systèmes d'exploitation et les navigateurs ont eux-mêmes durci l'accès aux notifications. Ils appliquent désormais par défaut une partie de ce que demande le critère :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- **Android** : depuis Android 13 (API 33), les notifications d'une application nouvellement installée sont **désactivées par défaut** ; l'application doit demander la permission `POST_NOTIFICATIONS` et attendre l'accord de l'utilisateur ([documentation Android](https://developer.android.com/develop/ui/views/notifications/notification-permission)). Google recommande de déclencher cette demande à partir d'une action de l'utilisateur, par exemple quand il « tape sur un bouton "cloche d'alerte" », et « dans le bon contexte, pour qu'il soit explicitement clair à quoi servent les notifications ».
-- **Web** : la [documentation MDN de `Notification.requestPermission()`](https://developer.mozilla.org/fr/docs/Web/API/Notification/requestPermission_static) précise que demander l'autorisation en réponse à un geste de l'utilisateur n'est « pas seulement une bonne pratique » : Firefox bloque les demandes non déclenchées par un geste de l'utilisateur depuis sa version 72.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Non validé »**. C'est le seul critère « Prioritaire » non validé de sa famille UX/UI. La justification montre précisément ce qui manque : « Les notifications sont présentes dans l'application, de manière non intrusive (pas de notification navigateur), et par e-mail. Les notifications par e-mail ne sont pas désactivables. »
 
-Ces garde-fous ne couvrent qu'une partie du critère. Ils encadrent l'**autorisation** initiale, mais pas le **nombre** de notifications envoyées une fois l'autorisation accordée. Et ils ne s'appliquent ni aux e-mails, ni aux SMS, ni aux notifications d'interface. Le seuil « inférieur à cinq par jour » et la possibilité de régler la fréquence restent de la responsabilité du service.
+Le service limite pourtant déjà ses notifications : rien dans le navigateur, et des notifications discrètes dans l'application. C'est la seconde condition du critère qui fait défaut, la possibilité de désactiver ou de réduire. Si certains e-mails sont nécessaires au déroulement d'une demande de subvention, la solution n'est pas forcément de les rendre désactivables un par un. Proposer de les regrouper en un récapitulatif quotidien ou hebdomadaire répond aussi au critère (« choisir la fréquence de réception »).
 
-{{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-**1. Une page de préférences par type de notification**, avec un seul canal activé par défaut pour ce qui est utile, et tout ce qui est optionnel désactivé :
-
-```html
-<form id="preferences-notifications">
-  <fieldset>
-    <legend>Réponse à l'une de vos demandes</legend>
-    <label><input type="checkbox" name="demande-email" checked> Par e-mail</label>
-    <label><input type="checkbox" name="demande-navigateur"> Dans le navigateur</label>
-  </fieldset>
-
-  <fieldset>
-    <legend>Nouveautés du service</legend>
-    <label><input type="radio" name="nouveautes" value="jamais" checked> Jamais</label>
-    <label><input type="radio" name="nouveautes" value="mensuel"> Un récapitulatif par mois</label>
-  </fieldset>
-
-  <button type="submit">Enregistrer mes préférences</button>
-</form>
-```
-
-- **Un seul canal par défaut** pour chaque type : l'e-mail pour la réponse à une demande, pas l'e-mail **et** le navigateur. C'est la « multiplication sur différents canaux redondants » que le RGESN demande d'éviter.
-- **Optionnel = désactivé** : les nouveautés du service sont sur « Jamais » par défaut, conformément à la règle d'opt-in du W3C.
-- **Un récapitulatif plutôt qu'un flux** : proposer une fréquence (immédiate, quotidienne, mensuelle) répond au « choisir la fréquence de réception » du RGESN, et regroupe plusieurs notifications en un seul envoi.
-
-**2. Ne demander l'autorisation du navigateur qu'au moment où l'utilisateur la choisit** :
-
-```js
-const caseNavigateur = document.querySelector('[name="demande-navigateur"]');
-
-caseNavigateur.addEventListener('change', async () => {
-  if (!caseNavigateur.checked) return;
-  const permission = await Notification.requestPermission();
-  if (permission !== 'granted') caseNavigateur.checked = false;
-});
-```
-
-La demande n'apparaît que si l'utilisateur coche lui-même la case, jamais au chargement de la page. Si l'utilisateur refuse l'autorisation, la case est décochée : l'interface reste cohérente avec ce que le navigateur autorise réellement.
-
-**3. Rendre la désactivation visible**, comme le demande le moyen de test (« un bouton directement visible sur l'interface utilisateur ») : un lien « Gérer mes notifications » dans l'en-tête du compte, et **dans chaque e-mail envoyé**, qui mène directement à cette page.
-
-**4. Mesurer**, pour suivre l'objectif chiffré demandé par le moyen de test. Si chaque envoi est enregistré, une requête suffit à repérer les utilisateurs qui dépassent le seuil :
-
-```sql
-SELECT utilisateur_id, DATE(envoyee_le) AS jour, COUNT(*) AS nb_notifications
-FROM notifications_envoyees
-GROUP BY utilisateur_id, DATE(envoyee_le)
-HAVING COUNT(*) >= 5;
-```
+[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la voie la plus simple : « Le service n'utilise pas de mécanisme de notification. Simplement un email pour l'activation du compte. » Un e-mail d'activation est un message ponctuel, déclenché par l'utilisateur lui-même et nécessaire à l'usage du service. Il entre donc dans les notifications « dans l'intérêt de l'utilisateur » que le critère admet.
 
 {{% /tab %}}
 
@@ -218,23 +240,4 @@ Le critère 4.13 traite l'une de ces stratégies, aux côtés de deux autres cri
 Les trois mécanismes ont le même effet : prolonger ou relancer l'usage du service sans que l'utilisateur l'ait décidé. Le [critère 4.14](../4-14_dark-patterns/) (procédés manipulatoires ou *dark patterns*), qui le suit directement dans le RGESN, prolonge cette logique. Une notification conçue pour faire revenir l'utilisateur (fausse urgence, compteur de messages non lus artificiellement gonflé) relève des deux critères à la fois.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Non validé »**. C'est le seul critère « Prioritaire » non validé de sa famille UX/UI. La justification montre précisément ce qui manque : « Les notifications sont présentes dans l'application, de manière non intrusive (pas de notification navigateur), et par e-mail. Les notifications par e-mail ne sont pas désactivables. »
-
-Le service limite pourtant déjà ses notifications : rien dans le navigateur, et des notifications discrètes dans l'application. C'est la seconde condition du critère qui fait défaut, la possibilité de désactiver ou de réduire. Si certains e-mails sont nécessaires au déroulement d'une demande de subvention, la solution n'est pas forcément de les rendre désactivables un par un. Proposer de les regrouper en un récapitulatif quotidien ou hebdomadaire répond aussi au critère (« choisir la fréquence de réception »).
-
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la voie la plus simple : « Le service n'utilise pas de mécanisme de notification. Simplement un email pour l'activation du compte. » Un e-mail d'activation est un message ponctuel, déclenché par l'utilisateur lui-même et nécessaire à l'usage du service. Il entre donc dans les notifications « dans l'intérêt de l'utilisateur » que le critère admet.
-
-{{% /tab %}}
-
 {{< /tabs >}}

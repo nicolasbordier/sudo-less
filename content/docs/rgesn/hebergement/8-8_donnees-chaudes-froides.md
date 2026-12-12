@@ -68,38 +68,7 @@ Pour valider ce critère, s'assurer que des stratégies de stockage appropriées
 
 Le [critère 7.2](../../backend/7-2_durees-conservation/) fixe **quand** une donnée devient froide, puis quand elle est supprimée. Le 8.8 porte sur **où** elle est stockée entre les deux.
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="GR491 et W3C" %}}
-
-Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
-
-Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans la famille Backend, [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f), avec l'exemple d'un « stockage lent pour les données "mortes" ». Dans la famille Hébergement, [« Est-ce que les solutions de stockage permettent de réduire le nombre de composants ? »](https://gr491.isit-europe.org/crit.php?id=3-hebergement-la-densite-des-espaces-de-stockage-conditionne-a76903) (priorité **Medium**) propose un indicateur : le « ratio entre l'espace consommé et le volume de données ».
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demandent, dans la fiche [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « to energy-efficient storage ».
-
-{{% /tab %}}
-
-{{% tab tabName="Quel stockage froid ?" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte de bases de données`
-
-Le RGESN demande de réfléchir au support, car « toutes n'ont pas nécessairement le même impact ». Les principaux, des plus chauds aux plus froids :
-
-| Support | Usage | Au repos | Délai d'accès |
-|---|---|---|---|
-| SSD | Données actives, bases | Faible consommation | Immédiat |
-| Disque dur | Données tièdes, sauvegardes récentes | Consomme tant qu'il tourne | Immédiat |
-| Classe d'archivage d'un stockage objet | Archives, sauvegardes anciennes | Selon la technologie de l'hébergeur | De quelques minutes à quelques heures |
-| Bande magnétique | Archives de long terme | Aucune consommation hors lecture | Plusieurs minutes, souvent des heures |
-
-**La bonne question est la fréquence de consultation.** Une archive lue une fois par an n'a pas besoin d'un support immédiat, et une restauration de quelques heures lui convient. À l'inverse, des données lues chaque jour placées en archive coûtent des restaurations répétées.
-
-**Le volume compte aussi.** Moins de copies et des sauvegardes incrémentales réduisent le stockage froid lui-même (voir le [critère 8.9](../8-9_duplication-donnees/)).
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Architecte de bases de données`, `Administrateur Système`
@@ -127,13 +96,39 @@ Le déplacement bloque la partition pendant la copie : à planifier en dehors de
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Quel stockage froid ?" %}}
 
-Profil(s) métier concerné(s) : `Architecte de bases de données`
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte de bases de données`
 
-- le [critère 7.2](../../backend/7-2_durees-conservation/) (durées de conservation) : fixe la date de passage au froid, puis la suppression ;
-- le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage des contenus) : la même démarche pour les contenus publiés ;
-- le [critère 8.9](../8-9_duplication-donnees/) (duplication) : chaque copie supplémentaire s'ajoute au stockage, chaud ou froid.
+Le RGESN demande de réfléchir au support, car « toutes n'ont pas nécessairement le même impact ». Les principaux, des plus chauds aux plus froids :
+
+| Support | Usage | Au repos | Délai d'accès |
+|---|---|---|---|
+| SSD | Données actives, bases | Faible consommation | Immédiat |
+| Disque dur | Données tièdes, sauvegardes récentes | Consomme tant qu'il tourne | Immédiat |
+| Classe d'archivage d'un stockage objet | Archives, sauvegardes anciennes | Selon la technologie de l'hébergeur | De quelques minutes à quelques heures |
+| Bande magnétique | Archives de long terme | Aucune consommation hors lecture | Plusieurs minutes, souvent des heures |
+
+**La bonne question est la fréquence de consultation.** Une archive lue une fois par an n'a pas besoin d'un support immédiat, et une restauration de quelques heures lui convient. À l'inverse, des données lues chaque jour placées en archive coûtent des restaurations répétées.
+
+**Le volume compte aussi.** Moins de copies et des sauvegardes incrémentales réduisent le stockage froid lui-même (voir le [critère 8.9](../8-9_duplication-donnees/)).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="GR491 et W3C" %}}
+
+Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans la famille Backend, [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f), avec l'exemple d'un « stockage lent pour les données "mortes" ». Dans la famille Hébergement, [« Est-ce que les solutions de stockage permettent de réduire le nombre de composants ? »](https://gr491.isit-europe.org/crit.php?id=3-hebergement-la-densite-des-espaces-de-stockage-conditionne-a76903) (priorité **Medium**) propose un indicateur : le « ratio entre l'espace consommé et le volume de données ».
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demandent, dans la fiche [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « to energy-efficient storage ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -143,8 +138,7 @@ Profil(s) métier concerné(s) : `Architecte de bases de données`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -163,4 +157,13 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte de bases de données`
+
+- le [critère 7.2](../../backend/7-2_durees-conservation/) (durées de conservation) : fixe la date de passage au froid, puis la suppression ;
+- le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage des contenus) : la même démarche pour les contenus publiés ;
+- le [critère 8.9](../8-9_duplication-donnees/) (duplication) : chaque copie supplémentaire s'ajoute au stockage, chaud ou froid.
+
+{{% /tab %}}
 {{< /tabs >}}

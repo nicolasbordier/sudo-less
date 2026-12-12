@@ -64,11 +64,9 @@ Le critère est validé si le service ne contient pas de contenu vidéo, audio o
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Ce qu'en disent d'autres sources
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
@@ -127,6 +125,19 @@ Le guide va jusqu'à relier la question à la captation de l'attention plutôt q
 Sa recommandation pratique, formulée sans détour : « Il est plus important d'avoir les bons mots plutôt qu'une vidéo de remplissage » — un rappel qu'un contenu textuel bien écrit peut parfois remplacer une vidéo, plutôt que la compléter ou l'habiller.
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification simple : « Le service numérique n'intègre pas de contenu vidéo, audio et animé. » Comme pour le critère voisin 4.5 sur cette même déclaration, il s'agit d'une conformité obtenue par l'absence du risque plutôt que par un arbitrage explicite entre contenu décoratif et contenu informatif — cohérent avec un service de consultation de données principalement textuel et graphique (histogrammes, camemberts, tableaux).
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -138,19 +149,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Designer`
 - le [critère 6.4](../../frontend/6-4_dimensions-images/) (dimensions des images) : des images à la taille de leur affichage.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Validé »**, avec une justification simple : « Le service numérique n'intègre pas de contenu vidéo, audio et animé. » Comme pour le critère voisin 4.5 sur cette même déclaration, il s'agit d'une conformité obtenue par l'absence du risque plutôt que par un arbitrage explicite entre contenu décoratif et contenu informatif — cohérent avec un service de consultation de données principalement textuel et graphique (histogrammes, camemberts, tableaux).
-
-{{% /tab %}}
-
 {{< /tabs >}}

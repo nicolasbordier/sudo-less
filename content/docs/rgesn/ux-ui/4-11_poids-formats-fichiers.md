@@ -70,9 +70,85 @@ Contrôler la mise en œuvre en vérifiant que les limites de poids et de format
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="7" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+**Téléchargement** : le poids et le format sont écrits dans le lien lui-même, sans requête supplémentaire (voir l'onglet [DSFR](#sources-systeme-de-design-de-letat-dsfr)) :
+
+```html
+<a href="/docs/rapport-annuel-2025.pdf" download>
+  Télécharger le rapport annuel 2025
+  <span>PDF – 4,2 Mo</span>
+</a>
+```
+
+**Téléversement** : le champ annonce les formats acceptés et le poids maximum, puis vérifie le fichier dès qu'il est choisi, avant tout envoi :
+
+```html
+<label for="justificatif">Justificatif de domicile</label>
+<p id="justificatif-aide">
+  Formats acceptés : PDF, JPEG, PNG, WebP ou AVIF. Poids maximum : 5 Mo.
+</p>
+<input id="justificatif" name="justificatif" type="file" required
+       accept=".pdf,.jpg,.jpeg,.png,.webp,.avif"
+       aria-describedby="justificatif-aide justificatif-erreur">
+<p id="justificatif-erreur"></p>
+```
+
+```js
+const POIDS_MAX = 5 * 1024 * 1024; // 5 Mo
+const EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'avif'];
+
+const champ = document.querySelector('#justificatif');
+const erreur = document.querySelector('#justificatif-erreur');
+
+champ.addEventListener('change', () => {
+  const fichier = champ.files[0];
+  let message = '';
+
+  if (fichier) {
+    const extension = fichier.name.split('.').pop().toLowerCase();
+    if (!EXTENSIONS.includes(extension)) {
+      message = 'Ce format n\'est pas accepté. Formats acceptés : PDF, JPEG, PNG, WebP ou AVIF.';
+    } else if (fichier.size > POIDS_MAX) {
+      const poids = (fichier.size / 1024 / 1024).toFixed(1).replace('.', ',');
+      message = `Ce fichier pèse ${poids} Mo. Le poids maximum est de 5 Mo.`;
+    }
+  }
+
+  champ.setCustomValidity(message);
+  champ.setAttribute('aria-invalid', String(message !== ''));
+  erreur.textContent = message;
+});
+```
+
+- **Texte d'aide visible avant le choix du fichier** : les formats et le poids maximum sont annoncés avant l'action, comme le demande le moyen de test (« affichées clairement pour l'utilisateur »). Ils sont reliés au champ par `aria-describedby`, comme dans l'exemple du [critère 4.10](../4-10_format-saisie/).
+- **`accept`** : le sélecteur de fichiers du système propose d'abord les formats acceptés. Ce n'est qu'un filtre d'affichage : l'utilisateur peut toujours choisir « Tous les fichiers ». La vérification JavaScript reste donc nécessaire.
+- **`fichier.size`** : le navigateur connaît le poids du fichier dès qu'il est sélectionné. Un fichier trop lourd est signalé **avant** d'être envoyé, et non après plusieurs mégaoctets transférés pour rien.
+- **`setCustomValidity()`** : le champ devient invalide, donc le navigateur bloque la soumission du formulaire. C'est l'exigence du RGESN : « la soumission du formulaire n'est pas possible si les prérequis [...] ne sont pas respectés ». Le gestionnaire de soumission présenté au critère 4.10 en tient compte aussi, puisque `checkValidity()` renvoie alors `false`.
+- **WebP et AVIF dans la liste** : c'est la prise en charge des « nouveaux formats » demandée par le RGESN, pour ne pas imposer de conversion.
+
+**Choisir une limite proportionnée.** Les 5 Mo de l'exemple ne sont pas une valeur de référence. Une photo prise au smartphone pèse souvent plusieurs mégaoctets : une limite à 1 Mo pour un justificatif obligerait beaucoup d'utilisateurs à convertir ou réduire leur photo, l'étape « contreproductive » que le RGESN demande d'éviter. La limite doit partir des fichiers que les utilisateurs ont réellement entre les mains. Si une image est ensuite réutilisée en petit format (photo de profil), il est plus efficace de la réduire automatiquement, côté serveur ou dans le navigateur comme le propose le GR491, que de refuser le fichier.
+
+**Côté serveur**, la même limite doit être appliquée, car la vérification côté client peut être contournée. Par exemple avec Nginx :
+
+```nginx
+client_max_body_size 5m;
+```
+
+Le serveur doit aussi vérifier le **type réel** du fichier, à partir de son contenu, plutôt que de se fier à l'extension contrôlée dans le navigateur.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -156,75 +232,23 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 **Point de vigilance** : les outils cités par la fiche (I Love PDF, AvePDF, SmallPDF) sont des services en ligne. Y envoyer des documents administratifs pose une question de protection des données. Une compression locale (Ghostscript, `qpdf`) ou côté serveur évite de confier ces documents à un tiers.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-**Téléchargement** : le poids et le format sont écrits dans le lien lui-même, sans requête supplémentaire (voir l'onglet DSFR) :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-```html
-<a href="/docs/rapport-annuel-2025.pdf" download>
-  Télécharger le rapport annuel 2025
-  <span>PDF – 4,2 Mo</span>
-</a>
-```
+[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** pour le volet téléchargement : « L'utilisateur peut télécharger le fichier Word correspondant à l'arrêté. Le poids maximum et le format sont indiqués. » L'arrêté est généré à la demande et son poids exact n'est pas connu à l'avance. Indiquer un poids **maximum** correspond au cas des documents générés évoqué par les Designers Éthiques, qui proposent pour leur part un poids approximatif.
 
-**Téléversement** : le champ annonce les formats acceptés et le poids maximum, puis vérifie le fichier dès qu'il est choisi, avant tout envoi :
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque lui aussi ce critère **« Validé »**, avec une justification instructive parce qu'elle reconnaît une limite : « Le service numérique limite les formats pour le téléversement de pièces jointes, côté client. Mais l'information à l'utilisateur n'est pas directe sur le formulaire. » La déclaration précise que le poids est limité à 3 Mo, que cette limite est contrôlée, et que l'utilisateur est prévenu si son fichier est trop lourd.
 
-```html
-<label for="justificatif">Justificatif de domicile</label>
-<p id="justificatif-aide">
-  Formats acceptés : PDF, JPEG, PNG, WebP ou AVIF. Poids maximum : 5 Mo.
-</p>
-<input id="justificatif" name="justificatif" type="file" required
-       accept=".pdf,.jpg,.jpeg,.png,.webp,.avif"
-       aria-describedby="justificatif-aide justificatif-erreur">
-<p id="justificatif-erreur"></p>
-```
+Le volet « limitation » est donc en place : le fichier trop lourd est arrêté avant d'être transféré. Mais l'utilisateur ne découvre les limites qu'après avoir choisi son fichier, alors que le moyen de test demande qu'elles soient « affichées clairement » et que la question du critère porte sur l'information **avant** le transfert. La validation se discute, et la correction est peu coûteuse : une ligne de texte d'aide sous le champ, comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
-```js
-const POIDS_MAX = 5 * 1024 * 1024; // 5 Mo
-const EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'avif'];
-
-const champ = document.querySelector('#justificatif');
-const erreur = document.querySelector('#justificatif-erreur');
-
-champ.addEventListener('change', () => {
-  const fichier = champ.files[0];
-  let message = '';
-
-  if (fichier) {
-    const extension = fichier.name.split('.').pop().toLowerCase();
-    if (!EXTENSIONS.includes(extension)) {
-      message = 'Ce format n\'est pas accepté. Formats acceptés : PDF, JPEG, PNG, WebP ou AVIF.';
-    } else if (fichier.size > POIDS_MAX) {
-      const poids = (fichier.size / 1024 / 1024).toFixed(1).replace('.', ',');
-      message = `Ce fichier pèse ${poids} Mo. Le poids maximum est de 5 Mo.`;
-    }
-  }
-
-  champ.setCustomValidity(message);
-  champ.setAttribute('aria-invalid', String(message !== ''));
-  erreur.textContent = message;
-});
-```
-
-- **Texte d'aide visible avant le choix du fichier** : les formats et le poids maximum sont annoncés avant l'action, comme le demande le moyen de test (« affichées clairement pour l'utilisateur »). Ils sont reliés au champ par `aria-describedby`, comme dans l'exemple du [critère 4.10](../4-10_format-saisie/).
-- **`accept`** : le sélecteur de fichiers du système propose d'abord les formats acceptés. Ce n'est qu'un filtre d'affichage : l'utilisateur peut toujours choisir « Tous les fichiers ». La vérification JavaScript reste donc nécessaire.
-- **`fichier.size`** : le navigateur connaît le poids du fichier dès qu'il est sélectionné. Un fichier trop lourd est signalé **avant** d'être envoyé, et non après plusieurs mégaoctets transférés pour rien.
-- **`setCustomValidity()`** : le champ devient invalide, donc le navigateur bloque la soumission du formulaire. C'est l'exigence du RGESN : « la soumission du formulaire n'est pas possible si les prérequis [...] ne sont pas respectés ». Le gestionnaire de soumission présenté au critère 4.10 en tient compte aussi, puisque `checkValidity()` renvoie alors `false`.
-- **WebP et AVIF dans la liste** : c'est la prise en charge des « nouveaux formats » demandée par le RGESN, pour ne pas imposer de conversion.
-
-**Choisir une limite proportionnée.** Les 5 Mo de l'exemple ne sont pas une valeur de référence. Une photo prise au smartphone pèse souvent plusieurs mégaoctets : une limite à 1 Mo pour un justificatif obligerait beaucoup d'utilisateurs à convertir ou réduire leur photo, l'étape « contreproductive » que le RGESN demande d'éviter. La limite doit partir des fichiers que les utilisateurs ont réellement entre les mains. Si une image est ensuite réutilisée en petit format (photo de profil), il est plus efficace de la réduire automatiquement, côté serveur ou dans le navigateur comme le propose le GR491, que de refuser le fichier.
-
-**Côté serveur**, la même limite doit être appliquée, car la vérification côté client peut être contournée. Par exemple avec Nginx :
-
-```nginx
-client_max_body_size 5m;
-```
-
-Le serveur doit aussi vérifier le **type réel** du fichier, à partir de son contenu, plutôt que de se fier à l'extension contrôlée dans le navigateur.
+Le cas de **Territoires en Transitions** (détaillé dans l'onglet « Gauthier Roussilhe » ci-dessus) apporte les seuls chiffres mesurés de cette fiche : une baisse de 51 % du volume des documents téléversés par une collectivité sur 4 ans, obtenue en compressant uniquement les PDF.
 
 {{% /tab %}}
 
@@ -238,25 +262,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 - le [critère 5.7](../../contenus/5-7_format-documents/) (format des documents) : la compression des documents eux-mêmes, avec la fiche [RWEB 0109 — « Optimiser les PDF »](https://rweb.greenit.fr/fr/fiches/RWEB_0109-optimiser-les-pdf).
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** pour le volet téléchargement : « L'utilisateur peut télécharger le fichier Word correspondant à l'arrêté. Le poids maximum et le format sont indiqués. » L'arrêté est généré à la demande et son poids exact n'est pas connu à l'avance. Indiquer un poids **maximum** correspond au cas des documents générés évoqué par les Designers Éthiques, qui proposent pour leur part un poids approximatif.
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque lui aussi ce critère **« Validé »**, avec une justification instructive parce qu'elle reconnaît une limite : « Le service numérique limite les formats pour le téléversement de pièces jointes, côté client. Mais l'information à l'utilisateur n'est pas directe sur le formulaire. » La déclaration précise que le poids est limité à 3 Mo, que cette limite est contrôlée, et que l'utilisateur est prévenu si son fichier est trop lourd.
-
-Le volet « limitation » est donc en place : le fichier trop lourd est arrêté avant d'être transféré. Mais l'utilisateur ne découvre les limites qu'après avoir choisi son fichier, alors que le moyen de test demande qu'elles soient « affichées clairement » et que la question du critère porte sur l'information **avant** le transfert. La validation se discute, et la correction est peu coûteuse : une ligne de texte d'aide sous le champ, comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
-
-Le cas de **Territoires en Transitions** (détaillé dans l'onglet « Gauthier Roussilhe » ci-dessus) apporte les seuls chiffres mesurés de cette fiche : une baisse de 51 % du volume des documents téléversés par une collectivité sur 4 ans, obtenue en compressant uniquement les PDF.
-
-{{% /tab %}}
-
 {{< /tabs >}}

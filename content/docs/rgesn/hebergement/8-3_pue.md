@@ -70,23 +70,20 @@ Si possible, fournir un lien ou justificatif incluant le PUE de l'hébergement d
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="RWEB, GR491 et W3C" %}}
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+**1. Identifier le centre de données** qui héberge le service, au bout de la chaîne d'hébergement ([critère 8.1](../8-1_demarche-hebergeur/)). Une plateforme peut s'appuyer sur plusieurs sites, avec un PUE chacun.
 
-Les trois référentiels demandent le PUE, avec des seuils différents :
+**2. Demander le PUE réel de ce site**, avec les quatre points de l'onglet [« Lire un PUE »](#complement-lire-un-pue). Un centre de données de 500 kW ou plus le déclare chaque année avant le 15 mai, depuis la loi de 2025 (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
 
-| Référentiel | Exigence |
-|---|---|
-| RGESN 8.3 | Moins de 1,5 en réel, ou 1,3 au plus « by design » pour un site de moins de deux ans |
-| [RWEB 0096](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable) | Principe de validation : PUE de l'hébergeur de 1,5 au plus |
-| [GR491](https://gr491.isit-europe.org/crit.php?id=1-hebergement-la-puissance-totale-consommee-par-le-datacenter-dc3f58), priorité **High** | Test : « Le PUE est-il inférieur ou égal à 1,2 ? » La note passe de 100 à 1,2 ou moins, à 0 au-delà de 1,8 |
-| [W3C](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), « Provider selection » | Privilégier les fournisseurs qui publient leur PUE, sans seuil |
+**3. Comparer au seuil** : moins de 1,5 en réel. Pour un site récent, 1,3 au plus « by design », avec une date de réévaluation deux ans après la mise en service.
 
-Le GR491 est le plus exigeant. Un hébergement à 1,4 valide le RGESN et RWEB, mais n'obtient que 75 points sur 100 au GR491.
+**4. Choisir l'offre ou la région.** Quand un hébergeur publie un PUE par site, la région du service peut se choisir en conséquence.
+
+**5. Documenter** dans la déclaration d'écoconception : la valeur, le site, la période, la catégorie et le lien vers la publication de l'hébergeur.
 
 {{% /tab %}}
 
@@ -108,30 +105,28 @@ Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de d
 **Un exemple de publication complète.** Les [indicateurs 2025 d'OVHcloud](https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf), sur l'exercice clos fin août 2025, donnent pour chaque site le PUE, sa catégorie, le WUE et la part d'électricité renouvelable, avec l'historique sur trois ans. En France : Roubaix 1,30, Gravelines 1,21, Strasbourg 1,19, tous en catégorie 2.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+###
+### Ce qu'en disent d'autres sources
 
-**1. Identifier le centre de données** qui héberge le service, au bout de la chaîne d'hébergement ([critère 8.1](../8-1_demarche-hebergeur/)). Une plateforme peut s'appuyer sur plusieurs sites, avec un PUE chacun.
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="RWEB, GR491 et W3C" %}}
 
-**2. Demander le PUE réel de ce site**, avec les quatre points de l'onglet précédent. Un centre de données de 500 kW ou plus le déclare chaque année avant le 15 mai, depuis la loi de 2025 (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
 
-**3. Comparer au seuil** : moins de 1,5 en réel. Pour un site récent, 1,3 au plus « by design », avec une date de réévaluation deux ans après la mise en service.
+Les trois référentiels demandent le PUE, avec des seuils différents :
 
-**4. Choisir l'offre ou la région.** Quand un hébergeur publie un PUE par site, la région du service peut se choisir en conséquence.
+| Référentiel | Exigence |
+|---|---|
+| RGESN 8.3 | Moins de 1,5 en réel, ou 1,3 au plus « by design » pour un site de moins de deux ans |
+| [RWEB 0096](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable) | Principe de validation : PUE de l'hébergeur de 1,5 au plus |
+| [GR491](https://gr491.isit-europe.org/crit.php?id=1-hebergement-la-puissance-totale-consommee-par-le-datacenter-dc3f58), priorité **High** | Test : « Le PUE est-il inférieur ou égal à 1,2 ? » La note passe de 100 à 1,2 ou moins, à 0 au-delà de 1,8 |
+| [W3C](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), « Provider selection » | Privilégier les fournisseurs qui publient leur PUE, sans seuil |
 
-**5. Documenter** dans la déclaration d'écoconception : la valeur, le site, la période, la catégorie et le lien vers la publication de l'hébergeur.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
-
-- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le PUE est l'un des indicateurs à publier ;
-- le [critère 8.4](../8-4_wue/) (WUE) : à lire avec le PUE, car l'un peut baisser aux dépens de l'autre ;
-- le [critère 8.7](../8-7_chaleur-fatale/) (chaleur) : un PUE réel inférieur à 1,3 permet aussi de valider le 8.7.
+Le GR491 est le plus exigeant. Un hébergement à 1,4 valide le RGESN et RWEB, mais n'obtient que 75 points sur 100 au GR491.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -141,8 +136,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -161,4 +155,13 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+
+- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le PUE est l'un des indicateurs à publier ;
+- le [critère 8.4](../8-4_wue/) (WUE) : à lire avec le PUE, car l'un peut baisser aux dépens de l'autre ;
+- le [critère 8.7](../8-7_chaleur-fatale/) (chaleur) : un PUE réel inférieur à 1,3 permet aussi de valider le 8.7.
+
+{{% /tab %}}
 {{< /tabs >}}

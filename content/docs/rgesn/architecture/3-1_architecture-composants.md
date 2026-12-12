@@ -73,9 +73,22 @@ Le critère est validé si le choix de frameworks et composants de l'architectur
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Outils de mesure" %}}
 
-{{< tabs tabTotal="7" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+
+Pour mesurer directement la consommation d'un composant ou d'un algorithme plutôt que de se fier à un classement générique, [CodeCarbon](https://github.com/mlco2/codecarbon) (projet Data For Good, initié notamment par Yoshua Bengio) est un package Python léger qui s'installe via `pip install codecarbon` et s'utilise avec un simple décorateur `@track_emissions` sur la fonction à mesurer. Il estime la consommation CPU/GPU/RAM réelle et la convertit en kg de CO2 équivalent selon l'intensité carbone du réseau électrique local — particulièrement pertinent pour les « algorithmes d'apprentissage » mentionnés dans l'objectif du critère, dont le coût énergétique est rarement mesuré en pratique.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
@@ -129,12 +142,21 @@ Côté Java spécifiquement, [Quarkus](https://quarkus.io/) compilé en natif av
 Un débit de requêtes plus élevé n'est pas strictement équivalent à une consommation énergétique plus faible (cela dépend aussi du profil de charge et du matériel), mais traiter plus de requêtes avec le même CPU va structurellement dans le même sens que l'étude Pereira et al. ci-contre : moins de temps CPU par requête, c'est moins d'énergie consommée pour un même service rendu.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Outils de mesure" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+###
+### Pour aller plus loin :
 
-Pour mesurer directement la consommation d'un composant ou d'un algorithme plutôt que de se fier à un classement générique, [CodeCarbon](https://github.com/mlco2/codecarbon) (projet Data For Good, initié notamment par Yoshua Bengio) est un package Python léger qui s'installe via `pip install codecarbon` et s'utilise avec un simple décorateur `@track_emissions` sur la fonction à mesurer. Il estime la consommation CPU/GPU/RAM réelle et la convertit en kg de CO2 équivalent selon l'intensité carbone du réseau électrique local — particulièrement pertinent pour les « algorithmes d'apprentissage » mentionnés dans l'objectif du critère, dont le coût énergétique est rarement mesuré en pratique.
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, en nommant précisément sa stack technique : « Le développement du backend et frontend s'appuient sur Spring Boot (Java 8) et Angular 17. Aucune étude n'est disponible démontrant un engagement de ces frameworks dans une démarche d'écoconception. »
+
+Ce cas est révélateur : Spring Boot (Java) et Angular ne sont pas des choix technologiques déraisonnables d'un point de vue énergétique — Java se classe dans la moyenne haute du [classement Pereira et al.](#sources-etude-energie-par-langage), loin devant les langages interprétés — mais le critère ne porte pas sur la performance brute du langage : il exige une démarche documentée. FACE se retrouve donc « Non validé » non pas pour un mauvais choix technique, mais pour l'absence de comparatif formalisé dans la déclaration d'écoconception, exactement comme pour les critères [2.6](../../specifications/2-6_revue-conception-code/) et [2.7](../../specifications/2-7_maintenance-decommissionnement/) sur ce même service.
+
+À l'inverse, le cabinet [Davidson](https://www.davidson.fr/blog/on-a-reussi-a-mesurer-une-pratique-deco-conception) documente une démarche de comparaison réellement menée : une même application testée en architecture monolithe (PHP/MySQL) puis en microservices (Rust), toutes deux conteneurisées avec Docker, mesurée sur 20 exécutions via leur outil interne ETSDiff couplé à Selenium (énergie en joules via VJoule, transfert réseau et stockage en octets). Résultat : Rust réduit nettement la consommation d'énergie par rapport à PHP, mais le passage en microservices augmente le trafic réseau — les échanges internes au monolithe devenant des appels réseau externes entre services. Davidson pose en conclusion la question du **retour sur investissement carbone** d'une telle réécriture : si mobiliser une équipe pendant un an ne permet de gagner que quelques watts, il devient nécessaire de calculer la durée de fonctionnement minimale pour amortir le coût carbone du projet de refonte lui-même.
 
 {{% /tab %}}
 
@@ -145,23 +167,4 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Responsable RSE/Numéri
 Le texte du critère renvoie lui-même explicitement aux critères [2.9](../../specifications/2-9_composants-interface/) (impacts des composants d'interface prêts à l'emploi) et [2.10](../../specifications/2-10_services-tiers/) (impacts des services tiers) : le 3.1 porte sur les briques d'architecture et les frameworks frontend/backend, quand 2.9 et 2.10 portent respectivement sur les composants d'interface (design systems) et les services tiers fonctionnels (analytics, vidéo…). Les trois critères se complètent pour couvrir l'ensemble des dépendances externes d'un service numérique, à des niveaux différents de la stack.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, en nommant précisément sa stack technique : « Le développement du backend et frontend s'appuient sur Spring Boot (Java 8) et Angular 17. Aucune étude n'est disponible démontrant un engagement de ces frameworks dans une démarche d'écoconception. »
-
-Ce cas est révélateur : Spring Boot (Java) et Angular ne sont pas des choix technologiques déraisonnables d'un point de vue énergétique — Java se classe dans la moyenne haute du classement Pereira et al. ci-contre, loin devant les langages interprétés — mais le critère ne porte pas sur la performance brute du langage : il exige une démarche documentée. FACE se retrouve donc « Non validé » non pas pour un mauvais choix technique, mais pour l'absence de comparatif formalisé dans la déclaration d'écoconception, exactement comme pour les critères [2.6](../../specifications/2-6_revue-conception-code/) et [2.7](../../specifications/2-7_maintenance-decommissionnement/) sur ce même service.
-
-À l'inverse, le cabinet [Davidson](https://www.davidson.fr/blog/on-a-reussi-a-mesurer-une-pratique-deco-conception) documente une démarche de comparaison réellement menée : une même application testée en architecture monolithe (PHP/MySQL) puis en microservices (Rust), toutes deux conteneurisées avec Docker, mesurée sur 20 exécutions via leur outil interne ETSDiff couplé à Selenium (énergie en joules via VJoule, transfert réseau et stockage en octets). Résultat : Rust réduit nettement la consommation d'énergie par rapport à PHP, mais le passage en microservices augmente le trafic réseau — les échanges internes au monolithe devenant des appels réseau externes entre services. Davidson pose en conclusion la question du **retour sur investissement carbone** d'une telle réécriture : si mobiliser une équipe pendant un an ne permet de gagner que quelques watts, il devient nécessaire de calculer la durée de fonctionnement minimale pour amortir le coût carbone du projet de refonte lui-même.
-
-{{% /tab %}}
-
 {{< /tabs >}}

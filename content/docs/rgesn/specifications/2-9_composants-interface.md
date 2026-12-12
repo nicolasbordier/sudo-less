@@ -66,19 +66,7 @@ Le critère est validé si la majorité des composants d'interfaces utilisés pa
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
-
-Le critère 2.9 rejoint la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les environnements et outils qui permettent de limiter les impacts », qui pose des questions directement transposables aux design systems et bibliothèques de composants : « Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? », « Les dépendances non utilisées sont-elles identifiées et retirées ? », « Est-ce que la fonctionnalité attendue ne pourrait pas être mise en place avec les capacités natives du navigateur ? ».
-
-Cette dernière question rejoint directement le [critère 4.5](../../ux-ui/4-5_composants-natifs/) (« Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d'exploitation, du navigateur ou du langage utilisé ? ») : avant de charger un design system complet, la question à se poser est si un composant HTML natif (`<dialog>`, `<details>`, validation de formulaire native) ne suffirait pas.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Outils de mesure" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
@@ -88,7 +76,7 @@ Pour comparer objectivement le poids de composants d'interface avant de les int�
 - [Bundlephobia](https://bundlephobia.com/) donne, pour n'importe quel package npm, sa taille minifiée et gzippée, son temps de téléchargement estimé, ses sous-dépendances et sa compatibilité avec le tree-shaking — utile pour comparer deux bibliothèques de composants avant de choisir (ex. une librairie de date-picker complète face à une alternative plus légère).
 - [Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost) (extension VS Code, basée sur le même principe que Bundlephobia) affiche directement dans l'éditeur, ligne par ligne, le poids réel de chaque import — en tenant compte du tree-shaking, donc du composant effectivement importé plutôt que de la bibliothèque entière.
 
-Ces deux outils sont **spécifiques à l'écosystème JavaScript/npm** (Import Cost s'appuie sur webpack) : ils ne s'appliquent qu'aux composants distribués comme packages npm, pas aux design systems ou bibliothèques d'autres langages/écosystèmes. Ils objectivent néanmoins concrètement la question posée par le GR491 ci-contre : un design system complet importé pour n'utiliser qu'un seul composant est un signal direct de dépendance non optimisée.
+Ces deux outils sont **spécifiques à l'écosystème JavaScript/npm** (Import Cost s'appuie sur webpack) : ils ne s'appliquent qu'aux composants distribués comme packages npm, pas aux design systems ou bibliothèques d'autres langages/écosystèmes. Ils objectivent néanmoins concrètement la question posée par le [GR491](#sources-inr-gr491) : un design system complet importé pour n'utiliser qu'un seul composant est un signal direct de dépendance non optimisée.
 
 **Java et Python** n'ont pas d'équivalent aussi direct, mais le même réflexe de mesure reste possible :
 
@@ -96,6 +84,23 @@ Ces deux outils sont **spécifiques à l'écosystème JavaScript/npm** (Import C
 - **Java/Maven** : le [Dependency Analysis Gradle Plugin](https://github.com/autonomousapps/dependency-analysis-gradle-plugin) (2 000+ étoiles, activement maintenu) ne donne pas un poids en Ko comme Bundlephobia, mais détecte les dépendances inutilisées, mal déclarées ou transitives non explicites, et peut afficher un « dominator tree » pour repérer les dépendances les plus lourdes. Pour la taille brute d'un artefact, [Maven Central](https://repo1.maven.org/maven2/) expose directement le poids du jar (`Content-Length` visible via une simple requête `HEAD` sur son URL), sans passer par un outil dédié.
 
 Ces deux écosystèmes sont moins concernés par les design systems (plutôt un sujet frontend), mais le principe reste le même pour toute bibliothèque prête à l'emploi, quel que soit le langage.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Designer`
+
+Le critère 2.9 rejoint la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les environnements et outils qui permettent de limiter les impacts », qui pose des questions directement transposables aux design systems et bibliothèques de composants : « Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? », « Les dépendances non utilisées sont-elles identifiées et retirées ? », « Est-ce que la fonctionnalité attendue ne pourrait pas être mise en place avec les capacités natives du navigateur ? ».
+
+Cette dernière question rejoint directement le [critère 4.5](../../ux-ui/4-5_composants-natifs/) (« Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d'exploitation, du navigateur ou du langage utilisé ? ») : avant de charger un design system complet, la question à se poser est si un composant HTML natif (`<dialog>`, `<details>`, validation de formulaire native) ne suffirait pas.
 
 {{% /tab %}}
 
@@ -121,6 +126,27 @@ Sous WordPress, le composant prêt à l'emploi le plus lourd est souvent le **co
 Pour appliquer le moyen de test, mesurer une page type construite avec le constructeur, puis avec Gutenberg : c'est la comparaison que demande le critère.
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »** : « Le service numérique a recours à des composants prêts à l'emploi basés sur Bootstrap 4. Aucune information n'a été trouvée sur la minimisation de l'impact environnemental de cette technologie. »
+
+Ce cas illustre bien la situation la plus fréquente : un design system largement adopté (Bootstrap) est utilisé par défaut, sans qu'aucune comparaison n'ait jamais été faite avec des alternatives plus légères ou avec les composants natifs du navigateur — le critère ne demande pas nécessairement d'abandonner Bootstrap, mais de documenter que ce choix a au moins été questionné.
+
+À l'inverse, le [DSFR (Système de Design de l'État)](https://www.systeme-de-design.gouv.fr/), obligatoire pour tous les sites de l'administration française depuis juillet 2023, illustre la démarche côté fournisseur du design system plutôt que côté service qui le consomme. Dans une [interview donnée à la mission Numérique écoresponsable](https://ecoresponsable.numerique.gouv.fr/actualites/parolesdexperts-episode7-DSFR/), Maxime Beaugrand (responsable du DSFR) explique : « on va travailler avec l'équipe en charge du RGESN pour pouvoir l'appliquer au design system composant par composant et critère par critère. » Il cite un exemple concret déjà engagé pour la V2 : l'intégration d'une **typographie variable**, pour que les utilisateurs du DSFR n'aient plus à charger 3 ou 4 fichiers de police différents mais un seul fichier gérant tous les niveaux de graisse et de taille — une optimisation qui rejoint directement la [guideline W3C sur la typographie](#sources-w3c-web-sustainability-guidelines).
+
+[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) illustre un troisième cas de figure, à mi-chemin entre les deux précédents : un thème développé spécifiquement pour l'occasion, avec des composants « open source et bien optimisés », mais une auto-critique honnête sur un composant tiers embarqué — le calculateur d'empreinte carbone [impactco2.fr](https://impactco2.fr/) intégré à une page du site « n'est pas optimisé (66 requêtes au chargement + 2 Mo de données) et alourdit considérablement l'impact environnemental de la page », l'audit concluant explicitement que « les modalités d'intégration de ce service sont à revoir ». Avoir bien conçu son propre design system n'empêche donc pas un widget tiers mal intégré de rester un point faible identifié mais non résolu.
+
+L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0), partage un cas très concret de composant remis en question plutôt qu'intégré tel quel : le métier demandait d'afficher sur la page d'accueil d'un site public une carte de France interactive prête à l'emploi, pesant à elle seule **3 Mo** — chargée par défaut par l'ensemble des visiteurs, alors que la page d'accueil est le point d'entrée le plus fréquenté du site. L'équipe a challengé le besoin réel plutôt que d'accepter le composant tel quel : la carte a été conservée (le besoin métier étant réel), mais déplacée derrière une action explicite de l'utilisateur plutôt que chargée automatiquement à l'arrivée sur la page — ne consommant les 3 Mo que pour les visiteurs qui en ont effectivement besoin. Le même retour d'expérience cite un deuxième réflexe plus général, au sujet des cartes interactives type Google Maps utilisées uniquement pour afficher une adresse : une simple image statique (voire le texte de l'adresse seul) suffit dans ce cas précis, sans justifier le poids d'un composant cartographique interactif complet.
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -132,27 +158,4 @@ Profil(s) métier concerné(s) : `Designer`, `Développeur`
 - le [critère 4.8](../../ux-ui/4-8_polices-caracteres/) (polices de caractères) : les polices qu'apporte un système de design.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »** : « Le service numérique a recours à des composants prêts à l'emploi basés sur Bootstrap 4. Aucune information n'a été trouvée sur la minimisation de l'impact environnemental de cette technologie. »
-
-Ce cas illustre bien la situation la plus fréquente : un design system largement adopté (Bootstrap) est utilisé par défaut, sans qu'aucune comparaison n'ait jamais été faite avec des alternatives plus légères ou avec les composants natifs du navigateur — le critère ne demande pas nécessairement d'abandonner Bootstrap, mais de documenter que ce choix a au moins été questionné.
-
-À l'inverse, le [DSFR (Système de Design de l'État)](https://www.systeme-de-design.gouv.fr/), obligatoire pour tous les sites de l'administration française depuis juillet 2023, illustre la démarche côté fournisseur du design system plutôt que côté service qui le consomme. Dans une [interview donnée à la mission Numérique écoresponsable](https://ecoresponsable.numerique.gouv.fr/actualites/parolesdexperts-episode7-DSFR/), Maxime Beaugrand (responsable du DSFR) explique : « on va travailler avec l'équipe en charge du RGESN pour pouvoir l'appliquer au design system composant par composant et critère par critère. » Il cite un exemple concret déjà engagé pour la V2 : l'intégration d'une **typographie variable**, pour que les utilisateurs du DSFR n'aient plus à charger 3 ou 4 fichiers de police différents mais un seul fichier gérant tous les niveaux de graisse et de taille — une optimisation qui rejoint directement la guideline W3C sur la typographie citée ci-contre.
-
-[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) illustre un troisième cas de figure, à mi-chemin entre les deux précédents : un thème développé spécifiquement pour l'occasion, avec des composants « open source et bien optimisés », mais une auto-critique honnête sur un composant tiers embarqué — le calculateur d'empreinte carbone [impactco2.fr](https://impactco2.fr/) intégré à une page du site « n'est pas optimisé (66 requêtes au chargement + 2 Mo de données) et alourdit considérablement l'impact environnemental de la page », l'audit concluant explicitement que « les modalités d'intégration de ce service sont à revoir ». Avoir bien conçu son propre design system n'empêche donc pas un widget tiers mal intégré de rester un point faible identifié mais non résolu.
-
-L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0), partage un cas très concret de composant remis en question plutôt qu'intégré tel quel : le métier demandait d'afficher sur la page d'accueil d'un site public une carte de France interactive prête à l'emploi, pesant à elle seule **3 Mo** — chargée par défaut par l'ensemble des visiteurs, alors que la page d'accueil est le point d'entrée le plus fréquenté du site. L'équipe a challengé le besoin réel plutôt que d'accepter le composant tel quel : la carte a été conservée (le besoin métier étant réel), mais déplacée derrière une action explicite de l'utilisateur plutôt que chargée automatiquement à l'arrivée sur la page — ne consommant les 3 Mo que pour les visiteurs qui en ont effectivement besoin. Le même retour d'expérience cite un deuxième réflexe plus général, au sujet des cartes interactives type Google Maps utilisées uniquement pour afficher une adresse : une simple image statique (voire le texte de l'adresse seul) suffit dans ce cas précis, sans justifier le poids d'un composant cartographique interactif complet.
-
-{{% /tab %}}
-
 {{< /tabs >}}

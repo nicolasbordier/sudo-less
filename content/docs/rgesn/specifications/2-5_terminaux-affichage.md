@@ -73,31 +73,7 @@ Le critère est **validé** si les conditions susmentionnées sont remplies. Les
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="6" id="complement" >}}
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `UX Designer`, `Développeur`
-
-Le chapitre [« Concevoir en mobile first »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/5-concevoir-en-mobile-first) du guide des Designers Éthiques cite explicitement ce critère : « Concevoir un service **responsive**, autrement dit s'adaptant à différents types de terminaux d'affichage, permet de valider le critère 2.5 ». 
-
-Concevoir d'abord pour mobile plutôt que pour desktop contraint l'équipe à se concentrer sur l'essentiel dès la conception, ce qui réduit à la fois les fonctionnalités superflues et l'empreinte environnementale — plutôt que d'ajouter après coup une adaptation mobile à une interface pensée pour desktop.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `UX Designer`, `Responsable IT`
-
-Le critère 2.5 recoupe partiellement la [recommandation n°3 de la famille UX-UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Rendre disponible et accessible le service numérique au plus grand nombre d'utilisateurs » : une stratégie de compatibilité avec les terminaux est-elle définie ? 
-
-Les versions cibles (appareils, OS, navigateurs) sont-elles précisées dans les personas ? 
-
-Cette recommandation élargit la question au-delà du seul responsive design, en la reliant à l'inclusivité générale d'accès au service.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Patterns UX" %}}
 
 Profil(s) métier concerné(s) : `UX Designer`, `Développeur`
@@ -136,6 +112,52 @@ Pour vérifier concrètement les seuils chiffrés du critère (1 200 x 800 px, 7
 - [BrowserStack](https://www.browserstack.com/), déjà cité aux critères [2.2](../2-2_anciens-terminaux/) et [2.4](../2-4_anciennes-versions-os/), complète ces tests automatisés par une vérification manuelle sur de vrais terminaux (tactile, résolutions réelles de smartphones anciens).
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `UX Designer`, `Développeur`
+
+Le chapitre [« Concevoir en mobile first »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/5-concevoir-en-mobile-first) du guide des Designers Éthiques cite explicitement ce critère : « Concevoir un service **responsive**, autrement dit s'adaptant à différents types de terminaux d'affichage, permet de valider le critère 2.5 ». 
+
+Concevoir d'abord pour mobile plutôt que pour desktop contraint l'équipe à se concentrer sur l'essentiel dès la conception, ce qui réduit à la fois les fonctionnalités superflues et l'empreinte environnementale — plutôt que d'ajouter après coup une adaptation mobile à une interface pensée pour desktop.
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `UX Designer`, `Responsable IT`
+
+Le critère 2.5 recoupe partiellement la [recommandation n°3 de la famille UX-UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Rendre disponible et accessible le service numérique au plus grand nombre d'utilisateurs » : une stratégie de compatibilité avec les terminaux est-elle définie ? 
+
+Les versions cibles (appareils, OS, navigateurs) sont-elles précisées dans les personas ? 
+
+Cette recommandation élargit la question au-delà du seul responsive design, en la reliant à l'inclusivité générale d'accès au service.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) illustre un cas de **non-conformité documentée**, plutôt qu'une réussite : « Le service numérique web propose un affichage qui adapte les dimensions des composants sans être réellement responsive [...] Sur une configuration de 1200 x 800, le composant "Notes" en jaune déborde hors de la fenêtre horizontalement [...] Le composant "Notes" s'affiche correctement qu'à partir d'environ 1760 pixels, donc sur une configuration de type 1080p ou supérieur. »
+
+Ce cas est cité ici comme « Non validé » — précisément sur le seuil de 1 200 pixels fixé par le critère — et montre qu'une adaptation partielle des dimensions (fluid layout) ne suffit pas si un composant isolé reste conçu pour une largeur bien supérieure au seuil testé.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec des tests sur des terminaux réels plutôt que des seules simulations : écran TV LG M2362DP 23 pouces, iPhone 5SE (320×568), iPad sous iOS 14.7 (1080×810) et Mac Pro M1 13 pouces, chacun avec une capture d'écran à l'appui. La déclaration reste honnête sur les limites malgré la validation globale : en « Évolutions potentielles », elle note un problème d'accessibilité identifié sur les tablettes en format portrait, au niveau des boutons du menu — un défaut mineur documenté plutôt que dissimulé derrière un statut « Validé » sans nuance.
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -147,23 +169,4 @@ Profil(s) métier concerné(s) : `Développeur`, `Designer`
 - le [critère 5.3](../../contenus/5-3_definition-videos/) (définition des vidéos) : une définition adaptée à la taille de l'écran.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) illustre un cas de **non-conformité documentée**, plutôt qu'une réussite : « Le service numérique web propose un affichage qui adapte les dimensions des composants sans être réellement responsive [...] Sur une configuration de 1200 x 800, le composant "Notes" en jaune déborde hors de la fenêtre horizontalement [...] Le composant "Notes" s'affiche correctement qu'à partir d'environ 1760 pixels, donc sur une configuration de type 1080p ou supérieur. »
-
-Ce cas est cité ici comme « Non validé » — précisément sur le seuil de 1 200 pixels fixé par le critère — et montre qu'une adaptation partielle des dimensions (fluid layout) ne suffit pas si un composant isolé reste conçu pour une largeur bien supérieure au seuil testé.
-
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec des tests sur des terminaux réels plutôt que des seules simulations : écran TV LG M2362DP 23 pouces, iPhone 5SE (320×568), iPad sous iOS 14.7 (1080×810) et Mac Pro M1 13 pouces, chacun avec une capture d'écran à l'appui. La déclaration reste honnête sur les limites malgré la validation globale : en « Évolutions potentielles », elle note un problème d'accessibilité identifié sur les tablettes en format portrait, au niveau des boutons du menu — un défaut mineur documenté plutôt que dissimulé derrière un statut « Validé » sans nuance.
-
-{{% /tab %}}
-
 {{< /tabs >}}

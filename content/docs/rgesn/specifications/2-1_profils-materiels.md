@@ -64,11 +64,9 @@ Si certaines fonctionnalités nécessitent une version plus récente, **indiquer
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Ce qu'en disent d'autres sources
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="3" id="complement" >}}
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Responsable RSE/Numérique soutenable`
@@ -94,6 +92,21 @@ Pour définir un profil matériel réaliste plutôt qu'arbitraire, le [Baromètr
 Exclure les équipements anciens revient ainsi, de façon disproportionnée, à exclure les **populations les plus âgées** — un angle mort fréquent si le profil matériel est calé sur l'équipe projet elle-même plutôt que sur la base d'utilisateurs réelle ou visée.
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 30 janvier 2025) valide ce critère avec une justification concise : « Le produit FACE utilise les standards du web et ne présente pas d'algorithme sur-consommant du CPU. » Ce cas illustre le lien direct entre ce critère et le choix de technologies standard du [critère 1.9](../../strategie/1-9_technologies-standard/) : une application web standard, sans exigence matérielle spécifique, valide quasi automatiquement le critère 2.1 — à l'inverse d'une application native qui devrait documenter explicitement ses versions minimales d'OS.
+
+C'est justement ce que fait [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) (Pôle ministériel Écologie), avec le niveau de précision attendu par ce critère : sa déclaration d'écoconception indique noir sur blanc « **Appareil mobile Android 6.0 ou plus (terminaux mobile de 2015 ou plus)** » et « **Appareil mobile IOS 10.3 ou plus (terminaux de 2012 ou plus)** ». À noter : SPOTE reste une application web (accessible par navigateur mobile) et non une application native — mais la déclaration documente malgré tout un profil matériel précis, avec version d'OS **et** année de terminal, exactement dans l'esprit de l'exemple donné par le texte officiel du critère (« iOS 11 minimum, Android à partir de 2015… »).
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -106,21 +119,4 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 - le [critère 2.5](../2-5_terminaux-affichage/) (terminaux d'affichage) : les tailles d'écran de ces matériels.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 30 janvier 2025) valide ce critère avec une justification concise : « Le produit FACE utilise les standards du web et ne présente pas d'algorithme sur-consommant du CPU. » Ce cas illustre le lien direct entre ce critère et le choix de technologies standard du [critère 1.9](../../strategie/1-9_technologies-standard/) : une application web standard, sans exigence matérielle spécifique, valide quasi automatiquement le critère 2.1 — à l'inverse d'une application native qui devrait documenter explicitement ses versions minimales d'OS.
-
-C'est justement ce que fait [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) (Pôle ministériel Écologie), avec le niveau de précision attendu par ce critère : sa déclaration d'écoconception indique noir sur blanc « **Appareil mobile Android 6.0 ou plus (terminaux mobile de 2015 ou plus)** » et « **Appareil mobile IOS 10.3 ou plus (terminaux de 2012 ou plus)** ». À noter : SPOTE reste une application web (accessible par navigateur mobile) et non une application native — mais la déclaration documente malgré tout un profil matériel précis, avec version d'OS **et** année de terminal, exactement dans l'esprit de l'exemple donné par le texte officiel du critère (« iOS 11 minimum, Android à partir de 2015… »).
-
-{{% /tab %}}
-
 {{< /tabs >}}

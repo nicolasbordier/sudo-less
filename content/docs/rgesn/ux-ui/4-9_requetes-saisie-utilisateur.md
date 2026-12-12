@@ -70,9 +70,80 @@ Vérifier que les requêtes externes effectuées en appelant le site (en vidant 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+Pour synthétiser les recommandations citées plus bas en un exemple concret, voici une autocomplétion qui respecte point par point le moyen de test du critère :
+
+```html
+<label for="recherche">Rechercher une commune</label>
+<input id="recherche" type="search">
+<label>
+  <input id="suggestions-actives" type="checkbox">
+  Afficher des suggestions pendant la saisie
+</label>
+```
+
+```js
+const MIN_CARACTERES = 3;
+const DELAI_MS = 500;
+
+const champ = document.querySelector('#recherche');
+const optIn = document.querySelector('#suggestions-actives');
+const cache = new Map();
+let minuterie;
+let controleur;
+
+champ.addEventListener('input', () => {
+  clearTimeout(minuterie);
+  const saisie = champ.value.trim().toLowerCase();
+  if (!optIn.checked || saisie.length < MIN_CARACTERES) return;
+
+  minuterie = setTimeout(async () => {
+    if (cache.has(saisie)) return afficher(cache.get(saisie));
+
+    controleur?.abort();
+    controleur = new AbortController();
+    try {
+      const reponse = await fetch(
+        `/api/communes?q=${encodeURIComponent(saisie)}&limit=5`,
+        { signal: controleur.signal }
+      );
+      const resultats = await reponse.json();
+      cache.set(saisie, resultats);
+      afficher(resultats); // affichage propre à votre interface
+    } catch (erreur) {
+      if (erreur.name !== 'AbortError') throw erreur;
+    }
+  }, DELAI_MS);
+});
+```
+
+- **Case à cocher `#suggestions-actives`** : l'autocomplétion est désactivée par défaut et activée au choix de l'utilisateur — l'« opt in » de la « Mise en œuvre » du RGESN, qui satisfait aussi l'exigence du moyen de test : « L'interface utilisateur permet de désactiver l'autocomplétion. »
+- **`MIN_CARACTERES = 3`** : aucune requête tant que la saisie compte moins de trois caractères.
+- **`clearTimeout` + `setTimeout(…, DELAI_MS)`** : la technique dite du *debounce*. Chaque frappe annule la minuterie précédente, donc la requête ne part que **500 ms après la dernière frappe** — la traduction littérale du « 500 ms après chaque saisie » du RGESN. Un utilisateur qui tape « montpellier » d'un trait ne déclenche qu'une seule requête, au lieu de neuf avec le seul seuil de trois caractères (une par frappe à partir de la troisième).
+- **`cache`** : une saisie déjà interrogée (par exemple après un retour arrière) est servie depuis la mémoire, ce qui répond au moyen de test « examiner périodiquement l'absence de requêtes identiques et redondantes ».
+- **`AbortController`** : si une nouvelle requête part alors que la précédente n'a pas encore répondu, le navigateur abandonne la précédente. Cela évite de télécharger et de traiter une réponse devenue inutile — mais le serveur, lui, a déjà pu commencer à la traiter : c'est le *debounce* qui réduit réellement la charge côté serveur.
+- **`limit=5`** : la limitation du nombre de résultats recommandée par RWEB, et l'application de la consigne du W3C de ne transférer que les données nécessaires.
+
+Pour une liste courte et stable (pays, catégories, quelques dizaines de valeurs), l'élément `<datalist>` présenté dans l'onglet [RWEB](#sources-rweb-greenit) reste préférable : zéro requête pendant la saisie, et aucun JavaScript à écrire.
+
+Pour le **contrôle**, les outils de développement du navigateur suffisent :
+
+- Onglet **Réseau** (Network), filtre **Fetch/XHR** : taper un mot dans le champ et compter les requêtes émises — il doit y en avoir une seule par pause de saisie, et aucune en dessous de trois caractères.
+- Case **Désactiver le cache** (Disable cache) cochée, puis rechargement de la page : c'est la méthode « en vidant le cache » citée par le RGESN pour lister les requêtes externes. Dans Chrome, le filtre `-domain:mon-service.fr` (en remplaçant par votre domaine) masque les requêtes internes et ne laisse apparaître que celles vers des tiers.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer UX/UI`
@@ -136,70 +207,19 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 La première phrase correspond au cœur du critère 4.9 (ne pas interroger le serveur à chaque frappe). La seconde ajoute une dimension que le RGESN ne détaille pas : réduire aussi le **contenu** de chaque réponse — pour une autocomplétion, ne renvoyer que les quelques champs affichés dans la liste de suggestions (un libellé, un identifiant) plutôt que l'objet complet de chaque résultat, et seulement les premiers résultats.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-Pour synthétiser les recommandations ci-contre en un exemple concret, voici une autocomplétion qui respecte point par point le moyen de test du critère :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-```html
-<label for="recherche">Rechercher une commune</label>
-<input id="recherche" type="search">
-<label>
-  <input id="suggestions-actives" type="checkbox">
-  Afficher des suggestions pendant la saisie
-</label>
-```
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Validé »** avec une justification d'une seule ligne : « Le service ne propose pas d'autocomplétion. » C'est le premier cas de validation prévu par le moyen de test du RGESN (« s'assurer que le service ne propose pas d'autocomplétion »), et le plus simple : sans mécanisme de suggestion, il n'y a ni délai ni seuil à vérifier.
 
-```js
-const MIN_CARACTERES = 3;
-const DELAI_MS = 500;
-
-const champ = document.querySelector('#recherche');
-const optIn = document.querySelector('#suggestions-actives');
-const cache = new Map();
-let minuterie;
-let controleur;
-
-champ.addEventListener('input', () => {
-  clearTimeout(minuterie);
-  const saisie = champ.value.trim().toLowerCase();
-  if (!optIn.checked || saisie.length < MIN_CARACTERES) return;
-
-  minuterie = setTimeout(async () => {
-    if (cache.has(saisie)) return afficher(cache.get(saisie));
-
-    controleur?.abort();
-    controleur = new AbortController();
-    try {
-      const reponse = await fetch(
-        `/api/communes?q=${encodeURIComponent(saisie)}&limit=5`,
-        { signal: controleur.signal }
-      );
-      const resultats = await reponse.json();
-      cache.set(saisie, resultats);
-      afficher(resultats); // affichage propre à votre interface
-    } catch (erreur) {
-      if (erreur.name !== 'AbortError') throw erreur;
-    }
-  }, DELAI_MS);
-});
-```
-
-- **Case à cocher `#suggestions-actives`** : l'autocomplétion est désactivée par défaut et activée au choix de l'utilisateur — l'« opt in » de la « Mise en œuvre » du RGESN, qui satisfait aussi l'exigence du moyen de test : « L'interface utilisateur permet de désactiver l'autocomplétion. »
-- **`MIN_CARACTERES = 3`** : aucune requête tant que la saisie compte moins de trois caractères.
-- **`clearTimeout` + `setTimeout(…, DELAI_MS)`** : la technique dite du *debounce*. Chaque frappe annule la minuterie précédente, donc la requête ne part que **500 ms après la dernière frappe** — la traduction littérale du « 500 ms après chaque saisie » du RGESN. Un utilisateur qui tape « montpellier » d'un trait ne déclenche qu'une seule requête, au lieu de neuf avec le seul seuil de trois caractères (une par frappe à partir de la troisième).
-- **`cache`** : une saisie déjà interrogée (par exemple après un retour arrière) est servie depuis la mémoire, ce qui répond au moyen de test « examiner périodiquement l'absence de requêtes identiques et redondantes ».
-- **`AbortController`** : si une nouvelle requête part alors que la précédente n'a pas encore répondu, le navigateur abandonne la précédente. Cela évite de télécharger et de traiter une réponse devenue inutile — mais le serveur, lui, a déjà pu commencer à la traiter : c'est le *debounce* qui réduit réellement la charge côté serveur.
-- **`limit=5`** : la limitation du nombre de résultats recommandée par RWEB, et l'application de la consigne du W3C de ne transférer que les données nécessaires.
-
-Pour une liste courte et stable (pays, catégories, quelques dizaines de valeurs), l'élément `<datalist>` présenté dans l'onglet RWEB reste préférable : zéro requête pendant la saisie, et aucun JavaScript à écrire.
-
-Pour le **contrôle**, les outils de développement du navigateur suffisent :
-
-- Onglet **Réseau** (Network), filtre **Fetch/XHR** : taper un mot dans le champ et compter les requêtes émises — il doit y en avoir une seule par pause de saisie, et aucune en dessous de trois caractères.
-- Case **Désactiver le cache** (Disable cache) cochée, puis rechargement de la page : c'est la méthode « en vidant le cache » citée par le RGESN pour lister les requêtes externes. Dans Chrome, le filtre `-domain:mon-service.fr` (en remplaçant par votre domaine) masque les requêtes internes et ne laisse apparaître que celles vers des tiers.
+[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) illustre le cas inverse, plus instructif : le service propose une autocomplétion et marque lui aussi le critère **« Validé »**, en précisant : « Les requêtes sont limitées lors de la saisie notamment en initiant l'autocomplétion à 3 caractères, avec une exception à 2 caractères pour les routes nationales et départementales. » Cette exception montre que le seuil de trois caractères — présenté comme un exemple (« par exemple ») dans la « Mise en œuvre » du RGESN — doit être adapté au vocabulaire du service : un identifiant de route comme « N7 » ne compte que deux caractères, et un seuil de trois empêcherait tout simplement de le trouver. À noter toutefois que le moyen de test du RGESN, lui, demande « au moins 3 caractères saisis » : une telle exception mérite d'être justifiée dans la déclaration, comme DiaLog le fait ici.
 
 {{% /tab %}}
 
@@ -215,21 +235,4 @@ La première phrase de la « Mise en œuvre » du critère 4.9 (« réduire les 
 Le 4.9 se concentre donc sur ce qui lui est propre : les requêtes **déclenchées par l'utilisateur pendant qu'il tape**, que ni le 4.4 ni le 4.8 ne couvrent. Le [critère 4.10](../4-10_format-saisie/) (informer l'utilisateur du format de saisie attendu), qui le suit directement dans le RGESN, en est le prolongement naturel côté formulaire : la « saisie assistée » recommandée par RWEB — indiquer le format attendu, guider l'utilisateur localement — réduit à la fois les requêtes de suggestion et les allers-retours de soumission en erreur.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Validé »** avec une justification d'une seule ligne : « Le service ne propose pas d'autocomplétion. » C'est le premier cas de validation prévu par le moyen de test du RGESN (« s'assurer que le service ne propose pas d'autocomplétion »), et le plus simple : sans mécanisme de suggestion, il n'y a ni délai ni seuil à vérifier.
-
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) illustre le cas inverse, plus instructif : le service propose une autocomplétion et marque lui aussi le critère **« Validé »**, en précisant : « Les requêtes sont limitées lors de la saisie notamment en initiant l'autocomplétion à 3 caractères, avec une exception à 2 caractères pour les routes nationales et départementales. » Cette exception montre que le seuil de trois caractères — présenté comme un exemple (« par exemple ») dans la « Mise en œuvre » du RGESN — doit être adapté au vocabulaire du service : un identifiant de route comme « N7 » ne compte que deux caractères, et un seuil de trois empêcherait tout simplement de le trouver. À noter toutefois que le moyen de test du RGESN, lui, demande « au moins 3 caractères saisis » : une telle exception mérite d'être justifiée dans la déclaration, comme DiaLog le fait ici.
-
-{{% /tab %}}
-
 {{< /tabs >}}

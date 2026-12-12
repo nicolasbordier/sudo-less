@@ -69,9 +69,27 @@ Les recommandations du Guide pratique pour des achats numériques responsables e
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Outils d'évaluation fournisseurs" %}}
 
-{{< tabs tabTotal="5" id="complement" >}}
+Profil(s) métier concerné(s) : `Responsable Partenariats`, `Responsable RSE/Numérique soutenable`
+
+Pour objectiver la démarche environnementale d'un fournisseur plutôt que de se fier à une déclaration d'intention :
+
+- [EcoVadis](https://ecovadis.com/) est la plateforme de notation RSE de la chaîne d'approvisionnement la plus utilisée (plus de 130 000 entreprises évaluées dans 180 pays) : un score sur 21 critères répartis en 4 thèmes (environnement, social, éthique, achats responsables), avec médailles, permet de comparer objectivement plusieurs prestataires candidats sur un appel d'offres. Dans un marché public, cette note ne peut pas servir à elle seule de critère d'attribution : elle porte sur l'entreprise entière, pas sur l'offre (voir l'onglet [« Guide pratique / ISO 20400 »](#sources-guide-pratique-iso-20400)).
+- Pour le matériel spécifiquement, les écolabels [TCO Certified](https://tcocertified.com/) et [EPEAT](https://www.epeat.net/) évaluent le cycle de vie complet des équipements (efficacité énergétique, substances dangereuses, durabilité) et donnent un critère de sélection vérifiable par un tiers plutôt qu'une simple déclaration du fournisseur.
+
+Ces outils s'articulent avec le [critère 1.10](../../strategie/1-10_api-materiel/) : un fournisseur de matériel labellisé EPEAT ou TCO Certified est aussi, par construction, plus regardant sur la durée de vie et la réparabilité de ses produits.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="Guide pratique / ISO 20400" %}}
 
 Profil(s) métier concerné(s) : `Responsable Partenariats`, `Porteur de projet`
@@ -108,17 +126,21 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 Une autre recommandation du même référentiel, **« Use sustainable hosting »**, complète le critère côté matériel : « new hardware should be sourced from suppliers that commit to device longevity, patching, and repair options » — un fournisseur de matériel n'est un bon choix que s'il s'engage sur la durée de vie et la réparabilité de ses produits, ce qui rejoint directement le [critère 1.10](../../strategie/1-10_api-materiel/).
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Outils d'évaluation fournisseurs" %}}
+---
 
-Profil(s) métier concerné(s) : `Responsable Partenariats`, `Responsable RSE/Numérique soutenable`
+###
+### Pour aller plus loin :
 
-Pour objectiver la démarche environnementale d'un fournisseur plutôt que de se fier à une déclaration d'intention :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- [EcoVadis](https://ecovadis.com/) est la plateforme de notation RSE de la chaîne d'approvisionnement la plus utilisée (plus de 130 000 entreprises évaluées dans 180 pays) : un score sur 21 critères répartis en 4 thèmes (environnement, social, éthique, achats responsables), avec médailles, permet de comparer objectivement plusieurs prestataires candidats sur un appel d'offres. Dans un marché public, cette note ne peut pas servir à elle seule de critère d'attribution : elle porte sur l'entreprise entière, pas sur l'offre (voir l'onglet « Guide pratique / ISO 20400 »).
-- Pour le matériel spécifiquement, les écolabels [TCO Certified](https://tcocertified.com/) et [EPEAT](https://www.epeat.net/) évaluent le cycle de vie complet des équipements (efficacité énergétique, substances dangereuses, durabilité) et donnent un critère de sélection vérifiable par un tiers plutôt qu'une simple déclaration du fournisseur.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification qui nomme précisément le prestataire concerné : « Aucune disposition en cohérence avec le guide pratique pour des achats numériques responsables n'a été identifiée à ce jour avec le prestataire de service CGI qui assure la TMA (Tierce Maintenance Applicative) du produit FACE. »
 
-Ces outils s'articulent avec le [critère 1.10](../../strategie/1-10_api-materiel/) : un fournisseur de matériel labellisé EPEAT ou TCO Certified est aussi, par construction, plus regardant sur la durée de vie et la réparabilité de ses produits.
+Ce cas illustre une situation fréquente : le service a un prestataire de Tierce Maintenance Applicative clairement identifié, ce qui rend le critère directement actionnable (une clause environnementale à ajouter au prochain renouvellement de contrat), contrairement à des services où les fournisseurs sont plus diffus ou mal recensés.
+
+Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) pointe une limite organisationnelle différente, également « En cours de validation » : « ce processus devrait être défini au niveau de Nantes Métropole et décliné sur l'ensemble des projets » — un constat qui rejoint le [critère 2.10](../2-10_services-tiers/) sur ce même service (justifié de façon identique). Contrairement au cas FACE où le fournisseur est identifié mais la clause absente, ici c'est la **gouvernance elle-même** qui manque : sans politique d'achat définie au niveau de la collectivité, chaque projet se retrouve à devoir la réinventer individuellement.
 
 {{% /tab %}}
 
@@ -132,23 +154,4 @@ Profil(s) métier concerné(s) : `Responsable Partenariats`, `Responsable RSE/Nu
 - le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) (objectifs environnementaux) : les objectifs du service s'étendent aux fournisseurs.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification qui nomme précisément le prestataire concerné : « Aucune disposition en cohérence avec le guide pratique pour des achats numériques responsables n'a été identifiée à ce jour avec le prestataire de service CGI qui assure la TMA (Tierce Maintenance Applicative) du produit FACE. »
-
-Ce cas illustre une situation fréquente : le service a un prestataire de Tierce Maintenance Applicative clairement identifié, ce qui rend le critère directement actionnable (une clause environnementale à ajouter au prochain renouvellement de contrat), contrairement à des services où les fournisseurs sont plus diffus ou mal recensés.
-
-Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) pointe une limite organisationnelle différente, également « En cours de validation » : « ce processus devrait être défini au niveau de Nantes Métropole et décliné sur l'ensemble des projets » — un constat qui rejoint le [critère 2.10](../2-10_services-tiers/) sur ce même service (justifié de façon identique). Contrairement au cas FACE où le fournisseur est identifié mais la clause absente, ici c'est la **gouvernance elle-même** qui manque : sans politique d'achat définie au niveau de la collectivité, chaque projet se retrouve à devoir la réinventer individuellement.
-
-{{% /tab %}}
-
 {{< /tabs >}}

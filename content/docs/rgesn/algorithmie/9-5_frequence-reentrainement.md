@@ -64,16 +64,22 @@ Le critère est validé s'il est démontré que la fréquence de réentraînemen
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="W3C" %}}
+Profil(s) métier concerné(s) : `Data Scientist`, `Porteur de projet`
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+**1. Constituer un échantillon de contrôle** : quelques centaines d'entrées récentes, annotées, renouvelées régulièrement. C'est lui qui montre si le modèle se dégrade.
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
+**2. Écrire les conditions de déclenchement** du tableau précédent, avec leurs seuils, avant la mise en production.
 
-Dans la fiche sur l'IA, le critère « Environmental responsibilities » demande de mesurer les impacts sur tout le cycle de vie du modèle : chaque réentraînement en fait partie.
+**3. Suivre les trois familles d'indicateurs** que cite le moyen de test : performance (précision sur l'échantillon), satisfaction (retours, corrections) et consommation (énergie de chaque entraînement, mesurée comme au [critère 9.3](../9-3_quantite-entrainement/)).
+
+**4. Préférer un affinage à un réentraînement complet** quand un signal se déclenche : seules les nouvelles données sont apprises.
+
+**5. Planifier l'entraînement au bon moment**, quand l'électricité est peu carbonée ([critère 8.10](../../hebergement/8-10_decalage-asynchrone/)).
+
+**6. Documenter** dans la déclaration d'écoconception : les conditions de déclenchement, les seuils, et la date et la raison des derniers réentraînements.
 
 {{% /tab %}}
 
@@ -97,32 +103,21 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs
 **Le chef de produit marketing** a ici un rôle, car la pression concurrentielle pousse à mettre à jour plus souvent. Le RGESN la cite parmi les éléments à considérer, mais demande de minimiser la fréquence : une nouvelle version doit apporter un gain que l'utilisateur perçoit.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Porteur de projet`
+###
+### Ce qu'en disent d'autres sources
 
-**1. Constituer un échantillon de contrôle** : quelques centaines d'entrées récentes, annotées, renouvelées régulièrement. C'est lui qui montre si le modèle se dégrade.
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="W3C" %}}
 
-**2. Écrire les conditions de déclenchement** du tableau précédent, avec leurs seuils, avant la mise en production.
+Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
 
-**3. Suivre les trois familles d'indicateurs** que cite le moyen de test : performance (précision sur l'échantillon), satisfaction (retours, corrections) et consommation (énergie de chaque entraînement, mesurée comme au [critère 9.3](../9-3_quantite-entrainement/)).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
 
-**4. Préférer un affinage à un réentraînement complet** quand un signal se déclenche : seules les nouvelles données sont apprises.
-
-**5. Planifier l'entraînement au bon moment**, quand l'électricité est peu carbonée ([critère 8.10](../../hebergement/8-10_decalage-asynchrone/)).
-
-**6. Documenter** dans la déclaration d'écoconception : les conditions de déclenchement, les seuils, et la date et la raison des derniers réentraînements.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`
-
-- le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : chaque réentraînement se mesure comme le premier ;
-- le [critère 9.4](../9-4_donnees-apprentissage/) (données) : un réentraînement n'a besoin que des données nouvelles ou corrigées ;
-- le [critère 8.10](../../hebergement/8-10_decalage-asynchrone/) (traitements décalés) : un réentraînement peut presque toujours attendre quelques heures.
+Dans la fiche sur l'IA, le critère « Environmental responsibilities » demande de mesurer les impacts sur tout le cycle de vie du modèle : chaque réentraînement en fait partie.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -132,8 +127,7 @@ Profil(s) métier concerné(s) : `Data Scientist`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -148,4 +142,13 @@ Aucun des services relevés n'entraîne ni ne réentraîne de modèle. **compar:
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`
+
+- le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : chaque réentraînement se mesure comme le premier ;
+- le [critère 9.4](../9-4_donnees-apprentissage/) (données) : un réentraînement n'a besoin que des données nouvelles ou corrigées ;
+- le [critère 8.10](../../hebergement/8-10_decalage-asynchrone/) (traitements décalés) : un réentraînement peut presque toujours attendre quelques heures.
+
+{{% /tab %}}
 {{< /tabs >}}

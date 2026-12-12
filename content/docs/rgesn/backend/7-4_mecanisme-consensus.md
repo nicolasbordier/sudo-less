@@ -74,11 +74,39 @@ Le choix de la blockchain et la pertinence de l'algorithme de consensus choisi a
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Aucune fiche de RWEB, aucune recommandation du GR491 ni des Web Sustainability Guidelines du W3C ne porte sur la blockchain. Les sources ci-dessous viennent de la CNIL, du droit européen et des projets eux-mêmes.
+{{< tabs tabTotal="4" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-Via ces différentes sources :
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`, `Développeur`
 
-{{< tabs tabTotal="6" id="complement" >}}
+**1. Justifier le recours à une blockchain**, en comparant avec les alternatives de l'onglet « Faut-il une blockchain ? ». Le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité du service) s'applique aussi à ce choix technique.
+
+**2. Sur une blockchain publique, écarter la preuve de travail**, et y écrire le moins possible. Pour prouver l'existence de documents, regrouper leurs empreintes (`SHA-256`) dans un arbre de Merkle et n'inscrire que sa racine, une fois par jour par exemple : une transaction au lieu d'une par document. Aucune donnée personnelle ne va dans la chaîne.
+
+**3. Sur un réseau privé ou de consortium, choisir la preuve d'autorité.** Hyperledger Besu, un client Ethereum qui sert aussi aux réseaux privés, recommande QBFT, « the recommended enterprise-grade consensus protocol for private networks ». Il ne prend plus en charge Ethash, sa preuve de travail ([documentation](https://docs.besu-eth.org/private-networks/how-to/configure/consensus)).
+
+**4. Régler la fréquence des blocs**, comme le demande le RGESN. Par défaut, QBFT produit un bloc chaque seconde, même vide, soit 86 400 blocs par jour. Dans le fichier `genesis.json` :
+
+```json
+{
+  "config": {
+    "qbft": {
+      "blockperiodseconds": 5,
+      "emptyblockperiodseconds": 60,
+      "requesttimeoutseconds": 10
+    }
+  }
+}
+```
+
+Un bloc toutes les cinq secondes au plus quand il y a des transactions, et un bloc vide par minute au plus quand il n'y en a pas, soit au plus 1 440 blocs vides par jour ([documentation QBFT](https://docs.besu-eth.org/private-networks/how-to/configure/consensus/qbft)). Le nombre de validateurs se règle aussi : QBFT en demande quatre pour tolérer une panne, et chacun de plus ajoute un serveur.
+
+**5. Mesurer la consommation des nœuds** que le service opère : relevé de l'hébergeur ou wattmètre, multiplié par le nombre de nœuds, en kWh par an, l'indicateur de MiCA.
+
+**6. Documenter** dans la déclaration d'écoconception, comme l'exige le moyen de test. Par exemple : « Réseau de consortium Hyperledger Besu, consensus QBFT, quatre validateurs. Un bloc vide par minute au plus. Consommation estimée : 1 200 kWh par an. Seules les racines d'arbres de Merkle sont inscrites, une fois par jour. »
+
+{{% /tab %}}
+
 {{% tab tabName="Faut-il une blockchain ?" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
@@ -131,7 +159,16 @@ La même page compare des consommations annuelles, dont les périmètres diffèr
 Le même réseau, aux mêmes usages, consomme environ 8 000 fois moins sans minage. Le critère 7.4 est classé **Prioritaire** pour cette raison.
 
 {{% /tab %}}
+{{< /tabs >}}
 
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+Aucune fiche de RWEB, aucune recommandation du GR491 ni des Web Sustainability Guidelines du W3C ne porte sur la blockchain. Les onglets de cette fiche s'appuient donc sur la CNIL, le droit européen et les projets eux-mêmes.
+
+{{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="Réglementation MiCA" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
@@ -146,48 +183,6 @@ Le règlement délégué (UE) 2025/422, publié le 31 mars 2025, en fixe le cont
 MiCA ne concerne que les crypto-actifs. Un service public qui utilise une blockchain peut cependant reprendre ces indicateurs pour documenter le critère 7.4 avec une méthode reconnue.
 
 {{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`, `Développeur`
-
-**1. Justifier le recours à une blockchain**, en comparant avec les alternatives de l'onglet « Faut-il une blockchain ? ». Le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité du service) s'applique aussi à ce choix technique.
-
-**2. Sur une blockchain publique, écarter la preuve de travail**, et y écrire le moins possible. Pour prouver l'existence de documents, regrouper leurs empreintes (`SHA-256`) dans un arbre de Merkle et n'inscrire que sa racine, une fois par jour par exemple : une transaction au lieu d'une par document. Aucune donnée personnelle ne va dans la chaîne.
-
-**3. Sur un réseau privé ou de consortium, choisir la preuve d'autorité.** Hyperledger Besu, un client Ethereum qui sert aussi aux réseaux privés, recommande QBFT, « the recommended enterprise-grade consensus protocol for private networks ». Il ne prend plus en charge Ethash, sa preuve de travail ([documentation](https://docs.besu-eth.org/private-networks/how-to/configure/consensus)).
-
-**4. Régler la fréquence des blocs**, comme le demande le RGESN. Par défaut, QBFT produit un bloc chaque seconde, même vide, soit 86 400 blocs par jour. Dans le fichier `genesis.json` :
-
-```json
-{
-  "config": {
-    "qbft": {
-      "blockperiodseconds": 5,
-      "emptyblockperiodseconds": 60,
-      "requesttimeoutseconds": 10
-    }
-  }
-}
-```
-
-Un bloc toutes les cinq secondes au plus quand il y a des transactions, et un bloc vide par minute au plus quand il n'y en a pas, soit au plus 1 440 blocs vides par jour ([documentation QBFT](https://docs.besu-eth.org/private-networks/how-to/configure/consensus/qbft)). Le nombre de validateurs se règle aussi : QBFT en demande quatre pour tolérer une panne, et chacun de plus ajoute un serveur.
-
-**5. Mesurer la consommation des nœuds** que le service opère : relevé de l'hébergeur ou wattmètre, multiplié par le nombre de nœuds, en kWh par an, l'indicateur de MiCA.
-
-**6. Documenter** dans la déclaration d'écoconception, comme l'exige le moyen de test. Par exemple : « Réseau de consortium Hyperledger Besu, consensus QBFT, quatre validateurs. Un bloc vide par minute au plus. Consommation estimée : 1 200 kWh par an. Seules les racines d'arbres de Merkle sont inscrites, une fois par jour. »
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`
-
-- le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité) : une blockchain doit répondre à un besoin qu'une base de données ne couvre pas ;
-- le [critère 7.2](../7-2_durees-conservation/) (durées de conservation) : une donnée inscrite dans la chaîne ne peut pas être supprimée ;
-- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (impacts des fournisseurs) : une blockchain fournie en service relève aussi de l'évaluation des fournisseurs.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -195,8 +190,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 | Site | Déclaration | Justification |
@@ -212,4 +206,13 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`
+
+- le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité) : une blockchain doit répondre à un besoin qu'une base de données ne couvre pas ;
+- le [critère 7.2](../7-2_durees-conservation/) (durées de conservation) : une donnée inscrite dans la chaîne ne peut pas être supprimée ;
+- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (impacts des fournisseurs) : une blockchain fournie en service relève aussi de l'évaluation des fournisseurs.
+
+{{% /tab %}}
 {{< /tabs >}}

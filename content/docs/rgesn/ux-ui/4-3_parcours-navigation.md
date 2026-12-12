@@ -80,9 +80,41 @@ Le critère est validé si (conditions cumulatives) :
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Outils d'analyse respectueux de la vie privée" %}}
 
-{{< tabs tabTotal="8" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
+
+Pour la partie « système d'analyse non intrusif et respectueux de la vie privée » explicitement demandée par la « Mise en œuvre » du critère, deux alternatives à Google Analytics sont couramment citées :
+
+- [**Matomo**](https://matomo.org/) : solution open source, auto-hébergeable, offrant un contrôle complet sur les données collectées. Configuré sans cookie de suivi, Matomo fait partie des rares outils de mesure d'audience **exemptés de recueil du consentement par la CNIL**, ce qui simplifie sa mise en conformité pour un service numérique français.
+- [**Plausible Analytics**](https://plausible.io/) : ne dépose aucun cookie et ne génère aucun identifiant persistant — l'identification d'un visiteur repose sur un hash quotidien (IP + user-agent) qui n'est jamais conservé au-delà de 24 heures. Les données sont hébergées et traitées dans l'Union européenne.
+
+Ces deux outils permettent de collecter les statistiques de fréquentation et de suivi de parcours demandées par le critère (pages visitées, temps passé, actions effectuées) sans les mécanismes intrusifs (cookies tiers, empreinte numérique persistante) des solutions d'analytics grand public, et sans bandeau de consentement à charge de l'utilisateur dans le cas de Matomo correctement configuré.
+
+{{% /tab %}}
+
+{{% tab tabName="Détection technique d'un allongement de parcours" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
+
+En complément des outils d'analyse d'audience ci-contre, le critère demande aussi de mesurer des « indicateurs techniques des parcours identifiés » et de les suivre dans le temps. Trois outils permettent de répondre spécifiquement à ce volet, à des étapes différentes du cycle de vie :
+
+- [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) (Google, open source) s'intègre au pipeline d'intégration continue et fait échouer le build si des métriques comme le Time to Interactive, le LCP ou le TBT se dégradent au-delà d'un budget défini — il compare automatiquement chaque commit à la référence précédente, ce qui permet de détecter un allongement de parcours **avant** qu'il n'atteigne la production.
+- [**WebPageTest**](https://www.webpagetest.org/) permet de programmer des tests récurrents qui rejouent un parcours utilisateur scripté complet (« critical user flows »), depuis plusieurs localisations, avec suivi de tendance dans la durée et alertes configurables en cas de dégradation — l'outil le plus direct pour surveiller un allongement progressif en conditions réelles.
+- [**PostHog**](https://posthog.com/) (open source, auto-hébergeable) ajoute, au-dessus des statistiques d'audience classiques, l'enregistrement de session et une analyse de « user paths » : il permet de voir concrètement à quelle étape et pour quelle raison un parcours s'allonge, plutôt que de seulement constater que sa durée a augmenté.
+
+Les deux premiers relèvent d'une logique de test (synthétique, scripté, reproductible), le troisième d'une logique d'observation (utilisateurs réels, en production) — les deux approches sont complémentaires plutôt que substituables : la première prévient une régression avant mise en production, la seconde permet de comprendre un allongement déjà constaté chez de vrais utilisateurs.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -154,31 +186,17 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 Contrairement aux critères précédents de cette catégorie, celui-ci trouve une correspondance directe et vérifiée dans les propos de [Gauthier Roussilhe](https://gauthierroussilhe.com/), au travers d'une [interview donnée aux Designers Éthiques](https://livre-ethique-numerique.designersethiques.org/content/interviews/interview-gauthier_roussilhe.html) (2019) : « Quand je participe à des ateliers avec des UX Designers, j'aime leur demander de concevoir un site web pour 3 Watts heure pour 1000 visites. Ils ne savent pas faire. » Il y voit un manquement de fond dans la formation des designers, plutôt qu'un problème de bonne volonté individuelle : contraindre un parcours utilisateur par un budget énergétique explicite (plutôt que par la seule ergonomie ou le taux de conversion) suppose des outils et des repères chiffrés qui ne font, à ce jour, pas partie du bagage standard d'un designer UX — ce qui rejoint directement l'esprit du critère 4.3, qui demande de mesurer des « indicateurs techniques » (nombre de requêtes, poids des ressources) en plus des indicateurs purement UX classiques.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Outils d'analyse respectueux de la vie privée" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
+###
+### Pour aller plus loin :
 
-Pour la partie « système d'analyse non intrusif et respectueux de la vie privée » explicitement demandée par la « Mise en œuvre » du critère, deux alternatives à Google Analytics sont couramment citées :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- [**Matomo**](https://matomo.org/) : solution open source, auto-hébergeable, offrant un contrôle complet sur les données collectées. Configuré sans cookie de suivi, Matomo fait partie des rares outils de mesure d'audience **exemptés de recueil du consentement par la CNIL**, ce qui simplifie sa mise en conformité pour un service numérique français.
-- [**Plausible Analytics**](https://plausible.io/) : ne dépose aucun cookie et ne génère aucun identifiant persistant — l'identification d'un visiteur repose sur un hash quotidien (IP + user-agent) qui n'est jamais conservé au-delà de 24 heures. Les données sont hébergées et traitées dans l'Union européenne.
-
-Ces deux outils permettent de collecter les statistiques de fréquentation et de suivi de parcours demandées par le critère (pages visitées, temps passé, actions effectuées) sans les mécanismes intrusifs (cookies tiers, empreinte numérique persistante) des solutions d'analytics grand public, et sans bandeau de consentement à charge de l'utilisateur dans le cas de Matomo correctement configuré.
-
-{{% /tab %}}
-
-{{% tab tabName="Détection technique d'un allongement de parcours" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
-
-En complément des outils d'analyse d'audience ci-contre, le critère demande aussi de mesurer des « indicateurs techniques des parcours identifiés » et de les suivre dans le temps. Trois outils permettent de répondre spécifiquement à ce volet, à des étapes différentes du cycle de vie :
-
-- [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) (Google, open source) s'intègre au pipeline d'intégration continue et fait échouer le build si des métriques comme le Time to Interactive, le LCP ou le TBT se dégradent au-delà d'un budget défini — il compare automatiquement chaque commit à la référence précédente, ce qui permet de détecter un allongement de parcours **avant** qu'il n'atteigne la production.
-- [**WebPageTest**](https://www.webpagetest.org/) permet de programmer des tests récurrents qui rejouent un parcours utilisateur scripté complet (« critical user flows »), depuis plusieurs localisations, avec suivi de tendance dans la durée et alertes configurables en cas de dégradation — l'outil le plus direct pour surveiller un allongement progressif en conditions réelles.
-- [**PostHog**](https://posthog.com/) (open source, auto-hébergeable) ajoute, au-dessus des statistiques d'audience classiques, l'enregistrement de session et une analyse de « user paths » : il permet de voir concrètement à quelle étape et pour quelle raison un parcours s'allonge, plutôt que de seulement constater que sa durée a augmenté.
-
-Les deux premiers relèvent d'une logique de test (synthétique, scripté, reproductible), le troisième d'une logique d'observation (utilisateurs réels, en production) — les deux approches sont complémentaires plutôt que substituables : la première prévient une régression avant mise en production, la seconde permet de comprendre un allongement déjà constaté chez de vrais utilisateurs.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification très concise : « Aucune analyse UX du produit en production n'a été identifiée à ce jour. » Ce cas illustre un profil différent des critères voisins 4.1 et 4.2 de cette même fiche, plus faciles à valider par une simple inspection du service : celui-ci demande une démarche organisationnelle continue (études UX, suivi de statistiques dans la durée) qui ne peut pas se déduire d'un simple examen technique du produit fini — d'où une évaluation « Non validé » qui reflète une absence de démarche documentée plutôt qu'un défaut du service lui-même.
 
 {{% /tab %}}
 
@@ -192,19 +210,4 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 - le [critère 4.14](../4-14_dark-patterns/) (procédés manipulatoires) : un parcours allongé à dessein en est un.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification très concise : « Aucune analyse UX du produit en production n'a été identifiée à ce jour. » Ce cas illustre un profil différent des critères voisins 4.1 et 4.2 de cette même fiche, plus faciles à valider par une simple inspection du service : celui-ci demande une démarche organisationnelle continue (études UX, suivi de statistiques dans la durée) qui ne peut pas se déduire d'un simple examen technique du produit fini — d'où une évaluation « Non validé » qui reflète une absence de démarche documentée plutôt qu'un défaut du service lui-même.
-
-{{% /tab %}}
-
 {{< /tabs >}}

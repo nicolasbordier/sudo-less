@@ -68,100 +68,7 @@ Le critère est validé si les requêtes du service numérique utilisent un méc
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="7" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache deux fiches au critère 6.3, avec le même principe de validation strict : **aucun** fichier non traité.
-
-- [**RWEB 0076 — « Compresser les fichiers texte : CSS, JS, HTML et SVG »**](https://rweb.greenit.fr/fr/fiches/RWEB_0076-compresser-les-fichiers-css-javascript-html-et-svg) ajoute le **SVG** aux exemples du RGESN : c'est un fichier texte, qui se compresse comme une feuille de style. Son exemple Nginx demande deux précisions. Les modules Brotli ne font pas partie de Nginx : ils viennent du projet [ngx_brotli](https://github.com/google/ngx_brotli), packagé sous Debian. Et `brotli on` seul ne compresse que le HTML, car `brotli_types` vaut par défaut `text/html` ;
-- [**RWEB 0077 — « Minifier les fichiers CSS, JavaScript, HTML et SVG »**](https://rweb.greenit.fr/fr/fiches/RWEB_0077-minifier-les-fichiers-css-javascript-html-et-svg) : deux des outils cités ne sont plus maintenus, HTMLMinifier, remplacé par son fork [html-minifier-terser](https://github.com/terser/html-minifier-terser), et Babel-minify. [Terser](https://terser.org/), [cssnano](https://cssnano.github.io/cssnano/), [htmlnano](https://github.com/maltsev/htmlnano) et [SVGO](https://svgo.dev/) le sont toujours.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
-
-La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR) demande, en priorité **High** : [« Les fichiers échangés sont-ils compressés ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-le-volume-de-donnees-transfere-augmente-lempreinte-c04347) Son test va plus loin que le RGESN : « La compression est-elle efficace ? » Un service peut compresser ses pages et oublier ses SVG (voir les retours d'expériences). Elle conseille aussi que les données soient « disponibles sous forme compressée » : compresser les fichiers statiques **une fois**, au déploiement, plutôt qu'à chaque requête.
-
-La [recommandation n°6](https://gr491.isit-europe.org/?famille=frontend&num_reco=6) reprend la mise en garde du RGESN : la compression et la décompression « peuvent annuler le bénéfice de la compression des échanges ». Les mesures de l'onglet « Gzip, Brotli, Zstandard » situent ce risque : il porte sur la compression aux niveaux élevés, pas sur la décompression.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
-
-La fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande de compresser les réponses du serveur « while balancing processing costs ». Son exemple Apache est utile à lire de près :
-
-- il liste les types à compresser, dont `image/svg+xml` et `application/json`, et omet les formats déjà compressés (JPEG, PNG, WOFF2) ;
-- il rétablit l'en-tête `Accept-Encoding` que certains proxys ou antivirus altèrent : un cas concret de la compression « de bout en bout » du RGESN ;
-- il n'active que gzip. Brotli demande le module [`mod_brotli`](https://httpd.apache.org/docs/2.4/mod/mod_brotli.html).
-
-La fiche [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) ajoute une condition à la minification : « Ensure that minification does not introduce any errors ».
-
-{{% /tab %}}
-
-{{% tab tabName="Gzip, Brotli, Zstandard" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
-
-Le RGESN met en garde contre la puissance de calcul nécessaire pour « décompresser ». Pour en juger, la feuille de style et le JavaScript minifiés du [Système de design de l'État](https://www.systeme-de-design.gouv.fr/) (DSFR 1.15.4) ont été compressés avec chaque algorithme :
-
-| Algorithme et niveau | CSS (728 Ko) | JavaScript (115 Ko) | Compression du CSS | Décompression du CSS |
-|---|---:|---:|---:|---:|
-| gzip 1 (défaut de Nginx) | 125,3 Ko | 36,4 Ko | 3 ms | 1,2 ms |
-| gzip 6 | 94,1 Ko | 30,0 Ko | 10 ms | 1,0 ms |
-| gzip 9 | 93,6 Ko | 29,9 Ko | 21 ms | 1,0 ms |
-| Brotli 5 | 79,2 Ko | 28,5 Ko | 6 ms | 0,6 ms |
-| Brotli 11 | 62,2 Ko | 25,9 Ko | 774 ms | 0,6 ms |
-| Zstandard 3 | 98,9 Ko | 32,0 Ko | 1 ms | 0,4 ms |
-
-**La décompression ne coûte presque rien** : 1,2 ms au plus. Le transfert, lui, se compte en secondes : à 512 kbit/s (le débit du [critère 2.3](../../specifications/2-3_connexion-bas-debit/)), cette feuille de style demande 11,4 s sans compression, 1,5 s en gzip 6 et 1 s en Brotli 11.
-
-**La compression coûte au serveur aux niveaux élevés** : 774 ms en Brotli 11. D'où deux réglages :
-
-- pour un **fichier statique**, compresser une fois au niveau maximal (Brotli 11, gzip 9) et servir le fichier précompressé ;
-- pour une **réponse générée à chaque requête**, un niveau intermédiaire : Brotli 5 est plus rapide et plus efficace que gzip 6. Gzip 1, le défaut de Nginx, laisse un fichier un tiers plus lourd.
-
-**Zstandard compresse vite** : sept à huit fois plus vite que gzip 6, pour un fichier 5 à 7 % plus lourd. Il n'est compris que par 83 % des utilisateurs, contre 97 % pour Brotli ([Can I Use](https://caniuse.com/zstd)) : gzip reste nécessaire en repli.
-
-**Les petits fichiers.** La mise en garde du RGESN se vérifie en dessous de quelques centaines d'octets :
-
-| Fichier | Taille | gzip 9 | Brotli 11 |
-|---|---:|---:|---:|
-| Réponse JSON pour une commune ([API Découpage administratif](https://geo.api.gouv.fr/decoupage-administratif)) | 51 o | 68 o | 50 o |
-| Icône SVG du DSFR (`arrow-right-line`) | 89 o | 97 o | 76 o |
-| Icône SVG du DSFR (`account-pin-circle-line`) | 575 o | 340 o | 320 o |
-| Liste des communes de Loire-Atlantique (JSON) | 8 039 o | 2 095 o | 1 734 o |
-
-En dessous d'une centaine d'octets, gzip **alourdit** le fichier et Brotli ne gagne presque rien. Les serveurs fixent donc un seuil : 20 octets par défaut pour Nginx, 512 pour [Caddy](https://caddyserver.com/docs/caddyfile/directives/encode), 256 sur GitHub Pages.
-
-{{% /tab %}}
-
-{{% tab tabName="Minifier et compresser" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-Le RGESN demande la compression **et** la minification. Mesures du 21 octobre 2026, sur les versions publiées par les projets eux-mêmes :
-
-| Fichier | Taille brute | gzip 6 | Brotli 11 |
-|---|---:|---:|---:|
-| jQuery 3.7.1, source | 285,3 Ko | 84,1 Ko | 69,5 Ko |
-| jQuery 3.7.1, minifié | 87,5 Ko | 30,4 Ko | 27,4 Ko |
-| DSFR 1.15.4, CSS source | 868,6 Ko | 102,8 Ko | 68,4 Ko |
-| DSFR 1.15.4, CSS minifié | 728,0 Ko | 94,1 Ko | 62,2 Ko |
-
-**La compression fait l'essentiel** : elle divise chaque fichier par 3 à 13. Une fois les fichiers compressés en gzip, la minification apporte encore 64 % sur jQuery, mais moins de 10 % sur la feuille de style du DSFR. Elle supprime ce que la compression ne peut pas : les commentaires et, pour le JavaScript, les noms de variables longs.
-
-**En pratique**, minifier le JavaScript est indispensable ; minifier le CSS et le HTML est un complément peu coûteux. Une feuille de style compressée reste lourde si la page n'en utilise qu'une partie : c'est le sujet du [critère 6.5](../6-5_chargement-ressources/).
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
@@ -225,17 +132,101 @@ Lighthouse ne suffit plus : depuis sa version 13, il ne vérifie la compression 
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Gzip, Brotli, Zstandard" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+
+Le RGESN met en garde contre la puissance de calcul nécessaire pour « décompresser ». Pour en juger, la feuille de style et le JavaScript minifiés du [Système de design de l'État](https://www.systeme-de-design.gouv.fr/) (DSFR 1.15.4) ont été compressés avec chaque algorithme :
+
+| Algorithme et niveau | CSS (728 Ko) | JavaScript (115 Ko) | Compression du CSS | Décompression du CSS |
+|---|---:|---:|---:|---:|
+| gzip 1 (défaut de Nginx) | 125,3 Ko | 36,4 Ko | 3 ms | 1,2 ms |
+| gzip 6 | 94,1 Ko | 30,0 Ko | 10 ms | 1,0 ms |
+| gzip 9 | 93,6 Ko | 29,9 Ko | 21 ms | 1,0 ms |
+| Brotli 5 | 79,2 Ko | 28,5 Ko | 6 ms | 0,6 ms |
+| Brotli 11 | 62,2 Ko | 25,9 Ko | 774 ms | 0,6 ms |
+| Zstandard 3 | 98,9 Ko | 32,0 Ko | 1 ms | 0,4 ms |
+
+**La décompression ne coûte presque rien** : 1,2 ms au plus. Le transfert, lui, se compte en secondes : à 512 kbit/s (le débit du [critère 2.3](../../specifications/2-3_connexion-bas-debit/)), cette feuille de style demande 11,4 s sans compression, 1,5 s en gzip 6 et 1 s en Brotli 11.
+
+**La compression coûte au serveur aux niveaux élevés** : 774 ms en Brotli 11. D'où deux réglages :
+
+- pour un **fichier statique**, compresser une fois au niveau maximal (Brotli 11, gzip 9) et servir le fichier précompressé ;
+- pour une **réponse générée à chaque requête**, un niveau intermédiaire : Brotli 5 est plus rapide et plus efficace que gzip 6. Gzip 1, le défaut de Nginx, laisse un fichier un tiers plus lourd.
+
+**Zstandard compresse vite** : sept à huit fois plus vite que gzip 6, pour un fichier 5 à 7 % plus lourd. Il n'est compris que par 83 % des utilisateurs, contre 97 % pour Brotli ([Can I Use](https://caniuse.com/zstd)) : gzip reste nécessaire en repli.
+
+**Les petits fichiers.** La mise en garde du RGESN se vérifie en dessous de quelques centaines d'octets :
+
+| Fichier | Taille | gzip 9 | Brotli 11 |
+|---|---:|---:|---:|
+| Réponse JSON pour une commune ([API Découpage administratif](https://geo.api.gouv.fr/decoupage-administratif)) | 51 o | 68 o | 50 o |
+| Icône SVG du DSFR (`arrow-right-line`) | 89 o | 97 o | 76 o |
+| Icône SVG du DSFR (`account-pin-circle-line`) | 575 o | 340 o | 320 o |
+| Liste des communes de Loire-Atlantique (JSON) | 8 039 o | 2 095 o | 1 734 o |
+
+En dessous d'une centaine d'octets, gzip **alourdit** le fichier et Brotli ne gagne presque rien. Les serveurs fixent donc un seuil : 20 octets par défaut pour Nginx, 512 pour [Caddy](https://caddyserver.com/docs/caddyfile/directives/encode), 256 sur GitHub Pages.
+
+{{% /tab %}}
+
+{{% tab tabName="Minifier et compresser" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+Le RGESN demande la compression **et** la minification. Mesures du 21 octobre 2026, sur les versions publiées par les projets eux-mêmes :
+
+| Fichier | Taille brute | gzip 6 | Brotli 11 |
+|---|---:|---:|---:|
+| jQuery 3.7.1, source | 285,3 Ko | 84,1 Ko | 69,5 Ko |
+| jQuery 3.7.1, minifié | 87,5 Ko | 30,4 Ko | 27,4 Ko |
+| DSFR 1.15.4, CSS source | 868,6 Ko | 102,8 Ko | 68,4 Ko |
+| DSFR 1.15.4, CSS minifié | 728,0 Ko | 94,1 Ko | 62,2 Ko |
+
+**La compression fait l'essentiel** : elle divise chaque fichier par 3 à 13. Une fois les fichiers compressés en gzip, la minification apporte encore 64 % sur jQuery, mais moins de 10 % sur la feuille de style du DSFR. Elle supprime ce que la compression ne peut pas : les commentaires et, pour le JavaScript, les noms de variables longs.
+
+**En pratique**, minifier le JavaScript est indispensable ; minifier le CSS et le HTML est un complément peu coûteux. Une feuille de style compressée reste lourde si la page n'en utilise qu'une partie : c'est le sujet du [critère 6.5](../6-5_chargement-ressources/).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-La compression est le levier le moins coûteux du budget fixé par le [critère 6.1](../6-1_poids-requetes-ecran/) : elle divise le poids des fichiers texte par cinq à sept sur les sites mesurés, sans toucher au code.
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache deux fiches au critère 6.3, avec le même principe de validation strict : **aucun** fichier non traité.
 
-- le [critère 5.2](../../contenus/5-2_compression-images/) (compression des images), à ne pas confondre avec celui-ci : une image JPEG ou WebP ne gagne rien à être compressée en gzip ;
-- le [critère 6.2](../6-2_cache-navigateur/) (cache) : un fichier précompressé et versionné se met en cache pour un an ;
-- le [critère 4.8](../../ux-ui/4-8_polices-caracteres/) (polices) : le format WOFF2 intègre déjà la compression Brotli ;
-- le [critère 3.3](../../architecture/3-3_evolution-protocoles/) (évolution des protocoles) : face à un JSON compressé, les formats binaires sans schéma ne gagnent plus qu'environ 8 % ;
-- le [critère 6.5](../6-5_chargement-ressources/) prend le relais : ne pas envoyer du tout le code inutile.
+- [**RWEB 0076 — « Compresser les fichiers texte : CSS, JS, HTML et SVG »**](https://rweb.greenit.fr/fr/fiches/RWEB_0076-compresser-les-fichiers-css-javascript-html-et-svg) ajoute le **SVG** aux exemples du RGESN : c'est un fichier texte, qui se compresse comme une feuille de style. Son exemple Nginx demande deux précisions. Les modules Brotli ne font pas partie de Nginx : ils viennent du projet [ngx_brotli](https://github.com/google/ngx_brotli), packagé sous Debian. Et `brotli on` seul ne compresse que le HTML, car `brotli_types` vaut par défaut `text/html` ;
+- [**RWEB 0077 — « Minifier les fichiers CSS, JavaScript, HTML et SVG »**](https://rweb.greenit.fr/fr/fiches/RWEB_0077-minifier-les-fichiers-css-javascript-html-et-svg) : deux des outils cités ne sont plus maintenus, HTMLMinifier, remplacé par son fork [html-minifier-terser](https://github.com/terser/html-minifier-terser), et Babel-minify. [Terser](https://terser.org/), [cssnano](https://cssnano.github.io/cssnano/), [htmlnano](https://github.com/maltsev/htmlnano) et [SVGO](https://svgo.dev/) le sont toujours.
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+
+La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR) demande, en priorité **High** : [« Les fichiers échangés sont-ils compressés ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-le-volume-de-donnees-transfere-augmente-lempreinte-c04347) Son test va plus loin que le RGESN : « La compression est-elle efficace ? » Un service peut compresser ses pages et oublier ses SVG (voir les retours d'expériences). Elle conseille aussi que les données soient « disponibles sous forme compressée » : compresser les fichiers statiques **une fois**, au déploiement, plutôt qu'à chaque requête.
+
+La [recommandation n°6](https://gr491.isit-europe.org/?famille=frontend&num_reco=6) reprend la mise en garde du RGESN : la compression et la décompression « peuvent annuler le bénéfice de la compression des échanges ». Les mesures de l'onglet [« Gzip, Brotli, Zstandard »](#complement-gzip-brotli-zstandard) situent ce risque : il porte sur la compression aux niveaux élevés, pas sur la décompression.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+
+La fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande de compresser les réponses du serveur « while balancing processing costs ». Son exemple Apache est utile à lire de près :
+
+- il liste les types à compresser, dont `image/svg+xml` et `application/json`, et omet les formats déjà compressés (JPEG, PNG, WOFF2) ;
+- il rétablit l'en-tête `Accept-Encoding` que certains proxys ou antivirus altèrent : un cas concret de la compression « de bout en bout » du RGESN ;
+- il n'active que gzip. Brotli demande le module [`mod_brotli`](https://httpd.apache.org/docs/2.4/mod/mod_brotli.html).
+
+La fiche [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) ajoute une condition à la minification : « Ensure that minification does not introduce any errors ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -245,8 +236,7 @@ La compression est le levier le moins coûteux du budget fixé par le [critère 
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Quatre pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155. Chaque fichier texte hébergé par le site a ensuite été redemandé avec curl en n'acceptant que gzip, que Brotli ou que Zstandard, puis compressé en Brotli pour estimer le gain possible.
@@ -268,4 +258,17 @@ Quatre pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+La compression est le levier le moins coûteux du budget fixé par le [critère 6.1](../6-1_poids-requetes-ecran/) : elle divise le poids des fichiers texte par cinq à sept sur les sites mesurés, sans toucher au code.
+
+- le [critère 5.2](../../contenus/5-2_compression-images/) (compression des images), à ne pas confondre avec celui-ci : une image JPEG ou WebP ne gagne rien à être compressée en gzip ;
+- le [critère 6.2](../6-2_cache-navigateur/) (cache) : un fichier précompressé et versionné se met en cache pour un an ;
+- le [critère 4.8](../../ux-ui/4-8_polices-caracteres/) (polices) : le format WOFF2 intègre déjà la compression Brotli ;
+- le [critère 3.3](../../architecture/3-3_evolution-protocoles/) (évolution des protocoles) : face à un JSON compressé, les formats binaires sans schéma ne gagnent plus qu'environ 8 % ;
+- le [critère 6.5](../6-5_chargement-ressources/) prend le relais : ne pas envoyer du tout le code inutile.
+
+{{% /tab %}}
 {{< /tabs >}}

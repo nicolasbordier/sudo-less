@@ -63,32 +63,7 @@ Le critère est validé si le service s'appuie sur des environnements de dévelo
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="6" id="complement" >}}
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
-
-Contrairement aux critères précédents de cette même fiche, celui-ci trouve une correspondance directe et explicite dans le [GR491](https://gr491.isit-europe.org/) de l'Institut du Numérique Responsable : la [recommandation n°2](https://gr491.isit-europe.org/crit.php?id=2-architecture-en-dehors-de-la-production-qui-peut-51d36e) (famille Architecture), classée **« recommandation incontournable »**, pose exactement la même question : « Est-ce que les environnements autres que production (DEV, QA, ...) sont éteints ou décommissionnés en dehors des plages d'usage ? ». Sa justification rejoint mot pour mot celle du RGESN : « Lorsque les environnements ne sont pas utilisés, ils ne doivent pas être actifs afin de réduire les consommations énergétiques. »
-
-Le GR491 appuie cette recommandation sur un chiffre concret : une étude de 2015 menée par [Anthesis Group et le chercheur Jonathan Koomey (Stanford)](https://www.anthesisgroup.com/report-zombie-and-comatose-servers-redux-jon-taylor-and-jonathan-koomey/) a établi qu'environ **30 % des serveurs physiques dans le monde étaient « comateux »** — c'est-à-dire qu'ils n'avaient fourni aucun service informatique depuis six mois ou plus — soit environ 10 millions de serveurs, représentant plus de 30 milliards de dollars de capital immobilisé pour rien. Si l'étude porte sur des serveurs de production oubliés plutôt que sur des environnements de test au sens strict, l'ordre de grandeur illustre bien l'ampleur du gaspillage que ce critère cherche à éviter.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) recoupent elles aussi directement ce critère, à travers deux fiches distinctes :
-
-- [**« Avoid maintaining unnecessary virtualized environments or containers »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-maintaining-unnecessary-virtualized-environments-or-containers) : « Reduce the number of active environments by deactivating, offlining, or removing unused or redundant virtual and physical environments (e.g., containers and virtual machines) wherever this can be done without reducing required security, isolation, or compliance guarantees. […] Similarly, codebases and setups for unused branches, environments, and services, and remove what is no longer needed. »
-- [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely), qui recommande notamment : « Use autoscaling to adjust server capacity based on demand. […] Scale resources up during high demand and scale down when demand drops to avoid overprovisioning. »
-
-La première fiche correspond au volet « extinction » du critère RGESN (y compris son extension naturelle aux branches et environnements applicatifs abandonnés, pas seulement aux machines), la seconde à l'automatisation de la remise en service évoquée dans la « Mise en œuvre ».
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Extinction planifiée : outillage cloud et virtualisation" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`
@@ -125,7 +100,52 @@ Les Review Apps ci-contre couvrent bien le cas d'un environnement de prévisuali
 - **Terraform** — HashiCorp a industrialisé ce principe sous forme de fonctionnalité managée avec les [**Ephemeral Workspaces**](https://www.infoq.com/news/2023/09/terraform-ephemeral-workspaces/) de Terraform Cloud (bêta publique depuis septembre 2023) : une date de désapprovisionnement est définie à la création du workspace, et Terraform exécute automatiquement un plan de destruction une fois cette date atteinte — sans intervention manuelle de nettoyage.
 - **Ansible** — son approche agentless et push-based en fait un outil adapté à l'orchestration ponctuelle de bancs de test complets : [TestRail décrit ainsi](https://www.testrail.com/blog/ansible-ephemeral-testing/) le provisionnement, via Ansible, de « centaines de VM ou conteneurs représentant des milliers de microservices interdépendants » pour une campagne de test de performance, l'environnement étant simplement détruit une fois les objectifs de test atteints — évitant au passage d'avoir à restaurer manuellement des bases de données ou systèmes de fichiers, puisqu'il suffit de reprovisionner l'environnement à l'identique pour rejouer un test.
 
-Les deux cas cités en exemple — validation d'un hotfix de production et campagne de test d'endurance — correspondent typiquement à des besoins ponctuels et non récurrents selon un horaire fixe, ce qui rend l'extinction planifiée (onglet précédent) moins adaptée que la création/destruction à la demande décrite ici.
+Les deux cas cités en exemple — validation d'un hotfix de production et campagne de test d'endurance — correspondent typiquement à des besoins ponctuels et non récurrents selon un horaire fixe, ce qui rend [l'extinction planifiée](#complement-extinction-planifiee-outillage-cloud-et-virtualisation) moins adaptée que la création/destruction à la demande décrite ici.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+
+Contrairement aux critères précédents de cette même fiche, celui-ci trouve une correspondance directe et explicite dans le [GR491](https://gr491.isit-europe.org/) de l'Institut du Numérique Responsable : la [recommandation n°2](https://gr491.isit-europe.org/crit.php?id=2-architecture-en-dehors-de-la-production-qui-peut-51d36e) (famille Architecture), classée **« recommandation incontournable »**, pose exactement la même question : « Est-ce que les environnements autres que production (DEV, QA, ...) sont éteints ou décommissionnés en dehors des plages d'usage ? ». Sa justification rejoint mot pour mot celle du RGESN : « Lorsque les environnements ne sont pas utilisés, ils ne doivent pas être actifs afin de réduire les consommations énergétiques. »
+
+Le GR491 appuie cette recommandation sur un chiffre concret : une étude de 2015 menée par [Anthesis Group et le chercheur Jonathan Koomey (Stanford)](https://www.anthesisgroup.com/report-zombie-and-comatose-servers-redux-jon-taylor-and-jonathan-koomey/) a établi qu'environ **30 % des serveurs physiques dans le monde étaient « comateux »** — c'est-à-dire qu'ils n'avaient fourni aucun service informatique depuis six mois ou plus — soit environ 10 millions de serveurs, représentant plus de 30 milliards de dollars de capital immobilisé pour rien. Si l'étude porte sur des serveurs de production oubliés plutôt que sur des environnements de test au sens strict, l'ordre de grandeur illustre bien l'ampleur du gaspillage que ce critère cherche à éviter.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) recoupent elles aussi directement ce critère, à travers deux fiches distinctes :
+
+- [**« Avoid maintaining unnecessary virtualized environments or containers »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-maintaining-unnecessary-virtualized-environments-or-containers) : « Reduce the number of active environments by deactivating, offlining, or removing unused or redundant virtual and physical environments (e.g., containers and virtual machines) wherever this can be done without reducing required security, isolation, or compliance guarantees. […] Similarly, codebases and setups for unused branches, environments, and services, and remove what is no longer needed. »
+- [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely), qui recommande notamment : « Use autoscaling to adjust server capacity based on demand. […] Scale resources up during high demand and scale down when demand drops to avoid overprovisioning. »
+
+La première fiche correspond au volet « extinction » du critère RGESN (y compris son extension naturelle aux branches et environnements applicatifs abandonnés, pas seulement aux machines), la seconde à l'automatisation de la remise en service évoquée dans la « Mise en œuvre ».
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification franche et sans ambiguïté : « Le service numérique utilise des environnements de développement, préproduction, et/ou tests, qui fonctionnent actuellement de manière continue. » Contrairement aux critères voisins 3.4, 3.5 et 3.6 de cette même déclaration — marqués « Non applicable » faute de mécanisme concerné — celui-ci s'applique pleinement à FACE et documente un axe d'amélioration identifié mais non encore traité : les environnements non-production tournent en continu, sans extinction ni mutualisation.
+
+À l'opposé de ce constat, l'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0), partage le retour d'expérience d'un site public (consultation de données pour des professionnels, sans transaction ni authentification) resté **8 mois sans aucun environnement de préproduction** entre les postes de développement et la production. L'argumentation détaillée mérite d'être citée : la détection d'erreur en quelques minutes (via un outil de suivi d'erreurs type Sentry) combinée à une correction systématique en moins d'une heure a été présentée au client comme garde-fou de substitution à un environnement de recette classique — un point du critère explicitement couvert par le « Moyen de test » ci-dessus, qui admet l'absence de mutualisation ou d'extinction dès lors que le besoin réel est démontré. Le consultant souligne aussi un effet secondaire recherché : sans environnement tampon, la responsabilité de la qualité (tests, relecture de code) retombe directement sur le développeur, chaque mise en production étant immédiatement visible plutôt que filtrée par une étape de recette. Ce choix n'excluait toutefois pas ponctuellement un environnement temporaire : les [Review Apps de Scalingo](https://doc.scalingo.com/platform/app/review-apps) étaient mobilisées quelques minutes ou heures pour sécuriser une opération jugée risquée (migration de base de données), avant d'être détruites — une illustration concrète de la mutualisation « à la demande » déjà décrite plus haut, plutôt qu'un environnement de test permanent.
 
 {{% /tab %}}
 
@@ -136,21 +156,4 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Responsable RSE/Numéri
 Ce critère est le pendant, côté environnements non-production, du [critère 3.2](../3-2_architecture-elastique/) (architecture élastique et adaptation des ressources) : le 3.2 porte sur l'adaptation dynamique des ressources de **production** à la charge réelle du service, tandis que le 3.7 porte sur les environnements de **développement, préproduction et test**, dont l'usage est généralement discontinu (horaires de bureau, périodes de campagne de tests) et non corrélé à une charge utilisateur. Les deux critères partagent le même principe de fond — ne pas maintenir des ressources actives au-delà du besoin réel — mais s'appliquent à des couches différentes de l'infrastructure et avec des mécanismes techniques distincts (autoscaling piloté par la charge pour le 3.2, planification horaire ou événementielle pour le 3.7).
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification franche et sans ambiguïté : « Le service numérique utilise des environnements de développement, préproduction, et/ou tests, qui fonctionnent actuellement de manière continue. » Contrairement aux critères voisins 3.4, 3.5 et 3.6 de cette même déclaration — marqués « Non applicable » faute de mécanisme concerné — celui-ci s'applique pleinement à FACE et documente un axe d'amélioration identifié mais non encore traité : les environnements non-production tournent en continu, sans extinction ni mutualisation.
-
-À l'opposé de ce constat, l'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0), partage le retour d'expérience d'un site public (consultation de données pour des professionnels, sans transaction ni authentification) resté **8 mois sans aucun environnement de préproduction** entre les postes de développement et la production. L'argumentation détaillée mérite d'être citée : la détection d'erreur en quelques minutes (via un outil de suivi d'erreurs type Sentry) combinée à une correction systématique en moins d'une heure a été présentée au client comme garde-fou de substitution à un environnement de recette classique — un point du critère explicitement couvert par le « Moyen de test » ci-dessus, qui admet l'absence de mutualisation ou d'extinction dès lors que le besoin réel est démontré. Le consultant souligne aussi un effet secondaire recherché : sans environnement tampon, la responsabilité de la qualité (tests, relecture de code) retombe directement sur le développeur, chaque mise en production étant immédiatement visible plutôt que filtrée par une étape de recette. Ce choix n'excluait toutefois pas ponctuellement un environnement temporaire : les [Review Apps de Scalingo](https://doc.scalingo.com/platform/app/review-apps) étaient mobilisées quelques minutes ou heures pour sécuriser une opération jugée risquée (migration de base de données), avant d'être détruites — une illustration concrète de la mutualisation « à la demande » déjà décrite plus haut, plutôt qu'un environnement de test permanent.
-
-{{% /tab %}}
-
 {{< /tabs >}}

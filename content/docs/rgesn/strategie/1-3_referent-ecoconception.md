@@ -75,11 +75,9 @@ Le critère est validé si un **contact** (nominal ou générique) est **précis
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Ce qu'en disent d'autres sources
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
@@ -132,27 +130,14 @@ Pour outiller la prise de poste d'un référent (ou objectiver les compétences 
 Il couvre **9 domaines** (usages quotidiens, green IT, écoconception applicative, données/IA, matériel, hébergement, réseaux/télécoms, mesure d'impact environnemental, achats) évalués sur **5 niveaux**, du « non nécessaire » à « expert capable de définir une stratégie ». Il cible l'ensemble des métiers du numérique public (nomenclature DGAFP) et peut servir de base à une fiche de poste de référent écoconception ou à un plan de montée en compétences.
 
 {{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
-
-- le [critère 1.4](../1-4_revue-ecoconception/) (revue d'écoconception) : le référent organise les revues et en garde la trace ;
-- le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : le référent suit l'atteinte des objectifs ;
-- le [critère 2.6](../../specifications/2-6_revue-conception-code/) (revue de conception et de code) : le référent veille à ce que l'écoconception figure dans ces revues.
-
-{{% /tab %}}
 {{< /tabs >}}
-
 
 ---
 
-### 
+###
 ### Pour aller plus loin :
 
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Le réseau des référents numérique éco-responsable ministériels, animé par MiNumEco depuis 2021, illustre à la fois l'intérêt et les limites du rôle de référent dans une grande organisation (source : [Acteurs Publics](https://acteurspublics.fr/articles/numerique-ecoresponsable-la-voie-reste-a-baliser-dans-les-ministeres/)) :
@@ -172,5 +157,14 @@ La [déclaration d'écoconception des e-novateurs](https://les-enovateurs.com/ec
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+- le [critère 1.4](../1-4_revue-ecoconception/) (revue d'écoconception) : le référent organise les revues et en garde la trace ;
+- le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : le référent suit l'atteinte des objectifs ;
+- le [critère 2.6](../../specifications/2-6_revue-conception-code/) (revue de conception et de code) : le référent veille à ce que l'écoconception figure dans ces revues.
+
+{{% /tab %}}
 {{< /tabs >}}
 

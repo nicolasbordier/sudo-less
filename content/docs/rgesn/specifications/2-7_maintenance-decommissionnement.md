@@ -79,29 +79,7 @@ Les résultats doivent être documentés dans la **déclaration d'écoconception
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="7" id="complement" >}}
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
-
-Le critère 2.7 rejoint la [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Adapter l'utilisation des équipements techniques aux besoins » — déjà citée en page [Outils > Run](../../../outils/par-phase-projet/run/) : les serveurs et routeurs sont-ils éteints quand ils sont inutilisés ? Le provisionning et le déprovisionning sont-ils dynamiques en fonction de la charge ? La taille du parc physique reste-t-elle en adéquation avec le volume de machines virtuelles réellement utilisées ?
-
-{{% /tab %}}
-
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`, `Porteur de projet`
-
-Depuis sa 5ème édition (2025), le [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) publie une correspondance officielle avec les critères RGESN. La fiche [**RWEB 0115 — « Mettre en place un plan de fin de vie du site »**](https://rweb.greenit.fr/fr/fiches/RWEB_0115-mettre-en-place-un-plan-de-fin-de-vie-du-site) y est explicitement rattachée au critère **2.7** (et au [5.8](../../contenus/5-8_archivage-suppression/)).
-
-Elle part du même constat que la fiche RGESN — « la plupart du temps, la fin de vie d'un service numérique n'est pas anticipée » — mais détaille une checklist plus opérationnelle des ressources à couvrir dans le plan de décommissionnement : serveurs, stockage, middlewares, configurations, **code source**, documentations, et surtout les éléments souvent oubliés de la vie de développement — canaux de messagerie, jobs d'intégration continue, environnements de test.
-
-Elle illustre aussi la démarche par un exemple concret (fin de vie d'un site vitrine d'exposition : bases de données, serveurs d'applications, redirections d'URL, documentations, fichiers multimédias) et recommande d'assigner un **porteur d'action et une date** à chaque élément du plan, pour transformer la stratégie en tâches réellement suivies.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Fin de vie du code et des données" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable IT`
@@ -160,6 +138,50 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
 Pour la seconde vie du **matériel** libéré par un décommissionnement (réutilisation, reconditionnement, recyclage), voir la page [Outils > Fin de vie](../../../outils/par-phase-projet/fin-de-vie/) — réseau [Ordi3.0](http://www.ordi3-0.fr/), OS mobile open source, guide des licences libres.
 
 {{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+
+Le critère 2.7 rejoint la [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Adapter l'utilisation des équipements techniques aux besoins » — déjà citée en page [Outils > Run](../../../outils/par-phase-projet/run/) : les serveurs et routeurs sont-ils éteints quand ils sont inutilisés ? Le provisionning et le déprovisionning sont-ils dynamiques en fonction de la charge ? La taille du parc physique reste-t-elle en adéquation avec le volume de machines virtuelles réellement utilisées ?
+
+{{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`, `Porteur de projet`
+
+Depuis sa 5ème édition (2025), le [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) publie une correspondance officielle avec les critères RGESN. La fiche [**RWEB 0115 — « Mettre en place un plan de fin de vie du site »**](https://rweb.greenit.fr/fr/fiches/RWEB_0115-mettre-en-place-un-plan-de-fin-de-vie-du-site) y est explicitement rattachée au critère **2.7** (et au [5.8](../../contenus/5-8_archivage-suppression/)).
+
+Elle part du même constat que la fiche RGESN — « la plupart du temps, la fin de vie d'un service numérique n'est pas anticipée » — mais détaille une checklist plus opérationnelle des ressources à couvrir dans le plan de décommissionnement : serveurs, stockage, middlewares, configurations, **code source**, documentations, et surtout les éléments souvent oubliés de la vie de développement — canaux de messagerie, jobs d'intégration continue, environnements de test.
+
+Elle illustre aussi la démarche par un exemple concret (fin de vie d'un site vitrine d'exposition : bases de données, serveurs d'applications, redirections d'URL, documentations, fichiers multimédias) et recommande d'assigner un **porteur d'action et une date** à chaque élément du plan, pour transformer la stratégie en tâches réellement suivies.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification là aussi réduite à une phrase : « Aucune stratégie identifiée à ce jour. » — un constat qui, mis bout à bout avec le [critère 2.6](../2-6_revue-conception-code/) également non validé sur ce même service, illustre que les efforts d'écoconception se concentrent souvent sur la conception et le développement, plus rarement sur l'anticipation de la fin de vie.
+
+À l'inverse, [SNE — Système national d'enregistrement des demandes de logement social](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/), déjà cité au [critère 1.1](../../strategie/1-1_evaluation-utilite/), documente un cas concret de décommissionnement réussi : dans le cadre d'une expérimentation du RGESN accompagnée par l'INR, un **module dont l'usage avait été détourné** de sa finalité initiale a été purement et simplement décommissionné plutôt que maintenu par défaut.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un plan de décommissionnement volontairement simple, proportionné à la taille du service : « il suffit de passer le projet sur GitHub en Open Source, et d'arrêter le seul serveur de production. » Côté maintenance courante, le service dispose d'un système de redémarrage automatique et de signalement en cas d'indisponibilité, complété par l'hébergeur [Ikoula](https://www.ikoula.com/), qui assure une surveillance régulière des VPS via des agents [Zabbix](https://www.zabbix.com/).
+
+{{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
 
@@ -171,23 +193,4 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
 - le [critère 3.7](../../architecture/3-7_environnements-developpement-test/) (environnements de développement et de test) : les environnements à éteindre avec le service.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification là aussi réduite à une phrase : « Aucune stratégie identifiée à ce jour. » — un constat qui, mis bout à bout avec le [critère 2.6](../2-6_revue-conception-code/) également non validé sur ce même service, illustre que les efforts d'écoconception se concentrent souvent sur la conception et le développement, plus rarement sur l'anticipation de la fin de vie.
-
-À l'inverse, [SNE — Système national d'enregistrement des demandes de logement social](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/), déjà cité au [critère 1.1](../../strategie/1-1_evaluation-utilite/), documente un cas concret de décommissionnement réussi : dans le cadre d'une expérimentation du RGESN accompagnée par l'INR, un **module dont l'usage avait été détourné** de sa finalité initiale a été purement et simplement décommissionné plutôt que maintenu par défaut.
-
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » avec un plan de décommissionnement volontairement simple, proportionné à la taille du service : « il suffit de passer le projet sur GitHub en Open Source, et d'arrêter le seul serveur de production. » Côté maintenance courante, le service dispose d'un système de redémarrage automatique et de signalement en cas d'indisponibilité, complété par l'hébergeur [Ikoula](https://www.ikoula.com/), qui assure une surveillance régulière des VPS via des agents [Zabbix](https://www.zabbix.com/).
-
-{{% /tab %}}
-
 {{< /tabs >}}

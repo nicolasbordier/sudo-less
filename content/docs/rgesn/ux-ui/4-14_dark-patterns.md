@@ -71,9 +71,61 @@ Le critère est validé si l'interface utilisateur ne contient pas de dark patte
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="6" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+**1. Une grille d'audit** pour l'« évaluation régulière » demandée par le moyen de test, à partir des quatre exemples du RGESN :
+
+| Pratique citée par le RGESN | Comment la repérer | Correction |
+|---|---|---|
+| Parcours « labyrinthe » (désabonnement, mentions légales, empreinte environnementale) | Compter les écrans et les clics pour se désinscrire, et les comparer à ceux de l'inscription | Un lien direct dans l'espace personnel et dans chaque e-mail ; pas plus d'étapes que l'inscription |
+| Publicité déguisée, exit pop-up | Parcourir le service et faire mine de quitter la page ; vérifier que chaque contenu sponsorisé est signalé | Supprimer les exit pop-up ; étiqueter clairement la publicité |
+| Case pré-cochée | Chercher les cases cochées par défaut dans le code des formulaires (voir ci-dessous) | Rien de pré-coché pour un consentement ou une option payante |
+| Fausse urgence (compte à rebours qui recommence) | Recharger la page ou l'ouvrir en navigation privée : le compte à rebours repart-il de zéro ? | Une échéance réelle, calculée côté serveur, ou pas de compte à rebours |
+
+**2. Repérer les cases pré-cochées dans le code**, par exemple dans les gabarits HTML :
+
+```bash
+grep -rn 'type="checkbox"' templates/ | grep 'checked'
+```
+
+Chaque résultat est à examiner. Une case pré-cochée qui reflète une préférence déjà enregistrée par l'utilisateur est légitime. Une case pré-cochée pour un consentement que l'utilisateur n'a jamais donné ne l'est pas :
+
+```html
+<!-- À éviter : consentement présélectionné -->
+<label>
+  <input type="checkbox" name="offres-partenaires" checked>
+  Recevoir les offres de nos partenaires
+</label>
+
+<!-- À privilégier : l'utilisateur fait lui-même le choix, en connaissant la fréquence -->
+<label>
+  <input type="checkbox" name="offres-partenaires">
+  Recevoir les offres de nos partenaires (un e-mail par mois au maximum)
+</label>
+```
+
+**3. Présenter les choix à égalité**, pour respecter le premier exemple de l'article 25 du DSA (« accorder davantage d'importance à certains choix ») :
+
+```html
+<p>Souhaitez-vous recevoir notre lettre d'information mensuelle ?</p>
+<button type="button" class="bouton-secondaire">Non merci</button>
+<button type="button" class="bouton-secondaire">Oui, m'abonner</button>
+```
+
+Les deux boutons ont le même style et des libellés neutres. On évite un bouton « Oui » mis en avant face à un petit lien gris, et les libellés culpabilisants du type « Non, je préfère rater les bonnes affaires ».
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -143,51 +195,21 @@ Deux limites de l'article 25 expliquent l'intérêt du critère RGESN :
 Le troisième exemple de l'article 25 donne une règle simple à vérifier dans n'importe quel service : **se désinscrire ne doit pas demander plus d'étapes que s'inscrire**.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+###
+### Pour aller plus loin :
 
-**1. Une grille d'audit** pour l'« évaluation régulière » demandée par le moyen de test, à partir des quatre exemples du RGESN :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-| Pratique citée par le RGESN | Comment la repérer | Correction |
-|---|---|---|
-| Parcours « labyrinthe » (désabonnement, mentions légales, empreinte environnementale) | Compter les écrans et les clics pour se désinscrire, et les comparer à ceux de l'inscription | Un lien direct dans l'espace personnel et dans chaque e-mail ; pas plus d'étapes que l'inscription |
-| Publicité déguisée, exit pop-up | Parcourir le service et faire mine de quitter la page ; vérifier que chaque contenu sponsorisé est signalé | Supprimer les exit pop-up ; étiqueter clairement la publicité |
-| Case pré-cochée | Chercher les cases cochées par défaut dans le code des formulaires (voir ci-dessous) | Rien de pré-coché pour un consentement ou une option payante |
-| Fausse urgence (compte à rebours qui recommence) | Recharger la page ou l'ouvrir en navigation privée : le compte à rebours repart-il de zéro ? | Une échéance réelle, calculée côté serveur, ou pas de compte à rebours |
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Validé »** : « Aucun procédé manipulatoire de type dark-pattern détecté. » La justification donne le résultat, mais ni la méthode ni la grille utilisées. Le moyen de test demande pourtant une évaluation « régulière » qui tienne compte des travaux de la Commission européenne. Préciser la grille d'audit (celle de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), ou la matrice de captologie des Designers Éthiques) rendrait l'évaluation reproductible à la prochaine révision.
 
-**2. Repérer les cases pré-cochées dans le code**, par exemple dans les gabarits HTML :
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-03-06%20-%20D%C3%A9claration%20%C3%A9coconception%20DiaLog%20-%20D%C3%A9tail.pdf) (beta.gouv.fr) marque aussi ce critère **« Validé »** dans le tableau détaillé de son audit (évaluation du 17 février 2025), sans le commenter dans sa déclaration publique.
 
-```bash
-grep -rn 'type="checkbox"' templates/ | grep 'checked'
-```
-
-Chaque résultat est à examiner. Une case pré-cochée qui reflète une préférence déjà enregistrée par l'utilisateur est légitime. Une case pré-cochée pour un consentement que l'utilisateur n'a jamais donné ne l'est pas :
-
-```html
-<!-- À éviter : consentement présélectionné -->
-<label>
-  <input type="checkbox" name="offres-partenaires" checked>
-  Recevoir les offres de nos partenaires
-</label>
-
-<!-- À privilégier : l'utilisateur fait lui-même le choix, en connaissant la fréquence -->
-<label>
-  <input type="checkbox" name="offres-partenaires">
-  Recevoir les offres de nos partenaires (un e-mail par mois au maximum)
-</label>
-```
-
-**3. Présenter les choix à égalité**, pour respecter le premier exemple de l'article 25 du DSA (« accorder davantage d'importance à certains choix ») :
-
-```html
-<p>Souhaitez-vous recevoir notre lettre d'information mensuelle ?</p>
-<button type="button" class="bouton-secondaire">Non merci</button>
-<button type="button" class="bouton-secondaire">Oui, m'abonner</button>
-```
-
-Les deux boutons ont le même style et des libellés neutres. On évite un bouton « Oui » mis en avant face à un petit lien gris, et les libellés culpabilisants du type « Non, je préfère rater les bonnes affaires ».
+À plus grande échelle, la Commission européenne et les autorités nationales de protection des consommateurs ont publié le 30 janvier 2023 les résultats d'une [opération de contrôle de 399 boutiques en ligne](https://ec.europa.eu/commission/presscorner/detail/fr/ip_23_418) : **148** contenaient au moins une « interface truquée ». Le contrôle visait trois pratiques : **42** sites utilisaient de faux comptes à rebours, **54** orientaient les consommateurs vers certains choix par la présentation visuelle ou la formulation, et **70** dissimulaient des informations importantes ou les rendaient moins visibles. Les faux comptes à rebours sont précisément le quatrième exemple du RGESN : la pratique est assez répandue pour justifier un contrôle explicite, même dans un service qui n'a rien d'une boutique en ligne.
 
 {{% /tab %}}
 
@@ -206,23 +228,4 @@ Le critère 4.14 est le plus général des critères du RGESN sur la captation d
 Un service conforme à ces critères particuliers peut encore contenir des dark patterns, comme une case pré-cochée ou un faux compte à rebours. C'est ce qui justifie un critère général.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque ce critère **« Validé »** : « Aucun procédé manipulatoire de type dark-pattern détecté. » La justification donne le résultat, mais ni la méthode ni la grille utilisées. Le moyen de test demande pourtant une évaluation « régulière » qui tienne compte des travaux de la Commission européenne. Préciser la grille d'audit (celle de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), ou la matrice de captologie des Designers Éthiques) rendrait l'évaluation reproductible à la prochaine révision.
-
-[DiaLog](https://dialog.beta.gouv.fr/files/2025-03-06%20-%20D%C3%A9claration%20%C3%A9coconception%20DiaLog%20-%20D%C3%A9tail.pdf) (beta.gouv.fr) marque aussi ce critère **« Validé »** dans le tableau détaillé de son audit (évaluation du 17 février 2025), sans le commenter dans sa déclaration publique.
-
-À plus grande échelle, la Commission européenne et les autorités nationales de protection des consommateurs ont publié le 30 janvier 2023 les résultats d'une [opération de contrôle de 399 boutiques en ligne](https://ec.europa.eu/commission/presscorner/detail/fr/ip_23_418) : **148** contenaient au moins une « interface truquée ». Le contrôle visait trois pratiques : **42** sites utilisaient de faux comptes à rebours, **54** orientaient les consommateurs vers certains choix par la présentation visuelle ou la formulation, et **70** dissimulaient des informations importantes ou les rendaient moins visibles. Les faux comptes à rebours sont précisément le quatrième exemple du RGESN : la pratique est assez répandue pour justifier un contrôle explicite, même dans un service qui n'a rien d'une boutique en ligne.
-
-{{% /tab %}}
-
 {{< /tabs >}}

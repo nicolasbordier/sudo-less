@@ -70,100 +70,7 @@ Si le service numérique permet à un contributeur d'ajouter des images, un redi
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="8" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 6.4 ». La plus proche, déjà présentée au [critère 5.2](../../contenus/5-2_compression-images/), est [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur) (priorité 5/5) : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ». Elle apporte :
-
-- **une mesure** : « Comparez le nombre de pixels de l'image chargée au nombre de pixels réellement affichés », la taille d'affichage étant surtout fixée par le CSS ;
-- **un seuil**, que le RGESN ne donne pas : les kilo-octets téléchargés inutilement doivent rester **inférieurs ou égaux à 5 % du total**. DiaLog et le site du RGESN le dépassent sur ordinateur ;
-- **un exemple à corriger** : dans `srcset="image_3ko.png 640w, image_41ko.png 1920w"`, le descripteur `w` doit donner la largeur réelle du fichier, ici 70 et 350 pixels. Et sans attribut `sizes`, le navigateur suppose que l'image occupe toute la largeur de l'écran.
-
-Pour les images vectorielles, [**RWEB 0038 — « Eviter d'utiliser des images matricielles pour l'interface »**](https://rweb.greenit.fr/fr/fiches/RWEB_0038-eviter-d-utiliser-des-images-matricielles-pour-l-interface) (voir le [critère 5.1](../../contenus/5-1_format-images/)) : un logo en SVG n'a jamais de mauvaises dimensions.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-La [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) du [GR491](https://gr491.isit-europe.org/) (INR) demande : [« Les alternatives de formats d'images sont-elles mises à disposition via srcset ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-la-selection-des-differentes-tailles-dimages-disponibles-acd0d6) Elle ajoute une réserve : « Cette technique n'est pas toujours la plus efficace du point de vue NR », d'où son test : « Les gains ont-ils été mesurés avec l'utilisation de srcset ? »
-
-La réserve est fondée : `srcset` choisit l'image la plus **nette** pour l'écran, pas la plus légère. Sur smartphone, les photos de la page d'accueil du Musée d'arts de Nantes pèsent 1 460 Ko à la densité 3, contre 899 Ko à la densité 2 (voir l'onglet « Densité d'écran et srcset »).
-
-Le critère [« Les redimensionnements d'images sont-ils traités en amont et en statique (côté serveur) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-les-services-utilisent-plusieurs-tailles-dune-meme-d5e548), en priorité **High**, est détaillé au [critère 5.2](../../contenus/5-2_compression-images/).
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
-
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite le critère 6.4 dans sa section [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images). Il demande au designer de fournir chaque image « en plusieurs résolutions au développeur », « à minima une pour Desktop et une pour Mobile ». Deux précisions :
-
-- **la version mobile dépend de la densité de l'écran.** Un smartphone de 375 pixels de large et de densité 3 affiche 1 125 pixels physiques : une version mobile de 375 pixels y serait floue ;
-- **l'exemple de code fait de la direction artistique.** `<picture>` avec des conditions `media` impose une version selon la largeur de l'écran, sans tenir compte de sa densité. C'est la technique pour un **cadrage** différent ; pour la même image en plusieurs tailles, `srcset` et `sizes` laissent le navigateur choisir.
-
-Le guide renvoie aussi à [« La petite clinique des images responsives »](https://talks.nicolas-hoizey.com/b23Bwm/la-petite-clinique-des-images-responsives) de Nicolas Hoizey, qui passe en revue les erreurs courantes.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
-
-Les mots « user needs » vont plus loin que le RGESN : une personne qui agrandit la page pour la lire a besoin d'images plus nettes. Plafonner la résolution des images (voir l'onglet « Densité d'écran et srcset ») est donc un choix à faire en connaissance de cause.
-
-{{% /tab %}}
-
-{{% tab tabName="Densité d'écran et srcset" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-**Le contexte d'affichage se compte en pixels physiques.** Un écran de densité 2 affiche 2 × 2 pixels physiques par pixel CSS (`window.devicePixelRatio`). La largeur utile d'une image est donc sa largeur d'affichage multipliée par la densité :
-
-| Terminal | Largeur de l'écran | Densité | Largeur utile d'une image pleine largeur |
-|---|---:|---:|---:|
-| Ordinateur portable courant | 1 366 px | 1 | 1 366 px |
-| Ordinateur à écran haute densité | 1 440 px | 2 | 2 880 px |
-| Smartphone récent | 390 px | 3 | 1 170 px |
-
-**Sans `sizes`, le navigateur suppose une image pleine largeur.** Il choisit dans le `srcset` avant la mise en page, d'après l'attribut `sizes`, qui vaut `100vw` par défaut. Testé dans Chromium 155, une image affichée à 300 pixels sur un ordinateur de 1 366 pixels : avec `sizes="100vw"`, il télécharge la version de **1 600 pixels**, plus de cinq fois trop large. Avec `sizes="auto"`, il prend celle de 400 pixels.
-
-**`sizes="auto"` lit la vraie largeur**, mais seulement avec `loading="lazy"`, quand l'image est chargée après la mise en page. Pour les navigateurs qui ne le prennent pas en charge ([MDN](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/img#sizes)), on garde une liste après `auto` : `sizes="auto, (min-width: 62em) 600px, 100vw"`. WordPress l'ajoute de lui-même depuis sa [version 6.7](https://make.wordpress.org/core/2024/10/18/auto-sizes-for-lazy-loaded-images-in-wordpress-6-7/).
-
-**La densité 3, un surcoût que l'œil ne voit pas.** En 2019, Twitter a plafonné ses images à la densité 2 : d'après son [blog d'ingénierie](https://blog.x.com/engineering/en_us/topics/infrastructure/2019/capping-image-fidelity-on-ultra-high-resolution-devices), elles se chargeaient alors « roughly 33% faster while using 1/3rd less data, and with no visible quality change ». Mesurée le 21 octobre 2026 sur un smartphone de 390 × 844 pixels, la page d'accueil du Musée d'arts de Nantes donne :
-
-| Densité de l'écran | Poids des 11 photos | Poids de la page |
-|---|---:|---:|
-| 3 | 1 460 Ko | 1 928 Ko |
-| 2 | 899 Ko | 1 368 Ko |
-
-Le RGESN n'interdit pas de rester en deçà de la définition de l'écran : plafonner à la densité 2 est un choix sobre, à valider sur de vrais écrans (voir l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)).
-
-{{% /tab %}}
-
-{{% tab tabName="Le coût pour le terminal" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-Le RGESN vise « également » la consommation d'énergie du terminal. Avant d'afficher une image, le navigateur doit la **décoder** pixel par pixel, puis la réduire. Testé le 21 octobre 2026 dans Chromium 155 (`createImageBitmap`, médiane de 40 décodages, processeur AMD Ryzen 7 7735HS) :
-
-| Image (WebP) | Fichier d'origine | Décodage | À la taille d'affichage | Décodage |
-|---|---:|---:|---:|---:|
-| Bannière du site du RGESN | 1 920 × 1 080 px | 12,5 ms | 792 × 446 px | 3,5 ms |
-| Fond de carte de DiaLog | 2 377 × 1 137 px | 20,2 ms | 1 366 × 653 px | 9,0 ms |
-
-Ces durées sont courtes sur un ordinateur récent, mais se répètent à chaque page, car le cache évite le téléchargement, pas le décodage. Elles s'allongent sur les terminaux anciens (voir le [critère 2.2](../../specifications/2-2_anciens-terminaux/)).
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`, `Contributeur`
@@ -233,19 +140,101 @@ Les images d'arrière-plan CSS, que ni ce script ni l'indicateur « Improve imag
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Densité d'écran et srcset" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Les images sont souvent la plus grosse part du poids d'une page : le 6.4 est un levier majeur du budget du [critère 6.1](../6-1_poids-requetes-ecran/), à mesurer sur plusieurs densités d'écran.
+**Le contexte d'affichage se compte en pixels physiques.** Un écran de densité 2 affiche 2 × 2 pixels physiques par pixel CSS (`window.devicePixelRatio`). La largeur utile d'une image est donc sa largeur d'affichage multipliée par la densité :
 
-- le [critère 5.1](../../contenus/5-1_format-images/) (format) : une image vectorielle entre d'office dans la première catégorie ;
-- le [critère 5.2](../../contenus/5-2_compression-images/) (compression) : le 6.4 règle le nombre de pixels, le 5.2 le poids de chaque pixel ;
-- le [critère 2.5](../../specifications/2-5_terminaux-affichage/) (terminaux d'affichage) présente les images responsives ;
-- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) : informer les contributeurs des dimensions attendues et réduire l'image avant l'envoi ;
-- le [critère 6.5](../6-5_chargement-ressources/) : le chargement différé et les images téléchargées sans être affichées.
+| Terminal | Largeur de l'écran | Densité | Largeur utile d'une image pleine largeur |
+|---|---:|---:|---:|
+| Ordinateur portable courant | 1 366 px | 1 | 1 366 px |
+| Ordinateur à écran haute densité | 1 440 px | 2 | 2 880 px |
+| Smartphone récent | 390 px | 3 | 1 170 px |
 
-Avant tout, les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/) et [4.7](../../ux-ui/4-7_choix-sobre-format/) demandent si l'image est utile.
+**Sans `sizes`, le navigateur suppose une image pleine largeur.** Il choisit dans le `srcset` avant la mise en page, d'après l'attribut `sizes`, qui vaut `100vw` par défaut. Testé dans Chromium 155, une image affichée à 300 pixels sur un ordinateur de 1 366 pixels : avec `sizes="100vw"`, il télécharge la version de **1 600 pixels**, plus de cinq fois trop large. Avec `sizes="auto"`, il prend celle de 400 pixels.
+
+**`sizes="auto"` lit la vraie largeur**, mais seulement avec `loading="lazy"`, quand l'image est chargée après la mise en page. Pour les navigateurs qui ne le prennent pas en charge ([MDN](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/img#sizes)), on garde une liste après `auto` : `sizes="auto, (min-width: 62em) 600px, 100vw"`. WordPress l'ajoute de lui-même depuis sa [version 6.7](https://make.wordpress.org/core/2024/10/18/auto-sizes-for-lazy-loaded-images-in-wordpress-6-7/).
+
+**La densité 3, un surcoût que l'œil ne voit pas.** En 2019, Twitter a plafonné ses images à la densité 2 : d'après son [blog d'ingénierie](https://blog.x.com/engineering/en_us/topics/infrastructure/2019/capping-image-fidelity-on-ultra-high-resolution-devices), elles se chargeaient alors « roughly 33% faster while using 1/3rd less data, and with no visible quality change ». Mesurée le 21 octobre 2026 sur un smartphone de 390 × 844 pixels, la page d'accueil du Musée d'arts de Nantes donne :
+
+| Densité de l'écran | Poids des 11 photos | Poids de la page |
+|---|---:|---:|
+| 3 | 1 460 Ko | 1 928 Ko |
+| 2 | 899 Ko | 1 368 Ko |
+
+Le RGESN n'interdit pas de rester en deçà de la définition de l'écran : plafonner à la densité 2 est un choix sobre, à valider sur de vrais écrans (voir l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)).
+
+{{% /tab %}}
+
+{{% tab tabName="Le coût pour le terminal" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+Le RGESN vise « également » la consommation d'énergie du terminal. Avant d'afficher une image, le navigateur doit la **décoder** pixel par pixel, puis la réduire. Testé le 21 octobre 2026 dans Chromium 155 (`createImageBitmap`, médiane de 40 décodages, processeur AMD Ryzen 7 7735HS) :
+
+| Image (WebP) | Fichier d'origine | Décodage | À la taille d'affichage | Décodage |
+|---|---:|---:|---:|---:|
+| Bannière du site du RGESN | 1 920 × 1 080 px | 12,5 ms | 792 × 446 px | 3,5 ms |
+| Fond de carte de DiaLog | 2 377 × 1 137 px | 20,2 ms | 1 366 × 653 px | 9,0 ms |
+
+Ces durées sont courtes sur un ordinateur récent, mais se répètent à chaque page, car le cache évite le téléchargement, pas le décodage. Elles s'allongent sur les terminaux anciens (voir le [critère 2.2](../../specifications/2-2_anciens-terminaux/)).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Contributeur`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 6.4 ». La plus proche, déjà présentée au [critère 5.2](../../contenus/5-2_compression-images/), est [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur) (priorité 5/5) : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ». Elle apporte :
+
+- **une mesure** : « Comparez le nombre de pixels de l'image chargée au nombre de pixels réellement affichés », la taille d'affichage étant surtout fixée par le CSS ;
+- **un seuil**, que le RGESN ne donne pas : les kilo-octets téléchargés inutilement doivent rester **inférieurs ou égaux à 5 % du total**. DiaLog et le site du RGESN le dépassent sur ordinateur ;
+- **un exemple à corriger** : dans `srcset="image_3ko.png 640w, image_41ko.png 1920w"`, le descripteur `w` doit donner la largeur réelle du fichier, ici 70 et 350 pixels. Et sans attribut `sizes`, le navigateur suppose que l'image occupe toute la largeur de l'écran.
+
+Pour les images vectorielles, [**RWEB 0038 — « Eviter d'utiliser des images matricielles pour l'interface »**](https://rweb.greenit.fr/fr/fiches/RWEB_0038-eviter-d-utiliser-des-images-matricielles-pour-l-interface) (voir le [critère 5.1](../../contenus/5-1_format-images/)) : un logo en SVG n'a jamais de mauvaises dimensions.
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+La [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) du [GR491](https://gr491.isit-europe.org/) (INR) demande : [« Les alternatives de formats d'images sont-elles mises à disposition via srcset ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-la-selection-des-differentes-tailles-dimages-disponibles-acd0d6) Elle ajoute une réserve : « Cette technique n'est pas toujours la plus efficace du point de vue NR », d'où son test : « Les gains ont-ils été mesurés avec l'utilisation de srcset ? »
+
+La réserve est fondée : `srcset` choisit l'image la plus **nette** pour l'écran, pas la plus légère. Sur smartphone, les photos de la page d'accueil du Musée d'arts de Nantes pèsent 1 460 Ko à la densité 3, contre 899 Ko à la densité 2 (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)).
+
+Le critère [« Les redimensionnements d'images sont-ils traités en amont et en statique (côté serveur) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-les-services-utilisent-plusieurs-tailles-dune-meme-d5e548), en priorité **High**, est détaillé au [critère 5.2](../../contenus/5-2_compression-images/).
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite le critère 6.4 dans sa section [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images). Il demande au designer de fournir chaque image « en plusieurs résolutions au développeur », « à minima une pour Desktop et une pour Mobile ». Deux précisions :
+
+- **la version mobile dépend de la densité de l'écran.** Un smartphone de 375 pixels de large et de densité 3 affiche 1 125 pixels physiques : une version mobile de 375 pixels y serait floue ;
+- **l'exemple de code fait de la direction artistique.** `<picture>` avec des conditions `media` impose une version selon la largeur de l'écran, sans tenir compte de sa densité. C'est la technique pour un **cadrage** différent ; pour la même image en plusieurs tailles, `srcset` et `sizes` laissent le navigateur choisir.
+
+Le guide renvoie aussi à [« La petite clinique des images responsives »](https://talks.nicolas-hoizey.com/b23Bwm/la-petite-clinique-des-images-responsives) de Nicolas Hoizey, qui passe en revue les erreurs courantes.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
+
+Les mots « user needs » vont plus loin que le RGESN : une personne qui agrandit la page pour la lire a besoin d'images plus nettes. Plafonner la résolution des images (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)) est donc un choix à faire en connaissance de cause.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -255,8 +244,7 @@ Avant tout, les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/) et
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, entièrement défilées, sur les trois contextes de l'étape 6 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), images d'arrière-plan CSS comprises. Le poids évitable est estimé en réencodant à leur taille utile les images plus de 1,5 fois trop larges. SPOTE, en maintenance ce jour-là, n'a pas pu être mesuré.
@@ -275,4 +263,19 @@ Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, 
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Les images sont souvent la plus grosse part du poids d'une page : le 6.4 est un levier majeur du budget du [critère 6.1](../6-1_poids-requetes-ecran/), à mesurer sur plusieurs densités d'écran.
+
+- le [critère 5.1](../../contenus/5-1_format-images/) (format) : une image vectorielle entre d'office dans la première catégorie ;
+- le [critère 5.2](../../contenus/5-2_compression-images/) (compression) : le 6.4 règle le nombre de pixels, le 5.2 le poids de chaque pixel ;
+- le [critère 2.5](../../specifications/2-5_terminaux-affichage/) (terminaux d'affichage) présente les images responsives ;
+- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) : informer les contributeurs des dimensions attendues et réduire l'image avant l'envoi ;
+- le [critère 6.5](../6-5_chargement-ressources/) : le chargement différé et les images téléchargées sans être affichées.
+
+Avant tout, les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/) et [4.7](../../ux-ui/4-7_choix-sobre-format/) demandent si l'image est utile.
+
+{{% /tab %}}
 {{< /tabs >}}

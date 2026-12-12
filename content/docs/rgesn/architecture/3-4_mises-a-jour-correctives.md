@@ -60,11 +60,9 @@ Pour valider ce critère, indiquer la durée de maintenance du service dans la d
 ---
 
 ###
-### Complément pour appliquer concrètement cette recommandation ?
+### Ce qu'en disent d'autres sources
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="2" id="complement" >}}
+{{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="Cadre réglementaire européen" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
@@ -77,14 +75,6 @@ Ce critère rejoint, sans le citer explicitement, deux réglementations europée
 Ces deux textes se complètent : le Cyber Resilience Act cible spécifiquement les mises à jour de **sécurité**, la directive Vente de biens vise plus largement le maintien de la **conformité** du produit. Documenter le respect de ces obligations légales dans la déclaration d'écoconception permet de valider ce critère par la même occasion.
 
 {{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
-
-Ce critère est le pendant logiciel du [critère 1.10](../../strategie/1-10_api-materiel/) (API ouvertes pour prolonger la durée de vie du matériel) : le 1.10 porte sur l'**ouverture des API matérielles** pour permettre à des tiers de prendre le relais après l'arrêt du support officiel, tandis que le 3.4 porte sur l'engagement du **fournisseur lui-même** à maintenir le logiciel à jour tout au long de la durée de vie annoncée de l'équipement. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), déjà cité au critère 1.10, et le Cyber Resilience Act ci-contre relèvent tous deux de la même vague réglementaire européenne récente sur la durabilité des objets connectés, mais couvrent des aspects distincts et complémentaires (accès aux données vs sécurité des mises à jour).
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -92,8 +82,7 @@ Ce critère est le pendant logiciel du [critère 1.10](../../strategie/1-10_api-
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut. C'est un cas attendu et sans ambiguïté : FACE est un service web sans terminal associé commercialisé, exactement le cas d'exclusion prévu par la case « Applicabilité » du critère — contrairement aux critères voisins de cette même fiche (3.1, 3.2, 3.3), qui portaient eux sur l'architecture du service web lui-même et s'appliquaient donc pleinement.
@@ -102,4 +91,11 @@ Pour un cas concret côté matériel grand public, [Fairphone](https://www.fairp
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+
+Ce critère est le pendant logiciel du [critère 1.10](../../strategie/1-10_api-materiel/) (API ouvertes pour prolonger la durée de vie du matériel) : le 1.10 porte sur l'**ouverture des API matérielles** pour permettre à des tiers de prendre le relais après l'arrêt du support officiel, tandis que le 3.4 porte sur l'engagement du **fournisseur lui-même** à maintenir le logiciel à jour tout au long de la durée de vie annoncée de l'équipement. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), déjà cité au critère 1.10, et le [Cyber Resilience Act](#sources-cadre-reglementaire-europeen) relèvent tous deux de la même vague réglementaire européenne récente sur la durabilité des objets connectés, mais couvrent des aspects distincts et complémentaires (accès aux données vs sécurité des mises à jour).
+
+{{% /tab %}}
 {{< /tabs >}}

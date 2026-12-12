@@ -72,22 +72,22 @@ Le critère est validé si le service n'intègre pas d'apprentissage non justifi
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de famille consacrée à l'apprentissage automatique. Les sources de la famille Algorithmie sont donc surtout le référentiel de l'AFNOR sur l'IA frugale et les Web Sustainability Guidelines du W3C.
+{{< tabs tabTotal="2" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-Via ces différentes sources :
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable R&D`
 
-{{< tabs tabTotal="4" id="complement" >}}
-{{% tab tabName="AFNOR, EcoInfo, W3C et RIA" %}}
+**1. Partir des besoins documentés** : les études, entretiens et personas du [critère 1.2](../../strategie/1-2_cibles-utilisatrices/). Le moyen de test demande de les rendre accessibles.
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+**2. Écrire l'hypothèse de valeur** de chaque fonctionnalité d'apprentissage : ce qu'elle améliore pour l'utilisateur, et comment on le mesurera.
 
-L'[**AFNOR Spec 2314 « Référentiel général pour l'IA frugale »**](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (juin 2024, 100 pages, consultation gratuite) est né d'une initiative du ministère de la Transition écologique, dans la continuité du RGESN. Il propose une méthode d'évaluation des impacts sur tout le cycle de vie et des fiches de bonnes pratiques. Il distingue la **frugalité** d'un service d'IA, qui interroge le besoin et l'usage, de l'**efficience** du système technique. Le 9.1 relève de la première.
+**3. Tester d'abord l'alternative sans apprentissage**, de l'onglet [« Avant d'entraîner »](#complement-avant-dentrainer), et mesurer ce qu'il lui manque.
 
-Le [document de cadrage « Évaluation environnementale de projets impliquant des méthodes d'IA »](https://hal.science/hal-03853135) d'EcoInfo (CNRS, version du 15 mars 2022) a été rédigé à la demande du même ministère, pour ses appels à projets. Il fait d'abord justifier le choix de l'IA : est-elle adaptée au contexte, et quels bénéfices et impacts apporte-t-elle par rapport à d'autres méthodes ? Quand un projet annonce un bénéfice environnemental, il fait aussi comparer deux scénarios, l'un sans IA, l'autre avec. Il fait ensuite lister les effets possibles du projet : obsolescence, effets rebond directs ou indirects, transformations de la société. Pour chacun, il demande une contre-mesure et l'efficacité qu'on en attend ; une compensation carbone n'en est pas une. Ces questions complètent celles de l'onglet « Avant d'entraîner », qui portent sur le besoin.
+**4. Fixer un niveau de satisfaction suffisant** avant de commencer : par exemple, « 90 % des demandes orientées vers le bon service ». Il bornera ensuite la méthode ([critère 9.2](../9-2_methode-apprentissage/)) et la quantité d'entraînement ([critère 9.3](../9-3_quantite-entrainement/)).
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) le formulent dans le critère de succès « Environmental responsibilities » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use. »
+**5. Réinterroger le besoin** à chaque revue d'écoconception ([critère 1.4](../../strategie/1-4_revue-ecoconception/)) : la fonctionnalité est-elle utilisée ? L'amélioration est-elle perçue ?
 
-Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT pose les mêmes questions pour l'IA générative : ne pas l'utiliser si l'on peut répondre au besoin sans IA, par des règles de gestion, des statistiques ou une assistance humaine ([0001](https://ria.greenit.fr/fr/fiches/RIA_0001-envisager-de-se-passer-d-ia)), ou avec un algorithme plus léger ([0002](https://ria.greenit.fr/fr/fiches/RIA_0002-envisager-un-algorithme-plus-leger)). Leur principe de validation : aucune fonctionnalité d'IA générative sans recherche d'alternative.
+**6. Documenter** dans la déclaration d'écoconception. Sans apprentissage : « Le service n'utilise pas d'apprentissage automatique. » Avec : le lien vers les besoins, l'alternative testée et le niveau de satisfaction visé.
 
 {{% /tab %}}
 
@@ -114,33 +114,27 @@ Quelques exemples d'alternatives sans apprentissage :
 | Repérer des données incohérentes | Des contrôles de saisie et des règles métier |
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable R&D`
+###
+### Ce qu'en disent d'autres sources
 
-**1. Partir des besoins documentés** : les études, entretiens et personas du [critère 1.2](../../strategie/1-2_cibles-utilisatrices/). Le moyen de test demande de les rendre accessibles.
+RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de famille consacrée à l'apprentissage automatique. Les sources de la famille Algorithmie sont donc surtout le référentiel de l'AFNOR sur l'IA frugale et les Web Sustainability Guidelines du W3C.
 
-**2. Écrire l'hypothèse de valeur** de chaque fonctionnalité d'apprentissage : ce qu'elle améliore pour l'utilisateur, et comment on le mesurera.
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="AFNOR, EcoInfo, W3C et RIA" %}}
 
-**3. Tester d'abord l'alternative sans apprentissage**, de l'onglet précédent, et mesurer ce qu'il lui manque.
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
-**4. Fixer un niveau de satisfaction suffisant** avant de commencer : par exemple, « 90 % des demandes orientées vers le bon service ». Il bornera ensuite la méthode ([critère 9.2](../9-2_methode-apprentissage/)) et la quantité d'entraînement ([critère 9.3](../9-3_quantite-entrainement/)).
+L'[**AFNOR Spec 2314 « Référentiel général pour l'IA frugale »**](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (juin 2024, 100 pages, consultation gratuite) est né d'une initiative du ministère de la Transition écologique, dans la continuité du RGESN. Il propose une méthode d'évaluation des impacts sur tout le cycle de vie et des fiches de bonnes pratiques. Il distingue la **frugalité** d'un service d'IA, qui interroge le besoin et l'usage, de l'**efficience** du système technique. Le 9.1 relève de la première.
 
-**5. Réinterroger le besoin** à chaque revue d'écoconception ([critère 1.4](../../strategie/1-4_revue-ecoconception/)) : la fonctionnalité est-elle utilisée ? L'amélioration est-elle perçue ?
+Le [document de cadrage « Évaluation environnementale de projets impliquant des méthodes d'IA »](https://hal.science/hal-03853135) d'EcoInfo (CNRS, version du 15 mars 2022) a été rédigé à la demande du même ministère, pour ses appels à projets. Il fait d'abord justifier le choix de l'IA : est-elle adaptée au contexte, et quels bénéfices et impacts apporte-t-elle par rapport à d'autres méthodes ? Quand un projet annonce un bénéfice environnemental, il fait aussi comparer deux scénarios, l'un sans IA, l'autre avec. Il fait ensuite lister les effets possibles du projet : obsolescence, effets rebond directs ou indirects, transformations de la société. Pour chacun, il demande une contre-mesure et l'efficacité qu'on en attend ; une compensation carbone n'en est pas une. Ces questions complètent celles de l'onglet [« Avant d'entraîner »](#complement-avant-dentrainer), qui portent sur le besoin.
 
-**6. Documenter** dans la déclaration d'écoconception. Sans apprentissage : « Le service n'utilise pas d'apprentissage automatique. » Avec : le lien vers les besoins, l'alternative testée et le niveau de satisfaction visé.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) le formulent dans le critère de succès « Environmental responsibilities » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use. »
 
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`
-
-- le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité) : la même question, posée au service entier ;
-- le [critère 1.2](../../strategie/1-2_cibles-utilisatrices/) (cibles) : les besoins qui justifient, ou non, l'apprentissage ;
-- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (impacts des fonctionnalités) : informer l'utilisateur quand une fonctionnalité est coûteuse ;
-- les critères [9.2](../9-2_methode-apprentissage/) et [9.3](../9-3_quantite-entrainement/) : la suite, une fois le besoin établi.
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT pose les mêmes questions pour l'IA générative : ne pas l'utiliser si l'on peut répondre au besoin sans IA, par des règles de gestion, des statistiques ou une assistance humaine ([0001](https://ria.greenit.fr/fr/fiches/RIA_0001-envisager-de-se-passer-d-ia)), ou avec un algorithme plus léger ([0002](https://ria.greenit.fr/fr/fiches/RIA_0002-envisager-un-algorithme-plus-leger)). Leur principe de validation : aucune fonctionnalité d'IA générative sans recherche d'alternative.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -150,8 +144,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -171,4 +164,14 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`
+
+- le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité) : la même question, posée au service entier ;
+- le [critère 1.2](../../strategie/1-2_cibles-utilisatrices/) (cibles) : les besoins qui justifient, ou non, l'apprentissage ;
+- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (impacts des fonctionnalités) : informer l'utilisateur quand une fonctionnalité est coûteuse ;
+- les critères [9.2](../9-2_methode-apprentissage/) et [9.3](../9-3_quantite-entrainement/) : la suite, une fois le besoin établi.
+
+{{% /tab %}}
 {{< /tabs >}}

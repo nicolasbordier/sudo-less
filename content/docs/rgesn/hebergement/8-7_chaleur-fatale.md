@@ -64,9 +64,30 @@ De façon alternative, le critère peut être validé si le centre de données u
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+
+**1. Demander à l'hébergeur s'il récupère la chaleur**, et sous quelle forme : ERF, quantité annuelle de chaleur livrée, destination (réseau de chaleur, bâtiments voisins, serres) et date de mise en service.
+
+**2. Vérifier le bilan global**, comme l'exige le moyen de test. La chaleur des serveurs est à basse température : elle doit souvent être remontée par une pompe à chaleur, qui consomme elle-même de l'électricité. Le projet est positif s'il remplace un chauffage plus émetteur, gaz ou fioul.
+
+Un exemple : Equinix a raccordé son centre de données PA10, à Saint-Denis, au réseau de chaleur urbain pour chauffer une piscine ([Next, 19 janvier 2022](https://next.ink/brief-article/pa10-equinix-ouvre-un-dixieme-datacenter-a-saint-denis-avec-recuperation-de-la-chaleur/)).
+
+**3. À défaut, vérifier le PUE réel** du site : moins de 1,3, ou 1,2 au plus « by design » pour un site de moins de deux ans (voir le [critère 8.3](../8-3_pue/)). Le RGESN reconnaît qu'un PUE très bas peut rendre la récupération « impossible ou compliquée ».
+
+**4. Documenter** dans la déclaration d'écoconception : l'existence de la récupération, sa destination et son ERF, ou, à défaut, le PUE réel avec sa période.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`
@@ -90,32 +111,6 @@ Depuis le 1er janvier 2026, la récupération de chaleur est une obligation pour
 L'ERF, défini par la norme ISO/IEC 30134-6, rapporte l'énergie réutilisée hors du centre de données à l'énergie totale qu'il consomme. Un ERF de 0,20 signifie qu'un cinquième de l'énergie consommée sert ensuite, par exemple, à chauffer des bâtiments.
 
 {{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
-
-**1. Demander à l'hébergeur s'il récupère la chaleur**, et sous quelle forme : ERF, quantité annuelle de chaleur livrée, destination (réseau de chaleur, bâtiments voisins, serres) et date de mise en service.
-
-**2. Vérifier le bilan global**, comme l'exige le moyen de test. La chaleur des serveurs est à basse température : elle doit souvent être remontée par une pompe à chaleur, qui consomme elle-même de l'électricité. Le projet est positif s'il remplace un chauffage plus émetteur, gaz ou fioul.
-
-Un exemple : Equinix a raccordé son centre de données PA10, à Saint-Denis, au réseau de chaleur urbain pour chauffer une piscine ([Next, 19 janvier 2022](https://next.ink/brief-article/pa10-equinix-ouvre-un-dixieme-datacenter-a-saint-denis-avec-recuperation-de-la-chaleur/)).
-
-**3. À défaut, vérifier le PUE réel** du site : moins de 1,3, ou 1,2 au plus « by design » pour un site de moins de deux ans (voir le [critère 8.3](../8-3_pue/)). Le RGESN reconnaît qu'un PUE très bas peut rendre la récupération « impossible ou compliquée ».
-
-**4. Documenter** dans la déclaration d'écoconception : l'existence de la récupération, sa destination et son ERF, ou, à défaut, le PUE réel avec sa période.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
-
-- le [critère 8.3](../8-3_pue/) (PUE) : la voie alternative du 8.7 en dépend ;
-- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le RGESN y liste la récupération de la chaleur fatale parmi les engagements attendus ;
-- le [critère 8.4](../8-4_wue/) (WUE) : le mode de refroidissement fixe à la fois la chaleur récupérable et l'eau consommée.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -123,8 +118,7 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues le 30 octobre 2026.
@@ -143,4 +137,13 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+
+- le [critère 8.3](../8-3_pue/) (PUE) : la voie alternative du 8.7 en dépend ;
+- le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le RGESN y liste la récupération de la chaleur fatale parmi les engagements attendus ;
+- le [critère 8.4](../8-4_wue/) (WUE) : le mode de refroidissement fixe à la fois la chaleur récupérable et l'eau consommée.
+
+{{% /tab %}}
 {{< /tabs >}}

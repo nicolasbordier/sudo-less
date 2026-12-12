@@ -72,59 +72,7 @@ Pour valider ce critère, définir des dates d'expiration pour les informations 
 
 Le [critère 5.8](../../contenus/5-8_archivage-suppression/) traite des **contenus** publiés : il détaille déjà l'inventaire des durées, le cadre du RGPD et des archives publiques, la purge en SQL, les partitions, la rotation des journaux et la mesure de la taille des bases. Le 7.2 étend la démarche à **toutes les données** du serveur, et ajoute trois exigences : l'archivage sur un support froid, une interface de récupération et des indicateurs pour l'utilisateur.
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="6" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache une fiche au critère 7.2 : [**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees). Elle demande une durée de rétention pour « chaque donnée stockée ». Son principe de validation : **aucune** donnée stockée inutilisée.
-
-Son exemple, présenté comme « une base Oracle en Java », utilise en fait Berkeley DB Java Edition, une base clé-valeur d'Oracle. La fiche affirme aussi que « de nombreux SGBDR » gèrent une durée de vie native, ce qui n'est le cas ni de PostgreSQL ni de MySQL (voir le 5.8).
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
-
-Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle les données que personne ne voit. Le critère [« Les données ont-elles une date d'expiration à laquelle elles sont supprimées ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-specifications-font-apparaitre-des-collections-de-811aa4), en priorité **High**, vise les données des « procédures asynchrones ou des tâches périodiques ». Elles sont « le plus souvent invisibles », donc : « Chacun de ces éléments doit porter sa propre information de fin de vie. »
-
-Deux critères de la [recommandation n°2 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=2) en donnent des exemples :
-
-- [« Est-ce que les fichiers temporaires sont inclus dans les "logrotate" ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-dans-les-processus-dexecution-des-fichiers-temporaires-a8a74f), avec l'indicateur « Fichiers temporaires surveillés / fichiers temporaires » ;
-- [« Le niveau des logs est-il adapté à l'environnement ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-la-mise-en-oeuvre-de-services-est-38e5ef) : les traces de débogage « collectées pour être ignorées » sont du gaspillage en production.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) couvrent le 7.2 dans deux fiches :
-
-- dans [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users), déjà citée au [5.8](../../contenus/5-8_archivage-suppression/), le critère « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
-- dans [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Data lifecycle controls » cite la durée de vie (« Time-to-Live (TTL) »), l'anonymisation et la minimisation des données stockées.
-
-{{% /tab %}}
-
-{{% tab tabName="Côté utilisateur" %}}
-
-Profil(s) métier concerné(s) : `Responsable Produit`, `Développeur`
-
-Le 7.2 demande aussi des fonctionnalités : les utilisateurs savent mieux que le serveur ce qui ne leur sert plus. Les Designers Éthiques, dans [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), rattachent ces choix aux critères [5.8](../../contenus/5-8_archivage-suppression/) et 7.2 et demandent de les faire dès la conception : « combien de temps garde-t-on ces données ? »
-
-Trois éléments d'interface répondent au critère :
-
-- **un indicateur**, dans l'espace de l'utilisateur. Par exemple : « 312 fichiers (1,2 Go) n'ont pas été ouverts depuis deux ans », avec un lien vers la liste triée par taille ;
-- **une archive récupérable** : un dossier clos passe en archive, hors de la vue courante, avec un bouton « Restaurer ». Le délai avant la suppression est affiché sur la page, par exemple « Archive supprimée le 30 octobre 2027 » ;
-- **une corbeille à durée annoncée**, par exemple « Les éléments supprimés depuis plus de 30 jours sont effacés définitivement ».
-
-La durée annoncée doit être celle qui s'applique vraiment. Par défaut, Nextcloud garde les fichiers de la corbeille « for at least 30 days », puis ne les efface que « if space is needed » ([documentation](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/config_sample_php_parameters.html)). Sans quota, la limite est l'espace libre du disque : la corbeille peut grossir pendant des années. Le réglage `'trashbin_retention_obligation' => '30, 30'` efface les fichiers au bout de 30 jours.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
@@ -144,7 +92,7 @@ UPDATE dossier SET archive_le = now(), supprimer_le = now() + interval '1 year' 
 DELETE FROM dossier WHERE supprimer_le < now();
 ```
 
-La date `supprimer_le` est celle qu'affiche l'interface de l'onglet précédent. La purge se lance par une tâche planifiée, comme au 5.8.
+La date `supprimer_le` est celle qu'affiche l'interface de l'onglet [« Côté utilisateur »](#complement-cote-utilisateur). La purge se lance par une tâche planifiée, comme au 5.8.
 
 **3. Déplacer les fichiers froids sur un autre support.** Sur un stockage objet compatible S3, une règle de cycle de vie fait le travail sans code. Par exemple, chez Scaleway, qui propose une classe d'archivage `GLACIER` :
 
@@ -189,15 +137,60 @@ Une courbe qui cesse de monter montre que la purge fonctionne. PostgreSQL ne ren
 
 {{% /tab %}}
 
-{{% tab tabName="Critère associé" %}}
+{{% tab tabName="Côté utilisateur" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Produit`
+Profil(s) métier concerné(s) : `Responsable Produit`, `Développeur`
 
-- le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage et suppression des contenus) : le même travail pour les contenus publiés ;
-- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte des données) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
-- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) (poids des fichiers) : la limite de poids freine la croissance, la durée de conservation l'arrête ;
-- le [critère 7.4](../7-4_mecanisme-consensus/) (consensus) : une donnée inscrite dans une blockchain ne peut plus être supprimée ;
-- le [critère 8.8](../../hebergement/8-8_donnees-chaudes-froides/) (données chaudes et froides), auquel renvoie le 7.2 pour le stockage des archives.
+Le 7.2 demande aussi des fonctionnalités : les utilisateurs savent mieux que le serveur ce qui ne leur sert plus. Les Designers Éthiques, dans [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), rattachent ces choix aux critères [5.8](../../contenus/5-8_archivage-suppression/) et 7.2 et demandent de les faire dès la conception : « combien de temps garde-t-on ces données ? »
+
+Trois éléments d'interface répondent au critère :
+
+- **un indicateur**, dans l'espace de l'utilisateur. Par exemple : « 312 fichiers (1,2 Go) n'ont pas été ouverts depuis deux ans », avec un lien vers la liste triée par taille ;
+- **une archive récupérable** : un dossier clos passe en archive, hors de la vue courante, avec un bouton « Restaurer ». Le délai avant la suppression est affiché sur la page, par exemple « Archive supprimée le 30 octobre 2027 » ;
+- **une corbeille à durée annoncée**, par exemple « Les éléments supprimés depuis plus de 30 jours sont effacés définitivement ».
+
+La durée annoncée doit être celle qui s'applique vraiment. Par défaut, Nextcloud garde les fichiers de la corbeille « for at least 30 days », puis ne les efface que « if space is needed » ([documentation](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/config_sample_php_parameters.html)). Sans quota, la limite est l'espace libre du disque : la corbeille peut grossir pendant des années. Le réglage `'trashbin_retention_obligation' => '30, 30'` efface les fichiers au bout de 30 jours.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache une fiche au critère 7.2 : [**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees). Elle demande une durée de rétention pour « chaque donnée stockée ». Son principe de validation : **aucune** donnée stockée inutilisée.
+
+Son exemple, présenté comme « une base Oracle en Java », utilise en fait Berkeley DB Java Edition, une base clé-valeur d'Oracle. La fiche affirme aussi que « de nombreux SGBDR » gèrent une durée de vie native, ce qui n'est le cas ni de PostgreSQL ni de MySQL (voir le 5.8).
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle les données que personne ne voit. Le critère [« Les données ont-elles une date d'expiration à laquelle elles sont supprimées ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-specifications-font-apparaitre-des-collections-de-811aa4), en priorité **High**, vise les données des « procédures asynchrones ou des tâches périodiques ». Elles sont « le plus souvent invisibles », donc : « Chacun de ces éléments doit porter sa propre information de fin de vie. »
+
+Deux critères de la [recommandation n°2 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=2) en donnent des exemples :
+
+- [« Est-ce que les fichiers temporaires sont inclus dans les "logrotate" ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-dans-les-processus-dexecution-des-fichiers-temporaires-a8a74f), avec l'indicateur « Fichiers temporaires surveillés / fichiers temporaires » ;
+- [« Le niveau des logs est-il adapté à l'environnement ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-la-mise-en-oeuvre-de-services-est-38e5ef) : les traces de débogage « collectées pour être ignorées » sont du gaspillage en production.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) couvrent le 7.2 dans deux fiches :
+
+- dans [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users), déjà citée au [5.8](../../contenus/5-8_archivage-suppression/), le critère « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
+- dans [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Data lifecycle controls » cite la durée de vie (« Time-to-Live (TTL) »), l'anonymisation et la minimisation des données stockées.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -207,8 +200,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Produit`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Les déclarations ont été relues et le code source de DiaLog consulté le 30 octobre 2026.
@@ -228,4 +220,15 @@ Les déclarations ont été relues et le code source de DiaLog consulté le 30 o
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Produit`
+
+- le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage et suppression des contenus) : le même travail pour les contenus publiés ;
+- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte des données) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
+- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) (poids des fichiers) : la limite de poids freine la croissance, la durée de conservation l'arrête ;
+- le [critère 7.4](../7-4_mecanisme-consensus/) (consensus) : une donnée inscrite dans une blockchain ne peut plus être supprimée ;
+- le [critère 8.8](../../hebergement/8-8_donnees-chaudes-froides/) (données chaudes et froides), auquel renvoie le 7.2 pour le stockage des archives.
+
+{{% /tab %}}
 {{< /tabs >}}

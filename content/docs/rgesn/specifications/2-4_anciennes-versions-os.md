@@ -76,9 +76,26 @@ Si certaines fonctionnalités requièrent une version plus récente, indiquer le
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Outils de test" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
+Pour définir et vérifier une plage de compatibilité logicielle plutôt que de la découvrir après coup :
+
+- [Browserslist](https://browsersl.ist/) (open source) permet de déclarer, dans un seul fichier de configuration partagé par tout l'écosystème JavaScript/CSS (Autoprefixer, Babel, ESLint, PostCSS...), la plage exacte de navigateurs supportés (ex. `> 0.5%, last 2 versions, not dead`). Les outils de build appliquent alors automatiquement les polyfills et préfixes CSS nécessaires à cette plage — la compatibilité devient une configuration explicite plutôt qu'un test manuel a posteriori.
+- [BrowserStack](https://www.browserstack.com/) (payant), déjà cité au [critère 2.2](../2-2_anciens-terminaux/), donne aussi accès à un catalogue de **versions anciennes de navigateurs et d'OS réels**, utile pour valider manuellement les fonctionnalités critiques sur les versions limites définies dans Browserslist.
+- Pour **automatiser cette vérification en CI/CD** plutôt que de la découvrir en production, [eslint-plugin-compat](https://github.com/amilajack/eslint-plugin-compat) (open source) lit directement la configuration Browserslist du projet et fait échouer le lint dès qu'une API JavaScript non supportée par la plage déclarée est utilisée dans le code. Son équivalent côté CSS, [doiuse](https://github.com/anandthakker/doiuse) (plugin PostCSS), fonctionne sur le même principe pour les propriétés CSS. Les deux s'exécutent comme n'importe quel linter dans un pipeline existant, sans navigateur réel à provisionner.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
@@ -94,29 +111,6 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/8-tester-evaluer-et-maintenir) du guide des Designers Éthiques mentionne explicitement ce critère, dans la continuité directe du [critère 2.2](../2-2_anciens-terminaux/) : « il conviendra aussi au critère 2.4 de tester sur de vieilles versions de navigateurs et systèmes d'exploitation ». Le même effort de test sur matériel ancien (2.2) doit donc être complété par un test sur **versions logicielles anciennes**, les deux dimensions (matériel et logiciel) pouvant diverger : un terminal ancien peut tourner un navigateur à jour, et inversement.
 
 {{% /tab %}}
-
-{{% tab tabName="Outils de test" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
-
-Pour définir et vérifier une plage de compatibilité logicielle plutôt que de la découvrir après coup :
-
-- [Browserslist](https://browsersl.ist/) (open source) permet de déclarer, dans un seul fichier de configuration partagé par tout l'écosystème JavaScript/CSS (Autoprefixer, Babel, ESLint, PostCSS...), la plage exacte de navigateurs supportés (ex. `> 0.5%, last 2 versions, not dead`). Les outils de build appliquent alors automatiquement les polyfills et préfixes CSS nécessaires à cette plage — la compatibilité devient une configuration explicite plutôt qu'un test manuel a posteriori.
-- [BrowserStack](https://www.browserstack.com/) (payant), déjà cité au [critère 2.2](../2-2_anciens-terminaux/), donne aussi accès à un catalogue de **versions anciennes de navigateurs et d'OS réels**, utile pour valider manuellement les fonctionnalités critiques sur les versions limites définies dans Browserslist.
-- Pour **automatiser cette vérification en CI/CD** plutôt que de la découvrir en production, [eslint-plugin-compat](https://github.com/amilajack/eslint-plugin-compat) (open source) lit directement la configuration Browserslist du projet et fait échouer le lint dès qu'une API JavaScript non supportée par la plage déclarée est utilisée dans le code. Son équivalent côté CSS, [doiuse](https://github.com/anandthakker/doiuse) (plugin PostCSS), fonctionne sur le même principe pour les propriétés CSS. Les deux s'exécutent comme n'importe quel linter dans un pipeline existant, sans navigateur réel à provisionner.
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
-
-- le [critère 2.2](../2-2_anciens-terminaux/) (anciens terminaux) : les deux critères se testent ensemble ;
-- le [critère 1.9](../../strategie/1-9_technologies-standard/) (technologies standard) : les standards restent pris en charge par les anciennes versions ;
-- le [critère 5.1](../../contenus/5-1_format-images/) (format des images) : un format récent demande une solution de repli ;
-- le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : la durée pendant laquelle un système reçoit encore des correctifs.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -124,8 +118,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) documente précisément le niveau d'information attendu par ce critère, avec une liste chiffrée de versions minimales et leur date de sortie : « Le service numérique, sous forme d'application web, s'affiche correctement sur les navigateurs suivants : Firefox 109.0 (janvier 2023) ou supérieur, Chrome/Chromium/Edge 110.0 (janvier 2023) ou supérieur, Safari 14.1 (avril 2021) ou supérieur, c'est-à-dire sur des ordinateurs Apple datant de 2012 ou au-delà. » Le seuil de janvier 2023 pour Firefox/Chrome, comparé à la date de déclaration (janvier 2025), correspond exactement aux deux ans de rétro-compatibilité minimale exigés par le critère — et la mention explicite de Safari illustre le lien direct entre version de navigateur et âge du terminal (ici, des Mac de 2012), qui rejoint le [critère 2.2](../2-2_anciens-terminaux/).
@@ -140,4 +133,14 @@ L'[analyse de cycle de vie de la messagerie Treebal](https://gauthierroussilhe.c
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+
+- le [critère 2.2](../2-2_anciens-terminaux/) (anciens terminaux) : les deux critères se testent ensemble ;
+- le [critère 1.9](../../strategie/1-9_technologies-standard/) (technologies standard) : les standards restent pris en charge par les anciennes versions ;
+- le [critère 5.1](../../contenus/5-1_format-images/) (format des images) : un format récent demande une solution de repli ;
+- le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : la durée pendant laquelle un système reçoit encore des correctifs.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -70,73 +70,7 @@ Afficher dans la déclaration d'écoconception :
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="7" id="complement" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche sur le poids des pages étiquetée « RGESN 6.1 », mais trois fiches sur les requêtes :
-
-- [**RWEB 0047 — « Limiter le nombre de requêtes HTTP »**](https://rweb.greenit.fr/fr/fiches/RWEB_0047-limiter-le-nombre-de-requetes-http), rattachée aux critères 6.1 et [4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/), fixe un seuil chiffré : **40 requêtes HTTP** au plus par page. Le RGESN donne pour exemple moins de 30. La fiche justifie ce seuil côté serveur : « plus le nombre de requêtes par page est important, moins vous pourrez servir de pages par serveur ». Ses techniques (concaténer les fichiers JS et CSS, regrouper les icônes, charger les images à la demande) datent en partie d'avant HTTP/2, qui fait passer plusieurs requêtes par une même connexion. Le coût d'une requête a baissé côté réseau, mais chacune reste un échange que le serveur doit traiter.
-- [**RWEB 0112 — « Éviter les redirections »**](https://rweb.greenit.fr/fr/fiches/RWEB_0112-eviter-les-redirections) : chaque redirection est une requête de plus, sans contenu utile. Principe de validation : **une** redirection au plus.
-- [**RWEB 0062 — « Optimiser la taille des cookies »**](https://rweb.greenit.fr/fr/fiches/RWEB_0062-optimiser-la-taille-des-cookies) rappelle qu'un cookie « est inclus dans chaque requête HTTP » : son poids se multiplie par le nombre de requêtes de l'écran.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
-
-Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question du poids dans la [recommandation n°10 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=10), en priorité **High** : [« Le volume des données présentes sur le poste utilisateurs est-il limité ? »](https://gr491.isit-europe.org/crit.php?id=10-frontend-lensemble-des-elements-transferes-sur-le-poste-d6474c) Son test est presque celui du RGESN : « Un volume maximum des composants transférés vers le device utilisateur est-il défini ? » Il rappelle que ces éléments pèsent deux fois : sur les transferts réseau et « sur les traitements nécessaires pour les manipuler sur le terminal utilisateur ».
-
-Pour les requêtes, le conseil [« Est-ce qu'il y a un suivi du nombre de requêtes ? »](https://gr491.isit-europe.org/crit.php?id=6-frontend-les-operations-realisees-sur-le-front-end-835a00), dans la [recommandation n°6](https://gr491.isit-europe.org/?famille=frontend&num_reco=6), change d'échelle : « Combien de requêtes sont utilisées pour un parcours utilisateur ? » Un écran léger peut faire partie d'un parcours lourd s'il faut dix écrans pour accomplir une tâche. C'est le lien avec le [critère 4.3](../../ux-ui/4-3_parcours-navigation/) (parcours de navigation).
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Produit`
-
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 6.1 dans sa section [**3. Évaluer et mesurer**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer), rubrique « Établir un budget environnemental ».
-
-Il propose de raisonner à l'envers : « Au lieu de concevoir sa page puis de la mesurer », se demander « quel est le poids maximum que ma page doit peser pour être visionnée rapidement quelles que soient les conditions (réseau, appareil) ? ». Son exemple est un site d'horaires de train, consulté depuis un smartphone dans le train, « avec un réseau potentiellement faible », et qui doit s'afficher en moins de 3 secondes. Le poids maximum découle de ces conditions (voir l'onglet « Calculer son budget »).
-
-Parmi les questions à se poser, la dernière donne le sens du critère : « Qui est-ce que j'exclus actuellement si mon service requiert le transfert de X Mo de données ? »
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
-
-La fiche [**« Set goals based on performance and energy impact »**](https://www.w3.org/TR/web-sustainability-guidelines/#set-goals-based-on-performance-and-energy-impact) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande, dans son critère de succès « Performance goals », de « Set clear performance and environmental goals for the project, including limits on requests, elements rendered, or other measurable resource use ».
-
-Le W3C retient les mêmes limites que le RGESN (requêtes, ressources consommées) et en ajoute une : le nombre d'**éléments affichés**. Une page peut rester légère à transférer et coûter cher au terminal si elle comporte des milliers d'éléments à mettre en page. Le second critère de la fiche, « Energy intensity », va dans le même sens : les rendus complexes, riches en scripts et en médias, « increase the computational complexity of rendering ».
-
-{{% /tab %}}
-
-{{% tab tabName="Calculer son budget" %}}
-
-Profil(s) métier concerné(s) : `Responsable Produit`, `Concepteur UX / UI`
-
-Le RGESN demande un poids maximum « proportionné ». Le calcul proposé par les Designers Éthiques le rend concret : le poids qu'une connexion transfère en un temps donné vaut **débit × durée ÷ 8**. Sans compter la latence, qui ajoute un délai à chaque aller-retour :
-
-| Débit de la connexion | En 3 s | En 5 s | En 10 s |
-|---|---:|---:|---:|
-| 512 kbit/s (connexion fixe bas débit du [critère 2.3](../../specifications/2-3_connexion-bas-debit/)) | 192 Ko | 320 Ko | 640 Ko |
-| 750 kbit/s (« Regular 3G ») | 281 Ko | 469 Ko | 938 Ko |
-| 1,5 Mbit/s | 563 Ko | 938 Ko | 1 875 Ko |
-
-Le calcul inverse est tout aussi parlant : à 512 kbit/s, une page de 1 Mo demande au moins **16 secondes**.
-
-Pour situer ces valeurs, l'[HTTP Archive](https://httparchive.org/reports/page-weight) mesure chaque mois des millions de pages. En octobre 2026, la page médiane pèse environ **2,6 Mo pour 69 requêtes** sur mobile (3 Mo et 74 requêtes sur ordinateur). Un quart des pages mobiles pèse moins de 1,3 Mo environ, un dixième moins de 520 Ko. Les exemples du RGESN (1 Mo, 30 requêtes) placent donc une page parmi les plus légères du web, environ le cinquième le plus léger.
-
-Le calcul permet aussi de vérifier qu'un budget publié tient ses promesses. La déclaration de [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) vise un service « utilisable confortablement pour le niveau « Regular 3G », c'est-à-dire 750 kbps », et fixe pour cela 2 Mo par page. À 750 kbit/s, 2 Mo demandent plus de **21 secondes**. Le budget est respecté (voir les retours d'expériences), mais il ne garantit pas le confort annoncé : il faudrait viser environ 470 Ko pour un affichage en 5 secondes.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
@@ -181,6 +115,106 @@ Le poids s'exprime ici en **octets**. Le contrôle échoue dès qu'un écran dé
 
 {{% /tab %}}
 
+{{% tab tabName="Calculer son budget" %}}
+
+Profil(s) métier concerné(s) : `Responsable Produit`, `Concepteur UX / UI`
+
+Le RGESN demande un poids maximum « proportionné ». Le calcul proposé par les Designers Éthiques le rend concret : le poids qu'une connexion transfère en un temps donné vaut **débit × durée ÷ 8**. Sans compter la latence, qui ajoute un délai à chaque aller-retour :
+
+| Débit de la connexion | En 3 s | En 5 s | En 10 s |
+|---|---:|---:|---:|
+| 512 kbit/s (connexion fixe bas débit du [critère 2.3](../../specifications/2-3_connexion-bas-debit/)) | 192 Ko | 320 Ko | 640 Ko |
+| 750 kbit/s (« Regular 3G ») | 281 Ko | 469 Ko | 938 Ko |
+| 1,5 Mbit/s | 563 Ko | 938 Ko | 1 875 Ko |
+
+Le calcul inverse est tout aussi parlant : à 512 kbit/s, une page de 1 Mo demande au moins **16 secondes**.
+
+Pour situer ces valeurs, l'[HTTP Archive](https://httparchive.org/reports/page-weight) mesure chaque mois des millions de pages. En octobre 2026, la page médiane pèse environ **2,6 Mo pour 69 requêtes** sur mobile (3 Mo et 74 requêtes sur ordinateur). Un quart des pages mobiles pèse moins de 1,3 Mo environ, un dixième moins de 520 Ko. Les exemples du RGESN (1 Mo, 30 requêtes) placent donc une page parmi les plus légères du web, environ le cinquième le plus léger.
+
+Le calcul permet aussi de vérifier qu'un budget publié tient ses promesses. La déclaration de [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) vise un service « utilisable confortablement pour le niveau « Regular 3G », c'est-à-dire 750 kbps », et fixe pour cela 2 Mo par page. À 750 kbit/s, 2 Mo demandent plus de **21 secondes**. Le budget est respecté (voir les retours d'expériences), mais il ne garantit pas le confort annoncé : il faudrait viser environ 470 Ko pour un affichage en 5 secondes.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche sur le poids des pages étiquetée « RGESN 6.1 », mais trois fiches sur les requêtes :
+
+- [**RWEB 0047 — « Limiter le nombre de requêtes HTTP »**](https://rweb.greenit.fr/fr/fiches/RWEB_0047-limiter-le-nombre-de-requetes-http), rattachée aux critères 6.1 et [4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/), fixe un seuil chiffré : **40 requêtes HTTP** au plus par page. Le RGESN donne pour exemple moins de 30. La fiche justifie ce seuil côté serveur : « plus le nombre de requêtes par page est important, moins vous pourrez servir de pages par serveur ». Ses techniques (concaténer les fichiers JS et CSS, regrouper les icônes, charger les images à la demande) datent en partie d'avant HTTP/2, qui fait passer plusieurs requêtes par une même connexion. Le coût d'une requête a baissé côté réseau, mais chacune reste un échange que le serveur doit traiter.
+- [**RWEB 0112 — « Éviter les redirections »**](https://rweb.greenit.fr/fr/fiches/RWEB_0112-eviter-les-redirections) : chaque redirection est une requête de plus, sans contenu utile. Principe de validation : **une** redirection au plus.
+- [**RWEB 0062 — « Optimiser la taille des cookies »**](https://rweb.greenit.fr/fr/fiches/RWEB_0062-optimiser-la-taille-des-cookies) rappelle qu'un cookie « est inclus dans chaque requête HTTP » : son poids se multiplie par le nombre de requêtes de l'écran.
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question du poids dans la [recommandation n°10 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=10), en priorité **High** : [« Le volume des données présentes sur le poste utilisateurs est-il limité ? »](https://gr491.isit-europe.org/crit.php?id=10-frontend-lensemble-des-elements-transferes-sur-le-poste-d6474c) Son test est presque celui du RGESN : « Un volume maximum des composants transférés vers le device utilisateur est-il défini ? » Il rappelle que ces éléments pèsent deux fois : sur les transferts réseau et « sur les traitements nécessaires pour les manipuler sur le terminal utilisateur ».
+
+Pour les requêtes, le conseil [« Est-ce qu'il y a un suivi du nombre de requêtes ? »](https://gr491.isit-europe.org/crit.php?id=6-frontend-les-operations-realisees-sur-le-front-end-835a00), dans la [recommandation n°6](https://gr491.isit-europe.org/?famille=frontend&num_reco=6), change d'échelle : « Combien de requêtes sont utilisées pour un parcours utilisateur ? » Un écran léger peut faire partie d'un parcours lourd s'il faut dix écrans pour accomplir une tâche. C'est le lien avec le [critère 4.3](../../ux-ui/4-3_parcours-navigation/) (parcours de navigation).
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Produit`
+
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 6.1 dans sa section [**3. Évaluer et mesurer**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer), rubrique « Établir un budget environnemental ».
+
+Il propose de raisonner à l'envers : « Au lieu de concevoir sa page puis de la mesurer », se demander « quel est le poids maximum que ma page doit peser pour être visionnée rapidement quelles que soient les conditions (réseau, appareil) ? ». Son exemple est un site d'horaires de train, consulté depuis un smartphone dans le train, « avec un réseau potentiellement faible », et qui doit s'afficher en moins de 3 secondes. Le poids maximum découle de ces conditions (voir l'onglet [« Calculer son budget »](#complement-calculer-son-budget)).
+
+Parmi les questions à se poser, la dernière donne le sens du critère : « Qui est-ce que j'exclus actuellement si mon service requiert le transfert de X Mo de données ? »
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+
+La fiche [**« Set goals based on performance and energy impact »**](https://www.w3.org/TR/web-sustainability-guidelines/#set-goals-based-on-performance-and-energy-impact) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demande, dans son critère de succès « Performance goals », de « Set clear performance and environmental goals for the project, including limits on requests, elements rendered, or other measurable resource use ».
+
+Le W3C retient les mêmes limites que le RGESN (requêtes, ressources consommées) et en ajoute une : le nombre d'**éléments affichés**. Une page peut rester légère à transférer et coûter cher au terminal si elle comporte des milliers d'éléments à mettre en page. Le second critère de la fiche, « Energy intensity », va dans le même sens : les rendus complexes, riches en scripts et en médias, « increase the computational complexity of rendering ».
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+Trois services publics ont publié un budget par écran, présenté au [critère 1.5](../../strategie/1-5_objectifs-environnementaux/). Leurs pages ont été mesurées le 20 octobre 2026 : premier chargement dans Chromium 155, cache désactivé, sans défilement ni interaction, workers et iframes compris, sur un écran d'ordinateur (1366 × 768 pixels).
+
+| Service et budget déclaré | Écran mesuré | Requêtes | Poids transféré |
+|---|---|---:|---:|
+| [DiaLog](https://dialog.beta.gouv.fr/ecoconception) : 40 requêtes, 900 Ko | Accueil | 36 | 1 034 Ko |
+| | Carte des restrictions | 57 | 2 041 Ko |
+| | Liste des arrêtés | 31 | 821 Ko |
+| [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) : 30 requêtes, 750 Ko | Accueil | 53 | 1 472 Ko |
+| [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) : 120 requêtes, 2 Mo, 5 domaines | Accueil | 46 (2 domaines) | 1 039 Ko |
+
+Sur un écran de smartphone (390 × 844), les résultats sont proches : 37 requêtes et 1 034 Ko pour l'accueil de DiaLog, 52 requêtes et 1 265 Ko pour celui du Musée d'arts de Nantes, 46 requêtes et 1 030 Ko pour SPOTE.
+
+- **DiaLog** marque d'ailleurs le critère **« Non validé »** dans sa [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) : « Ce critère ne peut pas être validé à l'heure actuelle à cause du chargement de la carte qui nécessite plus de requêtes. » La mesure lui donne raison. La carte dépasse le budget en requêtes comme en poids, et l'accueil dépasse de peu le poids prévu. La liste des arrêtés le respecte.
+- Le **Musée d'arts de Nantes** affiche dans sa déclaration « Pas plus de 750 ko de données transférées au premier chargement de chaque page » et « Pas plus de 30 requêtes ». Sa page d'accueil dépasse les deux, d'environ deux fois en poids.
+- **SPOTE** respecte largement son budget, mais ce budget est généreux au regard de la connexion visée (voir l'onglet [« Calculer son budget »](#complement-calculer-son-budget)).
+
+Un budget ne vaut que s'il est mesuré dans la durée : c'est l'intérêt du contrôle automatique de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
+
+{{% /tab %}}
+
 {{% tab tabName="Critère associé" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
@@ -200,35 +234,4 @@ Les critères suivants de la famille Frontend sont les leviers techniques du bud
 Les [outils pour le développement front-end](../../../outils/par-metier/dev-front/) récapitulent les outils de mesure et de définition de budget déjà présentés sur ce site.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-Trois services publics ont publié un budget par écran, présenté au [critère 1.5](../../strategie/1-5_objectifs-environnementaux/). Leurs pages ont été mesurées le 20 octobre 2026 : premier chargement dans Chromium 155, cache désactivé, sans défilement ni interaction, workers et iframes compris, sur un écran d'ordinateur (1366 × 768 pixels).
-
-| Service et budget déclaré | Écran mesuré | Requêtes | Poids transféré |
-|---|---|---:|---:|
-| [DiaLog](https://dialog.beta.gouv.fr/ecoconception) : 40 requêtes, 900 Ko | Accueil | 36 | 1 034 Ko |
-| | Carte des restrictions | 57 | 2 041 Ko |
-| | Liste des arrêtés | 31 | 821 Ko |
-| [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) : 30 requêtes, 750 Ko | Accueil | 53 | 1 472 Ko |
-| [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) : 120 requêtes, 2 Mo, 5 domaines | Accueil | 46 (2 domaines) | 1 039 Ko |
-
-Sur un écran de smartphone (390 × 844), les résultats sont proches : 37 requêtes et 1 034 Ko pour l'accueil de DiaLog, 52 requêtes et 1 265 Ko pour celui du Musée d'arts de Nantes, 46 requêtes et 1 030 Ko pour SPOTE.
-
-- **DiaLog** marque d'ailleurs le critère **« Non validé »** dans sa [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) : « Ce critère ne peut pas être validé à l'heure actuelle à cause du chargement de la carte qui nécessite plus de requêtes. » La mesure lui donne raison. La carte dépasse le budget en requêtes comme en poids, et l'accueil dépasse de peu le poids prévu. La liste des arrêtés le respecte.
-- Le **Musée d'arts de Nantes** affiche dans sa déclaration « Pas plus de 750 ko de données transférées au premier chargement de chaque page » et « Pas plus de 30 requêtes ». Sa page d'accueil dépasse les deux, d'environ deux fois en poids.
-- **SPOTE** respecte largement son budget, mais ce budget est généreux au regard de la connexion visée (voir l'onglet « Calculer son budget »).
-
-Un budget ne vaut que s'il est mesuré dans la durée : c'est l'intérêt du contrôle automatique de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
-
-{{% /tab %}}
-
 {{< /tabs >}}

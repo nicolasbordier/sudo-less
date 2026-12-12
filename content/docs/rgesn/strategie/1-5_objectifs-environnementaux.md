@@ -78,12 +78,53 @@ Le **critère est validé** si l’empreinte environnementale du service a été
 
 ---
 
-### 
+###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="5" id="complement" >}}
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
+
+**1. Choisir l'unité et le périmètre.** Chaque indicateur se suit en valeur absolue (par an) et en valeur relative (par utilisateur ou par visite), comme le précise la mise en œuvre. Le périmètre couvre la fabrication et l'usage de l'hébergement, du réseau et des terminaux.
+
+**2. Estimer l'hébergement** avec l'[API de Boavizta](https://api.boavizta.org/), qui calcule par analyse de cycle de vie trois des quatre indicateurs prioritaires. Pour une instance Scaleway située en France, utilisée à 30 %, sur un an (8 760 heures) :
+
+```sh
+curl -s -X POST 'https://api.boavizta.org/v1/cloud/instance?verbose=false&duration=8760&criteria=gwp&criteria=pe&criteria=adpe' \
+  -H 'Content-Type: application/json' \
+  -d '{"provider": "scaleway", "instance_type": "pop2-2c-8g", "usage": {"usage_location": "FRA", "time_workload": 30}}'
+```
+
+| Indicateur | Fabrication | Usage |
+|---|---:|---:|
+| Émissions de GES (`gwp`) | 3,4 kg CO2e | 2,8 kg CO2e |
+| Énergie primaire (`pe`) | 44 MJ | 690 MJ |
+| Ressources minérales et métalliques (`adpe`) | 9,8 × 10⁻⁵ kg Sb éq. | 3 × 10⁻⁶ kg Sb éq. |
+
+Testé le 1er novembre 2026 (API version 2.5.0). L'API compte l'électricité française à 98 gCO2e/kWh, une valeur de 2021. L'usage est recalculé ici avec 46 g, la valeur 2025 de la Base Empreinte de l'ADEME pour le mix moyen consommé, amont compris ([reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone)) : l'instance consomme 61 kWh par an (champ `avg_power` avec `verbose=true`). Pour une instance cloud, l'API ignore le facteur passé dans `usage.elec_factors` ; pour un serveur ou un terminal, `"elec_factors": {"gwp": 0.0461}` suffit. L'eau n'est pas couverte : l'indicateur `wu` n'est pas calculé pour l'usage, et sa valeur de fabrication, tirée de données génériques, est négative. Le calculateur de Scaleway, cité dans l'onglet « Infrastructure / Architecture » du [critère 1.4](../1-4_revue-ecoconception/#complement-infrastructure-architecture), donne l'eau.
+
+**3. Compléter avec les terminaux et le réseau.** L'API couvre aussi les terminaux (`/v1/terminal/laptop`, `/v1/terminal/smartphone`…), avec les données génériques de la Base IMPACTS de l'ADEME, mais sans l'énergie primaire de fabrication. Elle ne couvre pas le réseau : l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022 donne sa consommation par Go. Le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME décrit comment attribuer au service une part de leur empreinte. Par défaut, le [référentiel de l'ADEME pour les services numériques](https://codde.fr/wp-content/uploads/2023/01/Referentiel-services-numeriques_v1.0_FR.pdf) l'attribue au temps d'utilisation pour un terminal et au volume de données pour le réseau.
+
+**4. Fixer une trajectoire chiffrée.** Pour chaque indicateur : la valeur de départ et sa date, l'objectif, l'échéance et la méthode. S'aligner sur l'ITU-T L.1470, soit −45 % entre 2020 et 2030 (onglet [« SBTi & ITU-T L.1470 »](#sources-sbti-itu-t-l1470)), revient à environ 6 % de baisse par an :
+
+```
+réduction annuelle = 1 − (1 − 0,45)^(1/10) ≈ 5,8 %
+```
+
+Les budgets techniques du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) servent alors de jalons, vérifiés à chaque mise en production, entre deux évaluations complètes.
+
+**5. Documenter** dans la déclaration d'écoconception : les valeurs, la trajectoire et la méthode, avec l'outil, sa version et les hypothèses (durée de vie, taux d'utilisation, localisation). Le moyen de test pose la question : « La méthodologie d'évaluation des indicateurs suivis est-elle accessible publiquement ? »
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Dans le cas où la réalisation d'une ACV n'est pas envisagée en priorité, voici 2 alternatives :
@@ -135,62 +176,14 @@ Ces deux référentiels sont surtout pertinents à l'échelle d'une organisation
 Ils ne portent en outre que sur le climat. Les autres indicateurs prioritaires méritent leurs propres objectifs. Selon l'[analyse du cycle de vie du numérique européen de GreenIT.fr (PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-ACV-7-DEC-FR.pdf), sur des données de 2019, le numérique occupe 40,7 % de la part des limites planétaires revenant à l'UE pour le climat, et 39,3 % pour les ressources minérales et métalliques. Ces ressources sont surtout consommées par la fabrication des terminaux : un objectif limité au climat risque de reporter l'impact sur elles.
 
 {{% /tab %}}
-
-{{% tab tabName="Mise en œuvre" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
-
-**1. Choisir l'unité et le périmètre.** Chaque indicateur se suit en valeur absolue (par an) et en valeur relative (par utilisateur ou par visite), comme le précise la mise en œuvre. Le périmètre couvre la fabrication et l'usage de l'hébergement, du réseau et des terminaux.
-
-**2. Estimer l'hébergement** avec l'[API de Boavizta](https://api.boavizta.org/), qui calcule par analyse de cycle de vie trois des quatre indicateurs prioritaires. Pour une instance Scaleway située en France, utilisée à 30 %, sur un an (8 760 heures) :
-
-```sh
-curl -s -X POST 'https://api.boavizta.org/v1/cloud/instance?verbose=false&duration=8760&criteria=gwp&criteria=pe&criteria=adpe' \
-  -H 'Content-Type: application/json' \
-  -d '{"provider": "scaleway", "instance_type": "pop2-2c-8g", "usage": {"usage_location": "FRA", "time_workload": 30}}'
-```
-
-| Indicateur | Fabrication | Usage |
-|---|---:|---:|
-| Émissions de GES (`gwp`) | 3,4 kg CO2e | 2,8 kg CO2e |
-| Énergie primaire (`pe`) | 44 MJ | 690 MJ |
-| Ressources minérales et métalliques (`adpe`) | 9,8 × 10⁻⁵ kg Sb éq. | 3 × 10⁻⁶ kg Sb éq. |
-
-Testé le 1er novembre 2026 (API version 2.5.0). L'API compte l'électricité française à 98 gCO2e/kWh, une valeur de 2021. L'usage est recalculé ici avec 46 g, la valeur 2025 de la Base Empreinte de l'ADEME pour le mix moyen consommé, amont compris ([reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone)) : l'instance consomme 61 kWh par an (champ `avg_power` avec `verbose=true`). Pour une instance cloud, l'API ignore le facteur passé dans `usage.elec_factors` ; pour un serveur ou un terminal, `"elec_factors": {"gwp": 0.0461}` suffit. L'eau n'est pas couverte : l'indicateur `wu` n'est pas calculé pour l'usage, et sa valeur de fabrication, tirée de données génériques, est négative. Le calculateur de Scaleway, cité dans l'onglet « Infrastructure / Architecture » du [critère 1.4](../1-4_revue-ecoconception/), donne l'eau.
-
-**3. Compléter avec les terminaux et le réseau.** L'API couvre aussi les terminaux (`/v1/terminal/laptop`, `/v1/terminal/smartphone`…), avec les données génériques de la Base IMPACTS de l'ADEME, mais sans l'énergie primaire de fabrication. Elle ne couvre pas le réseau : l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022 donne sa consommation par Go. Le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME décrit comment attribuer au service une part de leur empreinte. Par défaut, le [référentiel de l'ADEME pour les services numériques](https://codde.fr/wp-content/uploads/2023/01/Referentiel-services-numeriques_v1.0_FR.pdf) l'attribue au temps d'utilisation pour un terminal et au volume de données pour le réseau.
-
-**4. Fixer une trajectoire chiffrée.** Pour chaque indicateur : la valeur de départ et sa date, l'objectif, l'échéance et la méthode. S'aligner sur l'ITU-T L.1470, soit −45 % entre 2020 et 2030 (onglet « SBTi & ITU-T L.1470 »), revient à environ 6 % de baisse par an :
-
-```
-réduction annuelle = 1 − (1 − 0,45)^(1/10) ≈ 5,8 %
-```
-
-Les budgets techniques du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) servent alors de jalons, vérifiés à chaque mise en production, entre deux évaluations complètes.
-
-**5. Documenter** dans la déclaration d'écoconception : les valeurs, la trajectoire et la méthode, avec l'outil, sa version et les hypothèses (durée de vie, taux d'utilisation, localisation). Le moyen de test pose la question : « La méthodologie d'évaluation des indicateurs suivis est-elle accessible publiquement ? »
-
-{{% /tab %}}
-
-{{% tab tabName="Critère associé" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
-
-- le [critère 1.1](../1-1_evaluation-utilite/) (évaluation de l'utilité) : la situation de départ des objectifs ;
-- le [critère 1.4](../1-4_revue-ecoconception/) (revue d'écoconception) : le suivi des objectifs dans le temps ;
-- le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : un objectif chiffré, vérifiable sur chaque écran ;
-- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : les objectifs du service s'étendent aux fournisseurs.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
 
-### 
+###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 En pratique, les déclarations d'écoconception publiées par les services publics numériques recourent plus souvent à des **budgets techniques proxy** (option 2 de l'onglet Designers Éthiques ci-dessus) qu'à une ACV multicritère complète — cohérent avec la préconisation du critère qui n'impose pas l'ACV en priorité :
@@ -204,4 +197,14 @@ Ce contraste illustre une limite pratique du critère 1.5 : suivre un **budget t
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+
+- le [critère 1.1](../1-1_evaluation-utilite/) (évaluation de l'utilité) : la situation de départ des objectifs ;
+- le [critère 1.4](../1-4_revue-ecoconception/) (revue d'écoconception) : le suivi des objectifs dans le temps ;
+- le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : un objectif chiffré, vérifiable sur chaque écran ;
+- le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : les objectifs du service s'étendent aux fournisseurs.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -66,65 +66,7 @@ Le critère est validé si le service ne comprend pas de fonctionnalités ayant 
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="6" id="complement" >}}
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable RSE/Numérique soutenable`
-
-Le critère 4.12 rejoint la [recommandation n°2 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), « Sensibiliser les parties prenantes internes et externes au Numérique Responsable ». Deux de ses critères, classés en « Conseil », portent sur l'information de l'utilisateur :
-
-- [« Avez-vous mis en place un système de présentation du suivi d'impacts environnementaux, pour l'exploitation du service et pour chaque utilisateur ? »](https://gr491.isit-europe.org/crit.php?id=2-uxui-lengagement-des-utilisateurs-va-susciter-ladhesion-a-613160). L'un de ses tests reprend presque mot pour mot l'exemple du RGESN : « Le poids des fichiers à télécharger est-il systématiquement indiqué afin de sensibiliser à l'impact de la fonctionnalité ? »
-- [« Pour permettre aux utilisateurs d'être acteurs dans la réduction de leurs impacts, ont-ils accès à des références qui les invitent à des pratiques NR ? »](https://gr491.isit-europe.org/crit.php?id=2-uxui-le-comportement-de-lutilisateur-reste-lun-des-8565f8). Ses tests demandent si « des solutions alternatives NR permettent-elles de prioriser les choix utilisateurs ? », l'équivalent de la « fonctionnalité substituable » du RGESN.
-
-Les précisions de ce second critère expliquent pourquoi informer l'utilisateur compte : « la pratique de l'utilisateur peut soit démultiplier les effets positifs, soit les réduire dans des proportions importantes ».
-
-Le GR491 propose aussi des dispositifs plus ambitieux que le RGESN : un « compteur écologique », un « compteur de la consommation électrique [...] par session ». Ils sont à manier avec précaution. Un compteur permanent est lui-même une fonctionnalité, qui consomme des ressources. Et une consommation électrique attribuée à une session repose forcément sur une estimation, dont la source et la méthodologie devront être précisées (voir l'onglet « Équivalences »). Le RGESN se limite volontairement aux fonctionnalités **significativement plus coûteuses** que le reste du service.
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
-
-La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée aux critères [4.9](../4-9_requetes-saisie-utilisateur/) à [4.11](../4-11_poids-formats-fichiers/), donne trois exemples concrets de fonctionnalités concernées dans sa rubrique **Interactions** : « Indiquer à l'utilisateur lorsqu'une fonctionnalité à des impacts environnementaux importants (ex : visionnage d'une vidéo en haute définition, export d'un grand volume de données, recherche sur une grande base…). Si des équivalences en impacts environnementaux sont citées par exemple, citer les sources et la méthodologie de calcul. »
-
-Le troisième exemple, la recherche sur une grande base, n'est pas cité par le RGESN. Il rappelle qu'une fonctionnalité coûteuse ne transfère pas forcément beaucoup de données : son coût peut se situer côté serveur, dans le traitement, sans rien de visible dans le poids de la page.
-
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/), dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), cite **explicitement** le critère 4.12 à propos des exports : « si la puissance requise pour exporter est importante ou que le fichier qui en résultera aura un poids conséquent, indiquer à l'avance à l'utilisateur que l'usage de cette fonctionnalité va entraîner un impact environnemental relativement non négligeable ». Pour un document généré dont le poids n'est pas connu à l'avance, il propose d'« indiquer un poids approximatif (moyenne des exports par exemple) ».
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), déjà citée aux critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
-
-- « Inform users about media length, format, and expected data use. »
-- « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives. »
-
-Ces deux phrases correspondent aux deux volets de la « Mise en œuvre » du RGESN : informer avant l'usage (durée, format, volume de données), puis proposer une alternative plus sobre. Le W3C parle de volume de données (« expected data use ») plutôt que d'impact environnemental. C'est l'information la plus simple à calculer et à vérifier, et c'est aussi celle que le RGESN cite en premier (« une information relative au poids du fichier »).
-
-{{% /tab %}}
-
-{{% tab tabName="Équivalences : sources et méthodologie" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
-
-Afficher une équivalence environnementale (« ce visionnage équivaut à X km en voiture ») est **facultatif** pour valider le critère. Si on le fait, le RGESN pose deux exigences : préciser **la source et la méthodologie**, et privilégier une **approche multicritère**, pas seulement l'équivalent CO2.
-
-**Pourquoi la source et la méthodologie comptent.** Le streaming vidéo en donne un exemple connu. En 2019, un chiffre tiré d'un rapport du Shift Project a été très repris dans les médias : 1,6 kg de CO2 pour une demi-heure de Netflix. Dans [une analyse publiée en décembre 2020](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines), l'Agence internationale de l'énergie (AIE) estime l'heure de streaming à environ **36 g de CO2** en 2019, soit un chiffre initial **environ 90 fois trop élevé**. L'AIE relève aussi que le Shift Project avait lui-même corrigé en juin 2020 une erreur de conversion entre bits et octets, qui divisait son estimation par huit. Un chiffre sans source ni méthodologie ne permet pas de repérer ce genre d'écart.
-
-**Une source publique française.** L'ADEME propose sur [Impact CO2](https://impactco2.fr/outils/usagenumerique) un calculateur d'impact des usages numériques (streaming, visioconférence, e-mails) qui cite sa source, la [Base Empreinte](https://base-empreinte.ademe.fr/) de l'ADEME. Il remplit donc la première exigence. Il ne remplit pas la seconde : il n'affiche qu'un seul indicateur, les émissions en CO2e.
-
-**Une approche multicritère.** Le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) cite les indicateurs à considérer en priorité : la consommation d'énergie primaire, les émissions de gaz à effet de serre, la consommation d'eau bleue et l'épuisement des ressources abiotiques (métaux et minéraux). Pour le numérique, l'essentiel de l'impact vient souvent de la fabrication des terminaux. Un affichage limité au CO2 de l'usage peut donc donner une image très partielle.
-
-En pratique, le **poids** d'un fichier et la **durée** d'un traitement restent les informations les plus fiables à afficher. Elles se mesurent directement, l'utilisateur peut les vérifier, et elles ne dépendent d'aucun facteur d'émission. Une équivalence n'a d'intérêt que si elle s'appuie sur une méthodologie publique et citée.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -174,6 +116,84 @@ Le poids annoncé peut être calculé à partir du nombre de lignes à exporter,
 
 {{% /tab %}}
 
+{{% tab tabName="Équivalences : sources et méthodologie" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
+
+Afficher une équivalence environnementale (« ce visionnage équivaut à X km en voiture ») est **facultatif** pour valider le critère. Si on le fait, le RGESN pose deux exigences : préciser **la source et la méthodologie**, et privilégier une **approche multicritère**, pas seulement l'équivalent CO2.
+
+**Pourquoi la source et la méthodologie comptent.** Le streaming vidéo en donne un exemple connu. En 2019, un chiffre tiré d'un rapport du Shift Project a été très repris dans les médias : 1,6 kg de CO2 pour une demi-heure de Netflix. Dans [une analyse publiée en décembre 2020](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines), l'Agence internationale de l'énergie (AIE) estime l'heure de streaming à environ **36 g de CO2** en 2019, soit un chiffre initial **environ 90 fois trop élevé**. L'AIE relève aussi que le Shift Project avait lui-même corrigé en juin 2020 une erreur de conversion entre bits et octets, qui divisait son estimation par huit. Un chiffre sans source ni méthodologie ne permet pas de repérer ce genre d'écart.
+
+**Une source publique française.** L'ADEME propose sur [Impact CO2](https://impactco2.fr/outils/usagenumerique) un calculateur d'impact des usages numériques (streaming, visioconférence, e-mails) qui cite sa source, la [Base Empreinte](https://base-empreinte.ademe.fr/) de l'ADEME. Il remplit donc la première exigence. Il ne remplit pas la seconde : il n'affiche qu'un seul indicateur, les émissions en CO2e.
+
+**Une approche multicritère.** Le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) cite les indicateurs à considérer en priorité : la consommation d'énergie primaire, les émissions de gaz à effet de serre, la consommation d'eau bleue et l'épuisement des ressources abiotiques (métaux et minéraux). Pour le numérique, l'essentiel de l'impact vient souvent de la fabrication des terminaux. Un affichage limité au CO2 de l'usage peut donc donner une image très partielle.
+
+En pratique, le **poids** d'un fichier et la **durée** d'un traitement restent les informations les plus fiables à afficher. Elles se mesurent directement, l'utilisateur peut les vérifier, et elles ne dépendent d'aucun facteur d'émission. Une équivalence n'a d'intérêt que si elle s'appuie sur une méthodologie publique et citée.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable RSE/Numérique soutenable`
+
+Le critère 4.12 rejoint la [recommandation n°2 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), « Sensibiliser les parties prenantes internes et externes au Numérique Responsable ». Deux de ses critères, classés en « Conseil », portent sur l'information de l'utilisateur :
+
+- [« Avez-vous mis en place un système de présentation du suivi d'impacts environnementaux, pour l'exploitation du service et pour chaque utilisateur ? »](https://gr491.isit-europe.org/crit.php?id=2-uxui-lengagement-des-utilisateurs-va-susciter-ladhesion-a-613160). L'un de ses tests reprend presque mot pour mot l'exemple du RGESN : « Le poids des fichiers à télécharger est-il systématiquement indiqué afin de sensibiliser à l'impact de la fonctionnalité ? »
+- [« Pour permettre aux utilisateurs d'être acteurs dans la réduction de leurs impacts, ont-ils accès à des références qui les invitent à des pratiques NR ? »](https://gr491.isit-europe.org/crit.php?id=2-uxui-le-comportement-de-lutilisateur-reste-lun-des-8565f8). Ses tests demandent si « des solutions alternatives NR permettent-elles de prioriser les choix utilisateurs ? », l'équivalent de la « fonctionnalité substituable » du RGESN.
+
+Les précisions de ce second critère expliquent pourquoi informer l'utilisateur compte : « la pratique de l'utilisateur peut soit démultiplier les effets positifs, soit les réduire dans des proportions importantes ».
+
+Le GR491 propose aussi des dispositifs plus ambitieux que le RGESN : un « compteur écologique », un « compteur de la consommation électrique [...] par session ». Ils sont à manier avec précaution. Un compteur permanent est lui-même une fonctionnalité, qui consomme des ressources. Et une consommation électrique attribuée à une session repose forcément sur une estimation, dont la source et la méthodologie devront être précisées (voir l'onglet [« Équivalences »](#complement-equivalences-sources-et-methodologie)). Le RGESN se limite volontairement aux fonctionnalités **significativement plus coûteuses** que le reste du service.
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Développeur`
+
+La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée aux critères [4.9](../4-9_requetes-saisie-utilisateur/) à [4.11](../4-11_poids-formats-fichiers/), donne trois exemples concrets de fonctionnalités concernées dans sa rubrique **Interactions** : « Indiquer à l'utilisateur lorsqu'une fonctionnalité à des impacts environnementaux importants (ex : visionnage d'une vidéo en haute définition, export d'un grand volume de données, recherche sur une grande base…). Si des équivalences en impacts environnementaux sont citées par exemple, citer les sources et la méthodologie de calcul. »
+
+Le troisième exemple, la recherche sur une grande base, n'est pas cité par le RGESN. Il rappelle qu'une fonctionnalité coûteuse ne transfère pas forcément beaucoup de données : son coût peut se situer côté serveur, dans le traitement, sans rien de visible dans le poids de la page.
+
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/), dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), cite **explicitement** le critère 4.12 à propos des exports : « si la puissance requise pour exporter est importante ou que le fichier qui en résultera aura un poids conséquent, indiquer à l'avance à l'utilisateur que l'usage de cette fonctionnalité va entraîner un impact environnemental relativement non négligeable ». Pour un document généré dont le poids n'est pas connu à l'avance, il propose d'« indiquer un poids approximatif (moyenne des exports par exemple) ».
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Designer`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), déjà citée aux critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
+
+- « Inform users about media length, format, and expected data use. »
+- « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives. »
+
+Ces deux phrases correspondent aux deux volets de la « Mise en œuvre » du RGESN : informer avant l'usage (durée, format, volume de données), puis proposer une alternative plus sobre. Le W3C parle de volume de données (« expected data use ») plutôt que d'impact environnemental. C'est l'information la plus simple à calculer et à vérifier, et c'est aussi celle que le RGESN cite en premier (« une information relative au poids du fichier »).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Pour aller plus loin :
+
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
+
+[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la première voie prévue par le moyen de test, l'absence de fonctionnalité concernée : « Le service ne contient pas de fonctionnalité avec un impact environnemental significatif, par rapport à d'autres : pas de vidéo ou autre média consommateur ni de téléchargements avec un poids élevé. » La justification nomme les catégories examinées (vidéo, médias, téléchargements) et raisonne par comparaison (« par rapport à d'autres »), comme le demande le critère. C'est ce qui la rend auditable par un tiers.
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque lui aussi ce critère **« Validé »**, avec une nuance intéressante : « Aucune fonctionnalité ayant un impact environnemental significatif n'a été détectée, hormis les batchs qui [sont] exécutés sans lien avec l'utilisation du produit. » L'examen a donc bien identifié un poste coûteux, les traitements par lots, mais l'a écarté du critère parce qu'aucun utilisateur ne le déclenche. C'est cohérent avec le 4.12, qui porte sur l'information **avant l'utilisation** d'une fonctionnalité : l'impact des batchs relève plutôt des critères Backend et Hébergement du RGESN. Le fait de le mentionner rend néanmoins l'examen plus transparent pour un auditeur.
+
+{{% /tab %}}
+
 {{% tab tabName="Critère associé" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -188,21 +208,4 @@ Le RGESN rattache explicitement ce critère à deux autres :
 Le [critère 4.15](../4-15_controle-usages/) prolonge ce critère à l'échelle du service entier : une information globale sur l'empreinte des usages, et un mode sobre qui s'applique partout plutôt qu'une alternative proposée au cas par cas.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la première voie prévue par le moyen de test, l'absence de fonctionnalité concernée : « Le service ne contient pas de fonctionnalité avec un impact environnemental significatif, par rapport à d'autres : pas de vidéo ou autre média consommateur ni de téléchargements avec un poids élevé. » La justification nomme les catégories examinées (vidéo, médias, téléchargements) et raisonne par comparaison (« par rapport à d'autres »), comme le demande le critère. C'est ce qui la rend auditable par un tiers.
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, critère évalué le 29 janvier 2025) marque lui aussi ce critère **« Validé »**, avec une nuance intéressante : « Aucune fonctionnalité ayant un impact environnemental significatif n'a été détectée, hormis les batchs qui [sont] exécutés sans lien avec l'utilisation du produit. » L'examen a donc bien identifié un poste coûteux, les traitements par lots, mais l'a écarté du critère parce qu'aucun utilisateur ne le déclenche. C'est cohérent avec le 4.12, qui porte sur l'information **avant l'utilisation** d'une fonctionnalité : l'impact des batchs relève plutôt des critères Backend et Hébergement du RGESN. Le fait de le mentionner rend néanmoins l'examen plus transparent pour un auditeur.
-
-{{% /tab %}}
-
 {{< /tabs >}}

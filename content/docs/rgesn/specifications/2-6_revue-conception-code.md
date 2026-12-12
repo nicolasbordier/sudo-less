@@ -71,9 +71,25 @@ Ces revues sont — le cas échéant — référencées dans la **déclaration d
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Outils" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+
+Cette revue en deux temps s'outille différemment selon la phase :
+
+- **Revue de conception** : [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (plugin Figma) donne un retour immédiat sur l'impact d'une maquette pendant que les choix sont encore modifiables — voir la page [Outils > UX Designer](../../../outils/par-metier/ux-designer/).
+- **Revue de code** : [GreenIT-Analysis](https://github.com/cnumr/GreenIT-Analysis), [EcoSonar](https://github.com/green-code-initiative/EcoSonar) et les outils de mesure par processus (Scaphandre, GreenFrame) permettent d'objectiver le coût environnemental du code produit — voir le détail complet sur les pages [Outils > Dev Front](../../../outils/par-metier/dev-front/) et [Outils > Dev Back](../../../outils/par-metier/dev-back/).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="Empreinte Projet (ADEME)" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
@@ -100,15 +116,23 @@ Les données d'analyse de cycle de vie sont-elles réutilisées en cas d'adaptat
 Est-ce la fonctionnalité qui guide les choix techniques, plutôt que l'attrait d'une technologie à la mode ?
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Outils" %}}
+---
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+###
+### Pour aller plus loin :
 
-Cette revue en deux temps s'outille différemment selon la phase :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- **Revue de conception** : [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (plugin Figma) donne un retour immédiat sur l'impact d'une maquette pendant que les choix sont encore modifiables — voir la page [Outils > UX Designer](../../../outils/par-metier/ux-designer/).
-- **Revue de code** : [GreenIT-Analysis](https://github.com/cnumr/GreenIT-Analysis), [EcoSonar](https://github.com/green-code-initiative/EcoSonar) et les outils de mesure par processus (Scaphandre, GreenFrame) permettent d'objectiver le coût environnemental du code produit — voir le détail complet sur les pages [Outils > Dev Front](../../../outils/par-metier/dev-front/) et [Outils > Dev Back](../../../outils/par-metier/dev-back/).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification en une seule phrase : « Aucune revue de conception identifiée à ce jour. »
+
+Ce cas illustre une limite pratique très fréquente : la revue de code (critère plus proche du [1.4](../../strategie/1-4_revue-ecoconception/)) est une pratique déjà répandue dans beaucoup d'équipes, alors que la **revue de conception en amont**, spécifiquement centrée sur l'empreinte environnementale de chaque fonctionnalité, reste rarement formalisée — même sur un service par ailleurs plutôt avancé dans sa démarche RGESN.
+
+Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une situation intermédiaire entre les deux volets du critère : « En cours de validation », avec la justification suivante — « une revue de conception a bien été effectuée sous la forme d'une revue de design sur les maquettes du site » — mais sans mention d'une revue de code équivalente en aval. C'est l'inverse exact du constat habituel sur ce critère (revue de code répandue, revue de conception rare) : ici la revue de conception a été faite, la revue de code reste à formaliser.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Non validé »**, avec une justification qui nuance le constat habituel plutôt que de simplement l'ignorer : « par défaut, nous éco-concevons chaque fonctionnalité, mais nous n'avons pas de revue humaine externe dédiée pour chaque ajout. » Ce cas illustre une distinction implicite mais importante du critère : concevoir avec des réflexes d'écoconception au fil de l'eau ne suffit pas à valider le critère sans un **processus de revue formalisé et externe**, même si la pratique de fond est bonne.
 
 {{% /tab %}}
 
@@ -122,25 +146,4 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
 - le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : un seuil vérifiable automatiquement à chaque modification.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, avec une justification en une seule phrase : « Aucune revue de conception identifiée à ce jour. »
-
-Ce cas illustre une limite pratique très fréquente : la revue de code (critère plus proche du [1.4](../../strategie/1-4_revue-ecoconception/)) est une pratique déjà répandue dans beaucoup d'équipes, alors que la **revue de conception en amont**, spécifiquement centrée sur l'empreinte environnementale de chaque fonctionnalité, reste rarement formalisée — même sur un service par ailleurs plutôt avancé dans sa démarche RGESN.
-
-Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une situation intermédiaire entre les deux volets du critère : « En cours de validation », avec la justification suivante — « une revue de conception a bien été effectuée sous la forme d'une revue de design sur les maquettes du site » — mais sans mention d'une revue de code équivalente en aval. C'est l'inverse exact du constat habituel sur ce critère (revue de code répandue, revue de conception rare) : ici la revue de conception a été faite, la revue de code reste à formaliser.
-
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Non validé »**, avec une justification qui nuance le constat habituel plutôt que de simplement l'ignorer : « par défaut, nous éco-concevons chaque fonctionnalité, mais nous n'avons pas de revue humaine externe dédiée pour chaque ajout. » Ce cas illustre une distinction implicite mais importante du critère : concevoir avec des réflexes d'écoconception au fil de l'eau ne suffit pas à valider le critère sans un **processus de revue formalisé et externe**, même si la pratique de fond est bonne.
-
-{{% /tab %}}
-
 {{< /tabs >}}

@@ -83,19 +83,7 @@ Le critère est validé si le choix des protocoles nécessaires au fonctionnemen
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C recoupent directement ce critère dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing) : « Choose communication protocols that balance user needs, security, and sustainability... Prioritize secure options like HTTPS and SFTP/SSH, avoid insecure legacy protocols such as HTTP and FTP, and adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead. »
-
-La même fiche propose une architecture événementielle plutôt que des API synchrones, quand elle réduit la charge du serveur : c'est la question du protocole d'échange de données que pose le RGESN.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Protocoles d'échange de données" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
@@ -172,14 +160,21 @@ Pour vérifier concrètement les trois volets du critère plutôt que de les pr�
 - Le [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) génère une configuration TLS prête à l'emploi (Apache, Nginx, etc.) selon le niveau de compatibilité souhaité, sans les versions de TLS obsolètes : c'est l'équivalent, pour tous les serveurs, de la ligne de configuration Apache citée dans la « Mise en œuvre » du critère.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-- le [critère 6.7](../../frontend/6-7_domaine-unique/) (domaine unique) : HTTP/2 et HTTP/3 sur tous les domaines du service ;
-- le [critère 6.3](../../frontend/6-3_compression-ressources/) (compression des ressources) : HTTP/2 compresse les en-têtes, le 6.3 le contenu ;
-- le [critère 1.7](../../strategie/1-7_niveau-chiffrement/) (niveau de chiffrement) : les versions de TLS à prendre en charge.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C recoupent directement ce critère dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing) : « Choose communication protocols that balance user needs, security, and sustainability... Prioritize secure options like HTTPS and SFTP/SSH, avoid insecure legacy protocols such as HTTP and FTP, and adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead. »
+
+La même fiche propose une architecture événementielle plutôt que des API synchrones, quand elle réduit la charge du serveur : c'est la question du protocole d'échange de données que pose le RGESN.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -189,8 +184,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non validé »**, mais leur justification montre une conformité partielle plutôt qu'un rejet global : « Le service numérique repose sur le protocole HTTPS. La version de TLS utilisée prend en charge la version la plus récente (...) : TLS v1.3. Cependant, à ce jour, le service numérique n'est pas accessible en IPv6. »
@@ -201,4 +195,13 @@ Ce cas illustre bien la structure du critère : les trois volets (adressage, chi
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+
+- le [critère 6.7](../../frontend/6-7_domaine-unique/) (domaine unique) : HTTP/2 et HTTP/3 sur tous les domaines du service ;
+- le [critère 6.3](../../frontend/6-3_compression-ressources/) (compression des ressources) : HTTP/2 compresse les en-têtes, le 6.3 le contenu ;
+- le [critère 1.7](../../strategie/1-7_niveau-chiffrement/) (niveau de chiffrement) : les versions de TLS à prendre en charge.
+
+{{% /tab %}}
 {{< /tabs >}}

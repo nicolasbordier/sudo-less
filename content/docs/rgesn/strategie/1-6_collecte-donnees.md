@@ -76,46 +76,7 @@ Ne pas collecter des métadonnées servant au profilage de l'utilisateur, sauf s
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
-
-{{< tabs tabTotal="5" id="complement" >}}
-{{% tab tabName="RWEB" %}}
-
-Trois fiches du référentiel RWEB (Collectif GreenIT) donnent des règles de validation concrètes et chiffrées pour ce critère :
-
-- [Limiter les outils d'analytics et les données collectées](https://rweb.greenit.fr/fr/fiches/RWEB_0111-limiter-les-outils-d-analytics-et-les-donnees-collectees) *(impact 4/5, priorité 4/5)* : ne pas utiliser plus d'**un seul outil d'analytics**. La fiche illustre un anti-pattern fréquent : Google Analytics, Matomo et ContentSquare qui coexistent sur un même service, pour satisfaire « les habitudes de chaque membre de l'équipe » marketing, chacun ajoutant requêtes, fichiers JavaScript et cookies.
-- [Réduire le volume de données stockées au strict nécessaire](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) *(impact 4/5, difficulté 4/5)* : ne stocker que ce qui est indispensable ou légalement requis, via un archivage à froid après une première période d'accès puis une suppression après le délai de conservation, et une suppression régulière des doublons et enregistrements obsolètes. Son délai de « 18 mois » n'a pas de valeur générale : le RGPD ne fixe pas de durée, elle se déduit de la finalité du traitement (voir le [critère 5.8](../../contenus/5-8_archivage-suppression/)). Critère de validation : une donnée stockée sans utilité pour le service doit être ramenée à zéro.
-- [Optimiser la taille des cookies](https://rweb.greenit.fr/fr/fiches/RWEB_0062-optimiser-la-taille-des-cookies) : ne stocker dans les cookies que les données strictement nécessaires au fonctionnement (identifiant de session par exemple), pas des objets métier complets.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable Juridique`
-
-Le critère 1.6 du RGESN fait écho à la [recommandation n°1 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) : « Réduire l'impact des données de leur stockage et accès ». Elle pousse le questionnement plus loin que le seul volume stocké, notamment :
-
-- **Utilité réelle** : les jeux de données collectés sont-ils réellement nécessaires ?
-- **Données sensibles** : les données sensibles collectées sont-elles indispensables ?
-- **Cycle de vie** : les données ont-elles une date de suppression prévue ? Les données obsolètes sont-elles effectivement supprimées ?
-- **Gestion différenciée** : les données « actives » et « inactives » sont-elles gérées différemment (ex. mise en cache mémoire des données actives, archivage à froid des inactives) ?
-- **Réplication** : la réplication des bases de données est-elle dimensionnée selon la sensibilité et le besoin réel de disponibilité, plutôt que par défaut ?
-
-{{% /tab %}}
-
-{{% tab tabName="CNIL" %}}
-
-Profil(s) métier concerné(s) : `Responsable Juridique`, `Responsable RSE/Numérique soutenable`
-
-Le [Cahier IP n°9 « Données, empreinte et libertés »](https://linc.cnil.fr/cahier-ip9-donnees-empreinte-et-libertes) (LINC - CNIL, 2023), déjà cité dans la fiche RGESN de ce critère, documente en détail où convergent — et où **s'opposent** — protection des données et sobriété numérique :
-
-- **Convergences** : la minimisation des données, la limitation de la durée de conservation et la limitation des finalités (déjà imposées par le RGPD) rejoignent directement les objectifs de sobriété numérique — c'est une forme d'« hygiène numérique » commune aux deux enjeux.
-- **Tensions** : à l'inverse, certaines obligations de protection des données **augmentent** l'empreinte environnementale des traitements — le recours à la cryptographie pour sécuriser des données personnelles étant l'exemple le plus documenté par le cahier. Protection des données et écoconception ne sont donc pas toujours alignées, et un arbitrage explicite peut être nécessaire.
-
-Le guide pratique de la CNIL [Minimiser les données collectées](https://www.cnil.fr/fr/minimiser-les-donnees-collectees) complète ce cadrage avec des questions opérationnelles directement transposables à ce critère : cette donnée est-elle nécessaire à *toutes* les catégories d'utilisateurs ou seulement certaines ? Peut-on réduire sa granularité (ex. année de naissance plutôt que date complète) sans nuire à la fonctionnalité ? Un système de suppression automatique existe-t-il à l'échéance de la durée de conservation ?
-
-{{% /tab %}}
-
+{{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
@@ -170,29 +131,58 @@ Testé le 30 octobre 2026 dans Chromium 155, avant tout choix dans les bandeaux 
 **5. Documenter** dans la déclaration d'écoconception : l'inventaire, ou un renvoi au registre des traitements pour les données personnelles, comme l'autorise le moyen de test ; l'outil de mesure d'audience et ses réglages ; les cookies déposés sans consentement et leur justification.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Critère associé" %}}
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="RWEB" %}}
+
+Trois fiches du référentiel RWEB (Collectif GreenIT) donnent des règles de validation concrètes et chiffrées pour ce critère :
+
+- [Limiter les outils d'analytics et les données collectées](https://rweb.greenit.fr/fr/fiches/RWEB_0111-limiter-les-outils-d-analytics-et-les-donnees-collectees) *(impact 4/5, priorité 4/5)* : ne pas utiliser plus d'**un seul outil d'analytics**. La fiche illustre un anti-pattern fréquent : Google Analytics, Matomo et ContentSquare qui coexistent sur un même service, pour satisfaire « les habitudes de chaque membre de l'équipe » marketing, chacun ajoutant requêtes, fichiers JavaScript et cookies.
+- [Réduire le volume de données stockées au strict nécessaire](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) *(impact 4/5, difficulté 4/5)* : ne stocker que ce qui est indispensable ou légalement requis, via un archivage à froid après une première période d'accès puis une suppression après le délai de conservation, et une suppression régulière des doublons et enregistrements obsolètes. Son délai de « 18 mois » n'a pas de valeur générale : le RGPD ne fixe pas de durée, elle se déduit de la finalité du traitement (voir le [critère 5.8](../../contenus/5-8_archivage-suppression/)). Critère de validation : une donnée stockée sans utilité pour le service doit être ramenée à zéro.
+- [Optimiser la taille des cookies](https://rweb.greenit.fr/fr/fiches/RWEB_0062-optimiser-la-taille-des-cookies) : ne stocker dans les cookies que les données strictement nécessaires au fonctionnement (identifiant de session par exemple), pas des objets métier complets.
+
+{{% /tab %}}
+
+{{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Responsable Juridique`
 
-- le [critère 7.2](../../backend/7-2_durees-conservation/) (durées de conservation) : une donnée collectée doit aussi avoir une date de fin ;
-- le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage et suppression des contenus) : la même logique pour les contenus publiés ;
-- le [critère 1.7](../1-7_niveau-chiffrement/) (niveau de chiffrement) : moins de données sensibles, moins de données à protéger ;
-- le [critère 6.6](../../frontend/6-6_capteurs-terminaux/) (capteurs des terminaux) : une donnée de capteur est une collecte comme une autre ;
-- le [critère 9.4](../../algorithmie/9-4_donnees-apprentissage/) (données d'apprentissage) : la même minimisation pour l'entraînement des modèles.
+Le critère 1.6 du RGESN fait écho à la [recommandation n°1 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) : « Réduire l'impact des données de leur stockage et accès ». Elle pousse le questionnement plus loin que le seul volume stocké, notamment :
+
+- **Utilité réelle** : les jeux de données collectés sont-ils réellement nécessaires ?
+- **Données sensibles** : les données sensibles collectées sont-elles indispensables ?
+- **Cycle de vie** : les données ont-elles une date de suppression prévue ? Les données obsolètes sont-elles effectivement supprimées ?
+- **Gestion différenciée** : les données « actives » et « inactives » sont-elles gérées différemment (ex. mise en cache mémoire des données actives, archivage à froid des inactives) ?
+- **Réplication** : la réplication des bases de données est-elle dimensionnée selon la sensibilité et le besoin réel de disponibilité, plutôt que par défaut ?
+
+{{% /tab %}}
+
+{{% tab tabName="CNIL" %}}
+
+Profil(s) métier concerné(s) : `Responsable Juridique`, `Responsable RSE/Numérique soutenable`
+
+Le [Cahier IP n°9 « Données, empreinte et libertés »](https://linc.cnil.fr/cahier-ip9-donnees-empreinte-et-libertes) (LINC - CNIL, 2023), déjà cité dans la fiche RGESN de ce critère, documente en détail où convergent — et où **s'opposent** — protection des données et sobriété numérique :
+
+- **Convergences** : la minimisation des données, la limitation de la durée de conservation et la limitation des finalités (déjà imposées par le RGPD) rejoignent directement les objectifs de sobriété numérique — c'est une forme d'« hygiène numérique » commune aux deux enjeux.
+- **Tensions** : à l'inverse, certaines obligations de protection des données **augmentent** l'empreinte environnementale des traitements — le recours à la cryptographie pour sécuriser des données personnelles étant l'exemple le plus documenté par le cahier. Protection des données et écoconception ne sont donc pas toujours alignées, et un arbitrage explicite peut être nécessaire.
+
+Le guide pratique de la CNIL [Minimiser les données collectées](https://www.cnil.fr/fr/minimiser-les-donnees-collectees) complète ce cadrage avec des questions opérationnelles directement transposables à ce critère : cette donnée est-elle nécessaire à *toutes* les catégories d'utilisateurs ou seulement certaines ? Peut-on réduire sa granularité (ex. année de naissance plutôt que date complète) sans nuire à la fonctionnalité ? Un système de suppression automatique existe-t-il à l'échéance de la durée de conservation ?
 
 {{% /tab %}}
 {{< /tabs >}}
 
-
 ---
 
-### 
+###
 ### Pour aller plus loin :
 
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
+{{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Contrairement aux autres critères de la famille Stratégie, les déclarations d'écoconception consultées détaillent peu leur politique de collecte. [DiaLog](https://dialog.beta.gouv.fr/ecoconception) et [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) valident le critère en deux phrases : pas de « collecte de métadonnées à des fins publicitaires », et des données personnelles traitées selon le RGPD. Aucune ne parle du nombre d'outils de mesure ni de la durée de conservation des données. Ce silence documentaire est en soi une indication : la minimisation des données reste, en pratique, plus documentée sous l'angle RGPD (registre de traitement, PIA) que sous l'angle écoconception.
@@ -207,4 +197,15 @@ La [déclaration d'écoconception du Musée d'arts de Nantes](https://museedarts
 
 {{% /tab %}}
 
+{{% tab tabName="Critère associé" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Responsable Juridique`
+
+- le [critère 7.2](../../backend/7-2_durees-conservation/) (durées de conservation) : une donnée collectée doit aussi avoir une date de fin ;
+- le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage et suppression des contenus) : la même logique pour les contenus publiés ;
+- le [critère 1.7](../1-7_niveau-chiffrement/) (niveau de chiffrement) : moins de données sensibles, moins de données à protéger ;
+- le [critère 6.6](../../frontend/6-6_capteurs-terminaux/) (capteurs des terminaux) : une donnée de capteur est une collecte comme une autre ;
+- le [critère 9.4](../../algorithmie/9-4_donnees-apprentissage/) (données d'apprentissage) : la même minimisation pour l'entraînement des modèles.
+
+{{% /tab %}}
 {{< /tabs >}}

@@ -64,9 +64,27 @@ Le critère est validé si l'activation des services tiers intégrés au service
 ###
 ### Complément pour appliquer concrètement cette recommandation ?
 
-Via ces différentes sources :
+{{< tabs tabTotal="1" id="complement" >}}
+{{% tab tabName="Mise en œuvre" %}}
 
-{{< tabs tabTotal="4" id="complement" >}}
+Profil(s) métier concerné(s) : `Développeur`
+
+Deux mécanismes concrets permettent de subordonner l'activation d'un service tiers à une action explicite de l'utilisateur :
+
+- **Gestion du consentement** : [tarteaucitron.js](https://tarteaucitron.io/fr/) est un gestionnaire de consentement open source (licence MIT) développé par un développeur français, qui bloque par défaut plus d'une centaine de services tiers reconnus (YouTube, Google Analytics, Facebook Pixel…) jusqu'à ce que l'utilisateur ait donné son consentement explicite — utilisé sur plus de 35 000 sites, dont des sites de l'État français. Il répond directement à la partie RGPD du critère : aucun traitement de données personnelles par un service tiers avant consentement.
+- **Motif de remplacement (« facade »)** : pour les services tiers sans traitement de données personnelles à proprement parler mais dont le seul chargement est déjà coûteux (lecteur vidéo, carte interactive), la technique déjà documentée au [critère 2.10](../../specifications/2-10_services-tiers/) avec [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) illustre exactement l'exemple donné par la « Mise en œuvre » du critère : n'afficher qu'une vignette statique cliquable, et ne charger le lecteur vidéo complet (avec son propre cortège de requêtes tierces) qu'au moment où l'utilisateur clique dessus pour le visionner.
+
+Dans les deux cas, le principe reste le même : le service tiers existe bien dans le code du service numérique, mais son activation réelle — et donc son coût réseau — est différée jusqu'à une action univoque de l'utilisateur.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
@@ -82,17 +100,17 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans la fiche [**« Treat third parties the same as first parties »**](https://www.w3.org/TR/web-sustainability-guidelines/#treat-third-parties-the-same-as-first-parties), déjà citée pour le [critère 2.10](../../specifications/2-10_services-tiers/) : au-delà du choix du service tiers lui-même, la guideline recommande explicitement de ne charger le contenu tiers **qu'au moment où l'utilisateur interagit avec lui**, plutôt qu'au chargement de la page — c'est très exactement la mécanique de chargement conditionné à une action explicite que demande le critère 4.4, appliquée cette fois à l'activation plutôt qu'à la seule sélection du service tiers.
 
 {{% /tab %}}
+{{< /tabs >}}
 
-{{% tab tabName="Mise en œuvre" %}}
+---
 
-Profil(s) métier concerné(s) : `Développeur`
+###
+### Pour aller plus loin :
 
-Deux mécanismes concrets permettent de subordonner l'activation d'un service tiers à une action explicite de l'utilisateur :
+{{< tabs tabTotal="2" id="plus-loin" >}}
+{{% tab tabName="Retours d'expériences" %}}
 
-- **Gestion du consentement** : [tarteaucitron.js](https://tarteaucitron.io/fr/) est un gestionnaire de consentement open source (licence MIT) développé par un développeur français, qui bloque par défaut plus d'une centaine de services tiers reconnus (YouTube, Google Analytics, Facebook Pixel…) jusqu'à ce que l'utilisateur ait donné son consentement explicite — utilisé sur plus de 35 000 sites, dont des sites de l'État français. Il répond directement à la partie RGPD du critère : aucun traitement de données personnelles par un service tiers avant consentement.
-- **Motif de remplacement (« facade »)** : pour les services tiers sans traitement de données personnelles à proprement parler mais dont le seul chargement est déjà coûteux (lecteur vidéo, carte interactive), la technique déjà documentée au [critère 2.10](../../specifications/2-10_services-tiers/) avec [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) illustre exactement l'exemple donné par la « Mise en œuvre » du critère : n'afficher qu'une vignette statique cliquable, et ne charger le lecteur vidéo complet (avec son propre cortège de requêtes tierces) qu'au moment où l'utilisateur clique dessus pour le visionner.
-
-Dans les deux cas, le principe reste le même : le service tiers existe bien dans le code du service numérique, mais son activation réelle — et donc son coût réseau — est différée jusqu'à une action univoque de l'utilisateur.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, avec la même justification que pour le [critère 2.10](../../specifications/2-10_services-tiers/) sur ce même service : « Le service tiers Chorus est nécessaire au fonctionnement du produit à des fins de vérifications réglementaires. » Chorus Pro, la plateforme interministérielle de facturation électronique, est ici traité comme une dépendance technique obligatoire plutôt qu'un choix optionnel de confort — l'utilisateur ne peut logiquement pas être mis en position de décider d'activer ou non un service tiers dont dépend une vérification réglementaire imposée par ailleurs.
 
 {{% /tab %}}
 
@@ -103,19 +121,4 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la prote
 Ce critère est le pendant « activation » du [critère 2.10](../../specifications/2-10_services-tiers/) (impacts environnementaux des services tiers) : le 2.10 porte sur le **choix** du service tiers (comparer les alternatives, mesurer leur poids, se demander s'il est réellement nécessaire), tandis que le 4.4 porte sur la **temporalité de son activation** une fois ce choix fait — chargé pour tout le monde dès l'arrivée sur la page, ou seulement pour les utilisateurs qui en expriment le besoin. Un service tiers peut donc être parfaitement conforme au 2.10 (le plus sobre de sa catégorie) tout en restant non conforme au 4.4 s'il se charge systématiquement sans action de l'utilisateur, et inversement.
 
 {{% /tab %}}
-{{< /tabs >}}
-
----
-
-###
-### Pour aller plus loin :
-
-{{< tabs tabTotal="1" id="plus-loin" >}}
-
-{{% tab tabName="Retours d'expériences" %}}
-
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 17 janvier 2025) marque ce critère **« Non applicable »**, avec la même justification que pour le [critère 2.10](../../specifications/2-10_services-tiers/) sur ce même service : « Le service tiers Chorus est nécessaire au fonctionnement du produit à des fins de vérifications réglementaires. » Chorus Pro, la plateforme interministérielle de facturation électronique, est ici traité comme une dépendance technique obligatoire plutôt qu'un choix optionnel de confort — l'utilisateur ne peut logiquement pas être mis en position de décider d'activer ou non un service tiers dont dépend une vérification réglementaire imposée par ailleurs.
-
-{{% /tab %}}
-
 {{< /tabs >}}
