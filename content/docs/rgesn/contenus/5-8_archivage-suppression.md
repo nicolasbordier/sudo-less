@@ -4,7 +4,7 @@ title: "5.8 - Archivage et suppression des contenus obsolètes"
 description: "Critère 5.8 du RGESN : fixer une durée de vie à chaque type de contenu, purger automatiquement ce qui expire, prévoir une revue manuelle, respecter le RGPD et le droit des archives publiques, et suivre l'occupation du stockage."
 icon: "auto_delete"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -198,7 +198,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 > « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
 
-La fiche [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
+La fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
 
 {{% /tab %}}
 

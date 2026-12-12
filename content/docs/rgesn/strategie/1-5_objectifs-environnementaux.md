@@ -4,7 +4,7 @@ title: "1.5 - Objectifs environnementaux"
 description: "Critère 1.5 du RGESN : comment évaluer l'empreinte environnementale d'un service numérique et se fixer des objectifs de réduction chiffrés et suivis dans le temps."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -124,28 +124,17 @@ Les budgets techniques du [critère 6.1](../../frontend/6-1_poids-requetes-ecran
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="3" id="sources" >}}
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Dans le cas où la réalisation d'une ACV n'est pas envisagée en priorité, voici 2 alternatives :
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
 
-- **1 - Évaluation**
+Quand une ACV n'est pas envisagée en priorité, le guide des Designers Éthiques propose deux alternatives :
 
-Réaliser une évaluation de l'empreinte environnementale via un outil de mesure (cf : [critère 1.4](../1-4_revue-ecoconception/))
+1. **Évaluer** l'empreinte environnementale avec un outil de mesure (voir le [critère 1.4](../1-4_revue-ecoconception/)).
+2. **Fixer un écobudget** fondé sur des indicateurs techniques, plus simples à mesurer que les indicateurs environnementaux : poids de page, nombre de requêtes par page, temps de chargement, débit réseau minimum de fonctionnement, version minimale d'OS ou [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals?hl=fr).
 
-- **2 - Objectiver**
-
-Définir un écobudget afin de s'objectiver via des mesures "proxy" technique (souvent plus simple à évaluer que les indicateurs environnementaux) : 
-  - poids de page
-  - nombre de requêtes par page
-  - temps de chargement
-  - débit réseau minimum de fonctionnement
-  - version d'OS minimum
-  - indicateur des [core web vitals](https://developers.google.com/search/docs/appearance/core-web-vitals?hl=fr)
-
-Dans un contexte de type "**site web**", pour définir vos indicateurs, vous pouvez vous aider de cet outil [PerformanceBudget](https://www.performancebudget.io/)
-
-Nous vous conseillons de consulter en détail le chapitre "**Etablir un budget environnemental**" de la page [Evaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer)
+Pour un site web, l'outil [PerformanceBudget](https://www.performancebudget.io/) aide à fixer ces valeurs. À lire en détail : le chapitre « Établir un budget environnemental » de la page [« Évaluer et mesurer »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer).
 
 {{% /tab %}}
 
@@ -169,11 +158,23 @@ Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
 Pour aligner des objectifs de réduction sur une trajectoire climatique reconnue plutôt que sur un pourcentage arbitraire, deux référentiels complémentaires, déjà cités dans la fiche RGESN de ce critère, méritent d'être détaillés :
 
 - La [Science Based Targets initiative (SBTi)](https://sciencebasedtargets.org/) traduit les conclusions du GIEC en objectifs mesurables adaptés à chaque secteur, sur la base du GHG Protocol. Une organisation soumet sa trajectoire de réduction (scopes 1, 2 et 3), évaluée par des experts SBTi selon des critères scientifiques stricts, pour vérifier sa compatibilité avec une limitation du réchauffement à 1,5°C.
-- La recommandation [ITU-T L.1470](https://www.itu.int/rec/T-REC-L.1470), développée avec le GeSI, la GSMA et la SBTi elle-même, décline cette approche **spécifiquement pour le secteur des TIC**, avec des trajectoires pour les opérateurs de réseaux mobiles, de réseaux fixes et de centres de données : elle fixe une cible sectorielle de **réduction de 45 % des émissions de GES entre 2020 et 2030** ([ITU, 2020](https://www.itu.int/en/mediacentre/Pages/PR04-2020-ICT-industry-to-reduce-greenhouse-gas-emissions-by-45-percent-by-2030.aspx)). Ce sont les premiers objectifs sectoriels spécifiques aux TIC validés par la SBTi. Une révision, avec des objectifs pour 2035, est en cours.
+- La recommandation [ITU-T L.1470](https://www.itu.int/rec/T-REC-L.1470), développée avec le GeSI, la GSMA et la SBTi elle-même, décline cette approche **spécifiquement pour le secteur des TIC**, avec des trajectoires pour les opérateurs de réseaux mobiles, de réseaux fixes et de centres de données : elle fixe une cible sectorielle de **réduction de 45 % des émissions de GES entre 2020 et 2030** ([ITU, 2020](https://www.itu.int/en/mediacentre/Pages/PR04-2020-ICT-industry-to-reduce-greenhouse-gas-emissions-by-45-percent-by-2030.aspx)). Ce sont les premiers objectifs sectoriels spécifiques aux TIC validés par la SBTi. La version en vigueur date de janvier 2020.
 
 Ces deux référentiels sont surtout pertinents à l'échelle d'une organisation ou d'un grand programme ; pour un service unique, ils servent davantage de **point de repère** (un service numérique isolé peut difficilement obtenir une validation SBTi individuelle) que d'objectif directement applicable.
 
 Ils ne portent en outre que sur le climat. Les autres indicateurs prioritaires méritent leurs propres objectifs. Selon l'[analyse du cycle de vie du numérique européen de GreenIT.fr (PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-ACV-7-DEC-FR.pdf), sur des données de 2019, le numérique occupe 40,7 % de la part des limites planétaires revenant à l'UE pour le climat, et 39,3 % pour les ressources minérales et métalliques. Ces ressources sont surtout consommées par la fabrication des terminaux : un objectif limité au climat risque de reporter l'impact sur elles.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C répartissent ce critère sur trois recommandations :
+
+- [**« Calculate the environmental impact »**](https://www.w3.org/TR/web-sustainability-guidelines/#calculate-the-environmental-impact) : mener une analyse de cycle de vie par unité fonctionnelle, comparer l'impact du service à celui d'alternatives comparables, et compter l'impact des outils et services tiers utilisés ;
+- [**« Define clear organizational sustainability goals and metrics »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-clear-organizational-sustainability-goals-and-metrics) : publier des objectifs mesurables et rendre compte des progrès ;
+- [**« Define performance, environmental, and human budgets »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-performance-environmental-and-human-budgets) : des budgets qui couvrent tout le cycle de vie, de la création au décommissionnement, une mesure de départ, et des progrès prouvés (« Require that improvement claims are supported by evidence »).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -186,7 +187,7 @@ Ils ne portent en outre que sur le climat. Les autres indicateurs prioritaires m
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-En pratique, les déclarations d'écoconception publiées par les services publics numériques recourent plus souvent à des **budgets techniques proxy** (option 2 de l'onglet Designers Éthiques ci-dessus) qu'à une ACV multicritère complète — cohérent avec la préconisation du critère qui n'impose pas l'ACV en priorité :
+En pratique, les déclarations d'écoconception publiées par les services publics numériques recourent plus souvent à des **budgets techniques proxy** (option 2 de l'onglet [« Designers Éthiques »](#sources-designers-ethiques)) qu'à une ACV multicritère complète — cohérent avec la préconisation du critère qui n'impose pas l'ACV en priorité :
 
 - Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) fixe un budget technique proxy précis, critère marqué « Validé » : pas plus de 3 secondes de chargement d'une page (mesuré sur Samsung Galaxy S10, WiFi), pas plus de 750 Ko de données transférées au premier chargement, pas plus de 30 requêtes par page. Au [critère 6.1](../../frontend/6-1_poids-requetes-ecran/), il ajoute des seuils de régression plus larges (1 Mo, 50 requêtes) pour détecter une dérive avant qu'elle ne devienne critique.
 - [Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME) combine budget technique et outils de mesure nommés avec objectif chiffré : [Fruggr](https://fruggr.io/) (Digital4Better) évalué à chaque fin de sprint avec un objectif de 80/100, Lighthouse (Google) avec un objectif de 90 % sur chaque page, et un budget de 5 Mo / 50 requêtes maximum par page — un exemple rare qui documente à la fois l'outil de mesure utilisé et sa fréquence d'évaluation (à chaque sprint, pas seulement au lancement).

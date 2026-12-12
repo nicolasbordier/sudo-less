@@ -4,7 +4,7 @@ title: "1.10 - API ouvertes pour le matériel"
 description: "Critère 1.10 du RGESN : pourquoi documenter et ouvrir les API des objets connectés et périphériques pour éviter qu'un matériel fonctionnel devienne inutilisable en cas d'abandon logiciel."
 icon: "article"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-07-04T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -158,7 +158,7 @@ Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`, `Respo
 
 Pour les objets connectés, ce critère rejoint désormais une **obligation légale européenne** plutôt qu'une simple bonne pratique. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), entré en application le **12 septembre 2025**, impose aux fabricants et fournisseurs de services connectés que les données générées par un objet connecté soient rendues **directement accessibles** à l'utilisateur et aux tiers, dans un **format structuré, couramment utilisé et lisible par machine** (JSON, XML ou CSV, par exemple), ce qui passe souvent par une **API documentée**.
 
-Une échéance clé s'applique en **septembre 2026** pour la conception des nouveaux objets connectés et de leurs services associés — un calendrier qui concerne directement les fabricants d'objets connectés, éditeurs de logiciels et intégrateurs. L'obligation porte sur les données mises à disposition des utilisateurs et des tiers, **pas** sur les formats internes du produit.
+Les objets connectés et les services associés mis sur le marché depuis le **12 septembre 2026** doivent en outre être conçus pour que ces données soient accessibles par défaut (article 3 du règlement) : une obligation qui concerne directement les fabricants d'objets connectés, les éditeurs de logiciels et les intégrateurs. L'obligation porte sur les données mises à disposition des utilisateurs et des tiers, **pas** sur les formats internes du produit.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -174,10 +174,10 @@ Une échéance clé s'applique en **septembre 2026** pour la conception des nouv
 Le secteur de la domotique grand public documente, malheureusement en abondance, le scénario que ce critère cherche à éviter — des objets **matériellement fonctionnels rendus inutilisables** par la fermeture d'une API ou d'un service cloud propriétaire ([source](https://www.howtogeek.com/smart-home-brands-that-bricked-products/)) :
 
 - **Revolv** : racheté par Google/Nest en 2014, le hub domotique — vendu avec la promesse d'un usage « à vie » — voit ses serveurs fermés dès 2016, rendant tous les boîtiers inertes du jour au lendemain.
-- **Insteon** : l'entreprise a fermé ses serveurs cloud sans préavis à ses clients, dont certains avaient investi plusieurs centaines, voire milliers de dollars dans leur installation.
+- **Insteon** : mi-avril 2022, l'entreprise a fermé ses serveurs cloud sans préavis à ses clients, dont certains avaient investi plusieurs centaines, voire milliers de dollars dans leur installation. Un groupe d'utilisateurs a racheté la société en juin et rétabli le service en octobre 2022 ([Wikipédia](https://en.wikipedia.org/wiki/Insteon)).
 - **Wink** : bascule en 2020 vers un abonnement mensuel payant pour conserver l'accès à des fonctionnalités (dont l'API) auparavant incluses gratuitement — sans fermer le service, mais en le rendant inaccessible à qui refuse de payer.
 
-À l'inverse, l'écosystème **Tasmota**/**Home Assistant** cité plus haut illustre la parade côté communauté : avec un firmware local, les appareils continuent de fonctionner même si le cloud du fabricant tombe en panne ou ferme, à condition d'avoir pu, en amont, installer ce firmware sur un matériel qui le permettait.
+À l'inverse, un firmware libre installé à temps garde ces appareils utilisables sans le cloud du fabricant (voir [« Outils & cas concrets »](#complement-outils-cas-concrets)).
 
 Ce risque ne se limite pas à la domotique — deux exemples touchant d'autres catégories de matériel :
 

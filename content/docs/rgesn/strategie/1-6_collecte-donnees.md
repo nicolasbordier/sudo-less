@@ -4,7 +4,7 @@ title: "1.6 - Collecte de données"
 description: "Critère 1.6 du RGESN : comment collecter, stocker et conserver les données d'un service numérique de façon responsable et raisonnée, au-delà des seules obligations RGPD."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -44,7 +44,7 @@ toc: true
 
 Cette pratique vise à encourager une collecte de données responsable et raisonnée en complément des obligations légales de minimisation prévues par le Règlement général sur la protection des données (RGPD) en ce qui concerne les données personnelles. 
 
-Comme le souligne le rapport de la CNIL « [Données, Empreinte et Libertés](chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) » (2023), certains impératifs de respect de la vie privée et objectifs d'écoconception se rejoignent. 
+Comme le souligne le rapport de la CNIL « [Données, Empreinte et Libertés](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) » (2023), certains impératifs de respect de la vie privée et objectifs d'écoconception se rejoignent. 
 
 Il s'agira donc d'œuvrer à **réduire la quantité de données collectées**, traitées et stockées par le service, y compris les **données non personnelles et métadonnées**, pour optimiser l'utilisation des ressources informatiques. Afin de limiter le profilage des utilisateurs, consommateur en ressources, le critère vise également à **restreindre la collecte et le traitement de métadonnées aux fins de tracking**.
 
@@ -91,7 +91,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
 
 Une donnée sans ligne n'a pas à être collectée. Les durées s'appliquent avec les mécanismes du [critère 7.2](../../backend/7-2_durees-conservation/).
 
-**2. Réduire la granularité dès le formulaire**, comme le suggère la CNIL (onglet CNIL) : l'année de naissance plutôt que la date complète.
+**2. Réduire la granularité dès le formulaire**, comme le suggère la CNIL (onglet [« CNIL »](#sources-cnil)) : l'année de naissance plutôt que la date complète.
 
 ```html
 <label for="annee">Année de naissance</label>
@@ -106,7 +106,7 @@ _paq.push(['disableCookies']);
 _paq.push(['trackPageView']);
 ```
 
-Avec un cookie, l'outil peut être exempté de consentement s'il respecte les conditions de la [CNIL](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience) (page du 4 juillet 2025) : finalité limitée à la mesure d'audience, pour le compte exclusif de l'éditeur, données statistiques anonymes, pas de suivi d'un site à l'autre. La CNIL cite une durée de vie de 13 mois pour le traceur, et 25 mois au plus pour conserver les données.
+Avec un cookie, l'outil peut être exempté de consentement s'il respecte les conditions de la [CNIL](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience) (page du 4 juillet 2025) : finalité limitée à la mesure d'audience, pour le compte exclusif de l'éditeur, données statistiques anonymes, pas de suivi d'un site à l'autre. La CNIL cite une durée de vie de 13 mois pour le traceur, et 25 mois au plus pour conserver les données.
 
 **4. Vérifier ce que le service dépose sur le terminal**, sans rien accepter dans le bandeau, dans une fenêtre de navigation privée. Après le chargement, coller dans la console :
 
@@ -125,7 +125,7 @@ Testé le 30 octobre 2026 dans Chromium 155, avant tout choix dans les bandeaux 
 
 - **DiaLog** ne dépose rien ;
 - **les e-novateurs** déposent un cookie de langue et celui de Wysistat, leur mesure d'audience ;
-- **le Musée d'arts de Nantes** dépose, outre celui de son bandeau, trois cookies de Piano Analytics valables 13 mois, dont un identifiant de navigateur. L'un d'eux enregistre le mode « essential », celui que [Piano](https://docs.piano.io/en/analytics/consent-management) prévoit pour une mesure exemptée de consentement ;
+- **le Musée d'arts de Nantes** dépose, outre celui de son bandeau, trois cookies de Piano Analytics valables 13 mois, dont un identifiant de navigateur. L'un d'eux enregistre le mode « essential », celui que [Piano](https://docs.piano.io/en/compliance/consent-management) prévoit pour une mesure exemptée de consentement ;
 - **SPOTE** dépose un cookie `SRV` sur son domaine et sur `audience-sites.din.developpement-durable.gouv.fr`.
 
 **5. Documenter** dans la déclaration d'écoconception : l'inventaire, ou un renvoi au registre des traitements pour les données personnelles, comme l'autorise le moyen de test ; l'outil de mesure d'audience et ses réglages ; les cookies déposés sans consentement et leur justification.
@@ -138,10 +138,12 @@ Testé le 30 octobre 2026 dans Chromium 155, avant tout choix dans les bandeaux 
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="3" id="sources" >}}
-{{% tab tabName="RWEB" %}}
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
 
-Trois fiches du référentiel RWEB (Collectif GreenIT) donnent des règles de validation concrètes et chiffrées pour ce critère :
+Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
+
+Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) donnent des règles de validation concrètes et chiffrées pour ce critère :
 
 - [Limiter les outils d'analytics et les données collectées](https://rweb.greenit.fr/fr/fiches/RWEB_0111-limiter-les-outils-d-analytics-et-les-donnees-collectees) *(impact 4/5, priorité 4/5)* : ne pas utiliser plus d'**un seul outil d'analytics**. La fiche illustre un anti-pattern fréquent : Google Analytics, Matomo et ContentSquare qui coexistent sur un même service, pour satisfaire « les habitudes de chaque membre de l'équipe » marketing, chacun ajoutant requêtes, fichiers JavaScript et cookies.
 - [Réduire le volume de données stockées au strict nécessaire](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) *(impact 4/5, difficulté 4/5)* : ne stocker que ce qui est indispensable ou légalement requis, via un archivage à froid après une première période d'accès puis une suppression après le délai de conservation, et une suppression régulière des doublons et enregistrements obsolètes. Son délai de « 18 mois » n'a pas de valeur générale : le RGPD ne fixe pas de durée, elle se déduit de la finalité du traitement (voir le [critère 5.8](../../contenus/5-8_archivage-suppression/)). Critère de validation : une donnée stockée sans utilité pour le service doit être ramenée à zéro.
@@ -175,6 +177,14 @@ Le [Cahier IP n°9 « Données, empreinte et libertés »](https://linc.cnil.fr/
 Le guide pratique de la CNIL [Minimiser les données collectées](https://www.cnil.fr/fr/minimiser-les-donnees-collectees) complète ce cadrage avec des questions opérationnelles directement transposables à ce critère : cette donnée est-elle nécessaire à *toutes* les catégories d'utilisateurs ou seulement certaines ? Peut-on réduire sa granularité (ex. année de naissance plutôt que date complète) sans nuire à la fonctionnalité ? Un système de suppression automatique existe-t-il à l'échéance de la durée de conservation ?
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable Juridique`, `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : ne collecter et ne conserver une donnée personnelle que pour une finalité définie, et pas plus longtemps que nécessaire (« for a defined purpose and for no longer than necessary »). La recommandation demande aussi que la suppression et le retrait du consentement s'appliquent partout, sauvegardes et caches compris, et que les contenus et données périmés soient archivés ou supprimés selon un calendrier publié.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -187,13 +197,11 @@ Le guide pratique de la CNIL [Minimiser les données collectées](https://www.cn
 
 Contrairement aux autres critères de la famille Stratégie, les déclarations d'écoconception consultées détaillent peu leur politique de collecte. [DiaLog](https://dialog.beta.gouv.fr/ecoconception) et [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) valident le critère en deux phrases : pas de « collecte de métadonnées à des fins publicitaires », et des données personnelles traitées selon le RGPD. Aucune ne parle du nombre d'outils de mesure ni de la durée de conservation des données. Ce silence documentaire est en soi une indication : la minimisation des données reste, en pratique, plus documentée sous l'angle RGPD (registre de traitement, PIA) que sous l'angle écoconception.
 
-L'anti-pattern décrit par la fiche [RWEB 0111](https://rweb.greenit.fr/fr/fiches/RWEB_0111-limiter-les-outils-d-analytics-et-les-donnees-collectees) reste néanmoins l'illustration la plus concrète et la plus fréquemment observée en audit : plusieurs outils d'analytics concurrents (Google Analytics, Matomo, ContentSquare...) coexistant sur un même service, chacun ajouté par une équipe différente sans concertation ni suppression des outils devenus redondants — un cas qui justifie à lui seul de vérifier ce critère lors de toute revue d'écoconception ([critère 1.4](../1-4_revue-ecoconception/)).
-
-Une exception à ce silence documentaire : la [déclaration d'écoconception de « Les entreprises s'engagent »](https://lesentreprises-sengagent.gouv.fr/eco-conception) (communauté lancée par la Présidence de la République, dernière mise à jour le 25 novembre 2022) affirme n'utiliser « aucun tracking non nécessaire », et donc aucun cookie soumis au consentement des utilisateurs. Cette déclaration s'appuie toutefois sur la **version 1** du RGESN (79 critères, dont 53 validés en octobre 2022, soit 67,09 %) et non sur la v2 utilisée dans ce guide — elle ne peut donc pas être citée critère par critère avec la même précision que FACE, mais elle reste un exemple positif rare et concret sur ce point précis.
-
-La [déclaration d'écoconception du Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole, sur la v2 du RGESN) illustre une nuance plus honnête encore : critère marqué « En cours de validation », avec une auto-critique explicite plutôt qu'une déclaration de conformité totale — « La collecte de données personnelles se fait dans le respect du RGPD. […] L'intégration de Youtube nécessite la collecte de données supplémentaires qui sont soumises au consentement des utilisateurs. Dans cette optique, l'utilisation de Youtube devrait être remise en question. » Le service identifie donc lui-même son point faible plutôt que de le passer sous silence — un exemple rare de transparence sur un compromis non résolu.
+La [déclaration d'écoconception du Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole, sur la v2 du RGESN) fait exception : critère marqué « En cours de validation », avec une auto-critique explicite plutôt qu'une déclaration de conformité totale — « La collecte de données personnelles se fait dans le respect du RGPD. […] L'intégration de Youtube nécessite la collecte de données supplémentaires qui sont soumises au consentement des utilisateurs. Dans cette optique, l'utilisation de Youtube devrait être remise en question. » Le service identifie donc lui-même son point faible plutôt que de le passer sous silence — un exemple rare de transparence sur un compromis non résolu.
 
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère « Validé » dans leur déclaration mise à jour le 21 septembre 2026. Leur mesure d'audience passe par Wysistat, « dans les conditions d'exemption de consentement fixées par la CNIL » : statistiques anonymes, sans suivi d'un site à l'autre. L'adresse e-mail n'est collectée qu'avec consentement, pour la newsletter, et les comptes lecteurs se limitent au « strict nécessaire », sans mot de passe stocké grâce à une connexion par lien à usage unique.
+
+L'anti-pattern de la fiche RWEB 0111, décrit dans l'onglet [« RWEB (GreenIT) »](#sources-rweb-greenit), justifie à lui seul de vérifier ce critère lors de toute revue d'écoconception ([critère 1.4](../1-4_revue-ecoconception/)).
 
 {{% /tab %}}
 

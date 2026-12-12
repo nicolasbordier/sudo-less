@@ -4,7 +4,7 @@ title: "1.4 - Revue d'écoconception"
 description: "Critère 1.4 du RGESN : comment mettre en place des revues régulières et des outils de mesure pour vérifier dans la durée le respect de la démarche d'écoconception."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -119,7 +119,7 @@ K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=charge-2026-10.html \
 
 Le rapport HTML exporté garde la trace de chaque revue. Le nombre d'utilisateurs simultanés se déduit du pic relevé par la mesure d'audience, pas d'un chiffre arbitraire. Le test se lance sur un environnement de recette ; sur la production, il se prévient auprès de l'hébergeur.
 
-**4. Trouver le goulot d'étranglement.** Pendant le test, relever le processeur et la mémoire de chaque conteneur (`docker stats`) ou la puissance par processus avec Scaphandre (onglet « Application Backend (API, batch …) »). La ressource qui sature la première désigne la prochaine optimisation : requête SQL lente, cache serveur absent ([critère 7.1](../../backend/7-1_cache-serveur/)), traitement à décaler.
+**4. Trouver le goulot d'étranglement.** Pendant le test, relever le processeur et la mémoire de chaque conteneur (`docker stats`) ou la puissance par processus avec Scaphandre (onglet [« Application Backend (API, batch …) »](#complement-application-backend-api-batch)). La ressource qui sature la première désigne la prochaine optimisation : requête SQL lente, cache serveur absent ([critère 7.1](../../backend/7-1_cache-serveur/)), traitement à décaler.
 
 **5. Documenter** dans la déclaration d'écoconception : la date de la revue et le score RGESN, les parcours mesurés et leurs résultats, le scénario de charge et le goulot identifié, puis les actions envisagées, comme le demande la mise en œuvre.
 
@@ -127,9 +127,13 @@ Le rapport HTML exporté garde la trace de chaque revue. Le nombre d'utilisateur
 
 {{% tab tabName="Site Web" %}}
 
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
 Le chapitre « **Evaluer l'impact du parcours utilisateur** » de la page [Evaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer) du guide des **Designers Éthiques** explique comment évaluer périodiquement l'empreinte d'un site avec [`GreenIT-Analysis`](https://github.com/cnumr/GreenIT-Analysis) ([Chrome](https://chromewebstore.google.com/detail/greenit-analysis/mofbfhffeklkbebfclfaiifefjflcpad?pli=1), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/greenit-analysis/)), l'extension du [Collectif GreenIT](https://collectif.greenit.fr/).
 
 Intégrée aux outils de développement, elle calcule le score **EcoIndex** de la page à partir de trois mesures : la **complexité du DOM**, le **poids transféré** et le **nombre de requêtes**. Elle donne une note sur 100, une lettre de A à G et une estimation de l'eau consommée et des gaz à effet de serre émis. Comme elle fonctionne dans le navigateur, elle mesure aussi un **parcours derrière une authentification**. Pour le détail de l'algorithme : [Sous le capot de la mesure (Pierrick Crepy, 2021)](https://blog.octo.com/sous-le-capot-de-la-mesure-ecoindex).
+
+Avant même d'écrire du code, le plugin Figma [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (Adveris) prédit le score EcoIndex d'une maquette.
 
 Pour automatiser la revue :
 
@@ -142,9 +146,11 @@ Pour automatiser la revue :
 
 {{% tab tabName="Application mobile" %}}
 
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
 Le poids d'une page ne suffit pas pour une application native : il faut mesurer la **consommation réelle sur le terminal** (processeur, batterie, réseau).
 
-[GreenSpector](https://greenspector.com/en/consulting-and-services/), éditeur français, mesure les applications sur des smartphones et tablettes réels. Il range [14 critères du RGESN parmi ceux qui « reposent sur de la mesure »](https://greenspector.com/greenspector-studio-et-rgesn/), dont le 1.4. Son outil Greenspector Studio automatise des parcours représentatifs, suit un **budget de performance dans le temps** et s'intègre en CI/CD.
+[GreenSpector](https://greenspector.com/en/consulting/software-ecodesign/), éditeur français, mesure les applications sur des smartphones et tablettes réels. Il range [14 critères du RGESN parmi ceux qui « reposent sur de la mesure »](https://greenspector.com/ressources/blog/greenspector-studio-et-rgesn/), dont le 1.4. Son outil Greenspector Studio automatise des parcours représentatifs, suit un **budget de performance dans le temps** et s'intègre en CI/CD.
 
 Sans banc de mesure, des outils gratuits mesurent une **unité fonctionnelle** rejouable à chaque sprint :
 
@@ -157,7 +163,7 @@ Les profilers d'[Android Studio](https://developer.android.com/studio/profile/po
 
 Pour une application publiée :
 
-- [Android Vitals](https://developer.android.com/topic/performance/vitals) (Play Console) remonte depuis les terminaux réels les **wake locks partiels excessifs** : [2 heures cumulées ou plus sur 24 heures](https://developer.android.com/google/play/vitals/excessive-wakelock), application en arrière-plan. Depuis le 1er mars 2026, une application dont 5 % des sessions dépassent ce seuil peut afficher un avertissement de consommation de batterie sur le Play Store ([BleepingComputer](https://www.bleepingcomputer.com/news/security/google-to-flag-android-apps-with-excessive-battery-use-on-the-play-store/)) ;
+- [Android Vitals](https://developer.android.com/google/play/vitals) (Play Console) remonte depuis les terminaux réels les **wake locks partiels excessifs** : [2 heures cumulées ou plus sur 24 heures](https://developer.android.com/google/play/vitals/excessive-wakelock), application en arrière-plan. Depuis le 1er mars 2026, une application dont 5 % des sessions dépassent ce seuil peut afficher un avertissement de consommation de batterie sur le Play Store ([BleepingComputer](https://www.bleepingcomputer.com/news/security/google-to-flag-android-apps-with-excessive-battery-use-on-the-play-store/)) ;
 - le [rapport de pré-lancement](https://support.google.com/googleplay/android-developer/answer/9842757) teste chaque build sur des appareils réels avant la mise en production ;
 - [MetricKit](https://developer.apple.com/documentation/MetricKit) remonte chaque jour, sur iOS, des métriques de processeur, mémoire, réseau et **impact énergétique**.
 
@@ -166,6 +172,8 @@ Pour la revue du code lui-même, les extensions SonarQube [creedengo](https://gi
 {{% /tab %}}
 
 {{% tab tabName="Application Backend (API, batch …)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
 Pour une API ou un traitement batch, il faut mesurer la consommation **au niveau du processus**, pas seulement de la machine.
 
@@ -177,12 +185,32 @@ Pour une API ou un traitement batch, il faut mesurer la consommation **au niveau
 
 {{% tab tabName="Infrastructure / Architecture" %}}
 
+Profil(s) métier concerné(s) : `Architecte Système`, `Responsable de l'hébergement`
+
 Pour une revue régulière de l'infrastructure :
 
 - [Boavizta](https://boavizta.org/), groupe de travail ouvert, fournit une API ([Boaviztapi](https://boavizta.org/en/blog/empreinte-de-la-fabrication-d-un-serveur)) qui estime par **analyse de cycle de vie** l'empreinte de fabrication et d'usage d'un serveur ou d'une instance cloud. [Cloud Scanner](https://www.sfeir.dev/cloud/surveillez-limpact-environnemental-de-vos-instances-ec2-avec-cloud-scanner-de-boavizta/) l'applique aux instances AWS EC2, et [Datavizta](https://dataviz.boavizta.org/) compare des équipements avant de les choisir ;
 - [Cloud Carbon Footprint](https://www.cloudcarbonfootprint.org/) (Thoughtworks, open source) estime les émissions à partir de la facturation, avec une vue **multi-cloud** (AWS, Azure, GCP) ;
-- les tableaux de bord des fournisseurs cloud, [AWS](https://aws.amazon.com/aws-cost-management/aws-customer-carbon-footprint-tool/), [Google Cloud](https://cloud.google.com/carbon-footprint) et [Azure](https://www.microsoft.com/en-us/sustainability/emissions-impact-dashboard), sont pratiques pour une revue rapide, mais moins précis que Boavizta pour arbitrer entre deux choix techniques ;
+- les tableaux de bord des fournisseurs cloud, [AWS](https://aws.amazon.com/sustainability/tools/console/), [Google Cloud](https://cloud.google.com/carbon-footprint) et [Azure](https://learn.microsoft.com/en-us/azure/carbon-optimization/overview), sont pratiques pour une revue rapide, mais moins précis que Boavizta pour arbitrer entre deux choix techniques ;
 - côté hébergeurs européens, [OVHcloud Impact Tracker](https://www.ovhcloud.com/en/about-us/environmental-impact-tracker/) (scopes 1 à 3) et le [calculateur de Scaleway](https://www.scaleway.com/en/environmental-footprint-calculator/) (carbone **et** eau, méthode ADEME) détaillent l'empreinte par produit. [Infomaniak](https://www.infomaniak.com/en/ecology) l'affiche sur la facture.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable IT`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C rejoignent ce critère dans deux recommandations :
+
+- [**« Implement continuous improvement procedures »**](https://www.w3.org/TR/web-sustainability-guidelines/#implement-continuous-improvement-procedures) : dire, à chaque évolution, ce qui change, pourquoi, et si l'impact environnemental s'améliore ; revoir régulièrement toutes les fonctionnalités pour décider de les garder, de les modifier ou de les retirer selon leur impact ;
+- [**« Ensure transparent sustainability reporting »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-transparent-sustainability-reporting) : publier au moins une fois par an un rapport d'impact qui compare les résultats aux précédents et aux objectifs, sans double comptage ni sélection des données. Pour un service, la déclaration d'écoconception tient ce rôle.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -205,10 +233,14 @@ Pour une revue régulière de l'infrastructure :
 
 {{% tab tabName="Déclaration d'écoconception" %}}
 
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+
 La déclaration d'écoconception sert de preuve pour ce critère (revue documentée) et pour le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs suivis dans le temps). L'Arcep et l'Arcom en proposent des **gabarits officiels** :
 
 - **sans calcul de score** : [Word](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.docx), [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.html) ou [texte brut](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.txt), ou les tableurs sans score ([xlsx](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_outil_declaration_ecoconception_sans_score.xlsx), [ods](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_outil_declaration_ecoconception_sans_score.ods)) ;
 - **avec calcul automatique du score** : [tableur Excel](https://ecoresponsable.numerique.gouv.fr/docs/2024/rgesn-mai2024/rgesn_2024_outil_declaration_ecoconception.xlsx) ou [OpenDocument](https://ecoresponsable.numerique.gouv.fr/docs/2024/rgesn-mai2024/rgesn_2024_outil_declaration_ecoconception.ods).
+
+L'extension navigateur [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco) guide l'auto-évaluation sur les critères du RGESN et produit un export à intégrer dans la déclaration.
 
 Dans le tableur avec score, chaque critère se coche, famille par famille, comme conforme, non conforme ou non applicable. La feuille « Score d'avancement » calcule alors un score pondéré :
 

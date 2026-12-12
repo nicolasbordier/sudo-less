@@ -4,7 +4,7 @@ title: "8.8 - Données chaudes et froides hébergées séparément"
 description: "Critère 8.8 du RGESN : au-delà de 10 To, séparer les données utilisées des archives et sauvegardes, et placer ces dernières sur un stockage froid adapté à leur fréquence de consultation."
 icon: "ac_unit"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -128,7 +128,7 @@ Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans la famille Backend, [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f), avec l'exemple d'un « stockage lent pour les données "mortes" ». Dans la famille Hébergement, [« Est-ce que les solutions de stockage permettent de réduire le nombre de composants ? »](https://gr491.isit-europe.org/crit.php?id=3-hebergement-la-densite-des-espaces-de-stockage-conditionne-a76903) (priorité **Medium**) propose un indicateur : le « ratio entre l'espace consommé et le volume de données ».
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) demandent, dans la fiche [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « to energy-efficient storage ».
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans la fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « to energy-efficient storage ».
 
 {{% /tab %}}
 {{< /tabs >}}

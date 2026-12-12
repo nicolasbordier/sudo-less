@@ -4,7 +4,7 @@ title: "1.9 - Technologies standard et interopérables"
 description: "Critère 1.9 du RGESN : pourquoi privilégier des technologies standard et interopérables (web plutôt que natif) pour lutter contre l'obsolescence des terminaux."
 icon: "article"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-07-04T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,7 +73,7 @@ Le critère est **validé** si le service s'appuie sur des **standards interopé
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte`
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
 **1. Vérifier le statut Baseline d'une API avant de l'adopter.** Le W3C WebDX Community Group publie les statuts de toutes les fonctionnalités web dans le paquet [web-features](https://github.com/web-platform-dx/web-features), lisible sans Node.js :
 
@@ -90,7 +90,7 @@ structured-clone : high 2024-09-14
 share : false
 ```
 
-`high` signifie « Widely available », depuis la date indiquée ; `low`, « Newly available » ; `false`, « Limited ». Testé le 30 octobre 2026 avec web-features 3.44.0. Pour vérifier tout le code d'un coup, eslint-plugin-compat, présenté au [critère 2.4](../../specifications/2-4_anciennes-versions-os/), compare les API utilisées à la liste de navigateurs visée.
+`high`, `low` et `false` correspondent aux statuts « Widely available » (depuis la date indiquée), « Newly available » et « Limited », définis dans l'onglet [« Outils »](#complement-outils). Testé le 30 octobre 2026 avec web-features 3.44.0. Pour vérifier tout le code d'un coup, eslint-plugin-compat, présenté au [critère 2.4](../../specifications/2-4_anciennes-versions-os/), compare les API utilisées à la liste de navigateurs visée.
 
 **2. Remplacer une bibliothèque par une API standard**, dans l'esprit de la recommandation n°3 du GR491 (onglet [« INR - GR491 »](#sources-inr-gr491)) :
 
@@ -118,7 +118,7 @@ Pour les composants d'interface (`<dialog>`, `<details>`…), voir le [critère 
 
 Testé le 30 octobre 2026 dans Chromium 155 sous Linux, qui n'a pas `navigator.share` : le lien reste un simple lien. Avec un `navigator.share` simulé, le clic appelle le partage avec le titre et l'adresse de la page.
 
-**4. Pour une application native**, justifier ce choix dans la déclaration (contrainte technique, matériel cible maîtrisé), comme le demande le moyen de test, avec les versions minimales d'Android et d'iOS (voir l'onglet « Outils »).
+**4. Pour une application native**, justifier ce choix dans la déclaration (contrainte technique, matériel cible maîtrisé), comme le demande le moyen de test, avec les versions minimales d'Android et d'iOS (voir l'onglet [« Outils »](#complement-outils)).
 
 **5. Documenter** dans la déclaration d'écoconception : les standards retenus (HTML, CSS, API JavaScript « Widely available »), les exceptions et leur solution de repli.
 
@@ -126,14 +126,14 @@ Testé le 30 octobre 2026 dans Chromium 155 sous Linux, qui n'a pas `navigator.s
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte`
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
 Pour vérifier concrètement qu'une API ou une fonctionnalité web est « standard et bien supportée » avant de l'adopter :
 
 - [**Baseline**](https://web.dev/baseline) (initiative intersectorielle du W3C WebDX Community Group, soutenue par Google, Microsoft, Apple et Mozilla) donne un verdict unique et normalisé par fonctionnalité web : **Widely available** (supportée par tous les navigateurs majeurs depuis au moins 2,5 ans), **Newly available** (récente, pas encore fiable sur les anciens terminaux) ou **Limited** (support partiel). Ce statut est directement visible sur les pages [MDN Web Docs](https://developer.mozilla.org/) et [Can I Use](https://caniuse.com/).
 - Une **Web App** (voire une [Progressive Web App](https://web.dev/learn/pwa/progressive-web-apps)) reste, par construction, la façon la plus directe de répondre au critère : une seule base de code HTML/CSS/JS, interopérable nativement entre systèmes d'exploitation et terminaux, sans passer par un magasin d'applications ni imposer de version d'OS minimale. Deux retours d'expérience chiffrés, documentés par leurs propres équipes d'ingénierie, confirment ce gain de légèreté et de compatibilité :
-  - [**Twitter Lite**](https://web.dev/case-studies/twitter) : la PWA ne pesait que **600 Ko** contre **23,5 Mo** pour l'application Android native équivalente — 1 à 3 % de sa taille — avec un temps de chargement moyen réduit de 30 % pour les utilisateurs connectés, et jusqu'à 70 % de données en moins grâce à l'optimisation des images.
-  - [**Uber (m.uber.com)**](https://www.uber.com/en-GB/blog/m-uber/) : conçue pour ne peser que **50 Ko** afin de rester utilisable sur des réseaux 2G, l'équipe d'ingénierie la décrit comme « compatible with all modern browsers », avec une expérience proche de l'application sur les terminaux d'entrée de gamme, « including those not supported by our native client ». C'est l'illustration la plus directe du gain de rétrocompatibilité visé par ce critère.
+  - [**Twitter Lite**](https://web.dev/case-studies/twitter) (2017) : la PWA ne pesait que **600 Ko** contre **23,5 Mo** pour l'application Android native équivalente — 1 à 3 % de sa taille — avec un temps de chargement moyen réduit de 30 % pour les utilisateurs connectés, et jusqu'à 70 % de données en moins grâce à l'optimisation des images.
+  - [**Uber (m.uber.com)**](https://www.uber.com/GB/en/blog/m-uber/) (2017) : conçue pour ne peser que **50 Ko** afin de rester utilisable sur des réseaux 2G, l'équipe d'ingénierie la décrit comme « compatible with all modern browsers », avec une expérience proche de l'application sur les terminaux d'entrée de gamme, « including those not supported by our native client ». C'est l'illustration la plus directe du gain de rétrocompatibilité visé par ce critère.
 
 Côté mobile, trois repères complémentaires :
 
@@ -151,10 +151,10 @@ Si une application réellement native reste nécessaire, éviter de fixer un `mi
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
+{{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`, `Architecte`
+Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`, `Architecte Logiciel`
 
 Le critère 1.9 du RGESN correspond directement à la [recommandation n°4 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR) : « Réduire les effets d'obsolescence », dont le premier critère est classé **« Incontournable »**. Elle pousse le questionnement au-delà du simple choix web/natif :
 
@@ -163,6 +163,14 @@ Le critère 1.9 du RGESN correspond directement à la [recommandation n°4 de la
 - **Compatibilité future** : les équipements plus anciens resteront-ils compatibles, et dans quelles limites ?
 
 La [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) (« Utiliser les environnements et outils qui permettent de limiter les impacts ») de la même famille ajoute un critère directement actionnable : la fonctionnalité visée pourrait-elle être couverte par une **capacité native du navigateur**, plutôt que par une dépendance externe ?
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions, et de maintenir cette compatibilité « for as long as reasonably possible ». Elles demandent aussi de tester le service sur des connexions lentes ou instables et sur des terminaux anciens ou peu puissants, comme les critères [2.2](../../specifications/2-2_anciens-terminaux/) et [2.3](../../specifications/2-3_connexion-bas-debit/).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -177,9 +185,9 @@ La [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_rec
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, évaluation de janvier 2025) valide ce critère avec une justification simple et directement transposable : « Le service numérique est une application web qui s'appuie sur des standards interopérables communs aux principaux écosystèmes (terminaux, systèmes d'exploitation, navigateurs…). »
 
-Ce cas illustre bien la logique du critère : contrairement à d'autres critères de cette fiche (1.7, 1.8) où la conformité demande un effort dédié, le choix d'une **architecture web standard dès la conception** rend ce critère 1.9 quasiment automatique — alors qu'une application native nécessiterait, a posteriori, de justifier ce choix et d'en documenter les limites de compatibilité dans la déclaration d'écoconception.
+Ce cas illustre bien la logique du critère : contrairement à d'autres critères de cette famille (1.7, 1.8) où la conformité demande un effort dédié, le choix d'une **architecture web standard dès la conception** rend ce critère 1.9 quasiment automatique — alors qu'une application native nécessiterait, a posteriori, de justifier ce choix et d'en documenter les limites de compatibilité dans la déclaration d'écoconception.
 
-Plus radical encore, [Low-tech Magazine](https://solar.lowtechmagazine.com/fr/2018/09/how-to-build-a-low-tech-website/) pousse la même logique de sobriété technologique à l'extrême, tout en restant sur des standards ouverts : site **statique** (pas de génération à chaque visite), pas de framework JavaScript, poids d'images réduit au minimum, aucun logo, aucune vidéo, aucun cookie ni publicité. Le site va jusqu'à être hébergé sur un **serveur alimenté à 100 % à l'énergie solaire** — ce qui implique une disponibilité dépendante de l'ensoleillement, revendiquée comme telle plutôt que masquée (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/consommer-autrement/5421-demarches-low-tech.html), 2021). Un exemple utile pour rappeler que « technologie standard » n'impose pas un plafond de sobriété : les deux peuvent aller de pair bien au-delà du minimum attendu par ce critère.
+Plus radical encore, [Low-tech Magazine](https://solar.lowtechmagazine.com/fr/2018/09/how-to-build-a-low-tech-website/) pousse la même logique de sobriété technologique à l'extrême, tout en restant sur des standards ouverts : site **statique** (pas de génération à chaque visite), pas de framework JavaScript, poids d'images réduit au minimum, aucun logo, aucune vidéo, aucun cookie ni publicité. Le site va jusqu'à être hébergé sur un **serveur alimenté à 100 % à l'énergie solaire** — ce qui implique une disponibilité dépendante de l'ensoleillement, revendiquée comme telle plutôt que masquée (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021). Un exemple utile pour rappeler que « technologie standard » n'impose pas un plafond de sobriété : les deux peuvent aller de pair bien au-delà du minimum attendu par ce critère.
 
 {{% /tab %}}
 

@@ -4,7 +4,7 @@ title: "4.4 - Décision de l'utilisateur sur l'activation d'un service tiers"
 description: "Critère 4.4 du RGESN : pourquoi et comment laisser l'utilisateur décider de l'activation d'un service tiers, plutôt que de le charger systématiquement par défaut."
 icon: "cookie"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-07-16T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -97,7 +97,7 @@ Le chapitre [« 7.5 Plugins et widgets (service tiers) »](https://designersethi
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans la fiche [**« Treat third parties the same as first parties »**](https://www.w3.org/TR/web-sustainability-guidelines/#treat-third-parties-the-same-as-first-parties), déjà citée pour le [critère 2.10](../../specifications/2-10_services-tiers/) : au-delà du choix du service tiers lui-même, la guideline recommande explicitement de ne charger le contenu tiers **qu'au moment où l'utilisateur interagit avec lui**, plutôt qu'au chargement de la page — c'est très exactement la mécanique de chargement conditionné à une action explicite que demande le critère 4.4, appliquée cette fois à l'activation plutôt qu'à la seule sélection du service tiers.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans la fiche [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own), déjà citée pour le [critère 2.10](../../specifications/2-10_services-tiers/) : au-delà du choix du service tiers lui-même, la guideline recommande explicitement de ne charger le contenu tiers **qu'au moment où l'utilisateur interagit avec lui**, plutôt qu'au chargement de la page — c'est très exactement la mécanique de chargement conditionné à une action explicite que demande le critère 4.4, appliquée cette fois à l'activation plutôt qu'à la seule sélection du service tiers.
 
 {{% /tab %}}
 {{< /tabs >}}

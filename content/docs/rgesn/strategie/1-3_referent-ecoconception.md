@@ -129,19 +129,16 @@ La page d'accueil respecte le budget de poids du critère 6.1.
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="4" id="sources" >}}
+{{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
-Les Designers Éthiques proposent un guide pour aider un référent écoconception, quelle que soit son expertise (`designer`, `dev`, `ops`, `archi`…), à débuter sa démarche : 
-- [Comment initier une démarche d’écoconception en tant que designer ?](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception)
+Le guide des Designers Éthiques [« Comment initier une démarche d'écoconception en tant que designer ? »](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception) s'adresse aux designers, mais ses trois étapes peuvent guider un référent d'un autre métier (`dev`, `ops`, `archi`…) :
 
-Nous vous conseillons de consulter en détail ces 3 pages :
-
-- [1. Monter en compétences](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/monter-en-competences)
-- [2. Appliquer](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/appliquer) (cette démarche s'adresse surtout à un `designer` ou à un `dev front`, mais peut inspirer un `dev back`, un `archi` ou un `ops`)
-- [3. Sensibiliser et embarquer](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/sensibiliser-et-embarquer)
+- [1. Monter en compétences](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/monter-en-competences) ;
+- [2. Appliquer](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/appliquer), surtout pour un `designer` ou un `dev front`, mais qui peut inspirer un `dev back`, un `archi` ou un `ops` ;
+- [3. Sensibiliser et embarquer](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/sensibiliser-et-embarquer).
 
 {{% /tab %}}
 
@@ -182,6 +179,17 @@ Pour outiller la prise de poste d'un référent (ou objectiver les compétences 
 Il couvre **9 domaines** (usages quotidiens, green IT, écoconception applicative, données/IA, matériel, hébergement, réseaux/télécoms, mesure d'impact environnemental, achats) évalués sur **5 niveaux**, du « non nécessaire » à « expert capable de définir une stratégie ». Il cible l'ensemble des métiers du numérique public (nomenclature DGAFP) et peut servir de base à une fiche de poste de référent écoconception ou à un plan de montée en compétences.
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C consacrent deux recommandations à ce rôle :
+
+- [**« Assign a sustainability advocate »**](https://www.w3.org/TR/web-sustainability-guidelines/#assign-a-sustainability-advocate) : nommer un responsable de la sobriété numérique, doté d'une expertise numérique, et lui donner « the resources, budget, tools, and time » nécessaires à ses objectifs, au besoin avec un groupe de travail. C'est le mandat de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) ;
+- [**« Inform, raise awareness, and train for sustainability »**](https://www.w3.org/TR/web-sustainability-guidelines/#inform-raise-awareness-and-train-for-sustainability) : former à leur arrivée, puis régulièrement, toutes les personnes liées au projet, décideurs compris, aux enjeux climatiques du numérique et aux règles internes de l'organisation.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -201,11 +209,11 @@ Le réseau des référents numérique éco-responsable ministériels, animé par
 
 Ce retour d'expérience montre qu'un référent isolé a peu de prise sans **objectifs chiffrés, mandat clair et coordination inter-équipes** — ce que formalise justement le critère 1.3 en demandant qu'un contact soit explicitement documenté dans la déclaration d'écoconception.
 
-À l'échelle d'une collectivité plutôt que d'un ministère, la [déclaration d'écoconception du Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une application simple et directe du critère : un référent nommé (Thibaud Menanteau) est explicitement identifié comme contact écoconception pour l'ensemble de Nantes Métropole, plutôt que projet par projet — le critère est marqué « Validé ».
+À l'échelle d'une collectivité plutôt que d'un ministère, la [déclaration d'écoconception du Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) illustre une application simple et directe du critère : un référent nommé est explicitement identifié comme contact écoconception pour l'ensemble de Nantes Métropole, plutôt que projet par projet — le critère est marqué « Validé ».
 
-Côté secteur privé, la [déclaration d'écoconception d'Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, développé par l'agence Whodunit) nomme un référent côté maîtrise d'œuvre plutôt que côté maîtrise d'ouvrage : Jean-Baptiste Audras, Directeur Technique et Responsable Qualité chez Whodunit. Ce positionnement du référent chez le prestataire plutôt que chez le commanditaire est une variante intéressante du critère, pertinente lorsque l'expertise technique nécessaire réside surtout du côté de l'agence.
+La [déclaration d'écoconception d'Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, développé par l'agence Whodunit) nomme un référent côté maîtrise d'œuvre plutôt que côté maîtrise d'ouvrage : le directeur technique et responsable qualité de Whodunit. Ce positionnement du référent chez le prestataire plutôt que chez le commanditaire est une variante intéressante du critère, pertinente lorsque l'expertise technique nécessaire réside surtout du côté de l'agence.
 
-La [déclaration d'écoconception des e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) illustre un cas où le référent n'est pas qu'un contact administratif mais un contributeur reconnu de l'écosystème : Jérémy Pastouret, développeur au sein de l'association, a contribué à la nouvelle édition du référentiel [RWEB « Écoconception web : les 115 bonnes pratiques »](https://rweb.greenit.fr/) (Collectif GreenIT) ainsi qu'au [référentiel de l'IA frugale](https://www.ecollm.fr/guide/rgiaf/green-ai-rgiaf-bp01/) (AFNOR — Commissariat Général au Développement Durable) — deux référentiels déjà cités ailleurs sur ce site.
+La [déclaration d'écoconception des e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) illustre un cas où le référent n'est pas qu'un contact administratif mais un contributeur reconnu de l'écosystème : un développeur de l'association a contribué à la nouvelle édition du référentiel [RWEB « Écoconception web : les 115 bonnes pratiques »](https://rweb.greenit.fr/) (Collectif GreenIT) ainsi qu'au [référentiel général pour l'IA frugale](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (AFNOR Spec 2314, avec le Commissariat général au développement durable) — deux référentiels déjà cités ailleurs sur ce site.
 
 {{% /tab %}}
 

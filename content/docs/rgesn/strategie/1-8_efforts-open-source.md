@@ -4,7 +4,7 @@ title: "1.8 - Efforts d'open source"
 description: "Critère 1.8 du RGESN : pourquoi et comment publier le code source d'un service numérique en licence libre pour allonger sa durée de vie et celle du matériel associé."
 icon: "article"
 date: "2026-07-03T00:00:00+01:00"
-lastmod: "2026-07-14T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -75,7 +75,7 @@ Le critère est **validé** si le code du service est publié en licence libre, 
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Juridique`
 
-Les trois obstacles cités par les e-novateurs (voir les retours d'expériences), les clés d'API, l'historique Git et le README, se traitent dans cet ordre.
+Les trois obstacles cités par les e-novateurs (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)), les clés d'API, l'historique Git et le README, se traitent dans cet ordre.
 
 **1. Chercher les secrets** dans les fichiers et dans tout l'historique, avec [Gitleaks](https://github.com/gitleaks/gitleaks) (open source) :
 
@@ -131,12 +131,12 @@ reuse lint
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="code.gouv.fr / DINUM" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Juridique`
 
-Pour un acteur public français, l'ouverture du code source n'est pas qu'une bonne pratique d'écoconception : c'est une **obligation légale**. Depuis la loi pour une République numérique, le code source produit par une administration est un **document administratif communicable**, soumis aux mêmes obligations d'ouverture que les bases de données publiques.
+Pour un acteur public français, l'ouverture du code source n'est pas qu'une bonne pratique d'écoconception : c'est une **obligation légale**. Depuis la loi pour une République numérique, le code source produit par une administration est un **document administratif communicable**, soumis aux mêmes obligations d'ouverture que les bases de données publiques. D'après la [documentation de code.gouv.fr](https://code.gouv.fr/documentation/), cette obligation porte sur les collectivités de plus de 3 500 habitants et les organismes publics de plus de 50 agents, pour un code « achevé » dont l'organisme détient la propriété intellectuelle.
 
 Le [Pôle open source et communs numériques de la DINUM](https://code.gouv.fr/fr/), qui pilote cette politique depuis la circulaire du Premier ministre du 27 avril 2021, propose plusieurs ressources directement actionnables :
 
@@ -150,9 +150,17 @@ Le [Pôle open source et communs numériques de la DINUM](https://code.gouv.fr/f
 
 Profil(s) métier concerné(s) : `Porteur de projet`
 
-Le [Manifeste beta.gouv.fr](https://beta.gouv.fr/manifeste) fait de l'open source un principe fondateur plutôt qu'une option : « En contrepartie de cette autonomie, l'équipe assure une transparence la plus large possible sur son travail (**code source ouvert**, mesure de l'impact publique, budget ouvert, démonstrations fréquentes, documentation facilement accessible). » Toutes les startups d'État publient ainsi par défaut leur code sur l'organisation [github.com/betagouv](https://github.com/betagouv), qui compte plus de 700 dépôts publics.
+Le [Manifeste beta.gouv.fr](https://beta.gouv.fr/manifeste) fait de l'open source un principe fondateur plutôt qu'une option : « En contrepartie de cette autonomie, l'équipe assure une transparence la plus large possible sur son travail (**code source ouvert**, mesure de l'impact publique, budget ouvert, démonstrations fréquentes, documentation facilement accessible). » Les startups d'État publient ainsi leur code par défaut, sur l'organisation [github.com/betagouv](https://github.com/betagouv) (724 dépôts publics le 12 décembre 2026) ou sur celle de leur administration, comme DiaLog sur [github.com/MTES-MCT/dialog](https://github.com/MTES-MCT/dialog).
 
 Cette politique de « open source par défaut » illustre concrètement l'esprit du critère 1.8 : l'ouverture du code n'est pas traitée comme un effort ponctuel à justifier a posteriori, mais comme une contrainte de conception dès le départ du projet.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C vont plus loin que l'usage de logiciels libres dans [**« Use and contribute to open source »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-and-contribute-to-open-source) : définir une politique open source (choix, validation et publication des composants) qui favorise la réutilisation et évite les doublons, et contribuer régulièrement aux projets communautaires « through code, time, or financial support ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -173,13 +181,13 @@ Le contraste entre deux déclarations d'écoconception publiques illustre bien l
 
 Ce contraste rappelle que ce critère, noté « Fort » en difficulté, se traite bien plus facilement **en amont** (choisir une licence et un dépôt public dès l'initialisation du projet) qu'**a posteriori** sur un code déjà écrit sans cette contrainte — où subsistent alors des questions de propriété intellectuelle, de secrets métier mêlés au code, ou de dépendances propriétaires à isoler avant publication.
 
-Côté secteur privé, le rapport [« Apports du logiciel libre à la durabilité des équipements »](https://code.gouv.fr/docs/2023_01_RapportIndiceDurabilite.pdf) (Pierre-Yves Gibello/OW2 pour la DINUM, janvier 2023) documente, avec des témoignages nommés, le lien direct entre ce critère et l'**allongement de la durée de vie du matériel** évoqué dans l'objectif de la fiche RGESN :
+Le rapport [« Apports du logiciel libre à la durabilité des équipements »](https://code.gouv.fr/docs/2023_01_RapportIndiceDurabilite.pdf) (Pierre-Yves Gibello/OW2 pour la DINUM, janvier 2023) documente, avec des témoignages d'entreprises et d'associations, le lien direct entre ce critère et l'**allongement de la durée de vie du matériel** évoqué dans l'objectif de la fiche RGESN :
 
 - **Fairphone** a mis à jour son Fairphone 2, sorti en 2015, vers Android 9, en compilant lui-même le système « without any support from chip-maker Qualcomm », ce que permet le code ouvert d'Android. Des systèmes libres comme /e/OS, vendus avec support par [Murena](https://murena.com/), prolongent de même la vie des smartphones.
 - **ATF** (entreprise de l'économie sociale et solidaire, 350 000 ordinateurs reconditionnés par an) : son ex-directeur du développement témoigne — « sur un vieux Core 2 Duo, Windows ne passe plus, et ça fonctionne très bien sous Linux » — imputant le problème à une stratégie conjointe d'obsolescence programmée entre constructeurs et éditeurs d'OS propriétaires.
 - **Fréco / Electrocycle** estime que 100 % des ordinateurs populaires de 2004 à 2015 restent exploitables et à jour avec un système libre, contre 0 % avec Windows.
 - Le réseau **Ordi3.0** (200 structures labellisées, 300 000 ordinateurs reconditionnés/an) cite un de ses labellisés faisant durer des postes jusqu'à **18 ans** grâce à un système d'exploitation et une suite logicielle open source.
-- [**Emmabuntüs**](https://emmabuntus.org/) est une distribution GNU/Linux open source conçue spécifiquement pour simplifier le reconditionnement d'ordinateurs usagés par des associations, illustrant très concrètement comment l'ouverture d'un système d'exploitation peut, à elle seule, prolonger la durée de vie d'un parc matériel plutôt que de rester une simple question de licence de code (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/consommer-autrement/5421-demarches-low-tech.html), 2021).
+- [**Emmabuntüs**](https://emmabuntus.org/) est une distribution GNU/Linux open source conçue spécifiquement pour simplifier le reconditionnement d'ordinateurs usagés par des associations, illustrant très concrètement comment l'ouverture d'un système d'exploitation peut, à elle seule, prolonger la durée de vie d'un parc matériel plutôt que de rester une simple question de licence de code (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021).
 
 Ces exemples illustrent, en creux, pourquoi ce critère va au-delà de la seule transparence du code : l'open source y est un **levier concret de sobriété matérielle**, en évitant le remplacement d'un équipement encore fonctionnel faute de support logiciel.
 

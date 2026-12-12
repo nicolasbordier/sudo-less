@@ -101,7 +101,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numériqu
 
 | Questions | Source de la réponse |
 |---|---|
-| Le numérique est-il nécessaire ? Existe-t-il une solution non numérique ? | l'étape « Refuser » des [« 5R (INR) »](#sources-5r-inr) |
+| Le numérique est-il nécessaire ? Existe-t-il une solution non numérique ? | l'étape « Refuser » des [« 5R et 3U (INR) »](#sources-5r-et-3u-inr) |
 | Quels sont les réels besoins ? | les entretiens du [critère 1.2](../1-2_cibles-utilisatrices/#complement-mise-en-oeuvre) |
 | La valeur justifie-t-elle les ressources ? Crée-t-on plus de valeur qu'on en détruit ? | l'arbre de conséquences de l'étape 4 |
 | Chaque fonctionnalité est-elle nécessaire ? Que se passerait-il sans elle ? | la matrice fonctionnalités-besoins du critère 1.2, puis [Impact Poker](#complement-outils) à chaque sprint |
@@ -118,10 +118,8 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numériqu
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`, `UX Designer`
 
-Des outils gratuits pour évaluer l'utilité et les impacts d'un service :
+Deux outils gratuits donnent une première estimation des impacts :
 
-- [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (Adveris) : plugin Figma qui prédit le score EcoIndex d'une maquette, avant d'écrire du code ;
-- [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco) : extension navigateur pour s'auto-évaluer sur les critères du RGESN, avec un export à intégrer dans la déclaration d'écoconception ;
 - [monACVnumérique.fr](https://globalecoconcept.com/outil/) : ACV simplifiée d'un service en 10 questions, pour un premier ordre de grandeur des impacts ;
 - [NumEcoEval](https://spote.developpement-durable.gouv.fr/offre/numecoeval-outil-de-mesure-de-l-empreinte-environnementale-du-numerique) (MiNumEco) : empreinte d'un système d'information complet, plus adapté à un SI qu'à un seul service.
 
@@ -138,26 +136,22 @@ Deux méthodes d'atelier :
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="7" id="sources" >}}
+{{< tabs tabTotal="8" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
 
-Afin d'évaluer l'utilité environnementale d'un service numérique les designers éthiques proposent un **arbre de décision** [version Figma](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6) ou [version PDF (364ko)](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf)
+Pour décider s'il faut numériser un service, les Designers Éthiques proposent un **arbre de décision** ([version Figma](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6) ou [version PDF, 364 Ko](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf)). Il conseille d'envisager l'écoconception du service si toutes ces conditions sont remplies, et de ne pas le développer sinon :
 
-Si les critères sont remplis :
+- le service traite de l'un des 17 objectifs de développement durable ou de l'une des 9 limites planétaires ;
+- il répond à de véritables besoins utilisateurs ;
+- aucune solution non numérique n'y répond mieux ou aussi bien ;
+- aucune solution existante ne répond déjà au besoin ;
+- il crée plus de valeur qu'il n'en détruit.
 
-- Le service traite de l'un des 17 objectifs de développement durable et de l'une des 9 limites planétaires.
-- Le service répond à de véritables besoins utilisateurs.
-- Le service ne peut pas y répondre de façon analogique.
-- Aucune solution ne répondant à ce besoin n'existe.
-- Le service crée plus de valeur qu'il n'en détruit.
-- Le service est utile à une cible large ou peut être réutilisé dans d'autres contextes.
+Si le besoin est limité dans le temps ou ne concerne qu'une cible réduite, l'arbre invite aussi à prévoir la réutilisation du service, par exemple en open source.
 
-Nous vous conseillons de consulter en détail :
-
-- [Quand faut il numeriser](https://designersethiques.org/fr/thematiques/ecoconception/quand-faut-il-numeriser)
-- [Définir le besoin et éliminer ce qui n’est pas essentiel](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/2-definir-le-besoin)
+À lire en détail : [« Quand faut-il numériser ? »](https://designersethiques.org/fr/thematiques/ecoconception/quand-faut-il-numeriser) et [« Définir le besoin et éliminer ce qui n'est pas essentiel »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/2-definir-le-besoin). Pour anticiper les effets rebond, leur page [« Design systémique »](https://designersethiques.org/fr/thematiques/design-systemique) propose de penser le service avec son environnement, pour en repérer les externalités négatives.
 
 {{% /tab %}}
 
@@ -200,21 +194,13 @@ Profil(s) métier concerné(s) : `UX Designer`, `Porteur de projet`
 
 Le guide [AFNOR SPEC 2201 « Écoconception des services numériques »](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315) (avril 2022, consultation gratuite) rassemble 32 fiches pratiques. La norme internationale ISO/IEC TS 20125-1 en est issue (voir l'onglet [« Normes internationales »](#plus-loin-normes-internationales)).
 
-Pour questionner la pertinence du besoin, l'INR propose la **règle des 3U** ([Utile, Utilisable, Utilisé](https://fr.wiki.isit-europe.org/nr/Utile_Utilisable_Utilis%C3%A9)) :
-
-- **Utile** : le service répond-il à un besoin réel ?
-- **Utilisable** : est-il facile à prendre en main, sans formation spécifique ?
-- **Utilisé** : son usage réel est-il suivi dans le temps ?
-
-Une fonctionnalité qui ne satisfait pas ces trois critères est une piste de simplification.
-
 {{% /tab %}}
 
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
 
-Le RGESN a été construit à partir du [GR491](https://gr491.isit-europe.org/) de l'**Institut du Numérique Responsable (INR)**, en ne gardant que ses recommandations prioritaires et les plus génériques. Sa [famille « Stratégie »](https://gr491.isit-europe.org/?famille=strategie) va plus loin que ce critère :
+L'**Institut du Numérique Responsable (INR)**, auteur du [GR491](https://gr491.isit-europe.org/), a co-piloté les travaux de 2022 dont est issu le RGESN, avec la DINUM, le ministère de la Transition écologique et l'ADEME ([présentation du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/)). La [famille « Stratégie »](https://gr491.isit-europe.org/?famille=strategie) va plus loin que ce critère :
 
 - **Mutualiser plutôt que créer** : une refonte allant vers la mutualisation a-t-elle été étudiée avant de développer un nouveau service ? ([recommandation n°6](https://gr491.isit-europe.org/?famille=strategie&num_reco=6))
 - **Refondre plutôt que reconstruire** un développement existant, si le projet est déjà avancé ([recommandation n°4](https://gr491.isit-europe.org/?famille=strategie&num_reco=4)) ;
@@ -224,7 +210,7 @@ Le GR491 couvre aussi les volets social et économique, au-delà de la seule dim
 
 {{% /tab %}}
 
-{{% tab tabName="5R (INR)" %}}
+{{% tab tabName="5R et 3U (INR)" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
@@ -238,15 +224,31 @@ L'INR propose une hiérarchie de décision en [5 étapes, dite des « 5R »](htt
 
 Une fois l'utilité confirmée, les étapes suivantes guident les choix matériels : voir les critères [1.10](../1-10_api-materiel/) et [2.1](../../specifications/2-1_profils-materiels/), et la fiche [Fin de vie](../../../outils/par-phase-projet/fin-de-vie/).
 
+Pour questionner chaque fonctionnalité, l'INR propose aussi la **règle des 3U** ([Utile, Utilisable, Utilisé](https://fr.wiki.isit-europe.org/nr/Utile_Utilisable_Utilis%C3%A9)) :
+
+- **Utile** : le service répond-il à un besoin réel ?
+- **Utilisable** : est-il facile à prendre en main, sans formation spécifique ?
+- **Utilisé** : son usage réel est-il suivi dans le temps ?
+
+Une fonctionnalité qui ne satisfait pas ces trois critères est une piste de simplification.
+
 {{% /tab %}}
 
 {{% tab tabName="beta.gouv.fr" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
-Le programme [beta.gouv.fr](https://beta.gouv.fr/approche/) finance ses « startups d'État » par cycles de 6 mois au plus. À chaque fin de cycle, un [comité d'investissement](https://doc.incubateur.net/gerer-son-produit/gestion-au-quotidien/budget/preparer-un-comite-dinvestissement) confronte les **indicateurs d'impact** mesurés aux objectifs fixés.
+Le programme [beta.gouv.fr](https://beta.gouv.fr/approche/) finance ses « startups d'État » par cycles de 6 mois au plus. À chaque fin de cycle, un [comité d'investissement](https://doc.incubateur.net/communaute/gerer-son-produit/gestion-au-quotidien/budget/preparer-un-comite-dinvestissement) confronte les **indicateurs d'impact** mesurés aux objectifs fixés.
 
 Si le service ne prouve pas son utilité, le comité peut arrêter son financement : dès la phase d'investigation, puisque, d'après le [bilan 2025 du programme](https://www.beta.gouv.fr/content/docs/betagouv_bilan_2025.pdf), « une investigation sur trois s'arrête », ou plus tard, comme pour [Talents numériques](https://beta.gouv.fr/startups/talents.numeriques.html). L'utilité d'un service ne se présuppose pas : elle se prouve et se réévalue dans la durée.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C posent la même question dans [**« Evaluate if a digital product or service is necessary »**](https://www.w3.org/TR/web-sustainability-guidelines/#evaluate-if-a-digital-product-or-service-is-necessary). Elles demandent d'identifier les ODD concernés et d'en publier les cibles, comme l'étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), puis de juger le besoin selon trois angles : « desirability, feasibility, and viability ». Elles y ajoutent la levée des obstacles d'accès au service : accessibilité, technique, géographie, équité.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -256,7 +258,7 @@ Si le service ne prouve pas son utilité, le comité peut arrêter son financeme
 ###
 ### Pour aller plus loin :
 
-{{< tabs tabTotal="4" id="plus-loin" >}}
+{{< tabs tabTotal="3" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
 Exemples d'**effets rebond** ou de services non questionnés :
@@ -271,8 +273,7 @@ Services ayant **questionné leur utilité** :
 - [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) : un rattachement détaillé aux ODD et la suppression de fonctionnalités peu utilisées ;
 - [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr) : critère « Validé », avec un rattachement à quatre ODD (sécurité routière, infrastructures, villes, qualité de l'air) et des ateliers sur les externalités du service ;
 - le [SNE](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/) (demandes de logement social) a créé un module de recherche pour, à terme, décommissionner un module dont l'usage avait été détourné ;
-- le [site de Digital4Better](https://digital4better.com/actualites/retour-d-experience-l-ecoconception-d-un-site-web-appliquee...a-nous-saison-1-episode-1/) (2020) : moins de fonctionnalités, c'est moins d'empreinte carbone, de charge et de délai ;
-- [Orange](https://www.sofrecom.com/news-insights/impulser-demarche-eco-conception.html) (2022) : 8 mois de travail pour structurer la démarche d'écoconception du groupe.
+- le [site de Digital4Better](https://digital4better.com/actualites/retour-d-experience-l-ecoconception-d-un-site-web-appliquee...a-nous-saison-1-episode-1/) (2020) : moins de fonctionnalités, c'est moins d'empreinte carbone, de charge et de délai.
 
 Services à **forte utilité sociétale** : [circuits courts (2020)](https://www.greenit.fr/2020/01/14/une-appli-eco-concue-pour-favoriser-les-circuits-courts/), [Chalkboard Education (2019)](https://www.24joursdeweb.fr/2019/une-application-qui-sauve-des-vies-et-change-la-notre/), [M-Pedigree (2011)](https://www.greenit.fr/2011/03/02/m-pedigree-sauver-une-vie-par-sms/), [eCall (2011)](https://www.greenit.fr/2011/05/31/ecall-moins-de-tues-sur-les-routes-grace-a-un-sms/).
 
@@ -280,15 +281,12 @@ Listes de sites écoconçus : [Designers Éthiques](https://designersethiques.or
 
 {{% /tab %}}
 
-{{% tab tabName="Design systèmique" %}}
-Pour éviter les effets rebonds et prendre en comptes les externalité négative de l'ensemble de la chaîne de valeur :
-- [Design systemique](https://designersethiques.org/fr/thematiques/design-systemique)
-{{% /tab %}}
-
 {{% tab tabName="Normes internationales" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
 La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) « Technologies de l'information — Écoconception des services numériques — Partie 1 : Écopratiques pour les étapes du cycle de vie » (février 2026) est la première norme internationale dédiée à l'écoconception des services numériques. Elle prolonge l'AFNOR SPEC 2201. Sa première étape, « Requirements gathering, definition and prioritisation » (recueil, définition et priorisation des besoins), pose la même exigence fondatrice que le critère 1.1 du RGESN : questionner la pertinence du besoin avant de concevoir la solution.
 
-Cette norme donne une **portée internationale** au cadre aujourd'hui franco-français du RGESN et de l'AFNOR SPEC 2201, et constitue une référence utile pour les organisations opérant à l'international ou souhaitant anticiper de futures exigences réglementaires.
 {{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}

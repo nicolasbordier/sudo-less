@@ -4,7 +4,7 @@ title: "7.2 - Durées de conservation des données"
 description: "Critère 7.2 du RGESN : donner une date d'expiration à chaque donnée, archiver sur un support froid ce qui est rarement consulté, aider les utilisateurs à repérer leurs données obsolètes, purger automatiquement et suivre l'évolution du stockage."
 icon: "inventory_2"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -189,7 +189,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 16 octobre 2026) couvrent le 7.2 dans deux fiches :
 
-- dans [**« Store data according to the needs of your users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users), déjà citée au [5.8](../../contenus/5-8_archivage-suppression/), le critère « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
+- dans [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), déjà citée au [5.8](../../contenus/5-8_archivage-suppression/), le critère « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
 - dans [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Data lifecycle controls » cite la durée de vie (« Time-to-Live (TTL) »), l'anonymisation et la minimisation des données stockées.
 
 {{% /tab %}}

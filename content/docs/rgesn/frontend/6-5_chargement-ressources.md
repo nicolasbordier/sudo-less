@@ -4,7 +4,7 @@ title: "6.5 - Chargement des seules ressources utiles"
 description: "Critère 6.5 du RGESN : différer le chargement des images, iframes et vidéos hors écran sans retarder l'image principale, charger le JavaScript d'une fonctionnalité quand elle sert, limiter les styles aux composants utilisés et repérer les ressources téléchargées sans jamais être affichées."
 icon: "downloading"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -237,7 +237,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 - [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) : des modules « that load only when needed », sans découpage excessif, qui « can increase overhead, reduce caching efficiency » ;
 - [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) : « Identify and remove unused or dead code » ;
-- [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) et [**« Treat third parties the same as first parties »**](https://www.w3.org/TR/web-sustainability-guidelines/#treat-third-parties-the-same-as-first-parties) : une façade pour les médias lourds et les contenus tiers.
+- [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) et [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : une façade pour les médias lourds et les contenus tiers.
 
 Attention à l'exemple de [**« Defer the loading of non-critical resources »**](https://www.w3.org/TR/web-sustainability-guidelines/#defer-the-loading-of-non-critical-resources) : son `<link rel="prefetch">` fait télécharger une page à chaque visiteur, qu'il l'ouvre ou non. Le niveau `conservative` des Speculation Rules, utilisé par [WordPress 6.8](https://make.wordpress.org/core/2025/03/06/speculative-loading-in-6-8/), ne précharge qu'au début du clic.
 

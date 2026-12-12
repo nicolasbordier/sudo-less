@@ -82,7 +82,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 
 **2. Écrire les hypothèses de cibles** avant d'enquêter : utilisateurs primaires, qui se servent du service, et secondaires, qui en reçoivent le résultat ou l'administrent. Les proto-personas de l'[atelier DesignGouv](#sources-designgouv) servent à cette étape. Chaque hypothèse devient une question à vérifier sur le terrain.
 
-**3. Interroger les cibles sur ce qu'elles font, pas sur ce qu'elles voudraient.** Faire raconter la dernière fois où le besoin s'est présenté (outil utilisé, temps passé, difficulté rencontrée) plutôt que demander si une fonctionnalité les intéresserait : à cette question, la réponse est presque toujours oui, et c'est ainsi que s'accumulent les fonctionnalités jamais utilisées que décrit le [RWEB](#sources-rweb). Noter au passage les terminaux et les connexions utilisés : ils alimentent le [critère 2.1](../../specifications/2-1_profils-materiels/).
+**3. Interroger les cibles sur ce qu'elles font, pas sur ce qu'elles voudraient.** Faire raconter la dernière fois où le besoin s'est présenté (outil utilisé, temps passé, difficulté rencontrée) plutôt que demander si une fonctionnalité les intéresserait : à cette question, la réponse est presque toujours oui, et c'est ainsi que s'accumulent les fonctionnalités jamais utilisées que décrit le [RWEB](#sources-rweb-greenit). Noter au passage les terminaux et les connexions utilisés : ils alimentent le [critère 2.1](../../specifications/2-1_profils-materiels/).
 
 **4. Relier chaque fonctionnalité à un besoin observé.** Une matrice suffit. Ce qui n'est relié à aucun besoin documenté sort du périmètre, ou attend une preuve. Par exemple, pour un service fictif :
 
@@ -92,7 +92,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 | Export PDF | transmettre à sa hiérarchie | secondaire | 2 entretiens sur 12 | remplacée par un lien de partage |
 | Fil d'actualités | aucun | — | demande du commanditaire | écartée |
 
-**5. Pour un service existant, mesurer l'usage de chaque fonctionnalité** avec l'outil de mesure d'audience déjà en place, dans les limites du [critère 1.6](../1-6_collecte-donnees/#complement-mise-en-oeuvre), puis retirer ce qui ne sert pas (fiche RWEB 0003 de l'onglet [« RWEB »](#sources-rweb)).
+**5. Pour un service existant, mesurer l'usage de chaque fonctionnalité** avec l'outil de mesure d'audience déjà en place, dans les limites du [critère 1.6](../1-6_collecte-donnees/#complement-mise-en-oeuvre), puis retirer ce qui ne sert pas (fiche RWEB 0003 de l'onglet [« RWEB (GreenIT) »](#sources-rweb-greenit)).
 
 **6. Documenter** dans la déclaration d'écoconception : les cibles primaires et secondaires, la méthode (nombre d'entretiens, période, autres sources), les besoins retenus et les fonctionnalités écartées, avec leur raison. Le moyen de test demande aussi de « donner accès » aux documents de la phase de recherche : les conserver, anonymisés, à la disposition d'un auditeur.
 
@@ -104,26 +104,26 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="4" id="sources" >}}
+{{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
 
-Le guide d'écoconception des Designers Éthiques consacre une étape entière à la définition du besoin, en amont de toute conception : [Définir le besoin et éliminer ce qui n'est pas essentiel](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/2-definir-le-besoin)
+Le guide d'écoconception des Designers Éthiques consacre une étape entière à la définition du besoin, en amont de toute conception : [Définir le besoin et éliminer ce qui n'est pas essentiel](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/2-definir-le-besoin).
 
-Il rappelle qu'environ 45 % des fonctionnalités demandées ne sont jamais utilisées et que 70 % ne sont pas essentielles, ce qui souligne l'importance de bien connaître les usages, les besoins et les comportements des utilisateurs-cibles avant de concevoir un service.
+Il rappelle qu'une large part des fonctionnalités demandées ne sert jamais (voir les chiffres de la fiche RWEB 0001 dans l'onglet [« RWEB (GreenIT) »](#sources-rweb-greenit)), ce qui souligne l'importance de bien connaître les usages, les besoins et les comportements des utilisateurs-cibles avant de concevoir un service.
 
 {{% /tab %}}
 
-{{% tab tabName="RWEB" %}}
+{{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
 
-Voici quelques exemples issus du RWEB :
+Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) portent sur ce critère :
 
+- [RWEB 0001 — « Éliminer les fonctionnalités non essentielles »](https://rweb.greenit.fr/fr/fiches/RWEB_0001-eliminer-les-fonctionnalites-non-essentielles) : jusqu'à 45 % des fonctionnalités demandées ne sont jamais utilisées et 70 % peuvent être considérées comme non essentielles ; réduire le périmètre fonctionnel dès la conception limite l'impact environnemental et améliore l'utilisabilité.
 - [RWEB 0002 — « Quantifier précisément le besoin »](https://rweb.greenit.fr/fr/fiches/RWEB_0002-quantifier-precisement-le-besoin) : chiffrer précisément chaque dimension fonctionnelle (taux de compression d'image, temps de réponse maximal, nombre d'éléments affichés…) au regard du besoin métier réel plutôt que de s'en tenir à des valeurs par défaut, pour ne pas surdimensionner le service.
 - [RWEB 0003 — « Supprimer les fonctionnalités non utilisées »](https://rweb.greenit.fr/fr/fiches/RWEB_0003-eliminer-les-fonctionnalites-non-utilisees) : mesurer l'usage réel des fonctionnalités en production et désactiver ou supprimer celles qui ne sont pas ou peu utilisées, pour alléger l'application et son empreinte (calcul, stockage, réseau, maintenance).
-- [RWEB 0001 — « Éliminer les fonctionnalités non essentielles »](https://rweb.greenit.fr/fr/fiches/RWEB_0001-eliminer-les-fonctionnalites-non-essentielles) : jusqu'à 45 % des fonctionnalités demandées ne sont jamais utilisées et 70 % peuvent être considérées comme non essentielles ; réduire le périmètre fonctionnel dès la conception limite l'impact environnemental et améliore l'utilisabilité.
 
 {{% /tab %}}
 
@@ -154,6 +154,14 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 Les équipes peuvent également solliciter gratuitement l'accompagnement d'experts en recherche utilisateur via le dispositif [Commando UX](https://design.numerique.gouv.fr/commando-ux/).
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `UX Designer`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Understand user requirements or constraints »**](https://www.w3.org/TR/web-sustainability-guidelines/#understand-user-requirements-or-constraints), d'identifier « the primary and secondary users, and affected communities », puis de s'appuyer sur la recherche, les tests, la mesure d'audience et les avis pour comprendre leurs besoins. Elles ajoutent d'impliquer les utilisateurs tout au long du projet (« Involve users throughout the project »).
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -177,9 +185,11 @@ Exemples de services numériques ayant documenté leurs cibles utilisatrices dan
 {{% /tab %}}
 
 {{% tab tabName="Normes internationales" %}}
-La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) « Technologies de l'information — Écoconception des services numériques — Partie 1 : Écopratiques pour les étapes du cycle de vie » (février 2026) consacre sa première étape, « Requirements gathering, definition and prioritisation » (recueil, définition et priorisation des besoins), à la même exigence que le critère 1.2 du RGESN : identifier précisément les utilisateurs-cibles et leurs besoins avant de concevoir la solution.
 
-Cette norme donne une **portée internationale** à cette exigence, aujourd'hui portée en France par le RGESN et le GR491, et constitue une référence utile pour les organisations opérant à l'international.
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) (février 2026) consacre sa première étape, « Requirements gathering, definition and prioritisation », à l'identification des utilisateurs et de leurs besoins : voir l'onglet [« Normes internationales »](../1-1_evaluation-utilite/#plus-loin-normes-internationales) du critère 1.1.
+
 {{% /tab %}}
 
 {{% tab tabName="Critère associé" %}}
