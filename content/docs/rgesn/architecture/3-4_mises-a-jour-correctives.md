@@ -69,7 +69,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Architecte Logiciel`
 
 **1. Fixer la durée de vie prévue de l'équipement**, puis la durée de support qui en découle. Le [Cyber Resilience Act](#sources-cadre-reglementaire-europeen) (article 13, paragraphe 8) demande que la période de support reflète la durée pendant laquelle le produit devrait être utilisé, avec un minimum de cinq ans, sauf si le produit doit servir moins longtemps. Partir de la durée d'usage attendue chez les utilisateurs, pas de la date de sortie du modèle suivant.
 
-**2. Inventorier les composants logiciels et leur fin de support.** La durée promise ne peut pas dépasser celle des briques qui reçoivent les correctifs : noyau, distribution, bibliothèques, kit de développement du fabricant de la puce. Le même article autorise d'ailleurs à tenir compte du support des composants tiers qui assurent les fonctions essentielles. L'API d'[endoflife.date](https://endoflife.date/), déjà citée au [critère 3.5](../3-5_dissociation-mises-a-jour/#complement-support-a-long-terme-lts), donne ces dates :
+**2. Inventorier les composants logiciels et leur fin de support.** La durée promise ne peut pas dépasser celle des briques qui reçoivent les correctifs : noyau, distribution, bibliothèques, kit de développement du fabricant de la puce. Le même article autorise d'ailleurs à tenir compte du support des composants tiers qui assurent les fonctions essentielles. L'API d'[endoflife.date](https://endoflife.date/), que cite aussi le [critère 3.5](../3-5_dissociation-mises-a-jour/#complement-support-a-long-terme-lts), donne ces dates :
 
 ```sh
 curl -s https://endoflife.date/api/v1/products/yocto/ \
@@ -106,12 +106,13 @@ Les deux s'arrêtent avant l'engagement. Il faut donc prévoir, et budgéter, au
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
-Ce critère rejoint, sans le citer explicitement, deux réglementations européennes qui imposent désormais une obligation légale là où le RGESN formule une recommandation :
+Ce critère rejoint, sans les citer, trois textes européens qui imposent une obligation légale là où le RGESN formule une recommandation :
 
 - Le [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) ([Règlement (UE) 2024/2847](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R2847), entré en vigueur le 10 décembre 2024, pleinement applicable au 11 décembre 2027) impose aux fabricants de produits comportant des éléments numériques de fournir des **mises à jour de sécurité gratuites pendant une durée minimale de 5 ans** après la mise sur le marché — ou pendant la durée de vie prévue du produit si elle est plus courte.
-- La [directive (UE) 2019/771](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32019L0771) « Vente de biens » impose, pour tout bien comportant des éléments numériques, de fournir les **mises à jour nécessaires au maintien de la conformité** pendant la durée que le consommateur peut raisonnablement attendre — une durée de référence de **5 ans pour un smartphone** est généralement retenue dans les analyses de cette directive.
+- La [directive (UE) 2019/771](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32019L0771) « Vente de biens » impose, pour tout bien comportant des éléments numériques, de fournir les **mises à jour nécessaires au maintien de la conformité** pendant la durée que le consommateur peut raisonnablement attendre, sans la chiffrer.
+- Pour les smartphones et tablettes, le [règlement (UE) 2023/1670](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023R1670) sur l'écoconception, applicable depuis le 20 juin 2025, chiffre cette durée : un fabricant qui publie des mises à jour du système d'exploitation doit les rendre disponibles gratuitement pour toutes les unités du modèle **jusqu'à au moins 5 ans après la fin de sa mise sur le marché**, et les correctifs de sécurité au plus tard quatre mois après la publication du correctif dans le système d'origine.
 
-Ces deux textes se complètent : le Cyber Resilience Act cible spécifiquement les mises à jour de **sécurité**, la directive Vente de biens vise plus largement le maintien de la **conformité** du produit. Documenter le respect de ces obligations légales dans la déclaration d'écoconception permet de valider ce critère par la même occasion.
+Ces textes se complètent : le Cyber Resilience Act cible les mises à jour de **sécurité**, la directive Vente de biens le maintien de la **conformité**, le règlement 2023/1670 la durée de mise à disposition sur les terminaux mobiles. Documenter leur respect dans la déclaration d'écoconception aide à répondre au [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), sans le remplacer : la durée de maintenance doit couvrir toute la durée de vie prévue de l'équipement.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -124,9 +125,9 @@ Ces deux textes se complètent : le Cyber Resilience Act cible spécifiquement l
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut. C'est un cas attendu et sans ambiguïté : FACE est un service web sans terminal associé commercialisé, exactement le cas d'exclusion prévu par la case « Applicabilité » du critère — contrairement aux critères voisins de cette même fiche (3.1, 3.2, 3.3), qui portaient eux sur l'architecture du service web lui-même et s'appliquaient donc pleinement.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification. C'est le cas d'exclusion prévu par la case « Applicabilité » : FACE est un service web, commercialisé sans terminal associé.
 
-Pour un cas concret côté matériel grand public, [Fairphone](https://www.fairphone.com/software-longevity) a systématiquement dépassé ses propres engagements de départ : le Fairphone 3 (2019), initialement promis pour 5 ans de mises à jour, en a finalement reçu 7 ; le Fairphone 4 (2021), annoncé pour 5 ans avec l'ambition d'atteindre 7, est aujourd'hui garanti jusqu'en 2028 ; le Fairphone 5 (2023) vise d'emblée 8 à 10 ans de mises à jour de sécurité. Quelques années plus tard, Google (Pixel 8, octobre 2023) et Samsung (Galaxy S24, janvier 2024) ont chacun porté leur propre engagement standard de 5 à **7 ans** de mises à jour. La chronologie suggère que Fairphone avait déjà normalisé ce niveau d'engagement avant que les deux plus gros acteurs du marché ne l'adoptent à leur tour — mais aucune source consultée n'établit de lien de cause à effet explicite entre les deux ; il s'agit d'une coïncidence de calendrier documentée, pas d'une influence directe confirmée.
+Côté matériel grand public, [Fairphone](https://www.fairphone.com/software-longevity) publie l'historique des mises à jour de chaque modèle. Le Fairphone 3, sorti en 2019, a reçu sa dernière mise à jour en juin 2026, près de sept ans plus tard. Le Fairphone 5 (2023) est garanti au moins huit ans, avec cinq mises à jour majeures d'Android. Google (Pixel 8, octobre 2023) et Samsung (Galaxy S24, janvier 2024) ont depuis porté leur propre engagement à **7 ans** de mises à jour.
 
 {{% /tab %}}
 
@@ -134,7 +135,10 @@ Pour un cas concret côté matériel grand public, [Fairphone](https://www.fairp
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
-Ce critère est le pendant logiciel du [critère 1.10](../../strategie/1-10_api-materiel/) (API ouvertes pour prolonger la durée de vie du matériel) : le 1.10 porte sur l'**ouverture des API matérielles** pour permettre à des tiers de prendre le relais après l'arrêt du support officiel, tandis que le 3.4 porte sur l'engagement du **fournisseur lui-même** à maintenir le logiciel à jour tout au long de la durée de vie annoncée de l'équipement. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), déjà cité au critère 1.10, et le [Cyber Resilience Act](#sources-cadre-reglementaire-europeen) relèvent tous deux de la même vague réglementaire européenne récente sur la durabilité des objets connectés, mais couvrent des aspects distincts et complémentaires (accès aux données vs sécurité des mises à jour).
+- le [critère 1.10](../../strategie/1-10_api-materiel/) (API ouvertes pour le matériel) : des API qui permettent à d'autres de prendre le relais après la fin du support ;
+- le [critère 3.5](../3-5_dissociation-mises-a-jour/) (dissociation des mises à jour) : des correctifs livrés sans les évolutions ;
+- le [critère 3.6](../3-6_mises-a-jour-incrementielles/) (mises à jour incrémentielles) : des correctifs qui ne transfèrent que ce qui change ;
+- le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : la durée pendant laquelle l'équipement reste utilisable.
 
 {{% /tab %}}
 {{< /tabs >}}

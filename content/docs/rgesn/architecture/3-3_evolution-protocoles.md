@@ -96,7 +96,7 @@ dig +short AAAA exemple.fr
 
 Une réponse vide signale un domaine joignable seulement en IPv4. Le cas est courant : le 12 décembre 2026, ni ecoresponsable.numerique.gouv.fr, qui publie le RGESN, ni github.com, ni api.github.com ne déclaraient d'adresse IPv6. Pour le premier, la correction est dans la zone DNS : GitHub Pages, qui l'héberge, fournit des adresses IPv6 (`2606:50c0:8000::153` à `2606:50c0:8003::153`) à déclarer en enregistrements AAAA.
 
-**2. Tester depuis un poste sans IPv4**, comme le demande la mise en œuvre. `curl -6 -sI https://exemple.fr/` vérifie un domaine. Pour un parcours complet, avec ses services tiers, désactiver IPv4 sur un poste Linux, parcourir le service et chercher les requêtes en échec dans le panneau Network :
+**2. Tester depuis un poste sans IPv4**, comme le demande la mise en œuvre. `curl -6 -sI https://exemple.fr/` vérifie un domaine. Pour un parcours complet, avec ses services tiers, désactiver IPv4 sur un poste Linux, parcourir le service et chercher les requêtes en échec dans l'onglet **Réseau** des outils de développement :
 
 ```sh
 nmcli connection modify "<connexion>" ipv4.method disabled
@@ -119,7 +119,7 @@ done
 
 Le résultat attendu : TLS 1.3 et 1.2 acceptés, 1.1 et 1.0 refusés. L'option `-cipher DEFAULT@SECLEVEL=0` est nécessaire avec OpenSSL 3 : sans elle, c'est le client qui refuse TLS 1.1 et 1.0, et le test affiche « refusé » même si le serveur les accepte. La ligne Apache de la mise en œuvre comporte une coquille : il faut lire `SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1`. Avec Nginx : `ssl_protocols TLSv1.2 TLSv1.3;`. Pour un audit plus complet, voir les [« Outils de test »](#complement-outils-de-test).
 
-**5. Justifier le protocole d'échange de données** de chaque flux, à l'aide des onglets [« Protocoles d'échange de données »](#complement-protocoles-dechange-de-donnees) et [« Activer HTTP/2 et HTTP/3 »](#complement-activer-http2-et-http3). La colonne **Protocol** du panneau Network, à afficher par un clic droit sur les en-têtes de colonnes, indique `h2` ou `h3` pour chaque ressource, y compris celles des services tiers.
+**5. Justifier le protocole d'échange de données** de chaque flux, à l'aide des onglets [« Protocoles d'échange de données »](#complement-protocoles-dechange-de-donnees) et [« Activer HTTP/2 et HTTP/3 »](#complement-activer-http2-et-http3). La colonne **Protocole** de l'onglet Réseau, à afficher par un clic droit sur les en-têtes de colonnes, indique `h2` ou `h3` pour chaque ressource, y compris celles des services tiers.
 
 **6. Documenter** dans la déclaration d'écoconception, pour chaque domaine : IPv6, redirection HTTPS et HSTS, versions de TLS acceptées, version de HTTP, et le format d'échange retenu avec sa justification.
 
@@ -196,7 +196,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 Pour vérifier concrètement les trois volets du critère plutôt que de les présumer respectés :
 
-- [test-ipv6.com](https://test-ipv6.com/) diagnostique l'accessibilité IPv6 d'un service et détecte les composants qui ne fonctionnent qu'en IPv4.
+- Le test de site d'[internet.nl](https://internet.nl/) vérifie, pour un domaine public, l'adressage IPv6, la redirection vers HTTPS, les versions de TLS acceptées et l'en-tête HSTS. Il ne teste que le domaine saisi : les services tiers appelés se vérifient avec l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre).
 - [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) audite la configuration TLS d'un serveur public (versions supportées, suites de chiffrement, note de A à F) ; [testssl.sh](https://testssl.sh/) fait de même en ligne de commande, utile pour l'intégrer en CI/CD ou tester un serveur non accessible publiquement.
 - Le [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) génère une configuration TLS prête à l'emploi (Apache, Nginx, etc.) selon le niveau de compatibilité souhaité, sans les versions de TLS obsolètes : c'est l'équivalent, pour tous les serveurs, de la ligne de configuration Apache citée dans la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère.
 
@@ -213,7 +213,7 @@ Pour vérifier concrètement les trois volets du critère plutôt que de les pr�
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C recoupent directement ce critère dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing) : « Choose communication protocols that balance user needs, security, and sustainability... Prioritize secure options like HTTPS and SFTP/SSH, avoid insecure legacy protocols such as HTTP and FTP, and adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead. »
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) recoupent directement ce critère dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing) : « Choose communication protocols that balance user needs, security, and sustainability... Prioritize secure options like HTTPS and SFTP/SSH, avoid insecure legacy protocols such as HTTP and FTP, and adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead. »
 
 La même fiche propose une architecture événementielle plutôt que des API synchrones, quand elle réduit la charge du serveur : c'est la question du protocole d'échange de données que pose le RGESN.
 
@@ -228,11 +228,11 @@ La même fiche propose une architecture événementielle plutôt que des API syn
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, mais leur justification montre une conformité partielle plutôt qu'un rejet global : « Le service numérique repose sur le protocole HTTPS. La version de TLS utilisée prend en charge la version la plus récente (...) : TLS v1.3. Cependant, à ce jour, le service numérique n'est pas accessible en IPv6. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »** : « Le service numérique repose sur le protocole HTTPS. La version de TLS utilisée prend en charge la version la plus récente (...) : TLS v1.3. Cependant, à ce jour, le service numérique n'est pas accessible en IPv6. »
 
-Ce cas illustre bien la structure du critère : les trois volets (adressage, chiffrement, échange de données) sont évalués indépendamment, et il suffit qu'un seul ne soit pas respecté — ici l'IPv6 — pour que le critère dans son ensemble soit marqué « Non validé », même si les deux autres volets (HTTPS, TLS 1.3) sont pleinement conformes.
+HTTPS et TLS 1.3 relèvent d'un même volet, le chiffrement, qui est conforme. L'adressage ne l'est pas, faute d'IPv6. Le troisième volet, le protocole d'échange de données, n'est pas documenté : la déclaration dit seulement que les protocoles sont « pérennes et adaptés à ses fonctionnalités ».
 
-[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) valide les trois volets à la fois, en une phrase : « l'hébergeur Datacampus est accessible en IPv6 / HTTPS / TLS 1.3. » Pour un service public comme pour FACE, l'IPv6 dépend d'abord du choix de l'hébergeur.
+[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) valide le critère en une phrase : « l'hébergeur Datacampus est accessible en IPv6 / HTTPS / TLS 1.3. » Cela couvre l'adressage et le chiffrement, pas l'échange de données. Et un hébergeur accessible en IPv6 ne garantit pas que les services tiers le soient, alors que le moyen de test les inclut : le même audit en cite au moins deux, Google Tag Manager et le calculateur d'impactco2.fr (voir le [critère 2.10](../../specifications/2-10_services-tiers/#plus-loin-retours-dexperiences)).
 
 {{% /tab %}}
 

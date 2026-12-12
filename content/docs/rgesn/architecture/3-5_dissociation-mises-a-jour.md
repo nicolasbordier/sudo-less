@@ -126,13 +126,13 @@ Une forte hausse des `feat` d'une année à l'autre est un signal d'obésiciel �
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
 
-Le critère précise lui-même être « en particulier pertinent pour un service numérique de type API / composants / bibliothèque / framework / outils open source » — c'est exactement le terrain du [Semantic Versioning](https://semver.org/lang/fr/) (SemVer), la convention de numérotation `MAJOR.MINOR.PATCH` devenue standard de facto dans l'écosystème open source (npm, la plupart des gestionnaires de paquets) :
+Pour les API, bibliothèques et frameworks que vise en priorité le critère, la convention de numérotation de référence est le [Semantic Versioning](https://semver.org/lang/fr/) (SemVer), `MAJOR.MINOR.PATCH`, suivie par npm et la plupart des gestionnaires de paquets :
 
 - **PATCH** (ex. 2.1.3 → 2.1.4) : correction de bug rétrocompatible, sans nouvelle fonctionnalité — c'est la « mise à jour corrective » du critère.
 - **MINOR** (ex. 2.1.4 → 2.2.0) : ajout de fonctionnalité rétrocompatible — une « mise à jour évolutive » qui ne casse rien d'existant.
 - **MAJOR** (ex. 2.2.0 → 3.0.0) : changement non rétrocompatible.
 
-Adopter SemVer donne mécaniquement à l'utilisateur (ou à l'outil de gestion de dépendances) le moyen de distinguer une mise à jour corrective d'une mise à jour évolutive **par le seul numéro de version**, sans avoir à lire une description — la condition de base pour permettre l'installation dissociée demandée par le critère.
+L'utilisateur, ou son gestionnaire de dépendances, distingue ainsi une mise à jour corrective d'une évolutive **par le seul numéro de version** : c'est ce qui rend possible l'installation dissociée.
 
 {{% /tab %}}
 
@@ -142,7 +142,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Porteur de projet`
 
 Le critère demande explicitement un « journal de modifications (changelog) ». [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) est la convention la plus largement adoptée pour structurer ce document : chaque version y liste ses changements sous des catégories fixes — `Ajouté`, `Modifié`, `Déprécié`, `Supprimé`, `Corrigé`, `Sécurité` — la catégorie `Corrigé`/`Sécurité` correspondant directement aux mises à jour correctives du critère, les autres aux mises à jour évolutives.
 
-Un changelog structuré de cette façon permet à l'utilisateur (ou à un outil automatisé) de savoir immédiatement, pour chaque version publiée, si elle ne contient que des corrections — et donc si elle peut être installée sans risque de changement de comportement — sans avoir à lire le code source ou les tickets de développement associés.
+L'utilisateur voit ainsi, pour chaque version, si elle ne contient que des corrections et peut s'installer sans changement de comportement.
 
 {{% /tab %}}
 
@@ -154,12 +154,12 @@ Le critère encourage explicitement les « versions long-term support ». Cette 
 
 | Langage / Runtime | Politique de support | Détail |
 |---|---|---|
-| [Node.js](https://nodejs.org/en/about/previous-releases) | LTS explicite | Une nouvelle version majeure tous les 6 mois, mais une version sur deux est désignée **LTS** : elle ne reçoit plus de nouvelles fonctionnalités mais continue de recevoir des correctifs de sécurité et de bugs pendant **30 mois** après son passage en LTS — une cible stable sur laquelle ne recevoir que des mises à jour correctives, exactement la logique demandée par ce critère. |
+| [Node.js](https://nodejs.org/en/about/previous-releases) | LTS explicite | Jusqu'à Node.js 26, une version majeure tous les 6 mois, dont une sur deux devient **LTS** : elle ne reçoit plus de fonctionnalités, seulement des correctifs de sécurité et de bugs, pendant **30 mois**. À partir de Node.js 27 (avril 2027), le projet [ne publie plus qu'une version majeure par an](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule), qui devient LTS en octobre : Node.js 27 recevra des correctifs jusqu'en avril 2030. Dans les deux cas, une cible stable sur laquelle ne recevoir que des mises à jour correctives. |
 | [Java](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) | LTS explicite | Une version LTS tous les 2 ans (8, 11, 17, 21, 25…) avec un support à paliers : 5 ans de correctifs (Premier Support), +3 ans supplémentaires (Extended Support), puis un support illimité mais sans correctif (Sustaining Support). |
 | [Python](https://devguide.python.org/versions/) | Support équivalent, sans le nom « LTS » | Chaque version bénéficie d'un cycle de 5 ans normalisé par [PEP 602](https://peps.python.org/pep-0602/) : 2 ans de correctifs de bugs, puis 3 ans supplémentaires en corrections de sécurité uniquement. |
 | C / C++ | Pas de LTS au niveau du langage | Une norme ISO (C++17, C++20, C++23…) n'est **jamais dépréciée ni mise en fin de vie** en tant que telle — la notion de support à long terme s'applique au **compilateur** (GCC, Clang…) ou à la distribution qui le fournit, pas au standard lui-même. Vérifier le [statut de support C++ de GCC](https://gcc.gnu.org/projects/cxx-status.html), pas une hypothétique « version LTS du C++ ». |
-| [Rust](https://github.com/rust-lang/rfcs/pull/2483) | Aucun LTS | Modèle 100 % rolling release (nouvelle version stable toutes les 6 semaines, seule la dernière est officiellement supportée). Une RFC proposant un canal LTS a été discutée mais jamais adoptée. Les *editions* (2015, 2018, 2021, 2024) ne sont pas un mécanisme de support dans la durée : ce sont des épisodes de langage optionnels qui évitent de casser la compatibilité, et les éditions plus anciennes ne sont jamais mises en fin de vie — mais elles ne reçoivent pas non plus de correctifs qui leur seraient propres. |
-| [Go](https://go.dev/doc/devel/release) | Aucun LTS | Politique différente de Rust pour un résultat similaire : **les deux dernières versions majeures** sont supportées en permanence (nouvelle version majeure tous les 6 mois, donc environ 1 an de support glissant par version), avec des correctifs de sécurité mineurs (1.6.1, 1.6.2…). Pas de branche LTS séparée : l'équipe Go encourage explicitement la mise à jour continue plutôt qu'un engagement de support long sur une version figée. |
+| [Rust](https://github.com/rust-lang/rfcs/pull/2483) | Aucun LTS | Une version stable toutes les 6 semaines, et seule la dernière est supportée. Une RFC proposant un canal LTS a été discutée mais jamais adoptée. Les *editions* (2015, 2018, 2021, 2024) ne sont pas un support dans la durée : elles évitent de casser la compatibilité, sans recevoir de correctifs propres. |
+| [Go](https://go.dev/doc/devel/release) | Aucun LTS | Politique différente de Rust pour un résultat similaire : **les deux dernières versions majeures** sont supportées en permanence (nouvelle version majeure tous les 6 mois, donc environ 1 an de support glissant par version), avec des correctifs de sécurité mineurs (1.26.1, 1.26.2…). Pas de branche LTS séparée : l'équipe Go encourage explicitement la mise à jour continue plutôt qu'un engagement de support long sur une version figée. |
 
 Le même principe existe aussi au niveau des systèmes d'exploitation, avec là encore des politiques très variées :
 
@@ -179,12 +179,32 @@ Le signal à retenir : une politique « LTS » n'est pas un standard universel �
 ---
 
 ###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="1" id="sources" >}}
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) recoupent ce critère dans la fiche [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), critère de succès « Maintaining compatibility » :
+
+- « Clearly explain whether updates are major changes that may affect performance or smaller updates that fix issues or improve security » : c'est le premier point du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), le journal des modifications qui sépare corrections et évolutions ;
+- « Maintain compatibility for as long as reasonably possible » : c'est le deuxième point, des évolutions qui n'empêchent pas le service de fonctionner pendant la durée de maintenance des systèmes supportés.
+
+Les WSG ne demandent ni l'installation dissociée des correctifs ni de versions à support long.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification que ce statut — cohérent avec la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère elle-même, qui précise qu'il concerne « plus rarement » les services destinés aux utilisateurs finaux comme FACE, et davantage les API, bibliothèques et frameworks.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification. La case « Applicabilité » ne prévoit pourtant cette exclusion que pour un service qui ne propose pas de mises à jour évolutives, et la déclaration ne dit pas que FACE n'en reçoit plus. La [« Mise en œuvre »](#rgesn-mise-en-oeuvre) indique seulement que le critère concerne « plus rarement » un service destiné aux utilisateurs finals. Pour un service web, l'installation dissociée n'a guère de sens, puisque le navigateur charge toujours la dernière version. Le premier point du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) reste en revanche applicable : un journal des modifications qui indique, pour chaque version, s'il s'agit d'une correction ou d'une évolution.
 
 {{% /tab %}}
 
