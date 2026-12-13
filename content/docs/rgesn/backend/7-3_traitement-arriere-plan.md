@@ -4,7 +4,7 @@ title: "7.3 - Information sur un traitement en cours"
 description: "Critère 7.3 du RGESN : bloquer le second envoi d'un formulaire, afficher un message de statut accessible, traiter en tâche de fond ce qui est long et ignorer les doublons côté serveur."
 icon: "hourglass_top"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -151,7 +151,7 @@ Testé le 30 octobre 2026 dans Chromium 155, sur un serveur local qui répond en
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="3" id="sources" >}}
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
@@ -162,11 +162,17 @@ Le conseil voisin, [« Est-ce que l'intégration d'un traitement asynchrone a é
 
 {{% /tab %}}
 
-{{% tab tabName="RWEB (GreenIT) et Designers Éthiques" %}}
+{{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) ne rattache aucune fiche au 7.3. [**RWEB 0007 — « Proposer un traitement asynchrone lorsque c'est possible »**](https://rweb.greenit.fr/fr/fiches/RWEB_0007-proposer-un-traitement-asynchrone-lorsque-c-est-possible) en traite le cas le plus long : l'utilisateur lance le traitement, puis est prévenu à la fin, « via la réception d'un e-mail ou d'une notification ». Son principe de validation : **aucun** traitement synchrone de plus d'une minute.
+
+{{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
 
 Les Designers Éthiques, dans [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), rangent le 7.3 parmi les interactions à concevoir. Sans information, l'utilisateur « risque de relancer l'action et de générer des requêtes superflues ».
 
@@ -220,7 +226,8 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
 - le [critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/) (requêtes pendant la saisie) : limiter les requêtes avant l'envoi, comme le 7.3 les limite pendant ;
 - le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (impacts des fonctionnalités) : informer avant de lancer un traitement coûteux, quand le 7.3 informe pendant ;
 - le [critère 4.13](../../ux-ui/4-13_notifications/) (notifications) : le courriel de fin de traitement en est une ;
-- le [critère 7.1](../7-1_cache-serveur/) (cache serveur) : un résultat déjà calculé n'a pas besoin de page d'attente.
+- le [critère 7.1](../7-1_cache-serveur/) (cache serveur) : un résultat déjà calculé n'a pas besoin de page d'attente ;
+- le [critère 8.10](../../hebergement/8-10_decalage-asynchrone/) (traitements décalés) : une tâche de fond peut attendre l'heure où l'électricité est la moins carbonée.
 
 {{% /tab %}}
 {{< /tabs >}}

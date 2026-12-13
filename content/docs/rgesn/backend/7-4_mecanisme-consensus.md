@@ -4,7 +4,7 @@ title: "7.4 - Mécanisme de consensus sobre"
 description: "Critère 7.4 du RGESN : se demander d'abord si une blockchain est nécessaire, écarter la preuve de travail, choisir la preuve d'enjeu ou d'autorité, régler la fréquence des blocs et mesurer la consommation des nœuds."
 icon: "token"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -79,11 +79,11 @@ Le choix de la blockchain et la pertinence de l'algorithme de consensus choisi a
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`, `Développeur`
 
-**1. Justifier le recours à une blockchain**, en comparant avec les alternatives de l'onglet « Faut-il une blockchain ? ». Le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité du service) s'applique aussi à ce choix technique.
+**1. Justifier le recours à une blockchain**, en comparant avec les alternatives de l'onglet [« Faut-il une blockchain ? »](#complement-faut-il-une-blockchain). Le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité du service) s'applique aussi à ce choix technique.
 
 **2. Sur une blockchain publique, écarter la preuve de travail**, et y écrire le moins possible. Pour prouver l'existence de documents, regrouper leurs empreintes (`SHA-256`) dans un arbre de Merkle et n'inscrire que sa racine, une fois par jour par exemple : une transaction au lieu d'une par document. Aucune donnée personnelle ne va dans la chaîne.
 
-**3. Sur un réseau privé ou de consortium, choisir la preuve d'autorité.** Hyperledger Besu, un client Ethereum qui sert aussi aux réseaux privés, recommande QBFT, « the recommended enterprise-grade consensus protocol for private networks ». Il ne prend plus en charge Ethash, sa preuve de travail ([documentation](https://docs.besu-eth.org/private-networks/how-to/configure/consensus)).
+**3. Sur un réseau privé ou de consortium, choisir la preuve d'autorité.** Besu (anciennement Hyperledger Besu), un client Ethereum qui sert aussi aux réseaux privés, recommande QBFT, « the recommended enterprise-grade consensus protocol for private networks ». Il ne prend plus en charge Ethash, sa preuve de travail ([documentation](https://docs.besu-eth.org/private-networks/how-to/configure/consensus)).
 
 **4. Régler la fréquence des blocs**, comme le demande le RGESN. Par défaut, QBFT produit un bloc chaque seconde, même vide, soit 86 400 blocs par jour. Dans le fichier `genesis.json` :
 
@@ -99,11 +99,11 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système
 }
 ```
 
-Un bloc toutes les cinq secondes au plus quand il y a des transactions, et un bloc vide par minute au plus quand il n'y en a pas, soit au plus 1 440 blocs vides par jour ([documentation QBFT](https://docs.besu-eth.org/private-networks/how-to/configure/consensus/qbft)). Le nombre de validateurs se règle aussi : QBFT en demande quatre pour tolérer une panne, et chacun de plus ajoute un serveur.
+Au plus un bloc toutes les cinq secondes quand il y a des transactions, et au plus un bloc vide par minute quand il n'y en a pas, soit au plus 1 440 blocs vides par jour ([documentation QBFT](https://docs.besu-eth.org/private-networks/how-to/configure/consensus/qbft)). Le nombre de validateurs se règle aussi : QBFT en demande quatre pour tolérer une panne, et chacun de plus ajoute un serveur.
 
 **5. Mesurer la consommation des nœuds** que le service opère : relevé de l'hébergeur ou wattmètre, multiplié par le nombre de nœuds, en kWh par an, l'indicateur de MiCA.
 
-**6. Documenter** dans la déclaration d'écoconception, comme l'exige le moyen de test. Par exemple : « Réseau de consortium Hyperledger Besu, consensus QBFT, quatre validateurs. Un bloc vide par minute au plus. Consommation estimée : 1 200 kWh par an. Seules les racines d'arbres de Merkle sont inscrites, une fois par jour. »
+**6. Documenter** dans la déclaration d'écoconception, comme l'exige le moyen de test. Par exemple : « Réseau de consortium Besu, consensus QBFT, quatre validateurs. Au plus un bloc vide par minute. Consommation estimée : 1 200 kWh par an. Seules les racines d'arbres de Merkle sont inscrites, une fois par jour. »
 
 {{% /tab %}}
 
@@ -131,7 +131,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 | Mécanisme | Qui valide les blocs | Ce qui consomme | Critère 7.4 |
 |---|---|---|---|
-| Preuve de travail | Le premier mineur qui résout un calcul | Le calcul lui-même, dont la difficulté augmente avec le nombre de mineurs | **Non validé** |
+| Preuve de travail | Le premier mineur qui résout un calcul | Le calcul lui-même, dont la difficulté augmente avec la puissance de calcul du réseau | **Non validé** |
 | Preuve d'enjeu | Un validateur tiré au sort parmi ceux qui ont immobilisé des jetons | Les nœuds du réseau | Compatible |
 | Preuve d'enjeu déléguée | Des délégués élus par les détenteurs de jetons | Les nœuds des délégués | Compatible |
 | Preuve d'autorité | Des validateurs identifiés et autorisés | Les nœuds des validateurs | Compatible, pour un réseau privé ou de consortium |
@@ -146,7 +146,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
 
-**Ethereum** est passé de la preuve de travail à la preuve d'enjeu le 15 septembre 2022, lors de la « Merge ». D'après l'étude du Crypto Carbon Ratings Institute (CCRI) citée par [ethereum.org](https://ethereum.org/en/energy-consumption/), ce changement a réduit la consommation électrique annuelle du réseau de « more than 99.988% ».
+**Ethereum** est passé de la preuve de travail à la preuve d'enjeu le 15 septembre 2022, lors de la « [Merge](https://ethereum.org/roadmap/merge/) ». D'après l'étude du Crypto Carbon Ratings Institute (CCRI) citée par [ethereum.org](https://ethereum.org/energy-consumption/), ce changement a réduit la consommation électrique annuelle du réseau de « more than 99.988% ».
 
 La même page compare des consommations annuelles, dont les périmètres diffèrent :
 
@@ -156,7 +156,7 @@ La même page compare des consommations annuelles, dont les périmètres diffèr
 | Ethereum avant la Merge (preuve de travail) | 21 TWh |
 | Ethereum après la Merge (preuve d'enjeu) | 0,0026 TWh, soit 2 601 MWh |
 
-Le même réseau, aux mêmes usages, consomme environ 8 000 fois moins sans minage. Le critère 7.4 est classé **Prioritaire** pour cette raison.
+Le même réseau, aux mêmes usages, consomme environ 8 000 fois moins sans minage. Cet écart montre le poids du mécanisme de consensus dans l'impact d'un service.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -175,7 +175,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 Le règlement européen sur les marchés de crypto-actifs (MiCA, règlement (UE) 2023/1114) oblige les prestataires de services sur crypto-actifs à publier, sur leur site, les principales incidences négatives sur le climat et l'environnement du mécanisme de consensus de chaque crypto-actif proposé (article 66, paragraphe 5). Les émetteurs le font dans leur livre blanc.
 
-Le règlement délégué (UE) 2025/422, publié le 31 mars 2025, en fixe le contenu ([texte adopté](https://data.consilium.europa.eu/doc/document/ST-17034-2024-INIT/en/pdf)) :
+Le règlement délégué (UE) 2025/422, publié le 31 mars 2025, en fixe le contenu ([texte publié](https://eur-lex.europa.eu/eli/reg_del/2025/422/oj/fra)) :
 
 - un indicateur obligatoire, la **consommation d'énergie annuelle**, en kWh ;
 - au-delà de **500 000 kWh** par an, des indicateurs supplémentaires sur l'énergie et les émissions de gaz à effet de serre.
@@ -193,6 +193,8 @@ MiCA ne concerne que les crypto-actifs. Un service public qui utilise une blockc
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
+Les déclarations ont été relues le 13 décembre 2026.
+
 | Site | Déclaration | Justification |
 |---|---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable | — |
@@ -200,9 +202,9 @@ MiCA ne concerne que les crypto-actifs. Un service public qui utilise une blockc
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable | « Le service ne repose pas sur un mécanisme de consensus. » |
 | [SPOTE](https://spote.developpement-durable.gouv.fr/) | Non détaillé | — |
 
-**Aucun des services relevés n'utilise de blockchain.** Le critère est pourtant classé **Prioritaire** : pour un service qui en utilise une, le choix du mécanisme décide à lui seul de l'essentiel de l'impact.
+**Aucun des services relevés n'utilise de blockchain.** Pour un service qui en utilise une, l'onglet [« Ordres de grandeur »](#complement-ordres-de-grandeur) montre l'écart entre deux mécanismes.
 
-**Ethereum** montre qu'un changement de mécanisme est possible, mais coûteux : sa chaîne en preuve d'enjeu a fonctionné près de deux ans en parallèle avant la Merge de 2022. Pour un nouveau service, le choix se fait dès la conception.
+**Ethereum** montre qu'un changement de mécanisme est possible, mais coûteux : sa chaîne en preuve d'enjeu, la Beacon Chain, a fonctionné en parallèle du 1er décembre 2020 à la Merge du 15 septembre 2022 ([ethereum.org](https://ethereum.org/roadmap/merge/)). Pour un nouveau service, le choix se fait dès la conception.
 
 {{% /tab %}}
 
@@ -211,6 +213,7 @@ MiCA ne concerne que les crypto-actifs. Un service public qui utilise une blockc
 Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 - le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité) : une blockchain doit répondre à un besoin qu'une base de données ne couvre pas ;
+- le [critère 3.1](../../architecture/3-1_architecture-composants/) (composants écoconçus) : son moyen de test cite le minage parmi les « briques technologiques particulièrement énergivores » ;
 - le [critère 7.2](../7-2_durees-conservation/) (durées de conservation) : une donnée inscrite dans la chaîne ne peut pas être supprimée ;
 - le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (impacts des fournisseurs) : une blockchain fournie en service relève aussi de l'évaluation des fournisseurs.
 

@@ -4,7 +4,7 @@ title: "7.2 - Durées de conservation des données"
 description: "Critère 7.2 du RGESN : donner une date d'expiration à chaque donnée, archiver sur un support froid ce qui est rarement consulté, aider les utilisateurs à repérer leurs données obsolètes, purger automatiquement et suivre l'évolution du stockage."
 icon: "inventory_2"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -70,7 +70,7 @@ Pour valider ce critère, définir des dates d'expiration pour les informations 
 ###
 ### Complément pour appliquer concrètement cette recommandation
 
-Le [critère 5.8](../../contenus/5-8_archivage-suppression/) traite des **contenus** publiés : il détaille déjà l'inventaire des durées, le cadre du RGPD et des archives publiques, la purge en SQL, les partitions, la rotation des journaux et la mesure de la taille des bases. Le 7.2 étend la démarche à **toutes les données** du serveur, et ajoute trois exigences : l'archivage sur un support froid, une interface de récupération et des indicateurs pour l'utilisateur.
+Le [critère 5.8](../../contenus/5-8_archivage-suppression/) traite des **contenus** publiés : il détaille l'inventaire des durées, le cadre du RGPD et des archives publiques, la purge en SQL, les partitions, la rotation des journaux et la mesure de la taille des bases. Le 7.2 étend la démarche à **toutes les données** du serveur, et ajoute trois exigences : l'archivage sur un support froid, une interface de récupération et des indicateurs pour l'utilisateur.
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -79,7 +79,7 @@ Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
 
 **1. Compléter l'inventaire des durées** du [critère 5.8](../../contenus/5-8_archivage-suppression/) avec les données que le service produit sans les publier : comptes, fichiers déposés, files de tâches, fichiers temporaires, caches, exports générés, journaux et sauvegardes. Chacune reçoit une durée et une action à l'échéance : archiver ou supprimer.
 
-**2. Porter la date d'expiration sur la donnée**, dès sa création, plutôt que de la recalculer lors de la purge :
+**2. Porter la date d'expiration sur la donnée**, dès que l'échéance est connue, à la création ou à la clôture, plutôt que de la recalculer lors de la purge :
 
 ```sql
 ALTER TABLE dossier ADD COLUMN archive_le timestamptz,
@@ -113,7 +113,7 @@ aws s3api put-bucket-lifecycle-configuration --bucket mon-service \
   --lifecycle-configuration file://cycle-de-vie.json --endpoint-url https://s3.fr-par.scw.cloud
 ```
 
-Les pièces jointes passent en archive au bout de 90 jours et sont supprimées au bout de trois ans. Les classes et les délais minimaux varient selon l'hébergeur ([Scaleway](https://www.scaleway.com/en/docs/object-storage/api-cli/lifecycle-rules-api/)). La restauration d'un fichier archivé prend du temps, ce qui convient aux données rarement consultées.
+Les pièces jointes passent en archive au bout de 90 jours et sont supprimées au bout de trois ans. Chez Scaleway, une règle créée depuis avril 2026 doit laisser un fichier au moins 90 jours en classe standard avant son passage en `GLACIER`. La commande remplace aussi toute la configuration de cycle de vie du bucket : elle doit reprendre les règles existantes ([documentation](https://www.scaleway.com/en/docs/object-storage/storage-classes/lifecycle-rules/)). Les classes et les délais varient selon l'hébergeur. La restauration d'un fichier archivé prend du temps, ce qui convient aux données rarement consultées.
 
 **4. Calculer l'indicateur de l'utilisateur** :
 
@@ -160,16 +160,6 @@ La durée annoncée doit être celle qui s'applique vraiment. Par défaut, Nextc
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache une fiche au critère 7.2 : [**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees). Elle demande une durée de rétention pour « chaque donnée stockée ». Son principe de validation : **aucune** donnée stockée inutilisée.
-
-Son exemple, présenté comme « une base Oracle en Java », utilise en fait Berkeley DB Java Edition, une base clé-valeur d'Oracle. La fiche affirme aussi que « de nombreux SGBDR » gèrent une durée de vie native, ce qui n'est le cas ni de PostgreSQL ni de MySQL (voir le 5.8).
-
-{{% /tab %}}
-
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
@@ -183,13 +173,27 @@ Deux critères de la [recommandation n°2 de la famille Backend](https://gr491.i
 
 {{% /tab %}}
 
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache deux fiches au critère 7.2.
+
+[**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees) demande une durée de rétention pour « chaque donnée stockée ». Son principe de validation : **aucune** donnée stockée inutilisée.
+
+Son exemple, présenté comme « une base Oracle en Java », utilise en fait Berkeley DB Java Edition, une base clé-valeur d'Oracle. La fiche affirme aussi que « de nombreux SGBDR » gèrent une durée de vie native, ce qui n'est le cas ni de PostgreSQL ni de MySQL (voir le 5.8).
+
+[**RWEB 0023 — « Réduire le volume de données stockées au strict nécessaire »**](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire), que cite aussi le critère [5.8](../../contenus/5-8_archivage-suppression/), décrit le cycle d'un rapport annuel : stocké sur SSD à sa sortie, archivé sur un stockage classique un mois plus tard, supprimé au bout de dix ans. Son délai de « 18 mois » pour respecter le RGPD n'a pas de valeur générale : chaque durée se déduit de la finalité du traitement.
+
+{{% /tab %}}
+
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent le 7.2 dans deux fiches :
 
-- dans [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), déjà citée au [5.8](../../contenus/5-8_archivage-suppression/), le critère « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
+- dans [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), que cite aussi le critère [5.8](../../contenus/5-8_archivage-suppression/), le critère de succès « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
 - dans [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Data lifecycle controls » cite la durée de vie (« Time-to-Live (TTL) »), l'anonymisation et la minimisation des données stockées.
 
 {{% /tab %}}
@@ -207,8 +211,8 @@ Les déclarations ont été relues et le code source de DiaLog consulté le 30 o
 
 | Site | Déclaration | Justification |
 |---|---|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | **Non validé** | « A faire : Définir une politique de suppression de données » |
-| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | **Non validé** | « Les données sont horodatées mais aucune stratégie de suppression ou d'archivage identifiée. » |
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non validé | « A faire : Définir une politique de suppression de données » |
+| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non validé | « Les données sont horodatées mais aucune stratégie de suppression ou d'archivage identifiée. » |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | En cours de validation | « A voir avec le client. » |
 | [SPOTE](https://spote.developpement-durable.gouv.fr/) | Non détaillé | — |
 
@@ -228,7 +232,8 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Produit`
 - le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte des données) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
 - le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) (poids des fichiers) : la limite de poids freine la croissance, la durée de conservation l'arrête ;
 - le [critère 7.4](../7-4_mecanisme-consensus/) (consensus) : une donnée inscrite dans une blockchain ne peut plus être supprimée ;
-- le [critère 8.8](../../hebergement/8-8_donnees-chaudes-froides/) (données chaudes et froides), auquel renvoie le 7.2 pour le stockage des archives.
+- le [critère 8.8](../../hebergement/8-8_donnees-chaudes-froides/) (données chaudes et froides) : le 7.2 y renvoie pour le stockage des archives ;
+- le [critère 8.9](../../hebergement/8-9_duplication-donnees/) (duplication des données) : une donnée supprimée reste dans les sauvegardes jusqu'à leur propre expiration.
 
 {{% /tab %}}
 {{< /tabs >}}
