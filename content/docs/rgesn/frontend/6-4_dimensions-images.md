@@ -4,7 +4,7 @@ title: "6.4 - Dimensions des images adaptées à l'affichage"
 description: "Critère 6.4 du RGESN : classer les images (vectorielles, à taille fixe, fluides), régler srcset et sizes en tenant compte de la densité de l'écran, redimensionner à l'envoi les images des contributeurs et contrôler le résultat sur plusieurs contextes d'affichage."
 icon: "photo_size_select_large"
 date: "2026-10-21T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -193,7 +193,7 @@ Ces durées sont courtes sur un ordinateur récent, mais se répètent à chaque
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 6.4 ». La plus proche, déjà présentée au [critère 5.2](../../contenus/5-2_compression-images/), est [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur) (priorité 5/5) : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ». Elle apporte :
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 6.4 ». La plus proche, que cite aussi le [critère 5.2](../../contenus/5-2_compression-images/), est [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur), notée **4/5** en impact environnemental et **5/5** en priorité : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ». Elle apporte :
 
 - **une mesure** : « Comparez le nombre de pixels de l'image chargée au nombre de pixels réellement affichés », la taille d'affichage étant surtout fixée par le CSS ;
 - **un seuil**, que le RGESN ne donne pas : les kilo-octets téléchargés inutilement doivent rester **inférieurs ou égaux à 5 % du total**. DiaLog et le site du RGESN le dépassent sur ordinateur ;
