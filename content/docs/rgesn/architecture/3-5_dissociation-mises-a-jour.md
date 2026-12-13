@@ -4,7 +4,7 @@ title: "3.5 - Dissociation des mises à jour correctives et évolutives"
 description: "Critère 3.5 du RGESN : pourquoi et comment dissocier les mises à jour correctives des mises à jour évolutives, avec changelog et politique de support à long terme."
 icon: "manage_history"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -150,28 +150,27 @@ L'utilisateur voit ainsi, pour chaque version, si elle ne contient que des corre
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
 
-Le critère encourage explicitement les « versions long-term support ». Cette politique se traduit très différemment d'un langage ou runtime à l'autre, à connaître avant de calquer une politique de version sur un seul exemple :
+Le critère encourage les versions « long-term support », une politique qui varie beaucoup d'un langage à l'autre :
 
 | Langage / Runtime | Politique de support | Détail |
 |---|---|---|
 | [Node.js](https://nodejs.org/en/about/previous-releases) | LTS explicite | Jusqu'à Node.js 26, une version majeure tous les 6 mois, dont une sur deux devient **LTS** : elle ne reçoit plus de fonctionnalités, seulement des correctifs de sécurité et de bugs, pendant **30 mois**. À partir de Node.js 27 (avril 2027), le projet [ne publie plus qu'une version majeure par an](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule), qui devient LTS en octobre : Node.js 27 recevra des correctifs jusqu'en avril 2030. Dans les deux cas, une cible stable sur laquelle ne recevoir que des mises à jour correctives. |
 | [Java](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) | LTS explicite | Une version LTS tous les 2 ans (8, 11, 17, 21, 25…) avec un support à paliers : 5 ans de correctifs (Premier Support), +3 ans supplémentaires (Extended Support), puis un support illimité mais sans correctif (Sustaining Support). |
 | [Python](https://devguide.python.org/versions/) | Support équivalent, sans le nom « LTS » | Chaque version bénéficie d'un cycle de 5 ans normalisé par [PEP 602](https://peps.python.org/pep-0602/) : 2 ans de correctifs de bugs, puis 3 ans supplémentaires en corrections de sécurité uniquement. |
-| C / C++ | Pas de LTS au niveau du langage | Une norme ISO (C++17, C++20, C++23…) n'est **jamais dépréciée ni mise en fin de vie** en tant que telle — la notion de support à long terme s'applique au **compilateur** (GCC, Clang…) ou à la distribution qui le fournit, pas au standard lui-même. Vérifier le [statut de support C++ de GCC](https://gcc.gnu.org/projects/cxx-status.html), pas une hypothétique « version LTS du C++ ». |
 | [Rust](https://github.com/rust-lang/rfcs/pull/2483) | Aucun LTS | Une version stable toutes les 6 semaines, et seule la dernière est supportée. Une RFC proposant un canal LTS a été discutée mais jamais adoptée. Les *editions* (2015, 2018, 2021, 2024) ne sont pas un support dans la durée : elles évitent de casser la compatibilité, sans recevoir de correctifs propres. |
-| [Go](https://go.dev/doc/devel/release) | Aucun LTS | Politique différente de Rust pour un résultat similaire : **les deux dernières versions majeures** sont supportées en permanence (nouvelle version majeure tous les 6 mois, donc environ 1 an de support glissant par version), avec des correctifs de sécurité mineurs (1.26.1, 1.26.2…). Pas de branche LTS séparée : l'équipe Go encourage explicitement la mise à jour continue plutôt qu'un engagement de support long sur une version figée. |
+| [Go](https://go.dev/doc/devel/release) | Aucun LTS | **Les deux dernières versions majeures** sont supportées (une tous les 6 mois, soit environ 1 an de support par version), avec des correctifs mineurs (1.26.1, 1.26.2…). L'équipe Go encourage la mise à jour continue plutôt qu'une version figée. |
 
-Le même principe existe aussi au niveau des systèmes d'exploitation, avec là encore des politiques très variées :
+Il en va de même pour les systèmes d'exploitation :
 
 | Système d'exploitation | Politique de support | Détail |
 |---|---|---|
 | [Ubuntu](https://ubuntu.com/about/release-cycle) | LTS explicite | Une version LTS tous les deux ans, avec **5 ans de mises à jour de sécurité** (extensible à 10 ans via Ubuntu Pro), contre 9 mois seulement pour une version standard. |
-| [Debian](https://www.debian.org/releases/) | LTS explicite, à paliers | Une version stable tous les ~2 ans : **3 ans** de support standard par l'équipe sécurité Debian, puis **2 ans** supplémentaires de LTS assurés par une équipe de volontaires/entreprises distincte, et enfin une **Extended LTS (ELTS)** commerciale (via [Freexian](https://www.freexian.com/lts/extended/)) qui peut porter le total à 10 ans. |
-| [RHEL](https://access.redhat.com/support/policy/updates/errata) | LTS le plus long du marché | Cycle de **10 ans** en 3 phases (Full Support, Maintenance Support, Extended Life Phase), extensible via l'add-on **Extended Life Cycle Support (ELS)** de 1 à 3 ans supplémentaires — jusqu'à 14 ans de couverture cumulée sur certaines versions mineures. |
-| [Windows](https://learn.microsoft.com/en-us/windows/whats-new/ltsc/overview) | Deux canaux distincts | Le canal grand public (General Availability Channel) reçoit une mise à jour de fonctionnalités par an, supportée 2 à 3 ans. Le canal **LTSC** (Long-Term Servicing Channel), réservé aux systèmes spécialisés (matériel médical, caisses enregistreuses, guichets automatiques), ne reçoit aucune mise à jour de fonctionnalités mais un support figé de **5 ans** (10 ans pour la variante IoT). |
-| macOS | Pas de politique LTS publiée | Apple ne publie **aucun engagement officiel de durée de support** — une nouvelle version majeure par an, avec des correctifs de sécurité généralement maintenus sur les **deux versions précédentes** en plus de la dernière (donc ~3 ans de facto), sans annonce publique de fin de support ni garantie contractuelle (suivi communautaire via [endoflife.date](https://endoflife.date/macos)). |
+| [Debian](https://www.debian.org/releases/) | LTS explicite, à paliers | Une version stable tous les ~2 ans : **3 ans** de support par l'équipe sécurité, puis **2 ans** de LTS par une équipe distincte, et une **Extended LTS** commerciale ([Freexian](https://www.freexian.com/lts/extended/)) jusqu'à 10 ans au total. |
+| [RHEL](https://access.redhat.com/support/policy/updates/errata) | LTS le plus long du marché | **10 ans** de correctifs (Full Support puis Maintenance Support). Depuis RHEL 9, les extensions payantes Extended Life Cycle Premium et Long-Life les prolongent jusqu'à **14 ans** sur certaines versions mineures. |
+| [Windows](https://learn.microsoft.com/en-us/windows/whats-new/ltsc/overview) | Deux canaux distincts | Le canal grand public reçoit une mise à jour de fonctionnalités par an, supportée 2 à 3 ans. Le canal **LTSC**, réservé aux systèmes spécialisés (matériel médical, caisses enregistreuses), n'en reçoit aucune et garantit **5 ans** de correctifs (10 ans en version IoT). |
+| macOS | Pas de politique LTS publiée | **Aucun engagement de durée** : une version majeure par an, et en pratique des correctifs de sécurité pour les deux précédentes, soit environ 3 ans (suivi sur [endoflife.date](https://endoflife.date/macos)). |
 
-Le signal à retenir : une politique « LTS » n'est pas un standard universel — elle doit être définie et documentée pour le langage/framework/OS réellement utilisé, plutôt que supposée par analogie avec Node.js ou Ubuntu.
+Une politique « LTS » n'a rien d'universel : la vérifier pour le langage, le framework et le système réellement utilisés, plutôt que la supposer par analogie avec Node.js ou Ubuntu.
 
 {{% /tab %}}
 {{< /tabs >}}

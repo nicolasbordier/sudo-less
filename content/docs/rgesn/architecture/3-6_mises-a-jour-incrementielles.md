@@ -4,7 +4,7 @@ title: "3.6 - Mises à jour incrémentielles"
 description: "Critère 3.6 du RGESN : pourquoi et comment proposer des mises à jour incrémentielles plutôt que de remplacer tout le code du service à chaque mise à jour."
 icon: "difference"
 date: "2026-07-15T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -103,8 +103,8 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Porteur de projet`
 
 Les deux principaux magasins d'applications mobiles ont chacun développé un mécanisme de découpage du binaire qui illustre concrètement la « séparation du code binaire en petites entités » demandée par le critère :
 
-- **Android** — le format [Android App Bundle](https://developer.android.com/guide/app-bundle) (obligatoire pour les nouvelles applications publiées sur Google Play depuis août 2021, à la place de l'APK monolithique) permet à Google Play de générer et servir des **APK optimisés par appareil** (architecture processeur, densité d'écran, langue), puis d'utiliser le [Play Feature Delivery](https://developer.android.com/guide/playcore/feature-delivery) pour ne télécharger certains modules qu'à la demande (installation conditionnelle ou différée). Lors d'une mise à jour, Google Play calcule en plus un **patch delta** entre la version installée et la nouvelle version : seules les portions binaires modifiées sont retransmises, au lieu de l'APK complet. À son lancement en 2018, Google annonçait une réduction de taille de **23 % pour LinkedIn** et de **35 % pour Twitter** ([TechCrunch](https://techcrunch.com/2018/05/08/googles-new-android-app-bundles-promise-to-make-apps-radically-smaller/)). En 2021, une application publiée en App Bundle pesait en moyenne **15 %** de moins qu'un APK universel ([Google](https://android-developers.googleblog.com/2021/06/the-future-of-android-app-bundles-is.html)).
-- **iOS** — le mécanisme d'[« App Thinning »](https://help.apple.com/xcode/mac/current/en.lproj/devbbdc5ce4f.html) d'Apple combine deux techniques pertinentes pour ce critère : le **Slicing**, qui ne délivre à chaque appareil que les ressources correspondant à sa configuration (résolution d'écran, architecture) plutôt qu'un binaire universel contenant toutes les variantes, et les **On-Demand Resources**, qui permettent de ne télécharger certains contenus (niveaux de jeu, assets volumineux) qu'au moment où l'utilisateur en a effectivement besoin, sans attendre une mise à jour complète de l'application.
+- **Android** : le format [Android App Bundle](https://developer.android.com/guide/app-bundle), obligatoire pour les nouvelles applications publiées sur Google Play depuis août 2021, permet à Google Play de servir à chaque appareil un APK limité à son processeur, à sa densité d'écran et à sa langue ; [Play Feature Delivery](https://developer.android.com/guide/playcore/feature-delivery) ne télécharge certains modules qu'à la demande. Pour une mise à jour, Google Play n'envoie qu'un correctif entre la version installée et la nouvelle. Depuis le correctif fichier par fichier introduit en 2016, une mise à jour pèse en moyenne **65 % de moins** que l'application complète, contre 47 % avec bsdiff ([Google](https://android-developers.googleblog.com/2016/12/saving-data-reducing-the-size-of-app-updates-by-65-percent.html)).
+- **iOS** : l'[« App Thinning »](https://help.apple.com/xcode/mac/current/en.lproj/devbbdc5ce4f.html) d'Apple ne livre à chaque appareil que les ressources de sa configuration (résolution d'écran, architecture), au lieu d'un binaire universel. Les **On-Demand Resources**, qui téléchargeaient certains contenus seulement au moment où l'utilisateur en avait besoin, ont été déclarées en voie d'abandon à la WWDC 2025, au profit de [Background Assets](https://developer.apple.com/videos/play/wwdc2025/325/), qui suit le même principe.
 
 Dans les deux cas, le principe est le même que celui demandé par le critère : plus le binaire est découpé finement en amont, plus une mise à jour ultérieure peut se limiter aux seules entités réellement modifiées.
 
@@ -149,6 +149,12 @@ Le W3C vise le chargement initial, le critère 3.6 les mises à jour, mais le d�
 {{% tab tabName="Retours d'expériences" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification. La case « Applicabilité » n'exclut pourtant que les services sans mises à jour. FACE est une application web monopage, écrite avec Angular ([critère 3.1](../3-1_architecture-composants/#plus-loin-retours-dexperiences)) : à chaque déploiement, les navigateurs de ses utilisateurs retéléchargent les fichiers modifiés, ce qui est le cas web de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre). La déclaration pouvait indiquer si ces fichiers portent une empreinte de leur contenu, ce qui limite le retéléchargement aux seuls fichiers modifiés.
+
+Trois autres services web montrent que la déclaration et le fonctionnement réel ne coïncident pas toujours. Constats du 13 décembre 2026 :
+
+- [Les e-novateurs](https://les-enovateurs.com/eco-conception) jugent que le critère « ne s'adresse pas à un service web » et le marquent « Non applicable ». Pourtant Next.js nomme leurs fichiers d'après leur contenu (`/_next/static/css/bde73138bb0390cb.css`) et les sert avec `Cache-Control: public, max-age=31536000, immutable` : un lecteur ne retélécharge que ce qui a changé.
+- [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) ne traite pas le critère, alors que ses fichiers suivent le même principe (`/build/app.69ef393d.css`, mis en cache un an).
+- Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide, ses mises à jour étant selon lui incrémentielles « comme pour la plupart des sites web ». Ses fichiers ne portent pourtant qu'un numéro de version (`jquery.min.js?ver=3.7.1`) et arrivent sans `Cache-Control` ni `Expires` : le navigateur doit deviner combien de temps les garder. Sa déclaration le reconnaît au [critère 6.2](../../frontend/6-2_cache-navigateur/) : « Le cache côté client n'est pas mis en place. »
 
 {{% /tab %}}
 

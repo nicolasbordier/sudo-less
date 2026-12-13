@@ -4,7 +4,7 @@ title: "3.4 - Mises à jour correctives des équipements"
 description: "Critère 3.4 du RGESN : pourquoi et comment garantir la disponibilité de mises à jour correctives pendant toute la durée de vie prévue des équipements liés au service (IoT, objets connectés)."
 icon: "security_update_good"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -128,6 +128,8 @@ Ces textes se complètent : le Cyber Resilience Act cible les mises à jour de *
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification. C'est le cas d'exclusion prévu par la case « Applicabilité » : FACE est un service web, commercialisé sans terminal associé.
 
 Côté matériel grand public, [Fairphone](https://www.fairphone.com/software-longevity) publie l'historique des mises à jour de chaque modèle. Le Fairphone 3, sorti en 2019, a reçu sa dernière mise à jour en juin 2026, près de sept ans plus tard. Le Fairphone 5 (2023) est garanti au moins huit ans, avec cinq mises à jour majeures d'Android. Google (Pixel 8, octobre 2023) et Samsung (Galaxy S24, janvier 2024) ont depuis porté leur propre engagement à **7 ans** de mises à jour.
+
+Les enceintes SoundTouch de Bose, que cite aussi le [critère 1.10](../../strategie/1-10_api-materiel/#complement-mise-en-oeuvre), montrent l'étape 5 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) appliquée en fin de vie plutôt que dès la conception. Bose a publié leur API locale le 7 janvier 2026 et mis à jour l'application pour qu'elle les pilote sans ses serveurs, avant la fermeture de son cloud le 6 mai 2026. Les enceintes restent utilisables, mais ne reçoivent plus de mise à jour de sécurité.
 
 {{% /tab %}}
 

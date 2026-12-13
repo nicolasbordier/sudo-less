@@ -4,7 +4,7 @@ title: "3.3 - Évolution technique des protocoles"
 description: "Critère 3.3 du RGESN : pourquoi et comment garantir la pérennité du service face à l'évolution des protocoles réseau (IPv6, HTTPS/TLS, protocoles d'échange de données)."
 icon: "network_check"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -135,7 +135,7 @@ Le critère cite REST, SOAP, GraphQL et Protocol Buffers sans trancher : le choi
 - [**GraphQL**](https://graphql.org/) : le client ne demande que les champs dont il a besoin, au prix d'un traitement supplémentaire côté serveur à chaque requête ;
 - [**gRPC**](https://grpc.io/) et [**Protocol Buffers**](https://protobuf.dev/) : un encodage binaire sur HTTP/2, adapté aux échanges internes à fort volume, de service à service.
 
-**Le format d'encodage pèse moins qu'on ne le dit.** Les gains de 20 à 50 % souvent annoncés pour les formats binaires sont mesurés face à du JSON non compressé. L'étude [« A Benchmark of JSON-compatible Binary Serialization Specifications »](https://arxiv.org/abs/2201.03051) (Viotti et Kinderkhedia, université d'Oxford, 2022) les compare à du JSON **compressé en gzip**, sur 480 documents réels :
+**Le format d'encodage pèse moins qu'on ne le dit.** Les gains de 20 à 50 % souvent annoncés pour les formats binaires sont mesurés face à du JSON non compressé. L'étude [« A Benchmark of JSON-compatible Binary Serialization Specifications »](https://arxiv.org/abs/2201.03051) (Viotti et Kinderkhedia, université d'Oxford, 2022) les compare au JSON **compressé** (meilleur résultat entre GZIP, LZ4 et LZMA), sur 27 documents représentatifs tirés des 480 de la suite de tests SchemaStore :
 
 | Format (compressé) | Schéma | Gain médian face au JSON compressé | Usage typique |
 |---|---|---:|---|
@@ -146,7 +146,7 @@ Le critère cite REST, SOAP, GraphQL et Protocol Buffers sans trancher : le choi
 
 Une fois la compression HTTP en place ([critère 6.3](../../frontend/6-3_compression-ressources/)), un format binaire **sans schéma** n'apporte presque rien. Le gain vient des formats **avec schéma**, qui n'envoient pas le nom des champs à chaque message.
 
-Un format compact réduit la taille de la réponse, mais une réponse servie depuis un cache évite la requête elle-même, ce qui est souvent le gain le plus important. Le critère demande de documenter le choix, pas d'imposer un protocole.
+Un format compact réduit la taille de la réponse, mais une réponse servie depuis un cache évite la requête elle-même, ce qui est souvent le gain le plus important.
 
 {{% /tab %}}
 
@@ -165,7 +165,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
       ssl_certificate_key server.key;
   }
   ```
-- HTTP/3 : nécessite un binaire Nginx compilé avec `--with-http_v3_module` (pas présent par défaut dans tous les paquets pré-compilés) et repose sur QUIC (UDP) en plus de TLS :
+- HTTP/3 : nécessite le module `--with-http_v3_module`, absent de certains paquets, et repose sur QUIC (UDP) :
   ```nginx
   server {
       listen 443 quic reuseport;
@@ -176,7 +176,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
       add_header Alt-Svc 'h3=":443"; ma=86400';
   }
   ```
-  Le port 443 est volontairement partagé entre HTTP/3 (QUIC/UDP) et HTTPS (TCP) ; l'en-tête `Alt-Svc` annonce aux clients compatibles que HTTP/3 est disponible sur ce port.
+  L'en-tête `Alt-Svc` annonce aux navigateurs que HTTP/3 est disponible sur le même port, en UDP.
 
 **Apache httpd** :
 
@@ -185,8 +185,8 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
   LoadModule http2_module modules/mod_http2.so
   Protocols h2 http/1.1
   ```
-  L'ordre compte : le protocole le plus à gauche est le plus préféré par le serveur.
-- HTTP/3 : **Apache httpd ne le prend pas en charge**. Il n'existe pas de module `mod_http3` dans ses sources, contrairement à ce que laissent entendre certains articles : HTTP/3 repose sur QUIC, un protocole UDP, alors qu'Apache est conçu autour de connexions TCP. Pour proposer HTTP/3, il faut placer devant Apache un proxy inverse ou un CDN qui le gère (Nginx, Caddy…), Apache continuant de servir HTTP/1.1 ou HTTP/2 en interne.
+  Le premier protocole de la liste est le préféré.
+- HTTP/3 : **Apache httpd ne le prend pas en charge**, faute de module QUIC. Placer devant lui un proxy inverse ou un CDN qui le gère (Nginx, Caddy…).
 
 {{% /tab %}}
 
@@ -194,11 +194,9 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-Pour vérifier concrètement les trois volets du critère plutôt que de les présumer respectés :
-
 - Le test de site d'[internet.nl](https://internet.nl/) vérifie, pour un domaine public, l'adressage IPv6, la redirection vers HTTPS, les versions de TLS acceptées et l'en-tête HSTS. Il ne teste que le domaine saisi : les services tiers appelés se vérifient avec l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre).
 - [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) audite la configuration TLS d'un serveur public (versions supportées, suites de chiffrement, note de A à F) ; [testssl.sh](https://testssl.sh/) fait de même en ligne de commande, utile pour l'intégrer en CI/CD ou tester un serveur non accessible publiquement.
-- Le [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) génère une configuration TLS prête à l'emploi (Apache, Nginx, etc.) selon le niveau de compatibilité souhaité, sans les versions de TLS obsolètes : c'est l'équivalent, pour tous les serveurs, de la ligne de configuration Apache citée dans la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère.
+- Le [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) produit, pour chaque serveur (Apache, Nginx…), une configuration TLS sans les versions obsolètes, comme la ligne Apache de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -215,8 +213,6 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) recoupent directement ce critère dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing) : « Choose communication protocols that balance user needs, security, and sustainability... Prioritize secure options like HTTPS and SFTP/SSH, avoid insecure legacy protocols such as HTTP and FTP, and adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead. »
 
-La même fiche propose une architecture événementielle plutôt que des API synchrones, quand elle réduit la charge du serveur : c'est la question du protocole d'échange de données que pose le RGESN.
-
 {{% /tab %}}
 {{< /tabs >}}
 
@@ -230,9 +226,15 @@ La même fiche propose une architecture événementielle plutôt que des API syn
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »** : « Le service numérique repose sur le protocole HTTPS. La version de TLS utilisée prend en charge la version la plus récente (...) : TLS v1.3. Cependant, à ce jour, le service numérique n'est pas accessible en IPv6. »
 
-HTTPS et TLS 1.3 relèvent d'un même volet, le chiffrement, qui est conforme. L'adressage ne l'est pas, faute d'IPv6. Le troisième volet, le protocole d'échange de données, n'est pas documenté : la déclaration dit seulement que les protocoles sont « pérennes et adaptés à ses fonctionnalités ».
+Le chiffrement (HTTPS, TLS 1.3) est conforme ; l'adressage ne l'est pas, faute d'IPv6. Le troisième volet, le protocole d'échange de données, n'est pas documenté : la déclaration dit seulement que les protocoles sont « pérennes et adaptés à ses fonctionnalités ».
 
-[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) valide le critère en une phrase : « l'hébergeur Datacampus est accessible en IPv6 / HTTPS / TLS 1.3. » Cela couvre l'adressage et le chiffrement, pas l'échange de données. Et un hébergeur accessible en IPv6 ne garantit pas que les services tiers le soient, alors que le moyen de test les inclut : le même audit en cite au moins deux, Google Tag Manager et le calculateur d'impactco2.fr (voir le [critère 2.10](../../specifications/2-10_services-tiers/#plus-loin-retours-dexperiences)).
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) est dans la même situation, HTTPS avec TLS 1.3 mais pas d'IPv6, et en conclut l'inverse : « Validé », avec cette « Limitation : IPv6 non encore supporté par l'hébergeur Scalingo ». Le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) exige IPv6 : c'est la conclusion de FACE qui est conforme. Le 13 décembre 2026, dialog.beta.gouv.fr ne déclarait toujours pas d'adresse IPv6.
+
+Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) valide le critère : « Le site prend bien en compte le protocole HTTPS (avec une version de TLS récente) et est accessible en IPV6. » Le 13 décembre 2026, son domaine n'avait aucun enregistrement AAAA, ce que l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) suffit à voir.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) valident le critère sans parler des protocoles, en invoquant les mises à jour de la Debian de leur serveur. Grâce à Cloudflare placé devant le site, le test confirme IPv6 et TLS 1.3. Le 13 décembre 2026, le site acceptait pourtant encore TLS 1.0 et 1.1, que la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère demande de désactiver ; Cloudflare permet de fixer une version minimale.
+
+[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) valide le critère en une phrase : « l'hébergeur Datacampus est accessible en IPv6 / HTTPS / TLS 1.3. » L'échange de données n'est pas traité, et l'hébergeur ne répond pas pour les services tiers, que le moyen de test inclut : le même audit en cite au moins deux, Google Tag Manager et le calculateur d'impactco2.fr (voir le [critère 2.10](../../specifications/2-10_services-tiers/#plus-loin-retours-dexperiences)).
 
 {{% /tab %}}
 

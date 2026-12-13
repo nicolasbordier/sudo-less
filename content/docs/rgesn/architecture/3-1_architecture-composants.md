@@ -4,7 +4,7 @@ title: "3.1 - Architecture, ressources et composants écoconçus"
 description: "Critère 3.1 du RGESN : pourquoi et comment vérifier que l'architecture, les frameworks et les composants utilisés sont eux-mêmes conçus pour réduire leurs impacts environnementaux."
 icon: "extension"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,14 +73,14 @@ Le critère est validé si le choix de frameworks et composants de l'architectur
 ###
 ### Complément pour appliquer concrètement cette recommandation
 
-{{< tabs tabTotal="2" id="complement" >}}
+{{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 **1. Inventorier les briques de l'architecture**, avec leur version : frameworks front et back, environnement d'exécution, base de données, intergiciels, composants d'interface ([critère 2.9](../../specifications/2-9_composants-interface/#complement-mise-en-oeuvre)) et services tiers ([critère 2.10](../../specifications/2-10_services-tiers/#complement-mise-en-oeuvre)). Signaler d'emblée celles que vise le moyen de test : apprentissage automatique ([famille Algorithmie](../../algorithmie/)), minage et mécanismes de consensus ([critère 7.4](../../backend/7-4_mecanisme-consensus/)), réalité virtuelle ou augmentée. Leur présence impose la solution la plus sobre par défaut et une justification écrite.
 
-**2. Comparer au moins deux options pour chaque choix structurant**, puisque le moyen de test demande « un comparatif avec les autres options possibles ». Les classements génériques (onglets [« Étude énergie par langage »](#sources-etude-energie-par-langage) et [« Benchmarks frameworks API »](#sources-benchmarks-frameworks-api)) orientent le choix ; une mesure sur un prototype de la fonctionnalité la plus fréquente le tranche :
+**2. Comparer au moins deux options pour chaque choix structurant**, puisque le moyen de test demande « un comparatif avec les autres options possibles ». Les classements génériques (onglets [« Étude énergie par langage »](#sources-etude-energie-par-langage) et [« Benchmarks frameworks API »](#complement-benchmarks-frameworks-api)) orientent le choix ; une mesure sur un prototype de la fonctionnalité la plus fréquente le tranche :
 
 | Mesure | Front | Back |
 |---|---|---|
@@ -106,6 +106,18 @@ Pour mesurer la consommation d'un composant ou d'un algorithme plutôt que de se
 - [Scaphandre](https://github.com/hubblo-org/scaphandre) mesure la consommation de chaque processus, quel que soit son langage : il sert à comparer deux frameworks back-end sous la même charge (voir les pages [Outils > Dev Back](../../../outils/par-metier/dev-back/) et [Outils > Run](../../../outils/par-phase-projet/run/)).
 
 {{% /tab %}}
+
+{{% tab tabName="Benchmarks frameworks API" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+
+Une fois le langage choisi, l'écart entre deux frameworks du **même** écosystème peut lui aussi être significatif. [TechEmpower Framework Benchmarks](https://github.com/TechEmpower/FrameworkBenchmarks) reste la référence la plus large pour comparer des frameworks API entre eux (plaintext, sérialisation JSON, requêtes base de données) : elle couvre notamment [Actix](https://actix.rs/), [Axum](https://github.com/tokio-rs/axum) et [Rocket](https://rocket.rs/) côté Rust, Quarkus côté Java, [FastAPI](https://fastapi.tiangolo.com/) côté Python, ainsi que plusieurs frameworks Go. À noter : le projet a été **archivé en mars 2026** — les derniers résultats publiés restent utilisables pour comparer l'ordre de grandeur entre frameworks d'un même écosystème, mais ne sont plus mis à jour.
+
+Côté Java spécifiquement, [Quarkus](https://quarkus.io/) compilé en natif avec [GraalVM](https://www.graalvm.org/) change la donne par rapport à un déploiement JVM classique : la documentation officielle de Quarkus donne l'exemple d'une application `getting-started` démarrant en **0,012 s** en mode natif (contre plusieurs secondes en JVM traditionnelle), la JVM embarquée étant réduite et les métadonnées de classes résolues à la compilation plutôt qu'à l'exécution. Quarkus natif se comporte ainsi davantage comme un binaire compilé, proche de Go ou Rust en démarrage et en empreinte mémoire, que comme une JVM traditionnelle.
+
+Un débit de requêtes plus élevé n'est pas strictement équivalent à une consommation énergétique plus faible (cela dépend aussi du profil de charge et du matériel), mais traiter plus de requêtes avec le même CPU va structurellement dans le même sens que l'[étude Pereira et al.](#sources-etude-energie-par-langage) : moins de temps CPU par requête, c'est moins d'énergie consommée pour un même service rendu.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -113,7 +125,7 @@ Pour mesurer la consommation d'un composant ou d'un algorithme plutôt que de se
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="5" id="sources" >}}
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
@@ -130,19 +142,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) est la so
 
 - [**RWEB 0029 — « Utiliser la version la plus récente du langage et de la plate-forme »**](https://rweb.greenit.fr/fr/fiches/RWEB_0029-utiliser-la-version-la-plus-recente-du-langage) : chaque nouvelle version d'un langage serveur apporte des gains de performance et de gestion mémoire — exemple donné : PHP 8.0 et son compilateur JIT (Just in Time), qui compile et met en cache certaines parties du code, améliorant à la fois la performance et la gestion mémoire.
 - [**RWEB 0068 — « Utiliser certains forks applicatifs orientés "performance" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0068-utiliser-certains-forks-applicatifs-orientes-performance) : un fork optimisé d'un logiciel open source offre généralement le même périmètre fonctionnel pour une consommation de ressources réduite — exemple donné : préférer [KeyDB](https://docs.keydb.dev/) (fork multi-thread de Redis) à Redis lui-même. KeyDB n'a toutefois publié aucune version depuis octobre 2023 ; le fork de Redis activement maintenu est aujourd'hui [Valkey](https://valkey.io/), sous l'égide de la Linux Foundation.
-- [**RWEB 0086 — « Utiliser un serveur asynchrone »**](https://rweb.greenit.fr/fr/fiches/RWEB_0086-utiliser-un-serveur-asynchrone) : les serveurs asynchrones ([Nginx](https://nginx.org/), Node.js…) évitent de créer un processus ou un thread par requête. Chiffres donnés : Nginx sert 2 fois plus de requêtes par seconde qu'[Apache](https://httpd.apache.org/) ; [Gwan](http://gwan.com/) (peu utilisé mais cité en exemple) sert 4 fois plus de requêtes par seconde que Nginx, en 4 fois moins de temps, pour 2 fois moins de RAM consommée.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont trois recommandations qui recoupent directement le critère 3.1 :
-
-- [**« Use the latest stable language version »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-latest-stable-language-version) : utiliser la dernière version stable du langage et du framework choisis, comme la fiche [RWEB 0029](#sources-rweb-greenit).
-- [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : revoir régulièrement les dépendances pour retirer les bibliothèques inutilisées, limiter les dépendances externes au strict nécessaire, et ne pas remplacer des bibliothèques de sécurité éprouvées par des implémentations maison au nom de la sobriété.
-- [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : privilégier l'approche la plus performante pour le besoin réel, en pesant effort de développement contre performance et impact environnemental — un code sur-mesure bien maîtrisé n'est pas toujours le choix le plus sobre face à une solution existante déjà optimisée.
+- [**RWEB 0086 — « Utiliser un serveur asynchrone »**](https://rweb.greenit.fr/fr/fiches/RWEB_0086-utiliser-un-serveur-asynchrone) : les serveurs asynchrones ([Nginx](https://nginx.org/), Node.js…) évitent de créer un processus ou un thread par requête. Chiffre donné : Nginx sert 2 fois plus de requêtes par seconde qu'[Apache](https://httpd.apache.org/).
 
 {{% /tab %}}
 
@@ -156,15 +156,15 @@ Ce classement est discuté. L'étude [« It's Not Easy Being Green: On the Energ
 
 {{% /tab %}}
 
-{{% tab tabName="Benchmarks frameworks API" %}}
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-Une fois le langage choisi, l'écart entre deux frameworks du **même** écosystème peut lui aussi être significatif. [TechEmpower Framework Benchmarks](https://github.com/TechEmpower/FrameworkBenchmarks) reste la référence la plus large pour comparer des frameworks API entre eux (plaintext, sérialisation JSON, requêtes base de données) : elle couvre notamment [Actix](https://actix.rs/), [Axum](https://github.com/tokio-rs/axum) et [Rocket](https://rocket.rs/) côté Rust, Quarkus côté Java, [FastAPI](https://fastapi.tiangolo.com/) côté Python, ainsi que plusieurs frameworks Go. À noter : le projet a été **archivé en mars 2026** — les derniers résultats publiés restent utilisables pour comparer l'ordre de grandeur entre frameworks d'un même écosystème, mais ne sont plus mis à jour.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont trois recommandations qui recoupent directement le critère 3.1 :
 
-Côté Java spécifiquement, [Quarkus](https://quarkus.io/) compilé en natif avec [GraalVM](https://www.graalvm.org/) change la donne par rapport à un déploiement JVM classique : la documentation officielle de Quarkus donne l'exemple d'une application `getting-started` démarrant en **0,009 s** en mode natif (contre plusieurs secondes en JVM traditionnelle), la JVM embarquée étant réduite et les métadonnées de classes résolues à la compilation plutôt qu'à l'exécution. Quarkus natif se comporte ainsi davantage comme un binaire compilé, proche de Go ou Rust en démarrage et en empreinte mémoire, que comme une JVM traditionnelle.
-
-Un débit de requêtes plus élevé n'est pas strictement équivalent à une consommation énergétique plus faible (cela dépend aussi du profil de charge et du matériel), mais traiter plus de requêtes avec le même CPU va structurellement dans le même sens que l'[étude Pereira et al.](#sources-etude-energie-par-langage) : moins de temps CPU par requête, c'est moins d'énergie consommée pour un même service rendu.
+- [**« Use the latest stable language version »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-latest-stable-language-version) : utiliser la dernière version stable du langage et du framework choisis, comme la fiche [RWEB 0029](#sources-rweb-greenit).
+- [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : revoir régulièrement les dépendances pour retirer les bibliothèques inutilisées, limiter les dépendances externes au strict nécessaire, et ne pas remplacer des bibliothèques de sécurité éprouvées par des implémentations maison au nom de la sobriété.
+- [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : privilégier l'approche la plus performante pour le besoin réel, en pesant effort de développement contre performance et impact environnemental — un code sur-mesure bien maîtrisé n'est pas toujours le choix le plus sobre face à une solution existante déjà optimisée.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -181,7 +181,9 @@ Un débit de requêtes plus élevé n'est pas strictement équivalent à une con
 
 Le critère ne juge pas le langage, mais demande un choix comparé et documenté : c'est ce qui manque à FACE, comme pour les critères [2.6](../../specifications/2-6_revue-conception-code/) et [2.7](../../specifications/2-7_maintenance-decommissionnement/) de la même déclaration. Les versions citées posent un autre problème. Angular 17 n'est plus maintenu depuis mai 2025, et Spring Boot ne fonctionne avec Java 8 que dans sa branche 2.x, dont la maintenance open source a pris fin en 2023. C'est ce que visent la fiche [RWEB 0029](#sources-rweb-greenit) et la recommandation du W3C sur la dernière version stable, et la durée de support entre dans le comparatif de l'étape 2 de la [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
-À l'inverse, le cabinet [Davidson](https://www.davidson.fr/blog/on-a-reussi-a-mesurer-une-pratique-deco-conception) documente une démarche de comparaison réellement menée : une même application testée en architecture monolithe (PHP/MySQL) puis en microservices (Rust), toutes deux conteneurisées avec Docker, mesurée sur 20 exécutions via leur outil interne ETSDiff couplé à Selenium (énergie en joules via VJoule, transfert réseau et stockage en octets). Résultat : Rust réduit nettement la consommation d'énergie par rapport à PHP, mais le passage en microservices augmente le trafic réseau — les échanges internes au monolithe devenant des appels réseau externes entre services. Davidson pose en conclusion la question du **retour sur investissement carbone** d'une telle réécriture : si mobiliser une équipe pendant un an ne permet de gagner que quelques watts, il devient nécessaire de calculer la durée de fonctionnement minimale pour amortir le coût carbone du projet de refonte lui-même.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) valide ce critère en justifiant son choix : Symfony et le moteur de gabarits Twig produisent les pages côté serveur, et les bibliothèques Hotwire (Turbo, Stimulus) n'ajoutent l'interactivité que là où elle sert, « en réduisant considérablement la quantité de JavaScript envoyée, compilée et exécutée sur les terminaux ». C'est l'option inverse de l'application monopage Angular de FACE. Il manque toutefois ce que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) : un comparatif mesuré avec les options écartées.
+
+Le cabinet [Davidson](https://www.davidson.fr/blog/on-a-reussi-a-mesurer-une-pratique-deco-conception) a mené ce type de comparaison : une même application, en monolithe PHP/MySQL puis en microservices Rust, mesurée sur 20 exécutions (énergie, transfert réseau, stockage). Rust consomme nettement moins d'énergie que PHP, mais les microservices augmentent le trafic réseau, les échanges internes au monolithe devenant des appels entre services. Davidson pose aussi la question du **retour sur investissement carbone** : une réécriture qui mobilise une équipe pendant un an pour gagner quelques watts doit fonctionner longtemps avant d'amortir son propre coût.
 
 {{% /tab %}}
 
