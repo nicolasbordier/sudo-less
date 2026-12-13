@@ -85,7 +85,7 @@ Le critère est validé si :
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
-**1. Ce que le navigateur ne fait pas seul.** Chrome cesse de décoder l'image d'une vidéo en arrière-plan, mais seulement en streaming MSE, et sans arrêter le téléchargement ([Chrome for Developers](https://developer.chrome.com/blog/media-updates-in-chrome-61)). Pour un fichier classique, le test de l'étape 4 le confirme : Chromium continue de télécharger la vidéo. Comme l'image et le son sont entrelacés dans le fichier, il faut une **version audio séparée**.
+**1. Ce que le navigateur ne fait pas seul.** Depuis Chrome 62, le navigateur désactive la piste vidéo d'une vidéo lue en arrière-plan, mais seulement en streaming MSE ([Chrome for Developers](https://developer.chrome.com/blog/media-updates-in-chrome-61)). Pour un fichier classique, le test de l'étape 4 montre que Chromium continue de télécharger la vidéo. Comme l'image et le son sont entrelacés dans le fichier, il faut une **version audio séparée**.
 
 **2. Produire la version audio**, sans réencodage, la piste son est reprise telle quelle :
 
@@ -258,7 +258,7 @@ La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR
 |---|---|---|---|
 | [peertube.fr](https://peertube.fr/) | Oui | Non | Vidéo de 6 min : 50,7 Mo d'image en 720p, 5,9 Mo de son |
 | [Framatube](https://framatube.org/) | Non | Oui | Entretien de 56 min : 595 Mo en 720p, 55 Mo en audio seul |
-| Deux instances d'[apps.education.fr](https://apps.education.fr/) | Non | Non | — |
+| Deux instances d'[apps.education.fr](https://portail.apps.education.fr/) | Non | Non | — |
 
 Sur Framatube, la version audio existe, mais le manifeste HLS ne la déclare pas : le lecteur ne peut pas la proposer, alors qu'elle diviserait par onze le volume transféré. Sur peertube.fr, le son est un flux séparé, partagé par toutes les définitions : le lecteur peut arrêter l'image sans couper le son.
 

@@ -97,11 +97,11 @@ Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 **1. Encoder une seule définition par vidéo**, le cas le plus courant. Le RGESN demande alors 720p, ou 1080p si la vidéo contient du texte en petits caractères. Avec ffmpeg :
 
 ```bash
-ffmpeg -i source.mp4 -vf "scale=-2:720" -c:v libx264 -crf 23 -preset slow \
+ffmpeg -i source.mp4 -vf "scale=-2:'min(720,ih)'" -c:v libx264 -crf 23 -preset slow \
        -c:a aac -b:a 128k -movflags +faststart video-720p.mp4
 ```
 
-`scale=-2:720` ramène la hauteur à 720 pixels en conservant les proportions. Pour une vidéo verticale, la définition se lit sur la largeur : utiliser `scale=720:-2`. Le choix du codec relève du critère [5.4](../5-4_compression-videos/).
+`scale=-2:'min(720,ih)'` ramène la hauteur à 720 pixels au plus, en conservant les proportions. Une source plus petite garde sa définition : avec `scale=-2:720`, une vidéo en 480p serait agrandie en 720p, plus lourde sans être plus nette. Pour une vidéo verticale, la définition se lit sur la largeur : utiliser `scale='min(720,iw)':-2`. Le choix du codec relève du critère [5.4](../5-4_compression-videos/).
 
 **2. Ou proposer plusieurs définitions, en streaming adaptatif** (HLS ou DASH). Le lecteur choisit la définition selon le débit : sur une bonne connexion, un smartphone peut recevoir du 1080p. Il faut donc **plafonner** la définition selon le terminal et le mode choisi. Avec [hls.js](https://github.com/video-dev/hls.js) :
 

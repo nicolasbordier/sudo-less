@@ -190,7 +190,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Sur la compression, le guide demande d'éviter « la surqualité des documents à télécharger » et rappelle que « dans PowerPoint ou Keynote, il existe une option pour compresser et réduire la taille des images et du fichier ». Il cite aussi le service en ligne iLovePDF pour compresser les PDF. Comme le relève le critère 4.11, envoyer un document à un service en ligne pose une question de protection des données ; les outils locaux de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) l'évitent.
 
-Sur le format, le guide reprend l'analyse de Praticable ([« Le pdf, ce format en carton »](https://praticable.fr/publications/le-probleme-des-etudes)) : un PDF est « Non responsive donc peu confortable à lire sur mobile », « Peu accessible », « Non référencé », et pose une « Difficulté à mettre à jour ». D'où deux conseils :
+Sur le format, le guide reprend l'analyse de [Praticable](https://praticable.fr/publications/le-probleme-des-etudes) sur « le pdf, ce format en carton » : un PDF est « Non responsive donc peu confortable à lire sur mobile », « Peu accessible », « Non référencé », et pose une « Difficulté à mettre à jour ». D'où deux conseils :
 
 - **Fournir un résumé** dans la page, pour éviter un téléchargement inutile ;
 - **Proposer plusieurs versions** d'un même document. Le guide donne l'exemple d'un rapport de GreenIT.fr proposé en PDF complet, en page HTML, en synthèse et en infographie.

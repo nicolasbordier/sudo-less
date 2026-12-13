@@ -172,7 +172,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angl
 
 **Les données.** Dans la [famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=1), deux critères en priorité **High** demandent si [les données ont une date d'expiration](https://gr491.isit-europe.org/crit.php?id=1-backend-les-specifications-font-apparaitre-des-collections-de-811aa4) et si [la suppression des données obsolètes est gérée](https://gr491.isit-europe.org/crit.php?id=1-backend-la-reglementation-impose-de-maitriser-le-cycle-46acee). Avant la suppression, le GR491 propose aussi de réduire la précision des données anciennes.
 
-**Le stockage.** [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f) : les données inactives ne justifient pas un stockage haute performance.
+**Le stockage.** [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes (ex: Stockage lent pour les données "mortes") ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f) : les données inactives ne justifient pas un stockage haute performance.
 
 {{% /tab %}}
 
@@ -198,7 +198,7 @@ Deux fiches non rattachées au 5.8 complètent le dispositif :
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
 
-La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques demande d'« identifier les durées requises de conservation des contenus pour les utilisateurs : brouillons, posts, historique... » dès la phase de recherche, car il « vaut mieux fixer les règles de gestion en amont de la collecte des données ». Trois questions à trancher :
+La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques demande d'« identifier les durées requises de conservation des contenus pour les utilisateurs : brouillons, posts, historique... » dès la phase de recherche, car « mieux vaut fixer les règles de gestion en amont de la collecte des données ». Trois questions à trancher :
 
 - « combien de temps garde-t-on ces données ? »
 - « quel process mettre en place pour se rappeler de les supprimer à expiration (si manuelle) ? »
@@ -214,7 +214,7 @@ Profil(s) métier concerné(s) : `Responsable Juridique`, `Architecte Logiciel`
 
 Le **responsable juridique** est concerné par deux régimes, que la CNIL articule dans son [guide pratique sur les durées de conservation](https://www.cnil.fr/sites/cnil/files/atoms/files/guide_durees_de_conservation.pdf), rédigé avec le Service interministériel des archives de France.
 
-**Le RGPD** ne fixe pas de durée : d'après la [page de la CNIL sur le sujet](https://www.cnil.fr/fr/les-durees-de-conservation-des-donnees), le responsable de traitement doit la déterminer « en fonction de la finalité du traitement ». Le guide distingue trois phases :
+**Le RGPD** ne fixe pas de durée : d'après la [page de la CNIL sur le sujet](https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees), le responsable de traitement doit la déterminer « en fonction de la finalité du traitement ». Le guide distingue trois phases :
 
 | Phase | Ce qu'elle recouvre |
 |---|---|

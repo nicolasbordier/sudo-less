@@ -4,7 +4,7 @@ title: "UX Designer"
 description: "Tableau récapitulatif des outils et ressources pour intégrer l'écoconception dès la phase de design, avant le développement."
 icon: "palette"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-10-23T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -35,7 +35,7 @@ Les **outils prioritaires** sont à mettre en place en premier : gratuits, utile
 | [Matomo](https://matomo.org/) / [Plausible Analytics](https://plausible.io/) / [PostHog](https://posthog.com/) | Mesure d'audience respectueuse de la vie privée | Mesurent les pages visitées, le temps passé et les actions effectuées sans cookies tiers : Matomo configuré sans cookie est exempté de recueil du consentement par la CNIL, Plausible ne dépose aucun cookie. PostHog (open source, auto-hébergeable) ajoute l'analyse des chemins (« user paths ») et l'enregistrement de session, pour voir à quelle étape un parcours s'allonge. Utiles pour le critère [4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/) | Oui en auto-hébergement (offres hébergées payantes) | Non (outil web) |
 | [Système de design de l'État (DSFR)](https://www.systeme-de-design.gouv.fr/) / [GOV.UK Design System](https://design-system.service.gov.uk/) | Systèmes de design publics | Composants et règles prêts à l'emploi : le DSFR impose d'indiquer le format et le poids de chaque fichier à télécharger ; GOV.UK recommande de valider un formulaire à son envoi plutôt que dès qu'on quitte un champ, et de n'ajouter une validation côté client que si un besoin utilisateur le justifie. L'usage du DSFR est réservé à l'administration française. Utiles pour les critères [2.9](../../../rgesn/specifications/2-9_composants-interface/), [4.10](../../../rgesn/ux-ui/4-10_format-saisie/) et [4.11](../../../rgesn/ux-ui/4-11_poids-formats-fichiers/) | Oui | Non (bibliothèques de composants) |
 | [Impact CO2](https://impactco2.fr/outils/usagenumerique) (ADEME) | Calculateur en ligne | Estime l'impact des usages numériques (streaming, visioconférence, e-mails) en citant sa source, la Base Empreinte de l'ADEME, mais n'affiche qu'un seul indicateur, les émissions en CO2e. Intégré en widget sur le site Alt Impact, il ajoute 66 requêtes et 2 Mo au chargement, selon l'audit du site. Utile pour le critère [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/) | Oui | Non (outil web) |
-| [HandBrake](https://handbrake.fr/) | Logiciel libre d'encodage vidéo | Réduit le poids d'une vidéo avant sa mise en ligne, sans ligne de commande : le guide de The Shift Project [« Comment réduire en 5 minutes le poids d'une vidéo »](https://theshiftproject.org/guide-reduire-poids-video-5-minutes/) en détaille le réglage (mode « Constant Quality », aperçu pour calibrer la qualité). Encodeur AV1 disponible depuis la version 1.6.0. Utile pour le critère [5.4](../../../rgesn/contenus/5-4_compression-videos/) | Oui | Oui (logiciel de bureau) |
+| [HandBrake](https://handbrake.fr/) | Logiciel libre d'encodage vidéo | Réduit le poids d'une vidéo avant sa mise en ligne, sans ligne de commande : le guide de The Shift Project [« Comment réduire en 5 minutes le poids d'une vidéo »](https://theshiftproject.org/app/uploads/2025/05/Guide-Reduire-le-poids-de-vos-videos-en-5-minutes_V6.pdf) en détaille le réglage (mode « Constant Quality », aperçu pour calibrer la qualité). Encodeur AV1 disponible depuis la version 1.6.0. Utile pour le critère [5.4](../../../rgesn/contenus/5-4_compression-videos/) | Oui | Oui (logiciel de bureau) |
 
 ---
 

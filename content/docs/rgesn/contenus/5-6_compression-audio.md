@@ -156,13 +156,13 @@ Le [guide de The Shift Project](../5-4_compression-videos/#sources-the-shift-pro
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
-D'après [Can I use](https://caniuse.com/) (consulté le 20 octobre 2026), en part des navigateurs utilisés dans le monde :
+D'après [Can I use](https://caniuse.com/) (consulté le 13 décembre 2026), en part des navigateurs utilisés dans le monde :
 
 | Codec | Prise en charge | Remarque | Au sens du RGESN |
 |---|---:|---|---|
-| [Opus](https://caniuse.com/opus) | 92,84 % (+ 4,42 % partielle) | Safari sur macOS : uniquement à partir de macOS 15.4 | Efficace |
-| [AAC](https://caniuse.com/aac) | 94,77 % (+ 2,72 % partielle) | Firefox : uniquement dans un conteneur MP4, si le système fournit le décodeur | Efficace |
-| [MP3](https://caniuse.com/mp3) | 97,49 % | Lisible partout | Repli seulement |
+| [Opus](https://caniuse.com/opus) | 93,29 % (+ 4,07 % partielle) | Safari sur macOS : uniquement à partir de macOS 15.4 | Efficace |
+| [AAC](https://caniuse.com/aac) | 95,11 % (+ 2,43 % partielle) | Firefox : uniquement dans un conteneur MP4, si le système fournit le décodeur | Efficace |
+| [MP3](https://caniuse.com/mp3) | 97,54 % | Lisible partout | Repli seulement |
 
 L'affirmation du RGESN (« L'ensemble des navigateurs web supportent » Opus en WebM et AAC en MP4) est donc vraie à quelques exceptions près, qui se compensent : proposer **les deux** couvre la quasi-totalité des navigateurs.
 
@@ -188,7 +188,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) consacre deux conseils au son. 
 
 Le second, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4), que cite aussi le [critère 5.4](../5-4_compression-videos/), demande de vérifier que la qualité réduite reste « compréhensive ».
 
-Les deux conseils mettent en garde contre le coût du décodage : certains codecs très compressés demanderaient « beaucoup de ressources de traitements, ce qui atténue fortement le bénéfice global ». Pour la vidéo, c'est un vrai sujet (voir le [critère 5.4](../5-4_compression-videos/#complement-codecs-et-decodage-materiel)). Pour l'audio, il pèse peu : d'après MDN, l'API Media Capabilities des navigateurs considère tous les codecs audio pris en charge comme économes en énergie (« All supported audio codecs report `powerEfficient` as true »).
+Les deux conseils mettent en garde contre le coût du décodage : certains codecs très compressés demanderaient « beaucoup de ressources de traitements, ce qui atténue fortement le bénéfice global ». Pour la vidéo, c'est un vrai sujet (voir le [critère 5.4](../5-4_compression-videos/#complement-codecs-et-decodage-materiel)). Pour l'audio, il pèse peu : d'après [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaCapabilities/decodingInfo), l'API Media Capabilities des navigateurs considère tous les codecs audio pris en charge comme économes en énergie (« All supported audio codecs report `powerEfficient` as true »).
 
 {{% /tab %}}
 
@@ -200,7 +200,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fi
 
 La fiche et le RGESN divergent sur les codecs. La fiche recommande le MP3, que le RGESN n'accepte qu'en repli. Son principe de validation compte comme défauts les « codecs audio propriétaires (non libres) », dont AAC, que le RGESN juge efficace. **Opus**, avec un repli en **MP3** à 128 kbit/s au plus, satisfait les deux, sauf pour les flux RSS de podcast, où AAC reste nécessaire (voir l'onglet [« Formats et compatibilité »](#complement-formats-et-compatibilite)).
 
-La fiche [**RWEB 0104 — « Encoder les sons en dehors du CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0104-encoder-les-sons-en-dehors-du-cms), notée **5/5** en priorité, ajoute un principe d'organisation : convertir et optimiser les sons avant de les mettre en ligne, car « un serveur web n'est pas optimisé pour le (ré)encodage des fichiers audio ».
+La fiche [**RWEB 0104 — « Encoder les sons en dehors du CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0104-encoder-les-sons-en-dehors-du-cms), notée **4/5** en impact environnemental et **5/5** en priorité, ajoute un principe d'organisation : convertir et optimiser les sons avant de les mettre en ligne, car « un serveur web n'est pas optimisé pour le (ré)encodage des fichiers audio ».
 
 La seconde fiche étiquetée 5.6, [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), vise les fichiers à télécharger (voir le [critère 5.4](../5-4_compression-videos/#sources-rweb-greenit)).
 

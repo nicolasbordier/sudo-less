@@ -89,12 +89,12 @@ Profil(s) métier concerné(s) : `Développeur`
 
 ```bash
 # Version principale : AV1 + Opus (WebM), débit variable plafonné
-ffmpeg -i source.mp4 -vf "scale=-2:720" \
+ffmpeg -i source.mp4 -vf "scale=-2:'min(720,ih)'" \
        -c:v libsvtav1 -preset 6 -crf 35 -maxrate 1500k -bufsize 3000k \
        -c:a libopus -b:a 24k -ac 1 video-720p.webm
 
 # Repli : H.264 + AAC (MP4), même logique
-ffmpeg -i source.mp4 -vf "scale=-2:720" \
+ffmpeg -i source.mp4 -vf "scale=-2:'min(720,ih)'" \
        -c:v libx264 -preset slow -crf 23 -maxrate 1500k -bufsize 3000k \
        -c:a aac -b:a 64k -ac 1 -movflags +faststart video-720p.mp4
 ```
@@ -107,7 +107,7 @@ ffmpeg -i source.mp4 -vf "scale=-2:720" \
 
 ```bash
 for crf in 35 40 45; do
-  ffmpeg -ss 00:01:00 -t 20 -i source.mp4 -vf "scale=-2:720" -an \
+  ffmpeg -ss 00:01:00 -t 20 -i source.mp4 -vf "scale=-2:'min(720,ih)'" -an \
          -c:v libsvtav1 -preset 6 -crf $crf extrait-crf$crf.webm
 done
 ```
@@ -164,14 +164,14 @@ Le plafond contient la scène complexe, au prix de sa qualité. Ce n'est pas une
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repli. D'après [Can I use](https://caniuse.com/) (consulté le 20 octobre 2026), en part des navigateurs utilisés dans le monde, et la [documentation MDN sur les codecs vidéo](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs) :
+Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repli. D'après [Can I use](https://caniuse.com/) (consulté le 13 décembre 2026), en part des navigateurs utilisés dans le monde, et la [documentation MDN sur les codecs vidéo](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs) :
 
 | Codec | Prise en charge | Décodage matériel | Rôle |
 |---|---:|---|---|
-| [AV1](https://caniuse.com/av1) | 79,04 % (+ 16,93 % partielle) | Terminaux récents. Safari ne lit AV1 qu'avec un décodeur matériel : Mac M3 et suivants, iPhone 15 Pro, iPhone 16 et suivants (MDN) | Codec principal, si le parc le décode matériellement |
-| VP9 ([WebM](https://caniuse.com/webm)) | 96,41 % (conteneur WebM) | « Assez courant » (MDN) | Codec efficace le plus largement lisible |
-| [HEVC](https://caniuse.com/hevc) | 19,99 % (+ 74,95 % partielle) | Dans Chrome, Edge et Firefox, prise en charge souvent limitée aux terminaux équipés d'un décodeur matériel | Codec breveté, soumis à licence (MDN) |
-| [H.264](https://caniuse.com/mpeg4) | 97,49 % | Très répandu (MDN) | Repli uniquement, à partir de 720p |
+| [AV1](https://caniuse.com/av1) | 81,04 % (+ 15,2 % partielle) | Terminaux récents. Safari ne lit AV1 qu'avec un décodeur matériel : Mac M3 et suivants, iPhone 15 Pro, iPhone 16 et suivants (MDN) | Codec principal, si le parc le décode matériellement |
+| VP9 ([WebM](https://caniuse.com/webm)) | 96,65 % (conteneur WebM) | « Assez courant » (MDN) | Codec efficace le plus largement lisible |
+| [HEVC](https://caniuse.com/hevc) | 17,91 % (+ 76,89 % partielle) | Dans Chrome, Edge et Firefox, prise en charge souvent limitée aux terminaux équipés d'un décodeur matériel | Codec breveté, soumis à licence (MDN) |
+| [H.264](https://caniuse.com/mpeg4) | 97,54 % | Très répandu (MDN) | Repli uniquement, à partir de 720p |
 
 **Lisible ne veut pas dire décodé matériellement.** Chrome et Firefox lisent AV1 sur tous les terminaux grâce à un décodeur logiciel (dav1d), donc par le processeur quand le terminal n'a pas de décodeur matériel. La condition « majorité du parc des terminaux » dépend du public : AV1 peut la remplir pour un outil interne utilisé sur des ordinateurs récents ; pour un service grand public, consulté aussi sur d'anciens terminaux (voir le [critère 2.1](../../specifications/2-1_profils-materiels/)), VP9 est le choix le plus sûr.
 
@@ -200,7 +200,7 @@ Profil(s) métier concerné(s) : `Développeur`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
 
-Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importation sur un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0098-optimiser-et-generer-les-medias-avant-importation-sur-un-cms) (priorité 5/5) recommande d'encoder les médias avant de les importer, avec FFmpeg par exemple, plutôt que par des plugins de CMS « consommateurs en terme de CPU, de mémoire vive, de réseau et de stockage ».
+Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importation sur un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0098-optimiser-et-generer-les-medias-avant-importation-sur-un-cms), notée **4/5** en impact environnemental et **5/5** en priorité, recommande d'encoder les médias avant de les importer, avec FFmpeg par exemple, plutôt que par des plugins de CMS « consommateurs en terme de CPU, de mémoire vive, de réseau et de stockage ».
 
 {{% /tab %}}
 
@@ -218,7 +218,7 @@ Le guide parle de « compression sans perte de qualité perceptible ». Tous les
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le guide [**« Comment réduire en 5 minutes le poids d'une vidéo tout en gardant une bonne qualité »**](https://theshiftproject.org/guide-reduire-poids-video-5-minutes/), de Gauthier Roussilhe et The Shift Project (2019), détaille un réglage du logiciel libre [HandBrake](https://handbrake.fr/) :
+Le guide [**« Comment réduire en 5 minutes le poids d'une vidéo tout en gardant une bonne qualité »**](https://theshiftproject.org/app/uploads/2025/05/Guide-Reduire-le-poids-de-vos-videos-en-5-minutes_V6.pdf), de Gauthier Roussilhe et The Shift Project (2019), détaille un réglage du logiciel libre [HandBrake](https://handbrake.fr/) :
 
 | Réglage du guide | Valeur | Au regard du critère 5.4 |
 |---|---|---|

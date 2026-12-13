@@ -115,7 +115,7 @@ Pour un site statique, le générateur peut s'en charger au build. Avec Hugo, pa
 </picture>
 ```
 
-**4. Vérifier le seuil de 75 %**, page par page. Dans la console des outils de développement, ce script compte les images matricielles réellement affichées et la part servie dans un format efficace :
+**4. Vérifier le seuil de 75 %**, page par page. Faire d'abord défiler la page jusqu'en bas : une image en chargement différé n'est comptée qu'une fois chargée. Dans la console des outils de développement, ce script compte les images matricielles réellement affichées et la part servie dans un format efficace :
 
 ```js
 const matricielles = [...document.images]
@@ -136,15 +136,15 @@ La propriété `currentSrc` donne le fichier réellement choisi par le navigateu
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Les trois formats cités par le RGESN ne sont pas pris en charge de la même façon. D'après les données de [Can I use](https://caniuse.com/) consultées le 20 octobre 2026, en part des navigateurs utilisés dans le monde :
+Les trois formats cités par le RGESN ne sont pas pris en charge de la même façon. D'après les données de [Can I use](https://caniuse.com/) consultées le 13 décembre 2026, en part des navigateurs utilisés dans le monde :
 
 | Format | Prise en charge complète | Remarque |
 |---|---:|---|
-| [WebP](https://caniuse.com/webp) | 97,08 % | Utilisable seul dans la plupart des cas |
-| [AVIF](https://caniuse.com/avif) | 96,33 % | Prévoir un repli (WebP ou JPEG) pour les navigateurs anciens |
-| [JPEG XL](https://caniuse.com/jpegxl) | 43,26 % (+ 16,93 % partielle) | Récemment ajouté à Chrome et Firefox ; pas encore pris en charge par Edge ni Samsung Internet. Repli indispensable |
+| [WebP](https://caniuse.com/webp) | 97,22 % | Utilisable seul dans la plupart des cas |
+| [AVIF](https://caniuse.com/avif) | 96,58 % | Prévoir un repli (WebP ou JPEG) pour les navigateurs anciens |
+| [JPEG XL](https://caniuse.com/jpegxl) | 62,53 % (+ 15,2 % partielle) | Récemment ajouté à Chrome et Firefox ; pas encore pris en charge par Edge ni Samsung Internet. Repli indispensable |
 
-Le RGESN cite JPEG XL à égalité avec WebP et AVIF, mais en octobre 2026, un service qui n'utiliserait que du JPEG XL afficherait des images manquantes pour une part importante de ses utilisateurs. C'est pour ce cas que le moyen de test prévoit explicitement la validation « dans deux formats ».
+Le RGESN cite JPEG XL à égalité avec WebP et AVIF, mais en décembre 2026, un service qui n'utiliserait que du JPEG XL afficherait des images manquantes pour une part importante de ses utilisateurs. C'est pour ce cas que le moyen de test prévoit explicitement la validation « dans deux formats ».
 
 Ce repli rejoint le [critère 2.4](../../specifications/2-4_anciennes-versions-os/) (anciennes versions d'OS et de navigateurs) : un format récent sans repli exclut précisément les utilisateurs des terminaux les plus anciens. Avec l'élément `<picture>`, le navigateur ne télécharge qu'**un seul** des formats proposés. Prévoir un repli ne coûte donc rien en transfert aux navigateurs récents, seulement un peu de stockage côté serveur.
 
@@ -173,7 +173,7 @@ Dans la famille Frontend, le critère [« Les différents formats d'images dispo
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches explicitement étiquetées « RGESN 5.1 », toutes deux notées **4/5** sur l'échelle d'impact environnemental.
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches explicitement étiquetées « RGESN 5.1 », toutes deux notées **4/5** en impact environnemental et **4/5** en priorité.
 
 [**RWEB 0038 — « Eviter d'utiliser des images matricielles pour l'interface »**](https://rweb.greenit.fr/fr/fiches/RWEB_0038-eviter-d-utiliser-des-images-matricielles-pour-l-interface) part de la première ligne de la « Mise en œuvre » du RGESN, le format vectoriel, et la pousse plus loin : avant même le SVG, elle recommande de remplacer les images d'interface par des styles CSS ou des glyphes, pour que l'internaute n'ait « aucune ressource supplémentaire à télécharger ». Son exemple chiffre l'écart pour une image de 198 × 198 pixels :
 
@@ -230,7 +230,7 @@ La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR
 
 [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« Validé »** : « Par défaut, les images sont proposées aux formats WebP ou SVG. » Sa page d'accueil sert pourtant 11 images en JPEG, même quand le navigateur annonce accepter l'AVIF et le WebP (relevé du 13 décembre 2026) : sous le seuil de 75 %, le critère n'est pas validé. Son image d'en-tête est déclinée en plusieurs largeurs, sans rien entre 1 720 et 2 500 pixels. Un écran de 1 920 pixels charge donc l'original de 4,7 Mo, contre 628 Ko pour la variante de 1 720 pixels : c'est le champ du [critère 5.2](../5-2_compression-images/).
 
-Deux sites que cite aussi le [critère 4.15](../../ux-ui/4-15_controle-usages/) appliquent la règle du double format (constaté le 20 octobre 2026). [Niji](https://www.niji.fr/fr/) sert ses photos dans un `<picture>` en AVIF, puis WebP, puis JPEG en dernier recours. Le [Low-tech Lab](https://lowtechlab.org/fr/actualites-blog) propose les images de ses articles en WebP, avec un repli en PNG.
+Deux sites que cite aussi le [critère 4.15](../../ux-ui/4-15_controle-usages/) appliquent la règle du double format (constaté le 13 décembre 2026). [Niji](https://www.niji.fr/fr/) sert ses photos dans un `<picture>` en AVIF, puis WebP, puis JPEG en dernier recours. Le [Low-tech Lab](https://lowtechlab.org/fr/actualites-blog) sert les photos de ses articles en WebP, avec un repli en JPEG ; un des trois articles consultés n'a pourtant que la version WebP.
 
 {{% /tab %}}
 

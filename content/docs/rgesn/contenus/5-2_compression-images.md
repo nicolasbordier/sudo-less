@@ -151,7 +151,7 @@ Deux critères de la [recommandation n°9 de la famille Frontend](https://gr491.
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche image étiquetée « RGESN 5.2 », mais la fiche [**RWEB 0048 — « Ne pas redimensionner les images côté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur), notée **4/5** en impact environnemental, couvre le second levier du critère : les résolutions multiples. Elle part d'un principe simple : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ».
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche image étiquetée « RGESN 5.2 », mais la fiche [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur), notée **4/5** en impact environnemental et **5/5** en priorité, couvre le second levier du critère : les résolutions multiples. Elle part d'un principe simple : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ».
 
 Son exemple montre l'enjeu : une image de 350 × 300 pixels en PNG pèse 41 Ko ; affichée en vignette à 70 × 60 pixels, elle pèse toujours 41 Ko, « alors qu'elle ne devrait pas dépasser 3 Ko ». La fiche recommande de « bien définir les attributs srcset ou sources pour que chaque type d'appareil utilise une version d'image adaptée à la taille et à la résolution de son écran ».
 
@@ -176,7 +176,7 @@ Le **redimensionnement** apporte à lui seul plus de 90 % du gain. Le guide rapp
 
 Le guide met aussi en garde contre une pratique courante des sites écoconçus, le tramage (*dithering*) : « la perte de poids n'est pas systématique », et ce rendu « peut également gêner la compréhension et l'interprétation des images pour certains publics avec un handicap visuel ».
 
-La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) reprend la valeur de référence du RGESN : « On estime qu'un JPEG peut être compressé de 70 % tout en restant visuellement acceptable. »
+La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) déforme la valeur du RGESN : « On estime qu'un JPEG peut être compressé de 70 % ». Le RGESN parle d'un réglage de qualité à 70 %, pas d'un fichier allégé de 70 %.
 
 {{% /tab %}}
 
