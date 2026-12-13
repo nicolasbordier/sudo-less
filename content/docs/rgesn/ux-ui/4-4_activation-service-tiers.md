@@ -106,7 +106,17 @@ Un bandeau de consentement ne remplit pas cette exigence : il informe sur les do
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
+
+Le critère 4.4 rejoint la [recommandation n°6 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=6) du [GR491](https://gr491.isit-europe.org/) (INR), « Permettre aux utilisateurs de réduire leurs impacts », par son critère [« L'utilisateur peut-il controler l'activation de solutions tierces ? »](https://gr491.isit-europe.org/crit.php?id=6-uxui-les-connexions-externes-au-service-peuvent-apporter-cc68d9), en priorité **High**. Son test reprend mot pour mot la question du RGESN : « Le service numérique permet-il à l'utilisateur de décider de l'activation d'un service tiers ? »
+
+Ses précisions donnent une raison qui ne relève pas de l'environnement : un service tiers peut « lier l'utilisateur avec des pratiques auxquelles il n'adhère pas ». D'où la règle : « Le choix de l'utilisation des services tiers doit être transparent et dévolu à l'utilisateur. »
+
+{{% /tab %}}
+
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
@@ -138,7 +148,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) le marque aussi **« Validé »**, avec la « possibilité de désactiver le transfert de données via Matomo ». Une désactivation après coup n'est pas une activation décidée par l'utilisateur, et la déclaration ne mentionne pas d'information sur le coût environnemental.
 
-[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« En cours de validation »**. Son site utilise tarteaucitron.js, et les services tiers attendent le consentement, avec une exception : YouTube, « ce qui est plutôt étonnant », note la déclaration elle-même.
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« En cours de validation »**. Son site utilise tarteaucitron.js, et les services tiers attendent le consentement, avec une exception que relève la déclaration elle-même : YouTube, « ce qui est plutôt étonnant ». Il y en a une seconde : la configuration du site charge l'outil de mesure d'audience Piano Analytics avant tout choix de l'utilisateur, dans un mode restreint dit « essentiel » (relevé du 13 décembre 2026). Ce mode vise l'exemption de consentement de la CNIL, mais le critère 4.4 demande que l'utilisateur décide de l'activation de tout service tiers non essentiel au fonctionnement.
 
 {{% /tab %}}
 

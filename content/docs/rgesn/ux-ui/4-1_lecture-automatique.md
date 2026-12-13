@@ -83,7 +83,8 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
 ```js
 console.table([...document.querySelectorAll('video, audio, iframe, img[src*=".gif"]')]
-  .map(e => ({ balise: e.tagName, autoplay: e.autoplay ?? /autoplay=1/.test(e.src),
+  .map(e => ({ balise: e.tagName,
+               autoplay: e.tagName === 'IMG' || (e.autoplay ?? /autoplay=1/.test(e.src)),
                preload: e.preload, source: e.currentSrc || e.src })));
 console.table(document.getAnimations().map(a => ({
   cible: a.effect?.target?.tagName, duree_ms: a.effect?.getTiming().duration,
@@ -136,7 +137,7 @@ Le `scale` évite une erreur d'encodage sur les dimensions impaires, fréquentes
 }
 ```
 
-**5. Doter de contrôles ce qui dure** plus de 4 secondes (animation) ou 2 secondes (son) : pause, arrêt, volume. Le [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), obligatoire au titre du RGAA, impose déjà une pause au-delà de 5 secondes : un contrôle d'accessibilité existant couvre donc une grande partie de l'exigence. Une vidéo qui sort de l'écran peut aussi être mise en pause avec l'[Intersection Observer API](https://developer.mozilla.org/fr/docs/Web/API/Intersection_Observer_API), native au navigateur, comme le propose le [GR491](#sources-inr-gr491).
+**5. Doter de contrôles ce qui dure** plus de 4 secondes (animation) ou 2 secondes (son) : pause, arrêt, volume. Le RGAA demande déjà ces contrôles au-delà de 5 secondes pour un mouvement ([critère 13.8](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.8), repris du [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)) et de 3 secondes pour un son ([critère 4.10](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.10)) : un contrôle d'accessibilité existant couvre donc une grande partie de l'exigence. Une vidéo qui sort de l'écran peut aussi être mise en pause avec l'[Intersection Observer API](https://developer.mozilla.org/fr/docs/Web/API/Intersection_Observer_API), native au navigateur, comme le propose le [GR491](#sources-inr-gr491).
 
 **6. Documenter dans la déclaration** le résultat de l'inventaire et l'objectif chiffré demandé par le moyen de test. Par exemple : « Aucune vidéo ni aucun son ne se lance sans action de l'utilisateur. Objectif : aucune animation non contrôlable de plus de 4 secondes ; deux animations de moins d'une seconde (menu, chargement). »
 
@@ -179,7 +180,7 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.1 dans deux sections :
 
 - [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons) : « Désactiver la lecture automatique des vidéos et des sons permet de valider en partie le critère 4.1 du référentiel général de l'écoconception des services numériques. » Le guide illustre le coût de la lecture automatique par deux cas mesurés : une page avec vidéo de fond qui transfère plus de **17,8 Mo** avant tout défilement (Hennessy), et la page d'accueil de La Chaîne Météo à **13,7 Mo**. Il rappelle aussi que désactiver la lecture automatique profite aux utilisateurs de lecteurs d'écran, perturbés par un son qui démarre sans prévenir.
-- [**7.3 Animations**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-3-animations) : reprend l'interdiction des graphismes animés non contrôlables (GIF en particulier) et impose des moyens de contrôle dès qu'une animation visuelle dépasse **5 secondes** ou qu'un son dépasse **3 secondes**. Ces seuils sont un peu plus permissifs que ceux du RGESN (4 et 2 secondes) ; celui de 5 secondes reprend le [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). Le guide relie aussi ce sujet au [critère 4.6](../4-6_contenu-porteur-information/) : une animation sans information utile est à supprimer plutôt qu'à doter de contrôles.
+- [**7.3 Animations**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-3-animations) : reprend l'interdiction des graphismes animés non contrôlables (GIF en particulier) et impose des moyens de contrôle dès qu'une animation visuelle dépasse **5 secondes** ou qu'un son dépasse **3 secondes**. Ces seuils sont un peu plus permissifs que ceux du RGESN (4 et 2 secondes) : ils reprennent les critères WCAG [2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) (5 secondes) et [1.4.2 « Audio Control »](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) (3 secondes). Le guide relie aussi ce sujet au [critère 4.6](../4-6_contenu-porteur-information/) : une animation sans information utile est à supprimer plutôt qu'à doter de contrôles.
 
 {{% /tab %}}
 
@@ -204,11 +205,11 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Sans média, le critère est rempli d'office ; la justification ne dit pas si l'absence d'animation a été vérifiée.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Sans média, le critère est rempli d'office.
 
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Validé »** (évaluation du 28 mai 2024) : « Il est assez rare de trouver des animations/vidéos/sons sur le média mais lorsque cela est fait, la lecture automatique est bien désactivée. » La justification couvre la lecture automatique, mais pas l'objectif chiffré sur les animations non contrôlables que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
-[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) marque aussi ce critère **« Validé »** : « Dès la conception, il a été décidé de ne pas inclure de composants en lecture automatique. » Sa page d'accueil charge pourtant les bibliothèques d'animation GSAP et ScrollTrigger, qui déclenchent des animations au défilement, et la bibliothèque de carrousels Swiper (relevé du 13 décembre 2026). Pour valider le critère, l'inventaire de ces animations et leur durée devraient figurer dans la déclaration.
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) marque aussi ce critère **« Validé »** : « Dès la conception, il a été décidé de ne pas inclure de composants en lecture automatique. » Sa page d'accueil charge pourtant la bibliothèque d'animation GSAP et son extension ScrollTrigger, conçue pour les animations au défilement, ainsi que la bibliothèque de carrousels Swiper (relevé du 13 décembre 2026). Le moyen de test demande de limiter les animations non contrôlables et de fixer un objectif chiffré : la déclaration ne donne ni l'un ni l'autre.
 
 {{% /tab %}}
 

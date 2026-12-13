@@ -168,6 +168,19 @@ Le flux RSS inverse la logique de la notification. Ce n'est plus le service qui 
 
 {{% /tab %}}
 
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 4.13 », mais deux fiches portent sur les e-mails, l'un des canaux cités par le critère. Elles sont toutes deux marquées « NA » en correspondance RGESN :
+
+- [**RWEB 0103 — « Limiter les e-mails lourds et redondants »**](https://rweb.greenit.fr/fr/fiches/RWEB_0103-limiter-les-e-mails-lourds-et-redondants) rappelle que les e-mails sont stockés chez le fournisseur de messagerie, et aussi localement pour les comptes IMAP et POP3. Elle recommande de « définir la fréquence d'envoi au strict nécessaire ou au choix de l'utilisateur », et pour la gestion client de « Réduire à un seul envoi pour les commandes internet » plutôt qu'un e-mail par étape (commande, paiement, expédition, livraison, facture…). Principe de validation : **aucun** e-mail envoyé « sans que l'utilisateur n'ait un contrôle complet sur la fréquence et le contenu ».
+- [**RWEB 0102 — « Limiter la taille des e-mails envoyés »**](https://rweb.greenit.fr/fr/fiches/RWEB_0102-limiter-la-taille-des-e-mails-envoyes) porte sur le poids de chaque notification envoyée par e-mail. Selon la fiche, un e-mail de confirmation en HTML pèse en moyenne 26 Ko, contre 4 Ko en texte brut.
+
+Le principe de validation de la fiche 0103 est plus strict que le RGESN : il porte sur **chaque** e-mail envoyé, là où le RGESN se contente d'un nombre limité par défaut et d'une possibilité de désactivation.
+
+{{% /tab %}}
+
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -182,19 +195,6 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 La dernière piste montre que le critère ne concerne pas que les notifications push ou les e-mails. Le RGESN cite aussi les « notification[s] d'interface » et les « pop-in » parmi les canaux à ne pas multiplier. Un message de confirmation affiché dans l'interface peut souvent être remplacé par l'état visible du résultat lui-même.
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) reprend le seuil chiffré du critère : « Se fixer des quantités et fréquences maximales de notifications (ex : 5 par jour maximum) et les suivre. »
-
-{{% /tab %}}
-
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 4.13 », mais deux fiches portent sur les e-mails, l'un des canaux cités par le critère. Elles sont toutes deux marquées « NA » en correspondance RGESN :
-
-- [**RWEB 0103 — « Limiter les e-mails lourds et redondants »**](https://rweb.greenit.fr/fr/fiches/RWEB_0103-limiter-les-e-mails-lourds-et-redondants) rappelle que les e-mails sont stockés chez le fournisseur de messagerie, et aussi localement pour les comptes IMAP et POP3. Elle recommande de « définir la fréquence d'envoi au strict nécessaire ou au choix de l'utilisateur », et pour la gestion client de « Réduire à un seul envoi pour les commandes internet » plutôt qu'un e-mail par étape (commande, paiement, expédition, livraison, facture…). Principe de validation : **aucun** e-mail envoyé « sans que l'utilisateur n'ait un contrôle complet sur la fréquence et le contenu ».
-- [**RWEB 0102 — « Limiter la taille des e-mails envoyés »**](https://rweb.greenit.fr/fr/fiches/RWEB_0102-limiter-la-taille-des-e-mails-envoyes) porte sur le poids de chaque notification envoyée par e-mail. Selon la fiche, un e-mail de confirmation en HTML pèse en moyenne 26 Ko, contre 4 Ko en texte brut.
-
-Le principe de validation de la fiche 0103 est plus strict que le RGESN : il porte sur **chaque** e-mail envoyé, là où le RGESN se contente d'un nombre limité par défaut et d'une possibilité de désactivation.
 
 {{% /tab %}}
 
@@ -220,7 +220,7 @@ La dernière phrase est plus précise que le RGESN. Là où le RGESN demande « 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**. C'est le seul critère « Prioritaire » non validé de sa famille UX/UI. La justification montre précisément ce qui manque : « Les notifications sont présentes dans l'application, de manière non intrusive (pas de notification navigateur), et par e-mail. Les notifications par e-mail ne sont pas désactivables. »
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**. C'est le seul critère « Prioritaire » non validé de sa famille UX/UI. La justification montre ce qui manque : « Les notifications sont présentes dans l'application, de manière non intrusive (pas de notification navigateur), et par e-mail. Les notifications par e-mail ne sont pas désactivables. »
 
 Le service limite pourtant déjà ses notifications : rien dans le navigateur, et des notifications discrètes dans l'application. C'est la seconde condition du critère qui fait défaut, la possibilité de désactiver ou de réduire. Si certains e-mails sont nécessaires au déroulement d'une demande de subvention, la solution n'est pas forcément de les rendre désactivables un par un. Proposer de les regrouper en un récapitulatif quotidien ou hebdomadaire répond aussi au critère (« choisir la fréquence de réception »).
 

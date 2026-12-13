@@ -87,7 +87,7 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 **1. Définir les unités fonctionnelles principales et leur point d'arrivée** : « réserver un billet » s'achève sur la confirmation de réservation, « contacter le support » sur l'envoi du message. Ce point d'arrivée sert d'objectif dans l'outil d'audience et de fin de parcours dans les mesures techniques.
 
-**2. Mesurer chaque parcours de bout en bout**, depuis son entrée habituelle (page d'accueil, résultat d'un moteur de recherche). Dans le panneau Network des outils de développement, cocher **Preserve log** pour cumuler les requêtes de toutes les pages et **Disable cache** pour simuler une première visite, puis relever le nombre de pages, d'actions (clics, saisies), de requêtes et le poids transféré. Par exemple, pour un service fictif :
+**2. Mesurer chaque parcours de bout en bout**, depuis son entrée habituelle (page d'accueil, résultat d'un moteur de recherche). Dans l'onglet **Réseau** des outils de développement, cocher **Conserver le journal** pour cumuler les requêtes de toutes les pages et **Désactiver le cache** pour simuler une première visite, puis relever le nombre de pages, d'actions (clics, saisies), de requêtes et le poids transféré. Par exemple, pour un service fictif :
 
 | Parcours « prendre rendez-vous » | Pages | Actions | Requêtes | Poids transféré |
 |---|---:|---:|---:|---:|
@@ -100,7 +100,7 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 **5. Fixer un budget par parcours** dans l'intégration continue, pour qu'il ne s'allonge pas à nouveau (voir [« Détection technique d'un allongement de parcours »](#complement-detection-technique-dun-allongement-de-parcours)).
 
-**6. Documenter** dans la déclaration d'écoconception les unités fonctionnelles, les outils UX utilisés, les indicateurs techniques de chaque parcours avant et après optimisation, et la fréquence de leur revue.
+**6. Documenter dans la déclaration** les unités fonctionnelles, les outils UX utilisés, les indicateurs techniques de chaque parcours avant et après optimisation, et la fréquence de leur revue.
 
 {{% /tab %}}
 
@@ -111,7 +111,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 Pour la partie « système d'analyse non intrusif et respectueux de la vie privée » explicitement demandée par la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère, deux alternatives à Google Analytics sont couramment citées :
 
 - [**Matomo**](https://matomo.org/) : solution open source, auto-hébergeable, offrant un contrôle complet sur les données collectées. Il peut être configuré pour respecter les [conditions d'exemption de consentement de la CNIL](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience) : finalité limitée à la mesure d'audience, statistiques anonymes, aucun recoupement avec d'autres traitements ni suivi d'un site à l'autre. L'exemption dépend de cette configuration, pas de l'outil lui-même.
-- [**Plausible Analytics**](https://plausible.io/) : ne dépose aucun cookie et ne génère aucun identifiant persistant — l'identification d'un visiteur repose sur un hash quotidien (IP + user-agent) qui n'est jamais conservé au-delà de 24 heures. Les données sont hébergées et traitées dans l'Union européenne.
+- [**Plausible Analytics**](https://plausible.io/) : ne dépose aucun cookie et ne génère aucun identifiant persistant. Un visiteur est reconnu pendant une journée par un hash de son adresse IP, de son user-agent, du domaine du site et d'un sel renouvelé et supprimé toutes les 24 heures ; l'adresse IP et le user-agent eux-mêmes ne sont jamais stockés. Les données sont hébergées et traitées dans l'Union européenne.
 
 Ces deux outils fournissent les statistiques de parcours demandées par le critère (pages visitées, temps passé, actions effectuées) sans cookie tiers ni empreinte persistante.
 
@@ -123,7 +123,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 
 En complément des [outils d'analyse d'audience](#complement-outils-danalyse-respectueux-de-la-vie-privee), le critère demande aussi de mesurer des « indicateurs techniques des parcours identifiés » et de les suivre dans le temps. Trois outils permettent de répondre spécifiquement à ce volet, à des étapes différentes du cycle de vie :
 
-- [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) (Google, open source) s'intègre au pipeline d'intégration continue et fait échouer le build si le LCP, le TBT ou le poids des ressources dépassent un budget défini. Ses [« user flows »](https://github.com/GoogleChrome/lighthouse/blob/main/docs/user-flows.md) mesurent un parcours scripté de plusieurs pages, et pas seulement une page isolée : un allongement est détecté **avant** la mise en production.
+- [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) (Google, open source) s'intègre au pipeline d'intégration continue et fait échouer le build si le LCP, le TBT ou le poids des ressources dépassent un budget défini. Il mesure des pages isolées : pour un parcours de plusieurs pages, les [« user flows »](https://github.com/GoogleChrome/lighthouse/blob/main/docs/user-flows.md) de Lighthouse enchaînent les étapes d'un parcours scripté, dans un script Node que le pipeline peut exécuter. Un allongement est ainsi détecté **avant** la mise en production.
 - [**WebPageTest**](https://www.webpagetest.org/) rejoue un parcours scripté depuis plusieurs localisations. La programmation de tests récurrents et les alertes relèvent des offres payantes de Catchpoint, son éditeur.
 - [**PostHog**](https://posthog.com/) (open source, auto-hébergeable) analyse les chemins réels des utilisateurs (« Paths »). Son enregistrement de session capture en revanche le comportement de chaque visiteur et demande son consentement : il ne répond pas à l'exigence d'un système « non intrusif et respectueux de la vie privée ».
 
@@ -142,11 +142,12 @@ Les deux premiers testent un parcours avant la mise en production, le troisième
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Le critère 4.3 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « **"Barebone Iteration" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs** », qui pose des questions directement transposables : 
-- « La solution a-t-elle été prototypée en amont, incluant le parcours utilisateur et les interactions ? », 
-- « Les comportements et retours des utilisateurs ont-ils été étudiés pour mieux répondre à leurs besoins ? », 
-- « Le chemin d'accès au service est-il le plus rapide et le plus simple possible ? », 
-- « Un processus d'amélioration continue a-t-il été mis en place ? ». 
+Le critère 4.3 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « "Barebone Iteration" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs », dont quatre questions s'appliquent directement au parcours :
+
+- « La solution a-t-elle été prototypée en amont, incluant le parcours utilisateur et les interactions ? »
+- « Les comportements et retours des utilisateurs ont-ils été étudiés pour mieux répondre à leurs besoins ? »
+- « Le chemin d'accès au service est-il le plus rapide et le plus simple possible ? »
+- « Un processus d'amélioration continue a-t-il été mis en place ? »
 
 On y retrouve la démarche itérative (prototypage, observation des usages, amélioration continue) de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN.
 
@@ -156,22 +157,11 @@ On y retrouve la démarche itérative (prototypage, observation des usages, amé
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce critère avec la fiche [**RWEB 0005 — « Optimiser le parcours utilisateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0005-optimiser-le-parcours-utilisateur), notée au maximum sur les deux échelles de la fiche : **priorité d'implémentation 5/5** et **impact environnemental 5/5** — la fiche indique explicitement que le temps passé par l'utilisateur sur son terminal représente la deuxième plus grande source d'impact environnemental d'un service web. 
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce critère avec la fiche [**RWEB 0005 — « Optimiser le parcours utilisateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0005-optimiser-le-parcours-utilisateur), notée **5/5** en impact environnemental comme en degré de priorité. La fiche indique que le temps passé par l'utilisateur sur son terminal est le deuxième poste d'impact environnemental d'un service web.
 
-La méthode proposée : 
-- Cibler les parcours les plus fréquents,
-- Réduire le nombre d'étapes, 
-- Éliminer les éléments superflus, 
-- Identifier les points de friction,
-- Fournir des messages d'erreur clairs. 
+Sa méthode : cibler les parcours les plus fréquents, réduire le nombre d'étapes, éliminer les éléments superflus, identifier les points de friction et fournir des messages d'erreur clairs. Principe de validation : le nombre de points de friction identifiés doit être ramené à zéro.
 
-Principe de validation, volontairement radical : le nombre de points de friction identifiés doit être ramené à zéro. 
-
-Exemples concrets cités : 
-- Faciliter les commandes répétées à partir de l'historique, 
-- Permettre un achat sans création de compte obligatoire, 
-- Autoriser une saisie directe plutôt qu'un import de fichier, 
-- Prioriser les filtres et champs les plus utilisés.
+Elle cite quatre exemples : faciliter les commandes répétées à partir de l'historique, permettre un achat sans création de compte obligatoire, autoriser une saisie directe plutôt qu'un import de fichier, et mettre en avant les filtres et champs les plus utilisés.
 
 {{% /tab %}}
 
@@ -179,11 +169,12 @@ Exemples concrets cités :
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`
 
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement le critère 4.3** dans sa section [**4. Simplifier le parcours et fluidifier l'expérience**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/4-simplifier-le-parcours-et-fluidifier-l-experience) : « Optimiser le parcours de navigation pour chaque fonctionnalité principale permet de valider le critère 4.3 » du RGESN. 
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement le critère 4.3** dans sa section [**4. Simplifier le parcours et fluidifier l'expérience**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/4-simplifier-le-parcours-et-fluidifier-l-experience) : « Optimiser le parcours de navigation pour chaque fonctionnalité principale permet de valider le critère 4.3 » du RGESN.
 
-Le guide résume la démarche à quatre questions : 
-- Quelle est l'unité fonctionnelle ? 
-- Combien d'étapes sont nécessaires ? 
+Le guide résume la démarche en quatre questions :
+
+- Quelle est l'unité fonctionnelle ?
+- Combien d'étapes sont nécessaires ?
 - Le parcours est-il accessible ?
 - Comment améliorer le taux de conversion tout en raccourcissant le chemin ?
 
@@ -206,7 +197,7 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
 
 - [**« Design efficient and streamlined user journeys »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-efficient-and-streamlined-user-journeys) : « Design user journeys that are clear and efficient. Use established design patterns that people already understand. » La même fiche recommande de fournir un plan de site lisible par un humain pour les services complexes, et une navigation claire permettant de trouver rapidement le contenu recherché.
-- [**« Audit and test for bugs or issues requiring resolution »**](https://www.w3.org/TR/web-sustainability-guidelines/#audit-and-test-for-bugs-or-issues-requiring-resolution) : recommande d'« identifier et résoudre les points de blocage dans le code ou l'infrastructure sous-jacente qui pourraient affecter la durabilité et la performance, pour favoriser un parcours utilisateur fluide et sans friction », en s'appuyant à la fois sur des métriques simulées et réelles, suivies à chaque cycle de publication : c'est le suivi dans la durée demandé par le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
+- [**« Audit and test for bugs or issues requiring resolution »**](https://www.w3.org/TR/web-sustainability-guidelines/#audit-and-test-for-bugs-or-issues-requiring-resolution), critère de succès « Performance testing » : « Identify and resolve bottlenecks or issues in the underlying code or infrastructure which could impact sustainability and performance to encourage a smooth, frictionless user journey. Account for both simulated and real-world metrics. Monitor performance across every release cycle using appropriate tooling or through research and auditing. » Ce suivi à chaque publication correspond au suivi dans la durée demandé par le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
 {{% /tab %}}
 {{< /tabs >}}

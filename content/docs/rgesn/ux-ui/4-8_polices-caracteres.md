@@ -92,11 +92,11 @@ body { font-family: system-ui, sans-serif; }
 
 ```bash
 pyftsubset police-complete.ttf \
-  --unicodes="U+0020-007E,U+00A0-00FF,U+0152-0153,U+2019,U+201C-201D,U+2026,U+20AC" \
+  --unicodes="U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2019,U+201C-201D,U+2026,U+202F,U+20AC" \
   --flavor=woff2 --output-file="mapolice-fr.woff2"
 ```
 
-Ces plages couvrent l'ASCII, les lettres accentuées et les guillemets français (`U+00A0-00FF`), « œ » et « Œ », l'apostrophe typographique, les points de suspension et l'euro. [glyphhanger](https://github.com/zachleat/glyphhanger) peut aussi analyser les pages du service pour trouver les caractères réellement affichés.
+Ces plages couvrent l'ASCII, les lettres accentuées et les guillemets français (`U+00A0-00FF`), « œ » et « Œ », les tirets moyen et long, l'apostrophe typographique, les guillemets anglais, les points de suspension, l'espace fine insécable et l'euro. [glyphhanger](https://github.com/zachleat/glyphhanger) peut aussi analyser les pages du service pour trouver les caractères réellement affichés.
 
 **4. Déclarer la police** avec un `unicode-range` identique au sous-ensemble, et un chargement non bloquant, comme le demande la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN :
 
@@ -105,8 +105,8 @@ Ces plages couvrent l'ASCII, les lettres accentuées et les guillemets français
   font-family: "MaPolice";
   src: url("mapolice-fr.woff2") format("woff2");
   font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0152-0153, U+2019,
-                 U+201C-201D, U+2026, U+20AC;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0152-0153, U+2013-2014,
+                 U+2019, U+201C-201D, U+2026, U+202F, U+20AC;
 }
 ```
 
@@ -156,11 +156,9 @@ Sous WordPress, la déclinaison [RWP](https://rwp.greenit.fr/) traite le cas des
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement et avec les mêmes seuils numériques** le critère 4.8 dans sa section [**7.4 Polices**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-4-polices) : 
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.8 dans sa section [**7.4 Polices**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-4-polices), avec deux des seuils du RGESN : « Limiter le nombre de polices téléchargées à 2 et à 400 Ko maximum permet de valider le critère 4.8 du référentiel général de l'écoconception des services numériques. » Il ne reprend pas le maximum de quatre variantes.
 
-- « Limiter le nombre de polices téléchargées à 2 et à 400 Ko maximum permet de valider le critère 4.8 ». 
-
-Le guide recommande de se limiter à 1 ou 2 polices (par exemple une pour les titres, une pour le corps de texte), et cite un chiffre qui contextualise l'enjeu : **le poids moyen d'une police web est de 138 Ko**, une valeur qui a doublé depuis 2010. Il recommande le format **WOFF2** (le plus compressé disponible) et les polices sans-serif pour l'accessibilité, tout en rappelant que les polices système les plus courantes (Arial, Georgia, Times New Roman) sont préinstallées sur la quasi-totalité des systèmes depuis 2009-2011.
+Le guide recommande de se limiter à 1 ou 2 polices (par exemple une pour les titres, une pour le corps de texte), et cite un chiffre qui situe l'enjeu : **en 2022, le poids moyen d'une police web était de 138 Ko**, plus du double de celui de 2010. Il recommande le format **WOFF2** (le plus compressé disponible) et les polices sans-serif pour l'accessibilité, tout en rappelant que les polices système les plus courantes (Arial, Georgia, Times New Roman) sont préinstallées depuis Windows 7 (2009) et Mac OS X 10.7 (2011).
 
 {{% /tab %}}
 
@@ -168,9 +166,9 @@ Le guide recommande de se limiter à 1 ou 2 polices (par exemple une pour les ti
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/FONT.html) (accompagnement de la startup d'État « Territoires en Transitions », 2020-2022) recommande, dans sa fiche dédiée aux polices, un trio suffisant pour la quasi-totalité des besoins : « un trio regular + italique + gras, combiné à une gamme restreinte de corps typographiques et de couleurs, suffisent amplement ». 
+Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/FONT.html) (accompagnement de la startup d'État « Territoires en Transitions », 2020-2022) recommande, dans sa fiche dédiée aux polices, un trio suffisant dans la plupart des cas : « un trio regular + italique + gras, combiné à une gamme restreinte de corps typographiques et de couleurs, suffisent amplement ».
 
-Le guide met en avant la stratégie du **System Font Stack** (utiliser en priorité les polices déjà installées par le système d'exploitation) comme valeur par défaut de `font-family`, recommande le format **WOFF2**, et rappelle le principe du sous-ensemble de glyphes : « Plus le nombre de glyphes sera faible, plus le fichier de police sera léger ». Il cite un exemple chiffré tiré d'une étude de cas Shopify : la seule mise en place du préchargement (`preload`) des polices a permis un gain de **50 %** sur la vitesse de chargement.
+Le guide met en avant la stratégie du **System Font Stack** (utiliser en priorité les polices déjà installées par le système d'exploitation) comme valeur par défaut de `font-family`, recommande le format **WOFF2**, et rappelle le principe du sous-ensemble de glyphes : « Plus le nombre de glyphes sera faible, plus le fichier de police sera léger ». Il cite une étude de cas de Shopify : en 2017, la seule mise en place du préchargement (`preload`) des polices a amélioré de **50 %** la vitesse de chargement des pages.
 
 {{% /tab %}}
 
@@ -178,11 +176,9 @@ Le guide met en avant la stratégie du **System Font Stack** (utiliser en priori
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une fiche dédiée, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), que cite aussi le [critère 2.9](../../specifications/2-9_composants-interface/) : « Limit the number and complexity of downloaded fonts. When using variable fonts, restrict supported axes and ranges to only those required by the project to reduce file size. » 
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une fiche dédiée, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), que cite aussi le [critère 2.9](../../specifications/2-9_composants-interface/) : « Limit the number and complexity of downloaded fonts. When using variable fonts, restrict supported axes and ranges to only those required by the project to reduce file size. »
 
-Elle ajoute un levier que le RGESN ne détaille pas explicitement : 
-
-- « Remove unused font styles, weights, and character sets. Subset fonts based on explicitly supported languages, scripts, and Unicode ranges required by the project. » 
+Elle détaille aussi le sous-ensemble de caractères, que le RGESN évoque seulement (« l'usage des glyphes nécessaires ») : « Remove unused font styles, weights, and character sets. Subset fonts based on explicitly supported languages, scripts, and Unicode ranges required by the project. »
 
 Quand les caractères ne sont pas connus à l'avance (contenu saisi par les utilisateurs, chinois, japonais ou coréen et leurs milliers de glyphes), le W3C mentionne l'**Incremental Font Transfer** ([IFT](https://www.w3.org/TR/IFT/)). Le navigateur télécharge une police initiale, puis des correctifs qui ajoutent les glyphes nécessaires au texte affiché. La spécification est un brouillon de recommandation candidate (version du 13 octobre 2026), sans rapport d'implémentation à cette date : c'est une technologie à surveiller, pas encore à déployer.
 
