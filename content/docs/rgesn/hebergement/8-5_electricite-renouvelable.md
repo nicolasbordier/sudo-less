@@ -4,7 +4,7 @@ title: "8.5 - Électricité d'origine renouvelable"
 description: "Critère 8.5 du RGESN : distinguer électricité bas carbone et renouvelable, préférer les contrats d'achat direct (PPA) aux garanties d'origine, et demander à l'hébergeur la quantité contractée par mode d'approvisionnement."
 icon: "solar_power"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -109,6 +109,8 @@ Pour atteindre une part majoritaire, l'hébergeur dispose de trois moyens, du pl
 | Garanties d'origine | Un certificat par MWh renouvelable produit, acheté séparément de l'électricité | La quantité, l'origine, et la preuve d'additionnalité |
 
 L'indicateur REF de la norme ISO/IEC 30134-3 donne la part renouvelable, mais pas le moyen employé : un REF de 100 % obtenu par des garanties d'origine ne finance pas forcément de nouvelle production.
+
+**Les certificats font aussi baisser les émissions déclarées.** Les émissions *market-based* déduisent les certificats achetés. Les émissions *location-based* reposent sur le mix du réseau qui alimente réellement le site. L'écart peut être considérable. D'après [The Guardian](https://www.theguardian.com/technology/2024/sep/15/data-center-gas-emissions-tech) (15 septembre 2024), de 2020 à 2022, les émissions *location-based* des centres de données en propre de Google, Microsoft, Meta et Apple étaient 7,62 fois plus élevées que leurs chiffres officiels. En 2022, Meta déclarait 273 tCO2e pour ses centres de données, contre plus de 3,8 millions de tonnes en *location-based*. Microsoft déclarait 280 782 tCO2e, contre 6,1 millions. Le [critère 8.1](../8-1_demarche-hebergeur/) demande les deux valeurs.
 
 {{% /tab %}}
 {{< /tabs >}}

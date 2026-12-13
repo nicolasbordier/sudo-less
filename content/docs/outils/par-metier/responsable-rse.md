@@ -4,7 +4,7 @@ title: "Responsable RSE/Numérique soutenable"
 description: "Tableau récapitulatif des outils pour piloter, documenter et faire monter en compétences une démarche d'écoconception à l'échelle de l'organisation."
 icon: "eco"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-10-23T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,6 +38,7 @@ Les **outils prioritaires** sont à mettre en place en premier : gratuits, utile
 | Écolabels : [EPEAT](https://www.epeat.net/), [TCO Certified](https://tcocertified.com/), [Blue Angel](https://www.blauer-engel.de/en) (matériel), [Imprim'Vert](https://www.imprimvert.fr/), [FSC](https://fr.fsc.org/) (impression et papier) | Labels vérifiés par un tiers | À exiger dans un cahier des charges plutôt que d'évaluer chaque fournisseur au cas par cas : EPEAT et TCO Certified évaluent le cycle de vie complet des équipements (efficacité énergétique, substances dangereuses, durabilité). Utiles pour le critère [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) | Oui (consultation) | Sites web |
 | [Baromètre du numérique](https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/barometre-du-numerique/le-barometre-du-numerique-edition-2026.html) (Arcep, CRÉDOC, ANCT, Arcom) | Enquête annuelle, données ouvertes | Photographie chiffrée du parc d'équipements réel en France, publiée chaque année depuis 2007 : une base pour définir un profil matériel réaliste plutôt que de se caler sur les derniers modèles. Utile pour le critère [2.1](../../../rgesn/specifications/2-1_profils-materiels/) | Oui | Rapport et données ouvertes |
 | [Impact CO2](https://impactco2.fr/outils/usagenumerique) (ADEME) | Calculateur en ligne | Estime l'impact des usages numériques (streaming, visioconférence, e-mails) en citant sa source, la Base Empreinte de l'ADEME, mais n'affiche qu'un seul indicateur, les émissions en CO2e. Utile pour le critère [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/) | Oui | Outil web |
+| [DCFootprint](https://dcfootprint.org/) (Hubblo) | Calculateur open source | Estime l'empreinte d'un centre de données sur plusieurs critères (climat, ressources minérales et métalliques, particules fines), ou celle d'une baie louée en colocation, selon le RCP de l'ADEME pour l'hébergement : de quoi compléter la déclaration quand l'hébergeur ne publie pas d'analyse de cycle de vie. Version bêta, sans le WUE pour l'instant. Utile pour le critère [8.1](../../../rgesn/hebergement/8-1_demarche-hebergeur/) | Oui (licence AGPL) | Outil web |
 
 ---
 

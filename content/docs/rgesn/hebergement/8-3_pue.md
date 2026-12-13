@@ -4,7 +4,7 @@ title: "8.3 - PUE de l'hébergement"
 description: "Critère 8.3 du RGESN : obtenir le PUE réel du centre de données qui héberge le service, avec sa méthode, sa catégorie et sa période, et vérifier qu'il est inférieur à 1,5."
 icon: "bolt"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -77,13 +77,13 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 **1. Identifier le centre de données** qui héberge le service, au bout de la chaîne d'hébergement ([critère 8.1](../8-1_demarche-hebergeur/)). Une plateforme peut s'appuyer sur plusieurs sites, avec un PUE chacun.
 
-**2. Demander le PUE réel de ce site**, avec les quatre points de l'onglet [« Lire un PUE »](#complement-lire-un-pue). Un centre de données de 500 kW ou plus le déclare chaque année avant le 15 mai, depuis la loi de 2025 (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
+**2. Demander le PUE réel de ce site**, avec les cinq points de l'onglet [« Lire un PUE »](#complement-lire-un-pue). Un centre de données de 500 kW ou plus le déclare chaque année avant le 15 mai, depuis la loi de 2025 (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
 
 **3. Comparer au seuil** : moins de 1,5 en réel. Pour un site récent, 1,3 au plus « by design », avec une date de réévaluation deux ans après la mise en service.
 
 **4. Choisir l'offre ou la région.** Quand un hébergeur publie un PUE par site, la région du service peut se choisir en conséquence.
 
-**5. Documenter** dans la déclaration d'écoconception : la valeur, le site, la période, la catégorie et le lien vers la publication de l'hébergeur.
+**5. Documenter** dans la déclaration d'écoconception : la valeur, le site, la période, la catégorie, la vérification éventuelle et le lien vers la publication de l'hébergeur.
 
 {{% /tab %}}
 
@@ -91,7 +91,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
 
-Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de données en consomme 0,5 de plus en refroidissement, onduleurs et éclairage. Avant de comparer deux valeurs, vérifier quatre points :
+Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de données en consomme 0,5 de plus en refroidissement, onduleurs et éclairage. Avant de comparer deux valeurs, vérifier cinq points :
 
 | Point | Pourquoi |
 |---|---|
@@ -99,8 +99,11 @@ Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de d
 | **Période** | Le PUE se calcule sur l'énergie d'une année entière : une valeur instantanée, mesurée un jour froid, est meilleure qu'elle ne sera en été |
 | **Catégorie** | La norme ISO/IEC 30134-2 distingue trois catégories, selon l'endroit où l'énergie informatique est mesurée : en sortie d'onduleur (1), en sortie de distribution électrique (2) ou à l'entrée des équipements (3). Plus la catégorie est élevée, plus la mesure est précise |
 | **Périmètre** | Une moyenne de groupe ou « pondérée » mélange des sites différents. Il faut le PUE du site qui héberge le service |
+| **Vérification** | Une valeur publiée sans rapport d'audit ne dit pas si le calcul suit la norme (ISO/IEC 30134-2, ou la série européenne EN 50600-4). Demander si un tiers l'a vérifiée |
 
 **Le PUE ne mesure pas tout.** Il ne dit rien de l'efficacité des serveurs eux-mêmes. Il peut aussi baisser au prix de plus d'eau consommée, par un refroidissement par évaporation ([critère 8.4](../8-4_wue/)), ou rendre la récupération de chaleur plus difficile ([critère 8.7](../8-7_chaleur-fatale/)).
+
+**Un ratio n'est pas une consommation.** D'après son [rapport environnemental 2026](https://sustainability.google/google-2026-environmental-report/), Google a gardé un PUE moyen de 1,09 en 2025. Dans le même temps, l'électricité consommée par ses centres de données est passée de 30,6 à 42,4 TWh, soit 38 % de plus. Un bon PUE ne dit rien de la croissance du parc.
 
 **Un exemple de publication complète.** Les [indicateurs 2025 d'OVHcloud](https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf), sur l'exercice clos fin août 2025, donnent pour chaque site le PUE, sa catégorie, le WUE et la part d'électricité renouvelable, avec l'historique sur trois ans. En France : Roubaix 1,30, Gravelines 1,21, Strasbourg 1,19, tous en catégorie 2.
 

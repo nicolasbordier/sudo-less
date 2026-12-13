@@ -4,7 +4,7 @@ title: "8.6 - Localisation de l'hébergement"
 description: "Critère 8.6 du RGESN : héberger le service dans un pays dont l'électricité émet moins de 100 gCO2eq/kWh, de préférence près des utilisateurs, vérifier où sont réellement les serveurs et citer la source de l'intensité carbone."
 icon: "location_on"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -81,6 +81,8 @@ curl -s "https://rdap.db.ripe.net/ip/$ip" | jq -r '.name, .country'
 ```
 
 La requête RDAP a été testée le 30 octobre 2026 sur les sites des retours d'expériences. Le pays affiché est celui de l'enregistrement de l'adresse, pas forcément celui du serveur. Derrière un CDN, l'adresse est celle du serveur de cache le plus proche du visiteur, et l'origine reste à demander à l'hébergeur.
+
+Pour situer le centre de données lui-même, la [carte DCWatch](https://datacenters.hubblo.org/) de Hubblo recense plus de 2 200 centres de données européens en activité, avec leur exploitant et leurs coordonnées, en données ouvertes sous licence ODbL.
 
 **3. Recenser tout ce qui calcule pour le service** : tâches planifiées, intégration continue, services tiers de traitement. Une tâche qui tourne ailleurs que chez l'hébergeur déclaré a sa propre localisation (voir les retours d'expériences).
 

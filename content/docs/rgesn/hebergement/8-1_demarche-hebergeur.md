@@ -4,7 +4,7 @@ title: "8.1 - Hébergeur engagé dans la réduction de son empreinte"
 description: "Critère 8.1 du RGESN : choisir un hébergeur qui publie ses indicateurs environnementaux, s'appuie sur des cadres vérifiables comme le Code de conduite européen, et remonter toute la chaîne d'hébergement jusqu'au centre de données."
 icon: "domain"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -79,7 +79,7 @@ Documenter dans la déclaration d'écoconception du service l'empreinte environn
 ###
 ### Complément pour appliquer concrètement cette recommandation
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
@@ -90,7 +90,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 | Élément | Ce qu'il faut obtenir | Point de vigilance |
 |---|---|---|
-| Émissions de GES | Valeurs *location-based* et *market-based* | La seconde intègre les achats de certificats et peut être bien plus basse |
+| Émissions de GES | Valeurs *location-based* et *market-based* | La seconde intègre les achats de certificats et peut être bien plus basse (voir le [critère 8.5](../8-5_electricite-renouvelable/#complement-bas-carbone-nest-pas-renouvelable)) |
 | Énergie, eau, ressources abiotiques | Valeurs annuelles, par site | Une moyenne de groupe masque les écarts entre sites |
 | Code de conduite européen | Le nom du site dans la liste des participants du JRC | L'adhésion d'une maison mère ne couvre pas tous ses sites |
 | ISO 14001, ISO 50001 | Le certificat et son périmètre | Le certificat doit couvrir le site qui héberge le service |
@@ -99,6 +99,30 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 **3. Inscrire ces demandes dans le marché.** Pour un achat public, ces éléments peuvent figurer parmi les critères de sélection. L'obligation de publication rend ces valeurs disponibles pour les grands centres de données.
 
 **4. Documenter** dans la déclaration d'écoconception : chaque acteur de la chaîne, ses engagements, les cadres qu'il suit et la date des données.
+
+{{% /tab %}}
+
+{{% tab tabName="Empreinte complète" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
+
+Le RGESN demande aussi l'eau et les ressources abiotiques : l'électricité consommée n'est qu'une partie de l'empreinte d'un centre de données.
+
+**Une analyse de cycle de vie publiée.** Data4 a publié en janvier 2026 l'[ACV de son centre de données DC19](https://www.data4group.com/wp-content/uploads/2026/01/Data4-French_LIVRE-BLANC-ACV_LONG_FINAL.pdf), à Marcoussis (Essonne) : 5 MW IT sur vingt ans, selon le [RCP de l'ADEME pour l'hébergement en centre de données et le cloud](https://ecoresponsable.numerique.gouv.fr/docs/2025/RCP_datacenter_services_cloud_FR.pdf). Sur le changement climatique, avant le crédit de fin de vie :
+
+| Phase | Part des émissions |
+|---|---:|
+| Exploitation | 48 % |
+| Production des matériaux et équipements | 39 % |
+| Transport sur site | 6 % |
+| Maintenance | 4 % |
+| Chantier | 3 % |
+
+La fabrication du bâtiment et de ses équipements techniques (structure, refroidissement, alimentation électrique, secours) pèse presque autant que l'électricité consommée. Deux limites : les serveurs sont exclus, « du fait du périmètre de responsabilité de Data4 », comme le prévoit le RCP ; l'exploitation est calculée avec un mix renouvelable, qui correspond aux achats d'électricité de Data4 (voir le [critère 8.5](../8-5_electricite-renouvelable/)).
+
+**Sans ACV publiée.** [DCFootprint](https://dcfootprint.org/), calculateur open source de Hubblo (version bêta 0.1.0), estime l'empreinte annuelle d'un centre de données sur plusieurs critères, en suivant le même RCP. Il part de la surface, de la puissance, de l'énergie, du taux de charge, du pays et du PUE du site. Il donne aussi l'empreinte d'une baie louée en colocation. Le WUE n'y est pas encore pris en compte.
+
+Pour trouver ces données, la base ouverte [DCWatch](https://dcwatch.hubblo.org/) de Hubblo recense plus de 2 200 centres de données en activité en Europe. Ses estimations d'empreinte reposent sur des données publiques souvent incomplètes : ce sont des ordres de grandeur, pas des mesures.
 
 {{% /tab %}}
 {{< /tabs >}}

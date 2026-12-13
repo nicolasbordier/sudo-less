@@ -4,7 +4,7 @@ title: "8.4 - WUE de l'hébergement"
 description: "Critère 8.4 du RGESN : obtenir le WUE réel du site qui héberge le service, savoir le lire avec le PUE et le type de refroidissement, et tenir compte du stress hydrique local."
 icon: "water_drop"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,11 +73,11 @@ La méthodologie de calcul et le type de WUE – réel ou by design – calculé
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-**1. Demander le WUE réel du site** qui héberge le service, avec sa méthode, sa période et son dénominateur (énergie informatique ou totale). Comme le PUE, il fait partie des indicateurs que les centres de données de 500 kW ou plus déclarent chaque année (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
+**1. Demander le WUE réel du site** qui héberge le service, avec sa méthode, sa période, son dénominateur (énergie informatique ou totale) et l'eau comptée, prélevée ou consommée (voir l'onglet [« Lire un WUE »](#complement-lire-un-wue)). Comme le PUE, il fait partie des indicateurs que les centres de données de 500 kW ou plus déclarent chaque année (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
 
 **2. Demander le type de refroidissement** et l'origine de l'eau : réseau d'eau potable, forage, eau de pluie ou eau industrielle.
 
-**3. Comparer à l'objectif de 0,4 L/kWh**, en tenant compte du PUE du même site ([critère 8.3](../8-3_pue/)) et du stress hydrique local.
+**3. Comparer à l'objectif de 0,4 L/kWh** et à la moyenne française de 0,25 L/kWh IT, en tenant compte du PUE du même site ([critère 8.3](../8-3_pue/)) et du stress hydrique local.
 
 **4. Documenter** dans la déclaration d'écoconception : la valeur, réelle ou « by design », la méthode, la période et le lien vers la publication de l'hébergeur. Si le WUE n'est pas suivi, l'écrire, avec la date à laquelle l'hébergeur prévoit de le publier.
 
@@ -89,7 +89,13 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable R
 
 **Le dénominateur est l'énergie informatique.** Le RGESN décrit le WUE comme un ratio avec « l'énergie totale utilisée par le centre de données ». La norme ISO/IEC 30134-9 le définit avec l'énergie des **équipements informatiques**, comme le PUE : OVHcloud publie d'ailleurs le sien en « L/kWh IT ». Pour un même site, le WUE est donc plus élevé avec la norme, dans le rapport du PUE.
 
-**Le WUE dépend du refroidissement.** Un refroidissement par évaporation (adiabatique) consomme de l'eau pour moins d'électricité : il améliore le PUE et dégrade le WUE. Un refroidissement à air sec ou en circuit fermé consomme peu d'eau, mais plus d'électricité. Les deux indicateurs se lisent donc ensemble.
+**Eau prélevée ou eau consommée.** Un centre de données prélève de l'eau, en rejette une partie et consomme le reste, surtout par évaporation dans le refroidissement. D'après l'[article de Hubblo sur l'empreinte eau des data centers](https://hubblo.org/fr/articles/data-center-water-consumption-assessment/) (27 août 2026), c'est l'eau évaporée qui mesure la consommation, et les conditions du rejet restent mal connues. Une valeur publiée peut porter sur l'une ou l'autre : il faut demander laquelle.
+
+**Le WUE ne compte que l'eau du site.** La plupart des WUE publiés sont des WUE « site ». Ils ignorent l'eau consommée pour produire l'électricité, que la norme ISO/IEC 30134-9 compte dans son niveau 3 (WUE « source ») et qui est souvent plusieurs fois plus importante, selon Hubblo. Ils ignorent aussi l'eau de la fabrication du bâtiment et des équipements. Dans l'analyse de cycle de vie d'un centre de données de Data4 (voir le [critère 8.1](../8-1_demarche-hebergeur/#complement-empreinte-complete)), la consommation directe pèse moins de 0,1 % de l'impact sur la ressource en eau, l'exploitation (surtout la production d'électricité) 57 % et la fabrication des matériaux et équipements 35 %.
+
+**Le WUE dépend du refroidissement.** Un refroidissement par évaporation (adiabatique) consomme de l'eau pour moins d'électricité : il améliore le PUE et dégrade le WUE. Un refroidissement à air sec ou en circuit fermé consomme peu d'eau, mais plus d'électricité. Les deux indicateurs se lisent donc ensemble. Les tours aéroréfrigérantes, très utilisées aux États-Unis, sont rares en France, où elles relèvent des installations classées pour la protection de l'environnement (rubrique 2921).
+
+**Un repère : 0,25 L/kWh IT en France.** Le [premier rapport technique de la Commission européenne](https://op.europa.eu/en/publication-detail/-/publication/83be4c3e-5c79-11f0-a9d0-01aa75ed71a1) (juillet 2025) analyse les données déclarées en 2024 au titre de la directive sur l'efficacité énergétique, par la moitié environ des centres de données français. Il donne pour la France un WUE moyen de 0,25 L/kWh IT, pondéré par l'énergie, qui ne compte que l'eau du site. La moyenne varie avec la taille : 0,04 de 100 à 500 kW, 0,43 de 500 kW à 1 MW, 0,34 au-delà de 10 MW.
 
 **Le même hébergeur peut avoir des sites très différents.** Les [indicateurs 2025 d'OVHcloud](https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf) donnent un WUE de groupe de 0,34 L/kWh, sous l'objectif du RGESN, mais de 0,18 (Erith, Royaume-Uni) à 1,31 L/kWh selon les sites :
 
