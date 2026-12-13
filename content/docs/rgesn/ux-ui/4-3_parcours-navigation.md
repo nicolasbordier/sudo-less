@@ -4,7 +4,7 @@ title: "4.3 - Optimisation du parcours de navigation"
 description: "Critère 4.3 du RGESN : pourquoi et comment optimiser le parcours de navigation de chaque fonctionnalité principale, en s'appuyant sur des statistiques d'usage respectueuses de la vie privée."
 icon: "route"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -110,10 +110,10 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 
 Pour la partie « système d'analyse non intrusif et respectueux de la vie privée » explicitement demandée par la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère, deux alternatives à Google Analytics sont couramment citées :
 
-- [**Matomo**](https://matomo.org/) : solution open source, auto-hébergeable, offrant un contrôle complet sur les données collectées. Configuré sans cookie de suivi, Matomo fait partie des rares outils de mesure d'audience **exemptés de recueil du consentement par la CNIL**, ce qui simplifie sa mise en conformité pour un service numérique français.
+- [**Matomo**](https://matomo.org/) : solution open source, auto-hébergeable, offrant un contrôle complet sur les données collectées. Il peut être configuré pour respecter les [conditions d'exemption de consentement de la CNIL](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience) : finalité limitée à la mesure d'audience, statistiques anonymes, aucun recoupement avec d'autres traitements ni suivi d'un site à l'autre. L'exemption dépend de cette configuration, pas de l'outil lui-même.
 - [**Plausible Analytics**](https://plausible.io/) : ne dépose aucun cookie et ne génère aucun identifiant persistant — l'identification d'un visiteur repose sur un hash quotidien (IP + user-agent) qui n'est jamais conservé au-delà de 24 heures. Les données sont hébergées et traitées dans l'Union européenne.
 
-Ces deux outils permettent de collecter les statistiques de fréquentation et de suivi de parcours demandées par le critère (pages visitées, temps passé, actions effectuées) sans les mécanismes intrusifs (cookies tiers, empreinte numérique persistante) des solutions d'analytics grand public, et sans bandeau de consentement à charge de l'utilisateur dans le cas de Matomo correctement configuré.
+Ces deux outils fournissent les statistiques de parcours demandées par le critère (pages visitées, temps passé, actions effectuées) sans cookie tiers ni empreinte persistante.
 
 {{% /tab %}}
 
@@ -123,11 +123,11 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
 
 En complément des [outils d'analyse d'audience](#complement-outils-danalyse-respectueux-de-la-vie-privee), le critère demande aussi de mesurer des « indicateurs techniques des parcours identifiés » et de les suivre dans le temps. Trois outils permettent de répondre spécifiquement à ce volet, à des étapes différentes du cycle de vie :
 
-- [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) (Google, open source) s'intègre au pipeline d'intégration continue et fait échouer le build si des métriques comme le Time to Interactive, le LCP ou le TBT se dégradent au-delà d'un budget défini — il compare automatiquement chaque commit à la référence précédente, ce qui permet de détecter un allongement de parcours **avant** qu'il n'atteigne la production.
-- [**WebPageTest**](https://www.webpagetest.org/) permet de programmer des tests récurrents qui rejouent un parcours utilisateur scripté complet (« critical user flows »), depuis plusieurs localisations, avec suivi de tendance dans la durée et alertes configurables en cas de dégradation — l'outil le plus direct pour surveiller un allongement progressif en conditions réelles.
-- [**PostHog**](https://posthog.com/) (open source, auto-hébergeable) ajoute, au-dessus des statistiques d'audience classiques, l'enregistrement de session et une analyse de « user paths » : il permet de voir concrètement à quelle étape et pour quelle raison un parcours s'allonge, plutôt que de seulement constater que sa durée a augmenté.
+- [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) (Google, open source) s'intègre au pipeline d'intégration continue et fait échouer le build si le LCP, le TBT ou le poids des ressources dépassent un budget défini. Ses [« user flows »](https://github.com/GoogleChrome/lighthouse/blob/main/docs/user-flows.md) mesurent un parcours scripté de plusieurs pages, et pas seulement une page isolée : un allongement est détecté **avant** la mise en production.
+- [**WebPageTest**](https://www.webpagetest.org/) rejoue un parcours scripté depuis plusieurs localisations. La programmation de tests récurrents et les alertes relèvent des offres payantes de Catchpoint, son éditeur.
+- [**PostHog**](https://posthog.com/) (open source, auto-hébergeable) analyse les chemins réels des utilisateurs (« Paths »). Son enregistrement de session capture en revanche le comportement de chaque visiteur et demande son consentement : il ne répond pas à l'exigence d'un système « non intrusif et respectueux de la vie privée ».
 
-Les deux premiers relèvent d'une logique de test (synthétique, scripté, reproductible), le troisième d'une logique d'observation (utilisateurs réels, en production) — les deux approches sont complémentaires plutôt que substituables : la première prévient une régression avant mise en production, la seconde permet de comprendre un allongement déjà constaté chez de vrais utilisateurs.
+Les deux premiers testent un parcours avant la mise en production, le troisième observe les parcours réels.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -148,7 +148,7 @@ Le critère 4.3 rejoint la [recommandation n°7 de la famille UX/UI](https://gr4
 - « Le chemin d'accès au service est-il le plus rapide et le plus simple possible ? », 
 - « Un processus d'amélioration continue a-t-il été mis en place ? ». 
 
-Cette recommandation formalise, sous un nom différent, exactement la démarche itérative (prototypage → observation des usages → amélioration continue) décrite par la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère RGESN.
+On y retrouve la démarche itérative (prototypage, observation des usages, amélioration continue) de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN.
 
 {{% /tab %}}
 
@@ -187,18 +187,7 @@ Le guide résume la démarche à quatre questions :
 - Le parcours est-il accessible ?
 - Comment améliorer le taux de conversion tout en raccourcissant le chemin ?
 
-Le guide illustre cette approche par un exemple concret et vérifiable : le site du gouvernement britannique ([GOV.UK](https://www.gov.uk/)) permet de trouver une information fiscale en seulement **4 pages**, chacune notée A ou B sur [EcoIndex](https://www.ecoindex.fr/) — la preuve qu'un parcours institutionnel à fort volume de trafic peut rester à la fois court et sobre, sans sacrifier l'exhaustivité de l'information disponible.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère à travers deux recommandations complémentaires :
-
-- [**« Design efficient and streamlined user journeys »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-efficient-and-streamlined-user-journeys) : « Design user journeys that are clear and efficient. Use established design patterns that people already understand. » La même fiche recommande de fournir un plan de site lisible par un humain pour les services complexes, et une navigation claire permettant de trouver rapidement le contenu recherché.
-- [**« Audit and test for bugs or issues requiring resolution »**](https://www.w3.org/TR/web-sustainability-guidelines/#audit-and-test-for-bugs-or-issues-requiring-resolution) : recommande d'« identifier et résoudre les points de blocage dans le code ou l'infrastructure sous-jacente qui pourraient affecter la durabilité et la performance, pour favoriser un parcours utilisateur fluide et sans friction », en s'appuyant à la fois sur des métriques simulées et réelles, suivies à chaque cycle de publication — ce qui correspond directement au suivi dans la durée demandé par le « Moyen de test » du critère RGESN.
+Le guide cite un exemple : le site du gouvernement britannique ([GOV.UK](https://www.gov.uk/)) permet de trouver une information fiscale en seulement **4 pages**, chacune notée A ou B sur [EcoIndex](https://www.ecoindex.fr/).
 
 {{% /tab %}}
 
@@ -206,7 +195,18 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Contrairement aux critères précédents de cette catégorie, celui-ci trouve une correspondance directe et vérifiée dans les propos de [Gauthier Roussilhe](https://gauthierroussilhe.com/), au travers d'une [interview donnée aux Designers Éthiques](https://livre-ethique-numerique.designersethiques.org/content/interviews/interview-gauthier_roussilhe.html) (2019) : « Quand je participe à des ateliers avec des UX Designers, j'aime leur demander de concevoir un site web pour 3 Watts heure pour 1000 visites. Ils ne savent pas faire. » Il y voit un manquement de fond dans la formation des designers, plutôt qu'un problème de bonne volonté individuelle : contraindre un parcours utilisateur par un budget énergétique explicite (plutôt que par la seule ergonomie ou le taux de conversion) suppose des outils et des repères chiffrés qui ne font, à ce jour, pas partie du bagage standard d'un designer UX — ce qui rejoint directement l'esprit du critère 4.3, qui demande de mesurer des « indicateurs techniques » (nombre de requêtes, poids des ressources) en plus des indicateurs purement UX classiques.
+Dans une [interview donnée aux Designers Éthiques](https://livre-ethique-numerique.designersethiques.org/content/interviews/interview-gauthier_roussilhe.html) en 2019, [Gauthier Roussilhe](https://gauthierroussilhe.com/) raconte : « Quand je participe à des ateliers avec des UX Designers, j'aime leur demander de concevoir un site web pour 3 Watts heure pour 1000 visites. Ils ne savent pas faire. » Contraindre un parcours par un budget énergétique suppose des repères chiffrés qui ne font pas partie de la formation des designers. C'est l'esprit du critère 4.3, qui demande de suivre des « indicateurs techniques » (requêtes, poids) en plus des indicateurs UX.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
+
+- [**« Design efficient and streamlined user journeys »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-efficient-and-streamlined-user-journeys) : « Design user journeys that are clear and efficient. Use established design patterns that people already understand. » La même fiche recommande de fournir un plan de site lisible par un humain pour les services complexes, et une navigation claire permettant de trouver rapidement le contenu recherché.
+- [**« Audit and test for bugs or issues requiring resolution »**](https://www.w3.org/TR/web-sustainability-guidelines/#audit-and-test-for-bugs-or-issues-requiring-resolution) : recommande d'« identifier et résoudre les points de blocage dans le code ou l'infrastructure sous-jacente qui pourraient affecter la durabilité et la performance, pour favoriser un parcours utilisateur fluide et sans friction », en s'appuyant à la fois sur des métriques simulées et réelles, suivies à chaque cycle de publication : c'est le suivi dans la durée demandé par le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -219,7 +219,13 @@ Contrairement aux critères précédents de cette catégorie, celui-ci trouve un
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification très concise : « Aucune analyse UX du produit en production n'a été identifiée à ce jour. » Ce cas illustre un profil différent des critères voisins 4.1 et 4.2 de cette même fiche, plus faciles à valider par une simple inspection du service : celui-ci demande une démarche organisationnelle continue (études UX, suivi de statistiques dans la durée) qui ne peut pas se déduire d'un simple examen technique du produit fini — d'où une évaluation « Non validé » qui reflète une absence de démarche documentée plutôt qu'un défaut du service lui-même.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »** : « Aucune analyse UX du produit en production n'a été identifiée à ce jour. » Le critère ne se vérifie pas par une inspection du service : il demande une démarche suivie dans la durée (études UX, statistiques, indicateurs techniques), et c'est elle qui manque.
+
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) le marque **« Validé »**. Le parcours principal, créer et publier un arrêté de circulation, s'appuie sur un affichage progressif : par exemple, les champs d'exception « ne sont visibles que lorsqu'on clique sur "Définir une exception" ». Les indicateurs techniques sont mesurés avec GreenIT-Analysis. En revanche, Matomo vient seulement d'être installé : le suivi statistique dans la durée, demandé par le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), n'a pas encore commencé.
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide aussi : la billetterie et les horaires sont « mis en évidence en haut de chaque page », et l'optimisation des parcours est « vérifiée via des mesures ». Ces mesures ne sont pas publiées, ce qui empêche un tiers de les vérifier.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident avec « peu de fonctionnalité principale », dont « le fonctionnement est clairement indiqué » (évaluation du 28 mai 2024), sans mesure ni statistique.
 
 {{% /tab %}}
 

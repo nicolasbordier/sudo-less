@@ -4,7 +4,7 @@ title: "4.13 - Limitation des notifications"
 description: "Critère 4.13 du RGESN : pourquoi et comment limiter les notifications (push, e-mail, SMS, pop-in), éviter leur multiplication sur plusieurs canaux et permettre à l'utilisateur de les désactiver simplement."
 icon: "notifications_off"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -101,7 +101,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 ```
 
 - **Un seul canal par défaut** pour chaque type : l'e-mail pour la réponse à une demande, pas l'e-mail **et** le navigateur. C'est la « multiplication sur différents canaux redondants » que le RGESN demande d'éviter.
-- **Optionnel = désactivé** : les nouveautés du service sont sur « Jamais » par défaut, conformément à la règle d'opt-in du W3C.
+- **Optionnel = désactivé** : les nouveautés du service sont sur « Jamais » par défaut, conformément à la règle d'opt-in du [W3C](#sources-w3c-web-sustainability-guidelines).
 - **Un récapitulatif plutôt qu'un flux** : proposer une fréquence (immédiate, quotidienne, mensuelle) répond au « choisir la fréquence de réception » du RGESN, et regroupe plusieurs notifications en un seul envoi.
 
 **2. Ne demander l'autorisation du navigateur qu'au moment où l'utilisateur la choisit** :
@@ -118,7 +118,7 @@ caseNavigateur.addEventListener('change', async () => {
 
 La demande n'apparaît que si l'utilisateur coche lui-même la case, jamais au chargement de la page. Si l'utilisateur refuse l'autorisation, la case est décochée : l'interface reste cohérente avec ce que le navigateur autorise réellement.
 
-**3. Rendre la désactivation visible**, comme le demande le moyen de test (« un bouton directement visible sur l'interface utilisateur ») : un lien « Gérer mes notifications » dans l'en-tête du compte, et **dans chaque e-mail envoyé**, qui mène directement à cette page.
+**3. Rendre la désactivation visible**, comme le demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) (« un bouton directement visible sur l'interface utilisateur ») : un lien « Gérer mes notifications » dans l'en-tête du compte, et **dans chaque e-mail envoyé**, qui mène directement à cette page.
 
 **4. Mesurer**, pour suivre l'objectif chiffré demandé par le moyen de test. Si chaque envoi est enregistré, une requête suffit à repérer les utilisateurs qui dépassent le seuil :
 
@@ -129,6 +129,8 @@ GROUP BY utilisateur_id, DATE(envoyee_le)
 HAVING COUNT(*) >= 5;
 ```
 
+**5. Documenter dans la déclaration** les types de notification, leurs canaux et leur réglage par défaut, avec le résultat de la mesure. Par exemple : « Deux types de notification : réponse à une demande (e-mail, activé par défaut) et nouveautés (désactivées par défaut). Page "Gérer mes notifications" accessible depuis l'en-tête et chaque e-mail. Aucun utilisateur n'a reçu 5 notifications ou plus en une journée en novembre 2026. »
+
 {{% /tab %}}
 
 {{% tab tabName="Permissions des plateformes" %}}
@@ -137,7 +139,7 @@ Profil(s) métier concerné(s) : `Développeur`
 
 Les systèmes d'exploitation et les navigateurs ont eux-mêmes durci l'accès aux notifications. Ils appliquent désormais par défaut une partie de ce que demande le critère :
 
-- **Android** : depuis Android 13 (API 33), les notifications d'une application nouvellement installée sont **désactivées par défaut** ; l'application doit demander la permission `POST_NOTIFICATIONS` et attendre l'accord de l'utilisateur ([documentation Android](https://developer.android.com/develop/ui/views/notifications/notification-permission)). Google recommande de déclencher cette demande à partir d'une action de l'utilisateur, par exemple quand il « tape sur un bouton "cloche d'alerte" », et « dans le bon contexte, pour qu'il soit explicitement clair à quoi servent les notifications ».
+- **Android** : depuis Android 13 (API 33), les notifications d'une application nouvellement installée sont **désactivées par défaut** ; l'application doit demander la permission `POST_NOTIFICATIONS` et attendre l'accord de l'utilisateur ([documentation Android](https://developer.android.com/develop/ui/compose/notifications/notification-permission)). Google recommande de déclencher cette demande à partir d'une action de l'utilisateur, par exemple quand il « tape sur un bouton "cloche d'alerte" », et « dans le bon contexte, pour qu'il soit explicitement clair à quoi servent les notifications ».
 - **Web** : la [documentation MDN de `Notification.requestPermission()`](https://developer.mozilla.org/fr/docs/Web/API/Notification/requestPermission_static) précise que demander l'autorisation en réponse à un geste de l'utilisateur n'est « pas seulement une bonne pratique » : Firefox bloque les demandes non déclenchées par un geste de l'utilisateur depuis sa version 72.
 
 Ces garde-fous ne couvrent qu'une partie du critère. Ils encadrent l'**autorisation** initiale, mais pas le **nombre** de notifications envoyées une fois l'autorisation accordée. Et ils ne s'appliquent ni aux e-mails, ni aux SMS, ni aux notifications d'interface. Le seuil « inférieur à cinq par jour » et la possibilité de régler la fréquence restent de la responsabilité du service.
@@ -155,7 +157,7 @@ Ces garde-fous ne couvrent qu'une partie du critère. Ils encadrent l'**autorisa
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Le critère 4.13 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), déjà citée au [critère 4.10](../4-10_format-saisie/), via son [critère consacré aux notifications](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-methodes-de-notifications-peuvent-employer-des-e6138f) : « Les notifications utilisateurs sont-elles nécessaires et désactivables par l'utilisateur ? »
+Le critère 4.13 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), que cite aussi le [critère 4.10](../4-10_format-saisie/), via son [critère consacré aux notifications](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-methodes-de-notifications-peuvent-employer-des-e6138f) : « Les notifications utilisateurs sont-elles nécessaires et désactivables par l'utilisateur ? »
 
 Ses deux tests recoupent le RGESN, et le second y ajoute une piste qui lui est propre :
 
@@ -183,19 +185,6 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 {{% /tab %}}
 
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont une fiche dédiée, [**« Avoid unwanted notifications »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-unwanted-notifications), avec deux critères de succès :
-
-- **Need for notification** : « Only send notifications that match user preferences or that the user has explicitly requested. Avoid unnecessary emails, (SMS) messages, and push notifications. Give users clear control over each notification type. »
-- **Notification settings** : « Let users manage their notification and messaging settings easily. Make unsubscribe, logout, and account closure options visible and accessible. Turn off optional notifications by default and enable them only after user opt-in. »
-
-La dernière phrase est plus précise que le RGESN. Là où le RGESN demande « une configuration par défaut limitant les notifications », le W3C fixe la règle : toute notification **optionnelle** est désactivée par défaut, et ne s'active qu'après un consentement explicite de l'utilisateur (opt-in). Le W3C demande aussi un contrôle **par type de notification**, pas seulement un interrupteur global.
-
-{{% /tab %}}
-
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -206,6 +195,19 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas d
 - [**RWEB 0102 — « Limiter la taille des e-mails envoyés »**](https://rweb.greenit.fr/fr/fiches/RWEB_0102-limiter-la-taille-des-e-mails-envoyes) porte sur le poids de chaque notification envoyée par e-mail. Selon la fiche, un e-mail de confirmation en HTML pèse en moyenne 26 Ko, contre 4 Ko en texte brut.
 
 Le principe de validation de la fiche 0103 est plus strict que le RGESN : il porte sur **chaque** e-mail envoyé, là où le RGESN se contente d'un nombre limité par défaut et d'une possibilité de désactivation.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une fiche dédiée, [**« Avoid unwanted notifications »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-unwanted-notifications), avec deux critères de succès :
+
+- **Need for notification** : « Only send notifications that match user preferences or that the user has explicitly requested. Avoid unnecessary emails, (SMS) messages, and push notifications. Give users clear control over each notification type. »
+- **Notification settings** : « Let users manage their notification and messaging settings easily. Make unsubscribe, logout, and account closure options visible and accessible. Turn off optional notifications by default and enable them only after user opt-in. »
+
+La dernière phrase est plus précise que le RGESN. Là où le RGESN demande « une configuration par défaut limitant les notifications », le W3C fixe la règle : toute notification **optionnelle** est désactivée par défaut, et ne s'active qu'après un consentement explicite de l'utilisateur (opt-in). Le W3C demande aussi un contrôle **par type de notification**, pas seulement un interrupteur global.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -222,7 +224,9 @@ Le principe de validation de la fiche 0103 est plus strict que le RGESN : il por
 
 Le service limite pourtant déjà ses notifications : rien dans le navigateur, et des notifications discrètes dans l'application. C'est la seconde condition du critère qui fait défaut, la possibilité de désactiver ou de réduire. Si certains e-mails sont nécessaires au déroulement d'une demande de subvention, la solution n'est pas forcément de les rendre désactivables un par un. Proposer de les regrouper en un récapitulatif quotidien ou hebdomadaire répond aussi au critère (« choisir la fréquence de réception »).
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la voie la plus simple : « Le service n'utilise pas de mécanisme de notification. Simplement un email pour l'activation du compte. » Un e-mail d'activation est un message ponctuel, déclenché par l'utilisateur lui-même et nécessaire à l'usage du service. Il entre donc dans les notifications « dans l'intérêt de l'utilisateur » que le critère admet.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** : « Le service n'utilise pas de mécanisme de notification. Simplement un email pour l'activation du compte. » Un e-mail d'activation est ponctuel, déclenché par l'utilisateur et nécessaire à l'usage du service : il entre dans les notifications « dans l'intérêt de l'utilisateur » que le critère admet. [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide aussi : « Pas de notifications. »
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Non applicable »** : « Nous n'avons pas de système de notification » (évaluation du 28 mai 2024). Le critère n'est pourtant « N/A » que pour un service sans interface : sans notification, il est **« Validé »**, comme pour DiaLog. Le site propose en outre une lettre d'information par e-mail, l'un des canaux cités par le RGESN : la déclaration aurait pu indiquer sa fréquence et le moyen de s'en désabonner.
 
 {{% /tab %}}
 
@@ -230,14 +234,8 @@ Le service limite pourtant déjà ses notifications : rien dans le navigateur, e
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Le RGESN répond à l'article 25 de la loi du 15 novembre 2021 visant à réduire l'empreinte environnementale du numérique en France (loi REEN). Selon cet article, les critères du référentiel concernent « notamment l'affichage et la lecture des contenus multimédias pour permettre de limiter le recours aux stratégies de captation de l'attention des utilisateurs des services numériques ».
-
-Le critère 4.13 traite l'une de ces stratégies, aux côtés de deux autres critères :
-
-- le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique des vidéos et sons) ;
-- le [critère 4.2](../4-2_defilement-infini/) (défilement infini).
-
-Les trois mécanismes ont le même effet : prolonger ou relancer l'usage du service sans que l'utilisateur l'ait décidé. Le [critère 4.14](../4-14_dark-patterns/) (procédés manipulatoires ou *dark patterns*), qui le suit directement dans le RGESN, prolonge cette logique. Une notification conçue pour faire revenir l'utilisateur (fausse urgence, compteur de messages non lus artificiellement gonflé) relève des deux critères à la fois.
+- le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique) et le [critère 4.2](../4-2_defilement-infini/) (défilement infini) : avec le 4.13, ils traitent les « stratégies de captation de l'attention » que vise l'article 25 de la loi du 15 novembre 2021 (loi REEN), à l'origine du RGESN. Les trois mécanismes prolongent ou relancent l'usage du service sans que l'utilisateur l'ait décidé ;
+- le [critère 4.14](../4-14_dark-patterns/) (procédés manipulatoires) : une notification conçue pour faire revenir l'utilisateur, par une fausse urgence ou un compteur de messages non lus gonflé, relève des deux critères.
 
 {{% /tab %}}
 {{< /tabs >}}

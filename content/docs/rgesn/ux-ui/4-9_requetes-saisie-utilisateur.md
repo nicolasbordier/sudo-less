@@ -4,7 +4,7 @@ title: "4.9 - Limitation des requêtes serveur lors de la saisie utilisateur"
 description: "Critère 4.9 du RGESN : pourquoi et comment limiter les requêtes envoyées au serveur pendant la saisie, en encadrant l'autocomplétion (3 caractères, 500 ms, activation au choix de l'utilisateur)."
 icon: "keyboard"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,9 +73,19 @@ Vérifier que les requêtes externes effectuées en appelant le site (en vidant 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Pour synthétiser les recommandations citées plus bas en un exemple concret, voici une autocomplétion qui respecte point par point le moyen de test du critère :
+**1. Décider, champ par champ, s'il faut des suggestions.** Par exemple, pour un service fictif :
+
+| Champ | Valeurs possibles | Choix |
+|---|---|---|
+| Pays | environ 200, stables | `<datalist>` livrée avec la page |
+| Commune | environ 35 000 | autocomplétion serveur, désactivée par défaut |
+| Recherche dans les articles | texte libre | aucune suggestion, recherche à la validation |
+
+`<datalist>` ne fait aucune requête pendant la saisie (voir l'onglet [RWEB](#sources-rweb-greenit)). Firefox pour Android n'affiche pas ses suggestions, mais le champ reste utilisable en saisie libre.
+
+**2. Si une autocomplétion serveur reste nécessaire, l'encadrer** comme le demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) :
 
 ```html
 <label for="recherche">Rechercher une commune</label>
@@ -121,19 +131,19 @@ champ.addEventListener('input', () => {
 });
 ```
 
-- **Case à cocher `#suggestions-actives`** : l'autocomplétion est désactivée par défaut et activée au choix de l'utilisateur — l'« opt in » de la « Mise en œuvre » du RGESN, qui satisfait aussi l'exigence du moyen de test : « L'interface utilisateur permet de désactiver l'autocomplétion. »
+- **Case à cocher `#suggestions-actives`** : l'autocomplétion est désactivée par défaut et activée au choix de l'utilisateur, l'« opt in » de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN. Elle répond aussi au moyen de test : « L'interface utilisateur permet de désactiver l'autocomplétion. »
 - **`MIN_CARACTERES = 3`** : aucune requête tant que la saisie compte moins de trois caractères.
-- **`clearTimeout` + `setTimeout(…, DELAI_MS)`** : la technique dite du *debounce*. Chaque frappe annule la minuterie précédente, donc la requête ne part que **500 ms après la dernière frappe** — la traduction littérale du « 500 ms après chaque saisie » du RGESN. Un utilisateur qui tape « montpellier » d'un trait ne déclenche qu'une seule requête, au lieu de neuf avec le seul seuil de trois caractères (une par frappe à partir de la troisième).
+- **`clearTimeout` + `setTimeout(…, DELAI_MS)`** : la technique dite du *debounce*. Chaque frappe annule la minuterie précédente, donc la requête ne part que **500 ms après la dernière frappe**, le « 500 ms après chaque saisie » du RGESN. Un utilisateur qui tape « montpellier » d'un trait ne déclenche qu'une seule requête, au lieu de neuf avec le seul seuil de trois caractères (une par frappe à partir de la troisième).
 - **`cache`** : une saisie déjà interrogée (par exemple après un retour arrière) est servie depuis la mémoire, ce qui répond au moyen de test « examiner périodiquement l'absence de requêtes identiques et redondantes ».
-- **`AbortController`** : si une nouvelle requête part alors que la précédente n'a pas encore répondu, le navigateur abandonne la précédente. Cela évite de télécharger et de traiter une réponse devenue inutile — mais le serveur, lui, a déjà pu commencer à la traiter : c'est le *debounce* qui réduit réellement la charge côté serveur.
-- **`limit=5`** : la limitation du nombre de résultats recommandée par RWEB, et l'application de la consigne du W3C de ne transférer que les données nécessaires.
+- **`AbortController`** : si une nouvelle requête part avant la réponse de la précédente, le navigateur abandonne celle-ci. Le serveur a pu commencer à la traiter : c'est le *debounce* qui réduit la charge côté serveur.
+- **`limit=5`** : la limitation du nombre de résultats recommandée par RWEB, et la consigne du [W3C](#sources-w3c-web-sustainability-guidelines) de ne transférer que les données nécessaires.
 
-Pour une liste courte et stable (pays, catégories, quelques dizaines de valeurs), l'élément `<datalist>` présenté dans l'onglet [RWEB](#sources-rweb-greenit) reste préférable : zéro requête pendant la saisie, et aucun JavaScript à écrire.
+**3. Contrôler avec les outils de développement** :
 
-Pour le **contrôle**, les outils de développement du navigateur suffisent :
+- onglet **Réseau**, filtre **Fetch/XHR** : taper un mot et compter les requêtes. Il doit y en avoir une par pause de saisie, et aucune en dessous de trois caractères ;
+- case **Désactiver le cache** cochée, puis rechargement : c'est la méthode « en vidant le cache » du RGESN pour lister les requêtes externes. Dans Chrome, le filtre `-domain:mon-service.fr` ne laisse apparaître que les requêtes vers des tiers.
 
-- Onglet **Réseau** (Network), filtre **Fetch/XHR** : taper un mot dans le champ et compter les requêtes émises — il doit y en avoir une seule par pause de saisie, et aucune en dessous de trois caractères.
-- Case **Désactiver le cache** (Disable cache) cochée, puis rechargement de la page : c'est la méthode « en vidant le cache » citée par le RGESN pour lister les requêtes externes. Dans Chrome, le filtre `-domain:mon-service.fr` (en remplaçant par votre domaine) masque les requêtes internes et ne laisse apparaître que celles vers des tiers.
+**4. Documenter dans la déclaration** les champs à suggestions et leurs réglages. Par exemple : « Autocomplétion des communes désactivée par défaut, à partir de 3 caractères et 500 ms après la dernière frappe, 5 résultats au plus. Saisir "montpellier" d'un trait déclenche une requête. Liste des pays en `<datalist>`, sans requête. »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -185,13 +195,13 @@ La fiche [**RWEB 0047 — « Limiter le nombre de requêtes HTTP »**](https://r
 
 Profil(s) métier concerné(s) : `Développeur`
 
-La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée au [critère 4.7](../4-7_choix-sobre-format/), consacre au critère 4.9 trois lignes de la rubrique **Formulaires**, dans la phase de **prototypage** :
+La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), que cite aussi le [critère 4.7](../4-7_choix-sobre-format/), consacre au critère 4.9 trois lignes de la rubrique **Formulaires**, dans la phase de **prototypage** :
 
 - « Limiter les requêtes serveur lors de la saisie utilisateur : éviter l'auto-complétion, les résultats suggérés… »
 - « Si sa mise en place est justifiée, attendre d'avoir 3 caractères et 500 ms après chaque saisie avant de lancer une requête réseau. »
 - « Permettre d'activer et désactiver l'auto-complétion. »
 
-Le placement de ces recommandations est en lui-même instructif : le RGESN range ce critère dans la phase de conception et cite comme métiers concernés le développeur et l'architecte logiciel, alors que les Designers Éthiques le confient d'abord au **designer**, au moment du prototype. C'est en effet à ce stade que se décide s'il y aura une autocomplétion, et si elle sera activée par défaut ou proposée en option — le délai et le seuil de caractères n'étant ensuite que des paramètres d'implémentation.
+Le RGESN cite comme métiers concernés le développeur et l'architecte logiciel ; les Designers Éthiques confient d'abord ce critère au **designer**, au moment du prototype. C'est là que se décide s'il y aura une autocomplétion, et si elle sera activée par défaut ou proposée en option ; le délai et le seuil ne sont ensuite que des paramètres.
 
 {{% /tab %}}
 
@@ -199,7 +209,7 @@ Le placement de ces recommandations est en lui-même instructif : le RGESN range
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ne mentionnent pas l'autocomplétion en tant que telle, mais la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) en pose le principe général, dans son critère de succès « API requests » :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ne mentionnent pas l'autocomplétion en tant que telle, mais la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) en pose le principe général, dans son critère de succès « API requests » :
 
 - « Only call client-side or server-side APIs when needed. »
 - « Ensure only data required for the task is included in requests and responses. »
@@ -217,9 +227,11 @@ La première phrase correspond au cœur du critère 4.9 (ne pas interroger le se
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** avec une justification d'une seule ligne : « Le service ne propose pas d'autocomplétion. » C'est le premier cas de validation prévu par le moyen de test du RGESN (« s'assurer que le service ne propose pas d'autocomplétion »), et le plus simple : sans mécanisme de suggestion, il n'y a ni délai ni seuil à vérifier.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Le service ne propose pas d'autocomplétion. » C'est le premier cas de validation prévu par le moyen de test : sans suggestion, il n'y a ni délai ni seuil à vérifier. [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide de la même façon : « Le formulaire de recherche n'intègre pas d'autocomplétion. »
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) illustre le cas inverse, plus instructif : le service propose une autocomplétion et marque lui aussi le critère **« Validé »**, en précisant : « Les requêtes sont limitées lors de la saisie notamment en initiant l'autocomplétion à 3 caractères, avec une exception à 2 caractères pour les routes nationales et départementales. » Cette exception montre que le seuil de trois caractères — présenté comme un exemple (« par exemple ») dans la « Mise en œuvre » du RGESN — doit être adapté au vocabulaire du service : un identifiant de route comme « N7 » ne compte que deux caractères, et un seuil de trois empêcherait tout simplement de le trouver. À noter toutefois que le moyen de test du RGESN, lui, demande « au moins 3 caractères saisis » : une telle exception mérite d'être justifiée dans la déclaration, comme DiaLog le fait ici.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) propose une autocomplétion et marque aussi le critère **« Validé »** : « Les requêtes sont limitées lors de la saisie notamment en initiant l'autocomplétion à 3 caractères, avec une exception à 2 caractères pour les routes nationales et départementales. » Un identifiant de route comme « N7 » ne compte que deux caractères : un seuil de trois empêcherait de le trouver. La [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN ne donne le seuil de trois qu'en exemple, mais le moyen de test demande « au moins 3 caractères saisis » : l'exception doit être justifiée, ce que fait DiaLog. La déclaration ne dit rien en revanche du délai ni de la désactivation de l'autocomplétion, que demande aussi le moyen de test.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Non validé »** (évaluation du 28 mai 2024), et prévoient de « limiter le nombre d'appel sur la barre de recherche en attendant que les 3 premiers caractères soient saisie ». Le seuil seul ne suffit pas : sans délai, chaque frappe suivante déclencherait encore une requête.
 
 {{% /tab %}}
 
@@ -227,12 +239,10 @@ La première phrase correspond au cœur du critère 4.9 (ne pas interroger le se
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-La première phrase de la « Mise en œuvre » du critère 4.9 (« réduire les appels à des API, scripts, librairies ou polices de caractères tiers ») dépasse largement le seul cas de la saisie utilisateur, et recoupe deux autres critères :
-
-- le [critère 4.4](../4-4_activation-service-tiers/) (activation des services tiers), qui porte sur le **moment** où un script ou un service tiers est chargé — systématiquement, ou seulement à la demande de l'utilisateur ;
-- le [critère 4.8](../4-8_polices-caracteres/) (polices de caractères téléchargées), qui fixe des seuils chiffrés (deux polices, 400 Ko) pour l'un des appels tiers explicitement cités ici.
-
-Le 4.9 se concentre donc sur ce qui lui est propre : les requêtes **déclenchées par l'utilisateur pendant qu'il tape**, que ni le 4.4 ni le 4.8 ne couvrent. Le [critère 4.10](../4-10_format-saisie/) (informer l'utilisateur du format de saisie attendu), qui le suit directement dans le RGESN, en est le prolongement naturel côté formulaire : la « saisie assistée » recommandée par RWEB — indiquer le format attendu, guider l'utilisateur localement — réduit à la fois les requêtes de suggestion et les allers-retours de soumission en erreur.
+- le [critère 4.4](../4-4_activation-service-tiers/) (activation des services tiers) : la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du 4.9 demande aussi de réduire les appels à des scripts tiers, dont le 4.4 règle le moment du chargement ;
+- le [critère 4.8](../4-8_polices-caracteres/) (polices de caractères) : il fixe des seuils pour les polices, l'un des appels tiers cités par le 4.9 ;
+- le [critère 4.10](../4-10_format-saisie/) (format de saisie attendu) : le 4.9 traite les requêtes **pendant** la saisie, le 4.10 celles de la **soumission** ;
+- le [critère 4.5](../4-5_composants-natifs/) (composants natifs) : `<datalist>` remplace une bibliothèque d'autocomplétion.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -4,7 +4,7 @@ title: "4.5 - Composants fonctionnels natifs"
 description: "Critère 4.5 du RGESN : pourquoi et comment privilégier les composants fonctionnels natifs du système d'exploitation, du navigateur ou du langage, plutôt que des composants développés en surcouche."
 icon: "layers_clear"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -69,20 +69,36 @@ De plus, dans l'éventualité du recours à des composants non natifs, il convie
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Quelques équivalents HTML natifs, souvent ignorés au profit d'une bibliothèque JavaScript, pour les composants d'interface les plus courants :
+**1. Inventorier les composants non natifs** : les dépendances d'interface du projet (`package.json`), puis, page par page, le code réellement exécuté. Le panneau **Coverage** de Chrome (menu ⋮ > More tools > Coverage) indique, pour chaque fichier JavaScript et CSS, la part chargée mais inutilisée. C'est le suivi de l'« utilisation effective » que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
-| Besoin | Composant non natif courant | Équivalent natif |
-|---|---|---|
-| Fenêtre modale | Bibliothèque de modales (React Modal, etc.) | [`<dialog>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog) |
-| Contenu repliable / accordéon | Composant accordéon JS | [`<details>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/details) / `<summary>` |
-| Auto-complétion de champ | Bibliothèque d'autocomplete | [`<datalist>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/datalist) |
-| Barre de progression | Composant JS animé | [`<progress>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/progress) |
-| Sélecteur de date | Datepicker JS | `<input type="date">` |
-| Validation de formulaire | Bibliothèque de validation | attributs natifs `required`, `pattern`, `min`/`max` |
+**2. Remplacer ce qui a un équivalent natif.** La colonne Baseline indique si l'élément fonctionne dans tous les navigateurs courants (« largement disponible ») ou seulement dans les plus récents (« nouvellement disponible ») :
 
-Pour les cas où un vrai composant réutilisable est nécessaire et qu'aucun élément HTML natif ne convient, les [**Web Components**](https://developer.mozilla.org/fr/docs/Web/API/Web_components) (Custom Elements, Shadow DOM, HTML Templates) permettent d'obtenir la réutilisabilité d'un framework sans en payer le poids : le support natif de ces trois specs atteint aujourd'hui 98,7 % des navigateurs, et le Shadow DOM déclaratif permet désormais un rendu initial sans JavaScript côté client. C'est une option à considérer avant d'ajouter un framework complet pour un besoin de composant isolé.
+| Besoin | Composant non natif courant | Équivalent natif | Baseline |
+|---|---|---|---|
+| Fenêtre modale | bibliothèque de modales | [`<dialog>`](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/dialog) | largement disponible |
+| Accordéon | composant accordéon JS | [`<details>`](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/details) / `<summary>` | largement disponible |
+| Menu déroulant, info-bulle | bibliothèque de popups | attribut [`popover`](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Global_attributes/popover) | nouvellement disponible (janvier 2025) |
+| Barre de progression | composant JS animé | [`<progress>`](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/progress) | largement disponible |
+| Sélecteur de date | datepicker JS | `<input type="date">` | largement disponible |
+| Validation de formulaire | bibliothèque de validation | `required`, `pattern`, `min`, `max` | largement disponible |
+| Suggestions de saisie | bibliothèque d'autocomplétion | [`<datalist>`](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/datalist) | limitée : pas de Firefox sur Android |
+
+Pour `<datalist>`, vérifier que les suggestions ne sont qu'une aide : un utilisateur de Firefox sur Android doit pouvoir saisir sans elles.
+
+**3. Préférer les Web Components à un framework** quand un composant réutilisable est nécessaire et qu'aucun élément natif ne convient. Les [Web Components](https://developer.mozilla.org/fr/docs/Web/API/Web_components) (éléments personnalisés, Shadow DOM, `<template>`) sont largement disponibles, comme le Shadow DOM déclaratif depuis août 2026, qui permet un premier rendu sans JavaScript.
+
+**4. Charger les composants restants à la demande**, comme le demande la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN. Par exemple, un éditeur de texte riche ne se charge qu'au premier clic :
+
+```js
+bouton.addEventListener('click', async () => {
+  const { ouvrirEditeur } = await import('./editeur-riche.js');
+  ouvrirEditeur();
+}, { once: true });
+```
+
+**5. Documenter dans la déclaration** chaque composant non natif et sa raison, comme l'exige le moyen de test. Par exemple, pour un service fictif : « Éditeur de texte riche : aucun équivalent natif pour la mise en forme ; chargé à l'ouverture de l'éditeur. Suggestions d'adresse : `<datalist>` n'étant pas pris en charge par Firefox sur Android, un script de 3 Ko les remplace. Panneau Coverage vérifié à chaque version majeure. »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -97,18 +113,7 @@ Pour les cas où un vrai composant réutilisable est nécessaire et qu'aucun él
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Le critère 4.5 rejoint la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les environnements et outils qui permettent de limiter les impacts » — déjà citée à la page [critère 2.9](../../specifications/2-9_composants-interface/). La question posée est directement transposable : « Est-ce que la fonctionnalité attendue ne pourrait pas être mise en place avec les capacités natives du navigateur ? » Cette recommandation cadre bien la logique du critère : avant de charger une bibliothèque ou un design system pour un composant donné, la première question à se poser reste de vérifier si un équivalent HTML natif ne suffirait pas déjà.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère à travers deux recommandations complémentaires :
-
-- [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : « Favor native components and file systems over WYSIWYG editors, visual page builders, or heavy frameworks. Be mindful of the performance, maintenance, security, and environmental impact of third-party solutions. » La même fiche recommande de livrer du contenu statique plutôt que dynamique lorsque c'est possible, et de privilégier les générateurs de site statique (SSG) lorsqu'une génération de code reste nécessaire — par exemple [Hugo](https://gohugo.io/) (le générateur utilisé par ce site même, en Go, connu pour la rapidité de ses builds), [Eleventy](https://www.11ty.dev/) (zéro JavaScript côté client par défaut, sans imposer de framework) ou [Astro](https://astro.build/) (architecture en « îlots » : zéro JS par défaut, seuls les composants explicitement interactifs sont hydratés côté client) — ce dernier illustre particulièrement bien le « ne charger les composants que lorsqu'ils sont effectivement utilisés » demandé par la « Mise en œuvre » du critère RGESN.
-- [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : « Limit the use of external libraries and frameworks to what is necessary, as this reduces the amount of code that must be downloaded and parsed by the browser. […] Prioritize plain code where possible. »
+Le critère 4.5 rejoint la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les environnements et outils qui permettent de limiter les impacts », que cite aussi le [critère 2.9](../../specifications/2-9_composants-interface/). Sa question résume le critère : « Est-ce que la fonctionnalité attendue ne pourrait pas être mise en place avec les capacités natives du navigateur ? »
 
 {{% /tab %}}
 
@@ -118,7 +123,18 @@ Profil(s) métier concerné(s) : `Développeur`
 
 Le sujet est traité de façon plus nuancée que le RGESN dans le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe](https://gauthierroussilhe.com/book/ademe/JS.html) pour le compte de l'[ADEME](https://www.ademe.fr/), dans le cadre de l'accompagnement de la startup d'État « Territoires en Transitions » (2020-2022). Sur le choix d'une librairie JavaScript, le guide relativise l'opposition tranchée entre natif et framework : « La manipulation du DOM est une opération coûteuse, que ce soit en Vanilla JavaScript (sans framework) ou à l'aide d'un framework » — le vanilla JS reste généralement plus performant, mais le choix d'un framework ne devrait pas se réduire à ce seul critère de performance brute.
 
-Sa recommandation pratique rejoint néanmoins directement le « Moyen de test » du critère RGESN sur le recours documenté aux composants non natifs : lorsqu'une bibliothèque est malgré tout utilisée, vérifier si elle propose un découpage permettant de n'importer que les modules effectivement nécessaires plutôt que la bibliothèque dans son ensemble.
+Sa recommandation pratique rejoint le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) : quand une bibliothèque est utilisée, n'en importer que les modules nécessaires, si elle le permet.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
+
+- [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : « Favor native components and file systems over WYSIWYG editors, visual page builders, or heavy frameworks. Be mindful of the performance, maintenance, security, and environmental impact of third-party solutions. » La même fiche recommande de livrer du contenu statique plutôt que dynamique quand c'est possible.
+- [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : « Limit the use of external libraries and frameworks to what is necessary, as this reduces the amount of code that must be downloaded and parsed by the browser. […] Prioritize plain code where possible. »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -131,7 +147,13 @@ Sa recommandation pratique rejoint néanmoins directement le « Moyen de test »
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une justification concise : « Aucun recours à des composants non natifs n'ont été détectés pour ce service numérique web. » Un des rares critères de cette déclaration validé sans nuance ni réserve, ce qui en dit aussi long sur la simplicité fonctionnelle du service audité (principalement des pages de consultation de données) que sur un effort de conception spécifique autour de ce critère.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Aucun recours à des composants non natifs n'ont été détectés pour ce service numérique web. » La justification ne dit pas comment la détection a été faite, ni à quelle fréquence elle sera refaite, alors que le moyen de test demande un suivi régulier.
+
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) le marque **« Validé »** : l'interface s'appuie sur le système de design de l'État (DSFR), et « l'utilisation des composants non natifs est justifiée lorsque le DSFR ne fournit pas le composant nécessaire ». Le principe est posé, mais la liste de ces composants et leurs raisons, que le moyen de test demande de documenter, ne figure pas dans la déclaration.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident en invoquant « les standards du web » (évaluation du 28 mai 2024). Le site est construit avec Next.js, un framework React : un inventaire de ses composants non natifs manque. La justification ajoute l'absence de « polices de caractères personnalisées », que le site contredit (voir le [critère 4.8](../4-8_polices-caracteres/#plus-loin-retours-dexperiences)).
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide, ses composants étant « majoritairement ceux du socle WordPress ». Sa page d'accueil charge pourtant les bibliothèques Swiper (carrousels) et GSAP (animations) (relevé du 13 décembre 2026), deux composants non natifs dont la déclaration ne donne pas les raisons.
 
 {{% /tab %}}
 
@@ -139,7 +161,9 @@ Sa recommandation pratique rejoint néanmoins directement le « Moyen de test »
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Ce critère est le pendant « composant par composant » du [critère 2.9](../../specifications/2-9_composants-interface/) (composants d'interface prêts à l'emploi) : le 2.9 porte sur la **comparaison des impacts environnementaux** entre plusieurs composants ou design systems équivalents une fois le choix fait de ne pas utiliser de solution native, tandis que le 4.5 porte sur l'étape logiquement antérieure — se demander si un composant natif ne suffirait pas avant même d'envisager cette comparaison. Un design system peut être le plus sobre de sa catégorie au sens du critère 2.9, tout en restant non conforme au 4.5 s'il remplace systématiquement des éléments qu'un simple HTML natif aurait suffi à couvrir.
+- le [critère 2.9](../../specifications/2-9_composants-interface/) (composants d'interface prêts à l'emploi) : le 2.9 compare les composants non natifs entre eux, le 4.5 demande d'abord si un composant natif suffit. Un design system peut être le plus sobre de sa catégorie et remplacer pourtant des éléments que le HTML natif couvre ;
+- le [critère 6.5](../../frontend/6-5_chargement-ressources/) (chargement des seules ressources utiles) : charger un composant non natif seulement quand il sert ;
+- le [critère 4.9](../4-9_requetes-saisie-utilisateur/) (requêtes lors de la saisie) : `<datalist>` propose des suggestions sans requête serveur.
 
 {{% /tab %}}
 {{< /tabs >}}

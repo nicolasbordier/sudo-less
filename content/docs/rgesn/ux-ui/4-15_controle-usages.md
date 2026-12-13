@@ -4,7 +4,7 @@ title: "4.15 - Moyen de contrôle des usages et mode sobre"
 description: "Critère 4.15 du RGESN : informer l'utilisateur sur l'empreinte environnementale de ses usages et lui proposer un mode d'affichage et d'usage sobre, documenté et mesuré."
 icon: "tune"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -49,7 +49,7 @@ L'objectif est la limitation de l'impact environnemental en donnant de l'autonom
 
 Le service numérique devrait informer l'utilisateur sur son temps d'utilisation et sur l'impact environnemental associé à l'usage du service. Cette information, comme toute allégation environnementale, devra utiliser les normes et standards reconnus de quantification et calcul d'impact (par exemple, les « Product Category Rules », développées pour les services numériques par l'ADEME). L'utilisateur devrait également avoir la possibilité, par défaut ou à sa demande, de choisir des modes d'affichage et d'usage « sobres », permettant de réduire les ressources utilisées et la consommation énergétique.
 
-En ce qui concerne les services et contenus vidéo, il est conseillé de se référer à la [recommandation article 26 de la loi du 15 novembre 2021 visant à réduire l'empreinte environnementale du numérique (loi REEN)](https://www.arcom.fr/nos-ressources/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen), publiée par l'Arcom, en lien avec l'Arcep et l'ADEME, quant à l'information des consommateurs par les services de télévision, les services de médias audiovisuels à la demande et les services de plateformes de partage de vidéos en matière de consommation d'énergie et d'équivalents d'émissions de gaz à effet de serre, sur la consommation de données liée à l'utilisation de ces services.
+En ce qui concerne les services et contenus vidéo, il est conseillé de se référer à la [recommandation article 26 de la loi du 15 novembre 2021 visant à réduire l'empreinte environnementale du numérique (loi REEN)](https://www.arcom.fr/se-documenter/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen), publiée par l'Arcom, en lien avec l'Arcep et l'ADEME, quant à l'information des consommateurs par les services de télévision, les services de médias audiovisuels à la demande et les services de plateformes de partage de vidéos en matière de consommation d'énergie et d'équivalents d'émissions de gaz à effet de serre, sur la consommation de données liée à l'utilisation de ces services.
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
@@ -71,9 +71,20 @@ Le critère est validé si le service numérique respecte les conditions cumulat
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-**Un bouton « Mode sobre »**, accessible en un clic comme le recommande l'Arcom, dont la valeur par défaut suit les préférences du navigateur quand elles existent :
+Le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) pose trois conditions cumulatives : une information sur l'empreinte de l'usage, un mode sobre, et leur documentation.
+
+**1. Choisir ce que change le mode sobre**, puis mesurer le poids transféré de chaque page principale dans les deux modes (onglet **Réseau**, cache désactivé). Par exemple, pour un service fictif :
+
+| Élément | Mode standard | Mode sobre |
+|---|---|---|
+| Vidéos | 720p | 360p |
+| Images d'illustration | affichées | affichées au clic |
+| Animations | actives | désactivées |
+| Page d'accueil | 1,8 Mo | 0,4 Mo |
+
+**2. Proposer un bouton « Mode sobre »**, accessible en un clic comme le recommande l'[Arcom](#sources-arcom-et-rcp-de-lademe). Sa valeur par défaut suit les préférences du navigateur quand elles existent :
 
 ```html
 <button type="button" id="mode-sobre" aria-pressed="false">Mode sobre</button>
@@ -118,9 +129,11 @@ bouton.addEventListener('click', () => {
 - **`navigator.connection?.saveData`** active le mode sobre par défaut si le navigateur transmet une préférence d'économie de données (voir l'onglet [W3C](#sources-w3c-web-sustainability-guidelines)).
 - **Vidéos** : avec `preload="none"`, rien n'est téléchargé avant la lecture, et le mode sobre choisit la source en 360p.
 
-**Une limite pour les images.** Masquer une balise `<img>` par une classe CSS n'empêche pas son téléchargement (voir le [critère 6.5](../../frontend/6-5_chargement-ressources/)). Pour « l'affichage des images au clic », la version sobre doit être produite côté serveur, ou les images insérées par JavaScript à la demande, comme au Low-tech Lab (voir les retours d'expériences).
+Masquer une balise `<img>` par une classe CSS n'empêche pas son téléchargement (voir le [critère 6.5](../../frontend/6-5_chargement-ressources/)). Pour afficher les images au clic, la version sobre doit être produite côté serveur, ou les images insérées par JavaScript à la demande, comme au Low-tech Lab (voir les [retours d'expériences](#plus-loin-retours-dexperiences)).
 
-**Documenter les gains**, comme l'exige le moyen de test : mesurer le poids transféré de chaque page principale dans les deux modes (onglet **Réseau**, cache désactivé), puis publier ces mesures dans la page « Ce que change le mode sobre » et dans la déclaration d'écoconception. Ne les convertir en CO2 ou en énergie qu'avec une méthode reconnue (voir l'onglet [« Arcom et RCP de l'ADEME »](#sources-arcom-et-rcp-de-lademe)).
+**3. Informer sur l'empreinte de l'usage**, dans la page « Ce que change le mode sobre » signalée par le lien du bouton : le poids des pages principales dans les deux modes, et, si on les convertit en énergie ou en CO2, la méthode reconnue utilisée (voir l'onglet [« Arcom et RCP de l'ADEME »](#sources-arcom-et-rcp-de-lademe)).
+
+**4. Documenter dans la déclaration** l'information délivrée, les réglages du mode sobre et les gains mesurés, comme l'exige le moyen de test. Par exemple : « Mode sobre activable en un clic sur chaque page, activé par défaut si le navigateur demande l'économie de données : vidéos en 360p, images et animations au clic. Page d'accueil : 1,8 Mo en mode standard, 0,4 Mo en mode sobre (mesure du 13 décembre 2026). »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -154,24 +167,11 @@ La section [**7.10 Options par défaut**](https://designersethiques.org/fr/thema
 
 {{% /tab %}}
 
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-La fiche [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C propose de respecter les préférences **déjà** exprimées dans le système ou le navigateur. Leur prise en charge est très inégale :
-
-- **`prefers-reduced-motion`** est prise en charge partout. Préférence d'accessibilité, elle supprime aussi des animations coûteuses en calcul ;
-- **`prefers-reduced-data`** n'est prise en charge par aucun navigateur, d'après [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data), et l'en-tête **`Save-Data`** reste [expérimental](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Save-Data).
-
-Le service doit donc proposer son propre réglage, dont ces préférences peuvent fixer la valeur par défaut.
-
-{{% /tab %}}
-
 {{% tab tabName="Arcom et RCP de l'ADEME" %}}
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
 
-**La recommandation de l'Arcom.** Le RGESN renvoie à la [recommandation de l'Arcom du 26 juillet 2023](https://www.arcom.fr/nos-ressources/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen) (loi REEN). Destinée aux services vidéo, elle décrit un dispositif transposable :
+**La recommandation de l'Arcom.** Le RGESN renvoie à la [recommandation de l'Arcom du 26 juillet 2023](https://www.arcom.fr/se-documenter/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen) (loi REEN). Destinée aux services vidéo, elle décrit un dispositif transposable :
 
 - une **rubrique dédiée** à l'impact environnemental, « facilement accessible », signalée à l'accès au service ;
 - une fonctionnalité **« sobriété énergétique »** accessible « en un ou deux « clics » », qui applique « automatiquement l'ensemble des réglages les plus respectueux de l'environnement » ;
@@ -179,7 +179,20 @@ Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Conce
 
 Elle donne ainsi des repères que le RGESN ne chiffre pas : **un ou deux clics**, et **tous** les réglages sobres d'un coup.
 
-**Le RCP de l'ADEME.** Pour afficher une information environnementale, le RGESN demande une méthode reconnue, comme le [Référentiel par catégorie de produit (RCP) d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME. L'onglet « Équivalences » du [critère 4.12](../4-12_impacts-fonctionnalites/#complement-equivalences-sources-et-methodologie) montre pourquoi une information sans méthode reconnue peut induire en erreur.
+**Le RCP de l'ADEME.** Pour afficher une information environnementale, le RGESN demande une méthode reconnue, comme le [Référentiel par catégorie de produit (RCP) d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026). L'onglet « Équivalences » du [critère 4.12](../4-12_impacts-fonctionnalites/#complement-equivalences-sources-et-methodologie) montre pourquoi une information sans méthode reconnue peut induire en erreur.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+La fiche [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) propose de respecter les préférences **déjà** exprimées dans le système ou le navigateur. Leur prise en charge est très inégale :
+
+- **`prefers-reduced-motion`** est prise en charge partout. Préférence d'accessibilité, elle supprime aussi des animations coûteuses en calcul ;
+- **`prefers-reduced-data`** n'est prise en charge par aucun navigateur, d'après [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-data), et l'en-tête **`Save-Data`** reste [expérimental](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Save-Data).
+
+Le service doit donc proposer son propre réglage, dont ces préférences peuvent fixer la valeur par défaut.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -192,11 +205,11 @@ Elle donne ainsi des repères que le RGESN ne chiffre pas : **un ou deux clics**
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les deux déclarations publiques citées sur ce site marquent ce critère **« Non validé »**.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Non validé »** et l'argumente : « Pour ce service, cela ne ferait pas de sens d'ajouter de la confusion et des fonctionnalités pour estimer un impact qui serait moindre dans tous les cas. […] L'interface est conçue pour être sobre par défaut. » Pour un service déjà léger, un mode sobre ajoute du code pour un gain faible. Ce qui manque surtout, c'est l'information environnementale dans l'interface et la documentation des gains de cette sobriété par défaut.
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (déclaration du 23 avril 2025) l'argumente : « Pour ce service, cela ne ferait pas de sens d'ajouter de la confusion et des fonctionnalités pour estimer un impact qui serait moindre dans tous les cas. […] L'interface est conçue pour être sobre par défaut. » Pour un service déjà léger, un compteur d'impact et un mode sobre ajoutent du code pour un gain marginal, et un « Non validé » argumenté vaut mieux qu'une conformité de façade. Il manque surtout à DiaLog l'information environnementale dans l'interface et la documentation des gains.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque aussi **« Non validé »** : « Le service numérique ne propose pas de suivi ou de moyen de contrôle pour réduire ses impacts environnementaux. » [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« En cours de validation »** : « Cette fonctionnalité n'est pas encore proposée. »
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) constate simplement : « Le service numérique ne propose pas de suivi ou de moyen de contrôle pour réduire ses impacts environnementaux. »
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Validé »** (évaluation du 28 mai 2024) : un badge EcoIndex en pied de page, une page d'écoconception, et une extension de navigateur qui affiche ce badge sur n'importe quel site. Le badge note la page consultée et en estime l'empreinte : il peut répondre à la première condition. Mais le moyen de test en pose trois, cumulatives, et le site ne propose pas de mode sobre.
 
 **Deux exemples de mode sobre**, analysés le 20 octobre 2026, illustrent les deux options du critère, sans être des déclarations de conformité au RGESN :
 
@@ -211,9 +224,9 @@ Aucun des deux ne publie de gain chiffré propre à son mode sobre, alors que le
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
 
-Ce critère généralise le [critère 4.12](../4-12_impacts-fonctionnalites/) : le 4.12 informe **au moment** d'utiliser une fonctionnalité coûteuse, le 4.15 donne une information **globale** et un réglage **durable** pour tout le service. Cette information suppose d'avoir évalué l'empreinte du service (voir le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/)).
-
-Un mode sobre peut désactiver la lecture automatique ([4.1](../4-1_lecture-automatique/)), privilégier les formats légers ([4.7](../4-7_choix-sobre-format/)) ou se passer des polices téléchargées ([4.8](../4-8_polices-caracteres/)). Un service qui applique déjà ces critères **par défaut** a moins à y gagner : c'est l'argument de DiaLog.
+- le [critère 4.12](../4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : le 4.12 informe **au moment** d'utiliser une fonctionnalité coûteuse, le 4.15 donne une information **globale** et un réglage **durable** pour tout le service ;
+- le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) (objectifs environnementaux) : l'information sur l'empreinte suppose d'avoir évalué celle du service ;
+- le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique), le [critère 4.7](../4-7_choix-sobre-format/) (format le plus sobre) et le [critère 4.8](../4-8_polices-caracteres/) (polices) : un mode sobre peut désactiver la lecture automatique, privilégier les formats légers ou se passer des polices téléchargées. Un service qui applique déjà ces critères **par défaut** a moins à y gagner : c'est l'argument de DiaLog.
 
 {{% /tab %}}
 {{< /tabs >}}

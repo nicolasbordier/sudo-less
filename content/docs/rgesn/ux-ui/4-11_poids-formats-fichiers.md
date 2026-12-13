@@ -4,7 +4,7 @@ title: "4.11 - Information sur les poids et formats de fichier attendus"
 description: "Critère 4.11 du RGESN : pourquoi et comment afficher le poids et le format des fichiers à télécharger, et limiter de façon proportionnée les fichiers téléversés, avant tout transfert."
 icon: "upload_file"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -73,9 +73,17 @@ Contrôler la mise en œuvre en vérifiant que les limites de poids et de format
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-**Téléchargement** : le poids et le format sont écrits dans le lien lui-même, sans requête supplémentaire (voir l'onglet [DSFR](#sources-systeme-de-design-de-letat-dsfr)) :
+**1. Inventorier les fichiers échangés**, dans les deux sens. Par exemple, pour un service fictif :
+
+| Fichier | Sens | Poids | Information affichée avant le transfert |
+|---|---|---|---|
+| Rapport annuel | téléchargement | 4,2 Mo | « PDF – 4,2 Mo » dans le lien |
+| Export de données | téléchargement | jusqu'à 85 Mo | poids estimé ([critère 4.12](../4-12_impacts-fonctionnalites/)) |
+| Justificatif de domicile | téléversement | 5 Mo au plus | formats acceptés et poids maximum sous le champ |
+
+**2. Téléchargement : écrire le poids et le format dans le lien**, sans requête supplémentaire (voir l'onglet [DSFR](#sources-systeme-de-design-de-letat-dsfr)) :
 
 ```html
 <a href="/docs/rapport-annuel-2025.pdf" download>
@@ -84,7 +92,7 @@ Profil(s) métier concerné(s) : `Développeur`
 </a>
 ```
 
-**Téléversement** : le champ annonce les formats acceptés et le poids maximum, puis vérifie le fichier dès qu'il est choisi, avant tout envoi :
+**3. Téléversement : annoncer les limites, puis vérifier le fichier dès qu'il est choisi**, avant tout envoi :
 
 ```html
 <label for="justificatif">Justificatif de domicile</label>
@@ -124,21 +132,21 @@ champ.addEventListener('change', () => {
 });
 ```
 
-- **Texte d'aide visible avant le choix du fichier** : les formats et le poids maximum sont annoncés avant l'action, comme le demande le moyen de test (« affichées clairement pour l'utilisateur »). Ils sont reliés au champ par `aria-describedby`, comme dans l'exemple du [critère 4.10](../4-10_format-saisie/).
-- **`accept`** : le sélecteur de fichiers du système propose d'abord les formats acceptés. Ce n'est qu'un filtre d'affichage : l'utilisateur peut toujours choisir « Tous les fichiers ». La vérification JavaScript reste donc nécessaire.
-- **`fichier.size`** : le navigateur connaît le poids du fichier dès qu'il est sélectionné. Un fichier trop lourd est signalé **avant** d'être envoyé, et non après plusieurs mégaoctets transférés pour rien.
-- **`setCustomValidity()`** : le champ devient invalide, donc le navigateur bloque la soumission du formulaire. C'est l'exigence du RGESN : « la soumission du formulaire n'est pas possible si les prérequis [...] ne sont pas respectés ». Le gestionnaire de soumission présenté au critère 4.10 en tient compte aussi, puisque `checkValidity()` renvoie alors `false`.
-- **WebP et AVIF dans la liste** : c'est la prise en charge des « nouveaux formats » demandée par le RGESN, pour ne pas imposer de conversion.
+- Le texte d'aide est visible avant le choix du fichier, comme le demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) (« affichées clairement pour l'utilisateur »), et relié au champ par `aria-describedby`, comme au [critère 4.10](../4-10_format-saisie/).
+- `accept` ne fait que filtrer le sélecteur de fichiers : l'utilisateur peut choisir « Tous les fichiers ». La vérification JavaScript reste nécessaire.
+- `fichier.size` est connu dès la sélection : un fichier trop lourd est signalé **avant** d'être envoyé.
+- `setCustomValidity()` rend le champ invalide, donc le navigateur bloque la soumission : « la soumission du formulaire n'est pas possible si les prérequis [...] ne sont pas respectés ».
+- WebP et AVIF figurent dans la liste : c'est la prise en charge des « nouveaux formats » demandée par le RGESN.
 
-**Choisir une limite proportionnée.** Les 5 Mo de l'exemple ne sont pas une valeur de référence. Une photo prise au smartphone pèse souvent plusieurs mégaoctets : une limite à 1 Mo pour un justificatif obligerait beaucoup d'utilisateurs à convertir ou réduire leur photo, l'étape « contreproductive » que le RGESN demande d'éviter. La limite doit partir des fichiers que les utilisateurs ont réellement entre les mains. Si une image est ensuite réutilisée en petit format (photo de profil), il est plus efficace de la réduire automatiquement, côté serveur ou dans le navigateur comme le propose le GR491, que de refuser le fichier.
-
-**Côté serveur**, la même limite doit être appliquée, car la vérification côté client peut être contournée. Par exemple avec Nginx :
+**4. Choisir une limite proportionnée, et l'appliquer aussi sur le serveur.** Une photo prise au smartphone pèse souvent plusieurs mégaoctets : une limite à 1 Mo obligerait beaucoup d'utilisateurs à réduire leur photo, l'étape « contreproductive » que le RGESN demande d'éviter. Si l'image est ensuite affichée en petit, mieux vaut la réduire automatiquement que la refuser. Le serveur applique la même limite, car la vérification du navigateur peut être contournée, par exemple avec Nginx :
 
 ```nginx
 client_max_body_size 5m;
 ```
 
-Le serveur doit aussi vérifier le **type réel** du fichier, à partir de son contenu, plutôt que de se fier à l'extension contrôlée dans le navigateur.
+Il vérifie aussi le **type réel** du fichier, à partir de son contenu, plutôt que son extension.
+
+**5. Documenter dans la déclaration** les fichiers concernés et l'information affichée. Par exemple : « Les documents téléchargeables indiquent leur format et leur poids dans le lien. Le dépôt de justificatif annonce les formats acceptés et la limite de 5 Mo, vérifiée avant l'envoi. »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -159,7 +167,7 @@ Le critère 4.11 a une correspondance directe dans la [recommandation n°7 de la
 - [« Est-ce que les uploads permettent uniquement la liste des types de fichiers autorisés ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-les-fichiers-transferes-par-lutilisateur-generent-des-852309) ;
 - [« Les images à uploader sont-elles bien redimensionnées et converties dans un format léger côté client avant transfert ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-les-transferts-dimages-introduisent-des-particularites-liees-04ccb4)
 
-Les précisions du premier critère en résument l'enjeu : exposer les types et volumes acceptés permet d'« éviter des charges de transfert, des stockages et des traitements qui seraient voués à l'échec pour cause de non-respect des formats et volumes attendus ». Le deuxième rappelle que le coût d'un fichier téléversé ne s'arrête pas à son transfert : il « génère des traitements, des flux d'échange, des espaces de stockage, une redondance pour sécuriser les données, des sauvegardes ».
+Exposer les types et volumes acceptés permet d'« éviter des charges de transfert, des stockages et des traitements qui seraient voués à l'échec ». Et le coût d'un fichier téléversé ne s'arrête pas à son transfert : il « génère des traitements, des flux d'échange, des espaces de stockage, une redondance pour sécuriser les données, des sauvegardes ».
 
 Le troisième critère va plus loin que le RGESN : plutôt que de refuser une image trop lourde, la **redimensionner et la convertir dans le navigateur** avant l'envoi. Le GR491 en signale lui-même la limite : ces traitements « nécessitent des ressources de traitements, des espaces de stockage intermédiaires et créent de nouveaux fichiers ».
 
@@ -176,22 +184,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Le guide propose aussi, si WebP n'est pas pris en charge, d'« informer à l'avance l'utilisateur que seuls les jpeg et png sont acceptés ». Le RGESN va plus loin : il demande de **prendre en charge** WebP et AVIF, pour éviter à l'utilisateur une conversion.
 
-La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée aux critères [4.9](../4-9_requetes-saisie-utilisateur/) et [4.10](../4-10_format-saisie/), donne un ordre de grandeur concret dans sa rubrique **Documents** : « Limiter le poids des fichiers uploadés : par exemple à 300 Ko une photo mise en ligne. »
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent le volet téléchargement dans la fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « Labels and choice » :
-
-- « Show users the document name, format, size, and a short summary before download. »
-- « Let users choose the most suitable format and language. »
-
-Le W3C ajoute deux informations au poids et au format demandés par le RGESN : le **nom** du document et un **court résumé**. Un résumé permet souvent à l'utilisateur de savoir s'il a besoin du document avant de le télécharger, ce qui évite le transfert. Le second point recommande de proposer plusieurs formats quand c'est possible, par exemple une version HTML à côté du PDF.
-
-Pour le téléversement, la fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) demande de « Compress media files such as images, video, and audio before uploading anywhere », dans le même sens que le troisième critère GR491 ci-contre.
+La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), que citent aussi les critères [4.9](../4-9_requetes-saisie-utilisateur/) et [4.10](../4-10_format-saisie/), donne un ordre de grandeur concret dans sa rubrique **Documents** : « Limiter le poids des fichiers uploadés : par exemple à 300 Ko une photo mise en ligne. »
 
 {{% /tab %}}
 
@@ -210,7 +203,7 @@ Le DSFR va donc plus loin que le RGESN : il ne fixe aucun seuil, là où le RGES
 </a>
 ```
 
-Le DSFR propose aussi de remplir ce détail automatiquement avec l'attribut `data-fr-assess-file`. **Point de vigilance** : d'après [son code source](https://github.com/GouvernementFR/dsfr/blob/main/src/dsfr/core/script/assess/assess-file.js), le script envoie une requête `HEAD` vers chaque fichier, à chaque affichage de la page, pour une information qui ne change pas. Quand le fichier est connu à la publication, mieux vaut écrire le poids dans la page, ou le calculer au moment du build pour un site statique. L'ancien composant « Téléchargement de fichier » du DSFR est par ailleurs [déprécié](https://github.com/GouvernementFR/dsfr/blob/main/src/dsfr/component/download/_part/doc/index.md) au profit de cette variante du composant Lien.
+Le DSFR propose aussi de remplir ce détail automatiquement avec l'attribut `data-fr-assess-file`. **Point de vigilance** : d'après [son code source](https://github.com/GouvernementFR/dsfr/blob/main/src/dsfr/core/script/assess/assess-file.js), le script envoie une requête `HEAD` vers chaque fichier à chaque affichage de la page, pour une information qui ne change pas. Mieux vaut écrire le poids dans la page lors de la publication. L'ancien composant « Téléchargement de fichier » du DSFR est par ailleurs [déprécié](https://github.com/GouvernementFR/dsfr/blob/main/src/dsfr/component/download/_part/doc/index.md) au profit de cette variante du composant Lien.
 
 {{% /tab %}}
 
@@ -218,7 +211,7 @@ Le DSFR propose aussi de remplir ce détail automatiquement avec l'attribut `dat
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/DOCS.html), déjà cité au [critère 4.8](../4-8_polices-caracteres/), consacre une fiche entière à la **gestion des documents téléversés**, à partir du cas de « Territoires en Transitions ». Les conseillers y déposent des « documents preuves », PDF à 90 %. La fiche part d'un constat : « Le stockage des documents preuves peut représenter à terme le plus gros poids du service ».
+Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/DOCS.html), que cite aussi le [critère 4.8](../4-8_polices-caracteres/), consacre une fiche entière à la **gestion des documents téléversés**, à partir du cas de « Territoires en Transitions ». Les conseillers y déposent des « documents preuves », PDF à 90 %. La fiche part d'un constat : « Le stockage des documents preuves peut représenter à terme le plus gros poids du service ».
 
 Elle pose une règle : « Tous les fichiers mis en ligne (uploadé) doivent être compressés (sans prendre en lisibilité) ». L'équipe a mesuré l'effet sur l'ensemble des documents déposés par une collectivité en 4 ans (66 documents) :
 
@@ -232,6 +225,21 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 **Point de vigilance** : les outils cités par la fiche (I Love PDF, AvePDF, SmallPDF) sont des services en ligne. Y envoyer des documents administratifs pose une question de protection des données. Une compression locale (Ghostscript, `qpdf`) ou côté serveur évite de confier ces documents à un tiers.
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent le volet téléchargement dans la fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « Labels and choice » :
+
+- « Show users the document name, format, size, and a short summary before download. »
+- « Let users choose the most suitable format and language. »
+
+Le W3C ajoute le **nom** du document et un **court résumé**, qui permet souvent de savoir si l'on a besoin du document avant de le télécharger. Il recommande aussi de proposer plusieurs formats, par exemple une version HTML à côté du PDF.
+
+Pour le téléversement, la fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) demande de « Compress media files such as images, video, and audio before uploading anywhere », dans le même sens que le troisième critère cité dans l'onglet [GR491](#sources-inr-gr491).
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -242,13 +250,13 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** pour le volet téléchargement : « L'utilisateur peut télécharger le fichier Word correspondant à l'arrêté. Le poids maximum et le format sont indiqués. » L'arrêté est généré à la demande et son poids exact n'est pas connu à l'avance. Indiquer un poids **maximum** correspond au cas des documents générés évoqué par les Designers Éthiques, qui proposent pour leur part un poids approximatif.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** pour le volet téléchargement : « L'utilisateur peut télécharger le fichier Word correspondant à l'arrêté. Le poids maximum et le format sont indiqués. » L'arrêté est généré à la demande, et son poids exact n'est pas connu à l'avance : indiquer un poids **maximum** répond au cas des documents générés, pour lequel les Designers Éthiques proposent un poids approximatif.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque lui aussi ce critère **« Validé »**, avec une justification instructive parce qu'elle reconnaît une limite : « Le service numérique limite les formats pour le téléversement de pièces jointes, côté client. Mais l'information à l'utilisateur n'est pas directe sur le formulaire. » La déclaration précise que le poids est limité à 3 Mo, que cette limite est contrôlée, et que l'utilisateur est prévenu si son fichier est trop lourd.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque aussi **« Validé »**, en reconnaissant une limite : « Le service numérique limite les formats pour le téléversement de pièces jointes, côté client. Mais l'information à l'utilisateur n'est pas directe sur le formulaire. » Le poids est limité à 3 Mo, et l'utilisateur est prévenu si son fichier est trop lourd. Il ne découvre donc les limites qu'après avoir choisi son fichier, alors que le moyen de test demande qu'elles soient « affichées clairement » avant le transfert. Une ligne de texte d'aide sous le champ suffirait à corriger ce point.
 
-Le volet « limitation » est donc en place : le fichier trop lourd est arrêté avant d'être transféré. Mais l'utilisateur ne découvre les limites qu'après avoir choisi son fichier, alors que le moyen de test demande qu'elles soient « affichées clairement » et que la question du critère porte sur l'information **avant** le transfert. La validation se discute, et la correction est peu coûteuse : une ligne de texte d'aide sous le champ, comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident : « Nous avons pris l'habitude d'indiquer le poids et le format de l'ensemble des fichiers qui pourrait être téléchargé par l'utilisateur » (évaluation du 28 mai 2024). La justification ne porte que sur le volet téléchargement, sans exemple vérifiable.
 
-Le cas de **Territoires en Transitions** (détaillé dans l'onglet « Gauthier Roussilhe » ci-dessus) apporte les seuls chiffres mesurés de cette fiche : une baisse de 51 % du volume des documents téléversés par une collectivité sur 4 ans, obtenue en compressant uniquement les PDF.
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« En cours de validation »**, avec pour seule justification : « A tester sur des pages proposant à l'utilisateur de transférer ou de télécharger des fichiers. » L'évaluation n'a donc pas encore été faite.
 
 {{% /tab %}}
 

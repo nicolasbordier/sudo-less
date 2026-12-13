@@ -4,7 +4,7 @@ title: "4.1 - Désactivation de la lecture automatique"
 description: "Critère 4.1 du RGESN : pourquoi et comment désactiver par défaut la lecture automatique des animations, vidéos et sons pour limiter la captation de l'attention et les ressources mobilisées."
 icon: "play_disabled"
 date: "2026-07-15T00:00:00+01:00"
-lastmod: "2026-07-15T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -77,22 +77,68 @@ Le critère est validé si le service ne repose pas sur une fonctionnalité de l
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Pour appliquer concrètement les seuils du critère (contrôles obligatoires au-delà de 4 secondes pour une animation visuelle, 2 secondes pour un son) :
+**1. Inventorier les médias et les animations**, modèle de page par modèle de page. Dans la console des outils de développement (`F12`), ce script liste les médias en lecture automatique et les animations en cours :
 
-- **Respecter la préférence système de l'utilisateur** via la media query CSS `prefers-reduced-motion`, citée par le [W3C](#sources-w3c-web-sustainability-guidelines) :
-  ```css
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+```js
+console.table([...document.querySelectorAll('video, audio, iframe, img[src*=".gif"]')]
+  .map(e => ({ balise: e.tagName, autoplay: e.autoplay ?? /autoplay=1/.test(e.src),
+               preload: e.preload, source: e.currentSrc || e.src })));
+console.table(document.getAnimations().map(a => ({
+  cible: a.effect?.target?.tagName, duree_ms: a.effect?.getTiming().duration,
+  repetitions: a.effect?.getTiming().iterations })));
+```
+
+Le résultat se consigne dans un tableau, par exemple pour un service fictif :
+
+| Élément | Lecture auto | Durée | Action |
+|---|---|---|---|
+| Vidéo de fond de l'accueil | oui, en boucle | infinie | supprimer ([critère 4.6](../4-6_contenu-porteur-information/)) |
+| Vidéo de présentation | non | 2 min | ajouter `preload="none"` |
+| GIF du tutoriel | oui | 6 s | convertir en vidéo, avec contrôles |
+| Ouverture du menu | au clic | 0,3 s | aucune |
+
+**2. Ne rien lancer ni précharger sans action de l'utilisateur** : retirer `autoplay` et ajouter `preload="none"`, comme le demande la fiche [RWEB 0106](#sources-rweb-greenit) :
+
+```html
+<video controls preload="none" poster="presentation.jpg" src="presentation.webm"></video>
+```
+
+Pour un lecteur tiers (YouTube, Vimeo), ne l'insérer qu'au clic sur une image d'aperçu, comme le demande le [critère 4.4](../4-4_activation-service-tiers/).
+
+**3. Remplacer les GIF animés par une vidéo**, nettement plus légère ([RWEB 0099](#sources-rweb-greenit)). La conversion se fait avec [ffmpeg](https://ffmpeg.org/) ; les options sont détaillées dans [ce guide de conversion](https://sidneyliebrand.io/blog/converting-gif-to-web-safe-video-formats-using-ffmpeg) :
+
+```bash
+ffmpeg -i tutoriel.gif -c:v vp9 -b:v 0 -crf 40 tutoriel.webm
+ffmpeg -i tutoriel.gif -movflags +faststart -pix_fmt yuv420p \
+  -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" tutoriel.mp4
+```
+
+Le `scale` évite une erreur d'encodage sur les dimensions impaires, fréquentes dans les captures d'écran. Comme le GIF dure plus de 4 secondes, la vidéo garde ses contrôles et ne démarre qu'au clic :
+
+```html
+<video controls preload="none" poster="tutoriel.jpg">
+  <source src="tutoriel.webm" type="video/webm">
+  <source src="tutoriel.mp4" type="video/mp4">
+</video>
+```
+
+**4. Respecter la préférence système** de l'utilisateur avec la media query `prefers-reduced-motion`, que cite le [W3C](#sources-w3c-web-sustainability-guidelines) :
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  ```
-- **Ne jamais déclencher un média sans action explicite**, en combinant l'absence d'`autoplay` et `preload="none"` ([RWEB 0106](#sources-rweb-greenit)) — la mise en pause hors du champ de vision peut se faire simplement via l'[Intersection Observer API](https://developer.mozilla.org/fr/docs/Web/API/Intersection_Observer_API), native au navigateur, sans bibliothèque tierce, pour répondre au critère GR491 sur les vidéos hors zone active.
-- **S'appuyer sur un standard d'accessibilité existant plutôt que de réinventer un seuil** : le [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html) (niveau A, obligatoire pour tout site public en France au titre du RGAA) impose déjà un mécanisme de pause/arrêt/masquage pour tout contenu en mouvement de plus de 5 secondes présenté en parallèle d'autre contenu — un contrôle d'accessibilité déjà en place peut donc, à quelques secondes de seuil près, couvrir une bonne partie de l'exigence d'écoconception du critère 4.1.
+}
+```
+
+**5. Doter de contrôles ce qui dure** plus de 4 secondes (animation) ou 2 secondes (son) : pause, arrêt, volume. Le [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), obligatoire au titre du RGAA, impose déjà une pause au-delà de 5 secondes : un contrôle d'accessibilité existant couvre donc une grande partie de l'exigence. Une vidéo qui sort de l'écran peut aussi être mise en pause avec l'[Intersection Observer API](https://developer.mozilla.org/fr/docs/Web/API/Intersection_Observer_API), native au navigateur, comme le propose le [GR491](#sources-inr-gr491).
+
+**6. Documenter dans la déclaration** le résultat de l'inventaire et l'objectif chiffré demandé par le moyen de test. Par exemple : « Aucune vidéo ni aucun son ne se lance sans action de l'utilisateur. Objectif : aucune animation non contrôlable de plus de 4 secondes ; deux animations de moins d'une seconde (menu, chargement). »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -122,24 +168,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce
   <video src="fichiervideo.webm" preload="none"></video>
   <audio controls src="fichieraudio.mp3" preload="none"></audio>
   ```
-- [**RWEB 0099 — « Limiter l'utilisation des GIFs animés »**](https://rweb.greenit.fr/fr/fiches/RWEB_0099-limiter-l-utilisation-des-gifs-animes) : le GIF animé (format de 1995) est nettement plus lourd qu'une vidéo WebM ou MP4 équivalente — la fiche cite deux exemples mesurés, 90 Ko (GIF) contre 36-38 Ko (WebM/MP4), et surtout 5,45 Mo (GIF) contre 266-274 Ko (WebM/MP4), soit un facteur supérieur à 20 sur ce second exemple. L'alternative recommandée n'est pas de supprimer l'animation mais de la remplacer par une vidéo **spécifiquement paramétrée pour se comporter comme un GIF** : `<video autoplay loop muted playsinline>`. Ce cas est une exception assumée à l'interdiction générale de l'`autoplay` : une vidéo muette, en boucle, purement décorative, réduit la charge par rapport à un GIF équivalent tout en restant dans l'esprit du critère (aucun son, aucune captation d'attention active).
-
-  La conversion elle-même se fait en une commande avec [**ffmpeg**](https://ffmpeg.org/), sans outil supplémentaire. D'après [ce guide de conversion](https://sidneyliebrand.io/blog/converting-gif-to-web-safe-video-formats-using-ffmpeg), qui détaille chaque option :
-  ```bash
-  # WebM (VP9) : environ 60 % plus léger qu'un GIF équivalent
-  ffmpeg -i fichier.gif -c:v vp9 -b:v 0 -crf 40 fichier.webm
-
-  # MP4 (H.264), pour les navigateurs sans support VP9 : environ 50 % plus léger qu'un GIF équivalent
-  ffmpeg -i fichier.gif -movflags +faststart -pix_fmt yuv420p \
-    -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" fichier.mp4
-  ```
-  `-crf` (0 à 63, plus bas = meilleure qualité mais fichier plus lourd) permet d'arbitrer qualité contre poids sur le WebM ; `-movflags +faststart` place les métadonnées en tête de fichier pour que le MP4 démarre sa lecture avant la fin du téléchargement ; `-pix_fmt yuv420p` et le `scale` associé évitent une erreur d'encodage sur les dimensions impaires, fréquente sur les GIF exportés depuis un outil de capture d'écran. En pratique, fournir les deux formats via la balise `<source>` (WebM en premier, MP4 en repli) permet à chaque navigateur d'utiliser le plus léger qu'il supporte :
-  ```html
-  <video autoplay loop muted playsinline>
-    <source src="fichier.webm" type="video/webm">
-    <source src="fichier.mp4" type="video/mp4">
-  </video>
-  ```
+- [**RWEB 0099 — « Limiter l'utilisation des GIFs animés »**](https://rweb.greenit.fr/fr/fiches/RWEB_0099-limiter-l-utilisation-des-gifs-animes) : le GIF animé est nettement plus lourd qu'une vidéo équivalente. La fiche cite deux exemples mesurés : 90 Ko en GIF contre 36 à 38 Ko en WebM ou MP4, et 5,45 Mo contre 266 à 274 Ko, soit un facteur supérieur à 20. Elle recommande une vidéo qui se comporte comme un GIF, `<video autoplay loop muted playsinline>`. Cette vidéo reste une animation en lecture automatique : au-delà de 4 secondes, elle doit pouvoir être mise en pause, et le RGESN demande d'éviter celles qui sont purement décoratives. La conversion est détaillée dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
 
@@ -147,10 +176,10 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques est le seul des six référentiels consultés à citer **explicitement et nommément le critère 4.1** du RGESN, dans deux sections distinctes :
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.1 dans deux sections :
 
-- [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons) : « Désactiver la lecture automatique des vidéos et des sons permet de valider en partie le critère 4.1 du référentiel général de l'écoconception des services numériques. » Le guide rappelle que la vidéo en ligne représente **60 à 90 % du trafic internet**, et illustre le coût de l'autoplay par des cas mesurés : une page avec vidéo en fond a transféré plus de **17,8 Mo** de données avant même le moindre défilement (exemple Hennessy), et la page d'accueil de La Chaîne Météo atteignait **13,7 Mo** avec une vidéo en lecture automatique. Le guide ajoute un argument souvent oublié : désactiver l'autoplay profite aussi à l'accessibilité, en particulier pour les utilisateurs de lecteurs d'écran perturbés par un son ou une vidéo qui démarre sans prévenir.
-- [**7.3 Animations**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-3-animations) : reprend l'interdiction des graphismes animés non contrôlables (GIF en particulier) et impose des moyens de contrôle dès qu'une animation visuelle dépasse **5 secondes** ou qu'un son dépasse **3 secondes** — des seuils très proches mais légèrement plus permissifs que ceux du RGESN (4 et 2 secondes), qui correspondent en réalité au seuil de 5 secondes du [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html) (niveau A). Le guide relie aussi ce sujet au critère voisin 4.6 : une animation qui n'apporte aucune information utile est un candidat direct à la suppression pure et simple, plutôt qu'à l'ajout de contrôles.
+- [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons) : « Désactiver la lecture automatique des vidéos et des sons permet de valider en partie le critère 4.1 du référentiel général de l'écoconception des services numériques. » Le guide illustre le coût de la lecture automatique par deux cas mesurés : une page avec vidéo de fond qui transfère plus de **17,8 Mo** avant tout défilement (Hennessy), et la page d'accueil de La Chaîne Météo à **13,7 Mo**. Il rappelle aussi que désactiver la lecture automatique profite aux utilisateurs de lecteurs d'écran, perturbés par un son qui démarre sans prévenir.
+- [**7.3 Animations**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-3-animations) : reprend l'interdiction des graphismes animés non contrôlables (GIF en particulier) et impose des moyens de contrôle dès qu'une animation visuelle dépasse **5 secondes** ou qu'un son dépasse **3 secondes**. Ces seuils sont un peu plus permissifs que ceux du RGESN (4 et 2 secondes) ; celui de 5 secondes reprend le [critère WCAG 2.2.2 « Pause, Stop, Hide »](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). Le guide relie aussi ce sujet au [critère 4.6](../4-6_contenu-porteur-information/) : une animation sans information utile est à supprimer plutôt qu'à doter de contrôles.
 
 {{% /tab %}}
 
@@ -158,11 +187,11 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère à travers trois recommandations complémentaires :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers trois recommandations complémentaires :
 
 - [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) : « Disable autoplay for audio, video, and other media by default. Ensure users can control playback and resolution. Inform users about media length, format, and expected data use. »
 - [**« Ensure animation is proportionate and easy to control »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-animation-is-proportionate-and-easy-to-control) : « Let users start, pause, stop, or control animated and moving content » et limiter le nombre et la fréquence des animations pour réduire la distraction et la charge de rendu.
-- [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) : recommande d'exploiter la media query CSS `prefers-reduced-motion`, qui permet de désactiver ou d'atténuer automatiquement les animations pour les utilisateurs ayant explicitement demandé cette préférence au niveau du système d'exploitation — une mise en œuvre technique directe du contrôle utilisateur demandé par le critère.
+- [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) : recommande d'exploiter la media query CSS `prefers-reduced-motion`, qui permet de désactiver ou d'atténuer automatiquement les animations pour les utilisateurs qui ont demandé cette préférence dans leur système d'exploitation.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -175,7 +204,11 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec la justification la plus simple possible : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Un cas qui rappelle que la meilleure façon de respecter ce critère reste, comme souvent en écoconception, de ne pas avoir à se poser la question : un service de consultation de données textuelles n'a simplement pas ce risque à gérer, contrairement à un site à forte dimension éditoriale ou marketing.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Le service numérique ne propose pas de contenus à base d'animations, de vidéos, ou de sons. » Sans média, le critère est rempli d'office ; la justification ne dit pas si l'absence d'animation a été vérifiée.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Validé »** (évaluation du 28 mai 2024) : « Il est assez rare de trouver des animations/vidéos/sons sur le média mais lorsque cela est fait, la lecture automatique est bien désactivée. » La justification couvre la lecture automatique, mais pas l'objectif chiffré sur les animations non contrôlables que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) marque aussi ce critère **« Validé »** : « Dès la conception, il a été décidé de ne pas inclure de composants en lecture automatique. » Sa page d'accueil charge pourtant les bibliothèques d'animation GSAP et ScrollTrigger, qui déclenchent des animations au défilement, et la bibliothèque de carrousels Swiper (relevé du 13 décembre 2026). Pour valider le critère, l'inventaire de ces animations et leur durée devraient figurer dans la déclaration.
 
 {{% /tab %}}
 

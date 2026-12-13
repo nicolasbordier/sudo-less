@@ -4,7 +4,7 @@ title: "4.14 - Absence de procédés manipulatoires (dark patterns)"
 description: "Critère 4.14 du RGESN : pourquoi les dark patterns ont un coût environnemental, comment les repérer (parcours labyrinthe, cases pré-cochées, fausse urgence) et les corriger, en lien avec l'article 25 du DSA."
 icon: "psychology_alt"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-10-20T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -76,7 +76,7 @@ Le critère est validé si l'interface utilisateur ne contient pas de dark patte
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-**1. Une grille d'audit** pour l'« évaluation régulière » demandée par le moyen de test, à partir des quatre exemples du RGESN :
+**1. Une grille d'audit** pour l'« évaluation régulière » demandée par le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), à partir des quatre exemples du RGESN :
 
 | Pratique citée par le RGESN | Comment la repérer | Correction |
 |---|---|---|
@@ -107,7 +107,7 @@ Chaque résultat est à examiner. Une case pré-cochée qui reflète une préfé
 </label>
 ```
 
-**3. Présenter les choix à égalité**, pour respecter le premier exemple de l'article 25 du DSA (« accorder davantage d'importance à certains choix ») :
+**3. Présenter les choix à égalité**, pour respecter le premier exemple de l'[article 25 du DSA](#sources-cadre-reglementaire-dsa) (« accorder davantage d'importance à certains choix ») :
 
 ```html
 <p>Souhaitez-vous recevoir notre lettre d'information mensuelle ?</p>
@@ -116,6 +116,8 @@ Chaque résultat est à examiner. Une case pré-cochée qui reflète une préfé
 ```
 
 Les deux boutons ont le même style et des libellés neutres. On évite un bouton « Oui » mis en avant face à un petit lien gris, et les libellés culpabilisants du type « Non, je préfère rater les bonnes affaires ».
+
+**4. Documenter dans la déclaration** la grille utilisée, la date de l'évaluation et sa fréquence. Par exemple : « Évaluation du 13 décembre 2026 avec une grille des quatre pratiques citées par le RGESN et la matrice de captologie des Designers Éthiques : aucune case pré-cochée, désinscription en 2 clics comme l'inscription. Prochaine évaluation à chaque refonte, et au moins une fois par an. »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -146,7 +148,7 @@ Dans la même recommandation, le critère [« Dans quelle mesure l'attention de 
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Marketing`
 
-Le RGESN renvoie lui-même au guide des Designers Éthiques [**« Concevoir sans dark patterns »**](https://designersethiques.org/fr/thematiques/design-persuasif/concevoir-sans-dark-patterns/1-introduction), publié sous licence CC-BY. Le guide se veut « un recueil de bonnes pratiques » qui propose des « versions alternatives plus respectueuses de l'utilisateur ». Il définit un dark pattern comme un « élément de conception dont le but est de pousser l'utilisateur à faire des choses qu'il n'aurait pas forcément faites initialement ».
+Le RGESN renvoie lui-même au guide des Designers Éthiques [**« Concevoir sans dark patterns »**](https://designersethiques.org/fr/thematiques/design-persuasif/concevoir-sans-dark-patterns/1-introduction), publié sous licence CC-BY. Il définit un dark pattern comme un « élément de conception dont le but est de pousser l'utilisateur à faire des choses qu'il n'aurait pas forcément faites initialement ».
 
 Son introduction consacre une partie à l'**enjeu écologique** : « La réduction de l'impact numérique passera inévitablement par une forme de sobriété numérique. Où les usages publicitaires et la récolte de données seront nécessairement questionnés. » Il l'illustre par un parcours de réservation de train limité à l'essentiel, où l'utilisateur ne voit « ni publicité pour des hôtels, voitures, ni options supplémentaires pour des assurances non demandées ».
 
@@ -156,22 +158,6 @@ Plusieurs sections recoupent directement les exemples du RGESN :
 - [**6.10 Abonnement**](https://designersethiques.org/fr/thematiques/design-persuasif/concevoir-sans-dark-patterns/6-concevoir/6-10-abonnement) : « ne pas pousser à l'abonnement ; faciliter la sortie de l'abonnement ; prévenir dans le cas d'un débit à venir ». C'est la réponse au parcours « labyrinthe » de désabonnement cité par le RGESN.
 
 Pour l'évaluation régulière demandée par le moyen de test, le guide propose, dans sa partie [**7. Évaluer et améliorer**](https://designersethiques.org/fr/thematiques/design-persuasif/concevoir-sans-dark-patterns/7-evaluer-et-ameliorer), d'utiliser la [**matrice de captologie**](https://docs.google.com/spreadsheets/d/1dj_KIKzyPlSND1-fSYNb0BgupCmh2XoYTPkFTKPiaq0/edit?gid=1991215211#gid=1991215211) des Designers Éthiques (voir aussi la page [Outils > UX Designer](../../../outils/par-metier/ux-designer/)). Cette grille de questions permet d'obtenir « la note globale du service et les éléments à améliorer ».
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Marketing`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C ont une fiche dédiée, [**« Avoid being manipulative or deceptive »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-being-manipulative-or-deceptive). Son premier critère de succès, « Deceptive design patterns », demande : « Avoid deceptive design patterns that pressure or mislead users. This includes practices such as bait and switch, hidden fees, or fake scarcity. »
-
-La fiche étend le sujet à trois domaines que le RGESN ne range pas dans ce critère :
-
-- **Advertisements** : « Clearly label advertisements and sponsored content. Deliver advertising in a lightweight and minimally disruptive way ». Cela rejoint l'exemple de la « publicité déguisée » du RGESN, avec une exigence de légèreté en plus.
-- **Analytics and tracking** : « Remove unnecessary analytics and tracking, and respect user consent over tracking analytics. »
-- **Search Engine Optimization** : ne pas créer de contenu de faible qualité ou dupliqué « only to influence search rankings ».
-
-Le W3C classe donc dans la même famille la manipulation de l'utilisateur et la manipulation des moteurs de recherche. Dans les deux cas, le service produit ou fait consommer du contenu dont personne n'a réellement besoin.
 
 {{% /tab %}}
 
@@ -192,7 +178,19 @@ Deux limites de l'article 25 expliquent l'intérêt du critère RGESN :
 - **Son champ** : il ne vise que les « fournisseurs de plateformes en ligne ». Un site institutionnel, un service public en ligne ou une application métier n'y sont pas soumis. Le RGESN étend la même exigence à tout service numérique.
 - **Ses exclusions** : son deuxième paragraphe exclut les pratiques déjà couvertes par la directive sur les pratiques commerciales déloyales (2005/29/CE) et par le RGPD. Ces textes s'appliquent toujours, mais par une autre voie.
 
-Le troisième exemple de l'article 25 donne une règle simple à vérifier dans n'importe quel service : **se désinscrire ne doit pas demander plus d'étapes que s'inscrire**.
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Marketing`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une fiche dédiée, [**« Avoid being manipulative or deceptive »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-being-manipulative-or-deceptive). Son premier critère de succès, « Deceptive design patterns », demande : « Avoid deceptive design patterns that pressure or mislead users. This includes practices such as bait and switch, hidden fees, or fake scarcity. »
+
+La fiche étend le sujet à trois domaines que le RGESN ne range pas dans ce critère :
+
+- **Advertisements** : « Clearly label advertisements and sponsored content. Deliver advertising in a lightweight and minimally disruptive way ». Cela rejoint l'exemple de la « publicité déguisée » du RGESN, avec une exigence de légèreté en plus.
+- **Analytics and tracking** : « Remove unnecessary analytics and tracking, and respect user consent over tracking analytics. »
+- **Search Engine Optimization** : ne pas créer de contenu de faible qualité ou dupliqué « only to influence search rankings ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -207,7 +205,9 @@ Le troisième exemple de l'article 25 donne une règle simple à vérifier dans 
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Aucun procédé manipulatoire de type dark-pattern détecté. » La justification donne le résultat, mais ni la méthode ni la grille utilisées. Le moyen de test demande pourtant une évaluation « régulière » qui tienne compte des travaux de la Commission européenne. Préciser la grille d'audit (celle de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), ou la matrice de captologie des Designers Éthiques) rendrait l'évaluation reproductible à la prochaine révision.
 
-[DiaLog](https://dialog.beta.gouv.fr/files/2025-03-06%20-%20D%C3%A9claration%20%C3%A9coconception%20DiaLog%20-%20D%C3%A9tail.pdf) (beta.gouv.fr) marque aussi ce critère **« Validé »** dans le tableau détaillé de son audit (évaluation du 17 février 2025), sans le commenter dans sa déclaration publique.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-03-06%20-%20D%C3%A9claration%20%C3%A9coconception%20DiaLog%20-%20D%C3%A9tail.pdf) (beta.gouv.fr) marque aussi ce critère **« Validé »** dans le tableau détaillé de son audit (évaluation du 17 février 2025), sans le commenter dans sa déclaration publique. [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide avec la même brièveté que FACE : « Pas de procédés manipulatoires sur le site. »
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident (évaluation du 28 mai 2024), en signalant eux-mêmes un point à surveiller : « Nous pouvons à certaines période de l'année, être plus insistant sur la transmission d'information important pour l'association comme les campagnes de dons. » Un appel aux dons n'est pas un dark pattern en soi. Il le devient s'il réapparaît après avoir été refusé, l'une des trois pratiques que nomme l'[article 25 du DSA](#sources-cadre-reglementaire-dsa) : « demander de façon répétée au destinataire du service de faire un choix lorsque ce choix a déjà été fait ».
 
 À plus grande échelle, la Commission européenne et les autorités nationales de protection des consommateurs ont publié le 30 janvier 2023 les résultats d'une [opération de contrôle de 399 boutiques en ligne](https://ec.europa.eu/commission/presscorner/detail/fr/ip_23_418) : **148** contenaient au moins une « interface truquée ». Le contrôle visait trois pratiques : **42** sites utilisaient de faux comptes à rebours, **54** orientaient les consommateurs vers certains choix par la présentation visuelle ou la formulation, et **70** dissimulaient des informations importantes ou les rendaient moins visibles. Les faux comptes à rebours sont précisément le quatrième exemple du RGESN : la pratique est assez répandue pour justifier un contrôle explicite, même dans un service qui n'a rien d'une boutique en ligne.
 

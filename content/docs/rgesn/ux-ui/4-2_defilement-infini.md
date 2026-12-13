@@ -4,7 +4,7 @@ title: "4.2 - Absence de défilement infini"
 description: "Critère 4.2 du RGESN : pourquoi et comment éviter le défilement infini et les murs de contenu, au profit d'une pagination ou d'un chargement à la demande."
 icon: "format_list_numbered"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-07-16T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -64,17 +64,55 @@ Le critère est validé si le design du service numérique repose sur un chargem
 ###
 ### Complément pour appliquer concrètement cette recommandation
 
-{{< tabs tabTotal="1" id="complement" >}}
+{{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Deux implémentations distinctes répondent au critère, selon le contexte :
+**1. Repérer les listes chargées au défilement.** Ouvrir l'onglet **Réseau** des outils de développement, faire défiler chaque liste du service (articles, produits, résultats, fil d'actualité) sans rien cliquer : toute requête qui apparaît signale un défilement infini. Dans le code, les mots-clés `IntersectionObserver` ou `scroll` associés à un appel `fetch` mènent au même résultat. Par exemple, pour un service fictif :
 
-- **Pagination classique**, avec une URL différente par page (`?page=2`) : chaque page est un lien `<a href>` réel, donc crawlable par les moteurs de recherche, accessible au clavier, et permet à l'utilisateur de revenir directement à une page précise via l'historique du navigateur — contrairement à un défilement infini où la position de lecture se perd au moindre retour en arrière.
-- **Bouton « Voir plus »**, pour les cas où une continuité de lecture est réellement utile (fil d'actualité, résultats de recherche) : le chargement suivant reste déclenché par une action explicite de l'utilisateur (clic ou activation clavier sur un `<button>`), plutôt que par la seule position de défilement. C'est la différence essentielle avec le défilement infini automatique : la page ne charge du contenu supplémentaire que si l'utilisateur en fait la demande, ce qui correspond exactement au « chargement à la demande » exigé par le « Moyen de test » du critère.
+| Liste | Mécanisme actuel | Choix |
+|---|---|---|
+| Articles du blog | défilement infini | pagination, 10 par page |
+| Fil d'actualité | défilement infini | bouton « Voir plus » |
+| Résultats de recherche | 10 résultats, puis pages | aucun changement |
+| Menu des catégories | 8 entrées, tient sur un écran | aucun changement |
 
-Dans les deux cas, le point commun est de conserver un **élément d'interface standard** (lien ou bouton) comme déclencheur, plutôt qu'un événement de défilement — c'est précisément ce qui manque au défilement infini et qui explique à la fois son impact environnemental (chargement continu non borné) et son problème d'accessibilité (absence de point d'arrêt ou de contrôle explicite).
+**2. Choisir entre pagination et « Voir plus ».** La **pagination**, avec une URL par page (`?page=2`), convient aux listes que l'on consulte par morceaux : chaque page est un lien réel, accessible au clavier, que l'on retrouve dans l'historique. Le **bouton « Voir plus »** convient quand la continuité de lecture compte, comme dans un fil d'actualité. Dans les deux cas, c'est un lien ou un bouton qui déclenche le chargement, et non la position de défilement.
+
+**3. Mettre en œuvre le « Voir plus » à partir de la pagination.** Le lien fonctionne sans JavaScript ; le script le transforme en chargement sur place :
+
+```html
+<ul id="articles"><!-- 10 articles --></ul>
+<a id="voir-plus" href="/articles?page=2">Voir plus d'articles</a>
+```
+
+```js
+const lien = document.querySelector('#voir-plus');
+lien.addEventListener('click', async (evenement) => {
+  evenement.preventDefault();
+  const html = await (await fetch(lien.href)).text();
+  const page = new DOMParser().parseFromString(html, 'text/html');
+  const nouveaux = [...page.querySelectorAll('#articles > li')];
+  document.querySelector('#articles').append(...nouveaux);
+  nouveaux[0]?.querySelector('a')?.focus(); // pour la navigation au clavier
+  const suivant = page.querySelector('#voir-plus');
+  if (suivant) lien.href = suivant.getAttribute('href'); else lien.remove();
+});
+```
+
+**4. Fixer le nombre d'éléments par page** : 10 par défaut, avec le choix d'en afficher 25 ou 50, comme le propose la fiche [RWEB 0013](#sources-rweb-greenit).
+
+**5. Documenter dans la déclaration** chaque liste et son mécanisme. Par exemple : « Les listes d'articles et de résultats sont paginées (10 éléments par page). Le fil d'actualité se charge par un bouton "Voir plus". Aucun contenu n'est chargé au défilement. »
+
+{{% /tab %}}
+{{% tab tabName="Accessibilité : au-delà de l'écoconception" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Le défilement infini pose aussi un problème d'accessibilité. Le contenu ajouté en continu empêche d'atteindre le pied de page (`Ctrl+Fin` ne fonctionne plus comme attendu). Si seul le défilement à la souris déclenche le chargement suivant, un utilisateur qui navigue au clavier ne peut plus avancer, ce qui peut constituer un manquement au [critère WCAG 2.1.1 « Clavier »](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html). Aucun critère WCAG ne vise le défilement infini en tant que tel, et les audits d'accessibilité le négligent souvent.
+
+La pagination et le bouton « Voir plus » reposent sur des liens et des boutons, accessibles nativement au clavier et aux lecteurs d'écran.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -84,7 +122,7 @@ Dans les deux cas, le point commun est de conserver un **élément d'interface s
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="4" id="sources" >}}
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Designer`, `Concepteur UX / UI`, `Développeur`
@@ -97,11 +135,9 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Designer`
 
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement et nommément le critère 4.2** du RGESN dans sa section [**7.8 Interactions**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-8-interactions) : « Bannir le défilement infini permet de valider le critère 4.2 du référentiel général de l'écoconception ». Le guide en détaille le mécanisme psychologique : « Scroller est tellement simple qu'il est difficile de se rendre compte ou de s'arrêter soi-même » — le défilement infini supprime la friction naturelle (le clic vers une page suivante) qui offrait auparavant un point de décision naturel pour l'utilisateur. La solution recommandée rejoint celle du RGESN : « Remplacer autant que possible le scroll infini par une action, comme une pagination, ou un bouton "Voir plus" ».
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.2 dans sa section [**7.8 Interactions**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-8-interactions) : « Bannir le défilement infini permet de valider le critère 4.2 du référentiel général de l'écoconception ». Le guide en détaille le mécanisme psychologique : « Scroller est tellement simple qu'il est difficile de se rendre compte ou de s'arrêter soi-même » : le défilement infini supprime le clic vers la page suivante, qui offrait un point de décision. La solution recommandée rejoint celle du RGESN : « Remplacer autant que possible le scroll infini par une action, comme une pagination, ou un bouton "Voir plus" ».
 
-Le guide relie aussi ce critère à un enjeu plus large que la seule écoconception : le défilement infini y est cité comme un exemple de *dark pattern* — au même titre que l'enchaînement automatique de vidéos ou les mécaniques de « streaks » (séries de jours consécutifs, popularisées par Duolingo ou Snapchat) — c'est-à-dire un procédé manipulatoire conçu pour générer un usage disproportionné du service plutôt que pour répondre à un besoin réel de l'utilisateur.
-
-Ce sujet a une dimension presque personnelle pour son inventeur : [Aza Raskin](https://en.wikipedia.org/wiki/Aza_Raskin) a créé le défilement infini en 2006 pour supprimer le clic vers une page suivante, et regrette publiquement cette invention depuis, notamment dans le documentaire Netflix *[The Social Dilemma](https://www.thesocialdilemma.com/)*. Il a évoqué, au fil de plusieurs interviews, un ordre de grandeur du temps collectif ainsi capté — tantôt 100 000 « vies humaines » par jour, tantôt 200 000, tantôt 500 000 par mois selon l'interview et l'année. Ces chiffres, à prendre avec précaution, sont des estimations personnelles données à l'oral et non le résultat d'une étude publiée ; leur intérêt est moins dans leur précision que dans le constat, assumé par son propre inventeur, que l'optimisation de la facilité d'usage ne sert pas nécessairement l'intérêt de l'utilisateur — un rappel direct de sa propre formule : « optimising something for ease-of-use does not mean best for the user or humanity. »
+Le guide cite aussi le défilement infini comme un exemple de *dark pattern*, au même titre que l'enchaînement automatique de vidéos ou les « séries » de jours consécutifs (Duolingo, Snapchat) : un procédé conçu pour prolonger l'usage plutôt que pour répondre à un besoin.
 
 {{% /tab %}}
 
@@ -109,19 +145,10 @@ Ce sujet a une dimension presque personnelle pour son inventeur : [Aza Raskin](h
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C recoupent ce critère dans la fiche [**« Design to assist and not to distract »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) : « Avoid design patterns that engage users longer than necessary, such as infinite scroll or disabling standard browser controls and navigation features. » Le défilement infini y est cité comme l'exemple type d'un design qui maximise le temps passé plutôt que l'efficacité du parcours utilisateur — la même fiche recommande plus généralement de ne montrer que l'information pertinente à la tâche en cours, sans éléments compétant inutilement pour l'attention.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) recoupent ce critère dans la fiche [**« Design to assist and not to distract »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) : « Avoid design patterns that engage users longer than necessary, such as infinite scroll or disabling standard browser controls and navigation features. » La même fiche recommande de ne montrer que l'information utile à la tâche en cours.
 
 {{% /tab %}}
 
-{{% tab tabName="Accessibilité : au-delà de l'écoconception" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Le défilement infini pose un problème d'accessibilité documenté, indépendamment de son impact environnemental : en ajoutant du contenu en continu, il empêche souvent d'atteindre le pied de page (le raccourci clavier `Ctrl+Fin` ne fonctionne plus comme attendu), et peut créer un **piège au clavier** pour les utilisateurs qui naviguent par tabulation, si aucun mécanisme ne permet de déclencher le chargement suivant autrement qu'en scrollant à la souris — une situation qui peut être considérée comme un manquement au [critère WCAG 2.1.1 « Clavier »](https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html). Ce n'est cependant pas un problème que les WCAG couvrent de façon parfaitement explicite : il n'existe pas de critère de succès dédié spécifiquement au défilement infini, ce qui en fait un point souvent négligé des audits d'accessibilité classiques alors même qu'il est explicitement visé par le RGESN.
-
-Ce constat renforce l'intérêt d'une pagination classique ou d'un bouton « Voir plus » : ces deux mécanismes, contrairement au défilement infini, s'appuient sur des liens ou des boutons **nativement accessibles au clavier et aux lecteurs d'écran**, sans nécessiter de développement d'accessibilité spécifique.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -132,7 +159,11 @@ Ce constat renforce l'intérêt d'une pagination classique ou d'un bouton « Voi
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une justification factuelle et vérifiable : « Les contenus audités de ce service numérique sont paginés et aucun défilement infini n'a été détecté. » Un cas simple qui illustre bien le « Moyen de test » du critère : contrairement à d'autres critères plus qualitatifs de cette fiche, celui-ci se prête à une vérification quasi binaire — la présence ou l'absence de pagination sur les listes de contenu du service.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Les contenus audités de ce service numérique sont paginés et aucun défilement infini n'a été détecté. » La justification dit ce qui a été vérifié et le résultat, ce que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) marquent ce critère **« Validé »** (évaluation du 28 mai 2024) : « Aucune page ne propose de défilement infini, lorsque cela s'y prête, nous avons un système de pagination. » La formule « lorsque cela s'y prête » laisse ouvert le cas des listes non paginées : le moyen de test ne les accepte que si elles tiennent sur un écran.
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide aussi : « Une pagination est proposée pour les listes de contenus. » Comme pour les e-novateurs, la liste des pages vérifiées n'est pas donnée.
 
 {{% /tab %}}
 

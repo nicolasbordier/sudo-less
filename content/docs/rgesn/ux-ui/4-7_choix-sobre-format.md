@@ -4,7 +4,7 @@ title: "4.7 - Choix du format le plus sobre"
 description: "Critère 4.7 du RGESN : pourquoi et comment choisir le format le plus sobre entre texte, image, audio ou vidéo selon les besoins utilisateurs."
 icon: "compress"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -80,7 +80,7 @@ Ce critère intervient une fois le média jugé utile au [critère 4.6](../4-6_c
 | Une conférence, un entretien | transcription, puis audio seul | ce qui se voit porte le message : démonstration, langue des signes |
 | Des données chiffrées | tableau HTML ou graphique SVG | — |
 
-**2. Comparer les poids sur le contenu réel.** Par exemple, pour un tutoriel de deux minutes en six étapes, avec les réglages recommandés aux critères 5.4 et 5.6 :
+**2. Comparer les poids sur le contenu réel.** Par exemple, pour un tutoriel de deux minutes en six étapes, avec les réglages recommandés aux critères [5.4](../../contenus/5-4_compression-videos/) et [5.6](../../contenus/5-6_compression-audio/) :
 
 | Format | Poids | Calcul |
 |---|---|---|
@@ -93,9 +93,9 @@ Les captures ont été mesurées le 12 décembre 2026 sur trois pages publiques 
 
 Le texte et les captures pèsent ensemble 70 à 100 fois moins que la vidéo à son débit maximal. Le plafond donne un maximum : mesurer aussi le fichier encodé, qui peut être nettement plus léger pour un enregistrement d'écran. L'audio seul pèse à peu près autant que les captures mais ne montre rien : il ne convient pas à ce contenu. Les ordres de grandeur de la fiche [RWEB 0030](#sources-rweb-greenit) vont dans le même sens.
 
-**3. Afficher le format léger d'abord, et le format lourd à la demande.** Quand la vidéo reste utile à une partie des utilisateurs, mettre le texte et les images dans la page, et la vidéo en `preload="none"` avec son poids annoncé (code au [critère 4.12](../4-12_impacts-fonctionnalites/#complement-mise-en-oeuvre)). La transcription est de toute façon due au titre de l'accessibilité : le [critère RGAA 4.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.1) demande, si nécessaire, une transcription textuelle ou une audiodescription pour chaque média temporel préenregistré. Pour une animation courte, une vidéo sans son reste bien plus légère qu'un GIF (fiche RWEB 0099, citée au [critère 4.1](../4-1_lecture-automatique/#sources-rweb-greenit)).
+**3. Afficher le format léger d'abord, et le format lourd à la demande.** Quand la vidéo reste utile à une partie des utilisateurs, mettre le texte et les images dans la page, et la vidéo en `preload="none"` avec son poids annoncé (code au [critère 4.12](../4-12_impacts-fonctionnalites/#complement-mise-en-oeuvre)). La transcription est de toute façon due au titre de l'accessibilité : le [critère RGAA 4.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.1) demande, si nécessaire, une transcription textuelle ou une audiodescription pour chaque média temporel préenregistré. Pour une animation courte, une vidéo sans son reste bien plus légère qu'un GIF (fiche [RWEB 0099](https://rweb.greenit.fr/fr/fiches/RWEB_0099-limiter-l-utilisation-des-gifs-animes), citée au [critère 4.1](../4-1_lecture-automatique/#sources-rweb-greenit)).
 
-**4. Justifier les choix dans un document public**, comme le demande le moyen de test, en tenant compte des besoins des cibles et du poids. Le `Responsable Qualité` peut inscrire ce tableau dans la charte éditoriale, avec une ligne à remplir avant chaque publication. Par exemple, pour un service fictif :
+**4. Documenter dans la déclaration** les choix de format, ou dans un autre document public, comme le demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), en tenant compte des besoins des cibles et du poids. Le `Responsable Qualité` peut inscrire ce tableau dans la charte éditoriale, avec une ligne à remplir avant chaque publication. Par exemple, pour un service fictif :
 
 | Média | Besoin des cibles | Alternatives examinées | Format retenu |
 |---|---|---|---|
@@ -110,12 +110,12 @@ Le texte et les captures pèsent ensemble 70 à 100 fois moins que la vidéo à 
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="3" id="sources" >}}
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Designer`, `Développeur`
 
-Le critère 4.7 rejoint la [recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/crit.php?id=3-contenus-les-informations-apportees-par-la-video-sont-e14597) du [GR491](https://gr491.isit-europe.org/) (INR) : « Est-ce que l'information portée par la vidéo peut être remplacée par une alternative (infographie…) ? ». Le GR491 pose la question spécifiquement du côté vidéo → alternative statique, plutôt que la hiérarchie complète texte/image/audio/vidéo du RGESN, mais avec la même logique : évaluer si le format le plus lourd choisi par défaut transporte réellement une information qu'un format plus léger ne pourrait pas transmettre tout aussi bien.
+Le critère 4.7 rejoint la [recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/crit.php?id=3-contenus-les-informations-apportees-par-la-video-sont-e14597) du [GR491](https://gr491.isit-europe.org/) (INR) : « Est-ce que l'information portée par la vidéo peut être remplacée par une alternative (infographie…) ? ». Il ne traite que le passage de la vidéo à une alternative statique, là où le RGESN compare texte, image, audio et vidéo.
 
 {{% /tab %}}
 
@@ -131,7 +131,20 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une cor
 
 Profil(s) métier concerné(s) : `Designer`, `Développeur`
 
-Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), distincte de leur guide d'écoconception général : elle traduit les 78 critères du RGESN en actions concrètes pour les designers, organisées par phase de projet. Le passage consacré au critère 4.7 reprend presque mot pour mot le RGESN, avec un exemple qui inverse volontairement la hiérarchie de sobriété habituelle pour illustrer le principe : « Privilégier le texte ou l'image au lieu de l'animation, la vidéo ou le son lorsque cela est possible. Choisir la solution au besoin utilisateur la plus sobre possible (texte plutôt qu'image, animation plutôt que vidéo par exemple). »
+Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), distincte de leur guide d'écoconception : une sélection des critères du RGESN qui concernent les designers, classés par phase de projet. Le passage consacré au critère 4.7 reprend le RGESN et ajoute un cas qu'il ne cite pas, l'animation plutôt que la vidéo : « Privilégier le texte ou l'image au lieu de l'animation, la vidéo ou le son lorsque cela est possible. Choisir la solution au besoin utilisateur la plus sobre possible (texte plutôt qu'image, animation plutôt que vidéo par exemple). »
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Designer`, `Développeur`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) n'ont pas de fiche dédiée au choix entre texte, image, audio et vidéo. La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que cite aussi le [critère 4.6](../4-6_contenu-porteur-information/), en couvre deux aspects :
+
+- « Only include media when it supports user experience or improves understanding and keep the number of media items to a minimum. »
+- « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives. »
+
+La seconde phrase correspond à l'étape 3 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) : proposer le format léger d'abord, et le format lourd à la demande.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -144,7 +157,11 @@ Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une justification qui va au-delà du simple constat d'absence : « Les contenus apportés par le service numérique sont essentiellement textuels, et via des pièces jointes bureautique de taille modérée à moyenne. » Contrairement aux critères voisins 4.5 et 4.6 sur cette même déclaration — validés par absence totale de composants ou de médias concernés — celui-ci documente un choix positif (contenu textuel et pièces jointes de taille maîtrisée) plutôt qu'une simple absence de risque.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Les contenus apportés par le service numérique sont essentiellement textuels, et via des pièces jointes bureautique de taille modérée à moyenne. » La justification décrit le format retenu, mais pas les besoins des cibles qui le justifient.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident en décrivant plusieurs choix (évaluation du 20 février 2025) : le texte est prioritaire ; les infographies sont développées en HTML et CSS, ou à défaut en SVG ; un composant remplace les captures d'écran de ChatGPT, « afin d'avoir un contenu plus léger qu'une image ». La déclaration signale elle-même une limite : les images de couverture sont « trop grande[s] pour l'usage actuel ».
+
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) le valide par une « utilisation choisie et limitée de certaines images en page d'accueil », sans préciser à quels besoins des cibles ces images répondent.
 
 {{% /tab %}}
 
@@ -152,7 +169,10 @@ Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que 
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
 
-Ce critère est le prolongement direct du [critère 4.6](../4-6_contenu-porteur-information/) (contenu porteur d'information) : le 4.6 pose la question « ce média est-il utile ? » ; une fois la réponse « oui » établie, le 4.7 pose la question suivante, « une fois ce média jugé utile, quel est le format le plus léger capable de porter la même information ? ». Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C, déjà citées pour le 4.6 dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), couvrent d'ailleurs implicitement ce prolongement dans la même recommandation : « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives » — sans dédier de fiche séparée à la hiérarchie texte/image/audio/vidéo du RGESN.
+- le [critère 4.6](../4-6_contenu-porteur-information/) (contenu porteur d'information) : le 4.6 demande si un média est utile, le 4.7 quel format le plus léger porte la même information ;
+- le [critère 4.12](../4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : annoncer le poids du format lourd proposé à la demande ;
+- le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique) : une animation courte en vidéo plutôt qu'en GIF ;
+- le [critère 5.1](../../contenus/5-1_format-images/) (format des images) : une fois l'image retenue, son format de fichier.
 
 {{% /tab %}}
 {{< /tabs >}}

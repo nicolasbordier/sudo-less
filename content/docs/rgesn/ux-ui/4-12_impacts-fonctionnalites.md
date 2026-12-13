@@ -4,7 +4,7 @@ title: "4.12 - Information sur les fonctionnalités à fort impact environnement
 description: "Critère 4.12 du RGESN : comment identifier les fonctionnalités les plus coûteuses d'un service (vidéo haute qualité, export, gros téléchargement) et en informer l'utilisateur avant leur utilisation, avec des équivalences sourcées."
 icon: "eco"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -71,7 +71,7 @@ Le critère est validé si le service ne comprend pas de fonctionnalités ayant 
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-**1. Identifier les fonctionnalités concernées.** Le moyen de test exige que cet examen soit « documenté et [puisse] être audité par un tiers ». Un simple tableau suffit, publié si possible dans la déclaration d'écoconception. Par exemple, pour un service fictif :
+**1. Identifier les fonctionnalités concernées.** Le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) exige que cet examen soit « documenté et [puisse] être audité par un tiers ». Un simple tableau suffit, publié si possible dans la déclaration d'écoconception. Par exemple, pour un service fictif :
 
 | Fonctionnalité | Ordre de grandeur | Signalée ? | Alternative proposée |
 |---|---|---|---|
@@ -112,7 +112,9 @@ Pour un export :
 </p>
 ```
 
-Le poids annoncé peut être calculé à partir du nombre de lignes à exporter, ou, comme le proposent les Designers Éthiques, à partir de la moyenne des exports précédents. L'attribut `aria-describedby` fait lire l'information par les lecteurs d'écran avant l'activation du bouton.
+Le poids annoncé peut être calculé à partir du nombre de lignes à exporter, ou, comme le proposent les [Designers Éthiques](#sources-designers-ethiques), à partir de la moyenne des exports précédents. L'attribut `aria-describedby` fait lire l'information par les lecteurs d'écran avant l'activation du bouton.
+
+**3. Documenter dans la déclaration** le tableau de l'étape 1 et l'information affichée pour chaque fonctionnalité. Par exemple : « Deux fonctionnalités sont signalées : la vidéo de conférence (poids annoncé, versions audio et texte proposées) et l'export complet (poids estimé, export filtré proposé). Examen refait à chaque nouvelle fonctionnalité. »
 
 {{% /tab %}}
 
@@ -158,7 +160,7 @@ Le GR491 propose aussi des dispositifs plus ambitieux que le RGESN : un « compt
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), déjà citée aux critères [4.9](../4-9_requetes-saisie-utilisateur/) à [4.11](../4-11_poids-formats-fichiers/), donne trois exemples concrets de fonctionnalités concernées dans sa rubrique **Interactions** : « Indiquer à l'utilisateur lorsqu'une fonctionnalité à des impacts environnementaux importants (ex : visionnage d'une vidéo en haute définition, export d'un grand volume de données, recherche sur une grande base…). Si des équivalences en impacts environnementaux sont citées par exemple, citer les sources et la méthodologie de calcul. »
+La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), que citent aussi les critères [4.9](../4-9_requetes-saisie-utilisateur/) à [4.11](../4-11_poids-formats-fichiers/), donne trois exemples concrets de fonctionnalités concernées dans sa rubrique **Interactions** : « Indiquer à l'utilisateur lorsqu'une fonctionnalité à des impacts environnementaux importants (ex : visionnage d'une vidéo en haute définition, export d'un grand volume de données, recherche sur une grande base…). Si des équivalences en impacts environnementaux sont citées par exemple, citer les sources et la méthodologie de calcul. »
 
 Le troisième exemple, la recherche sur une grande base, n'est pas cité par le RGESN. Il rappelle qu'une fonctionnalité coûteuse ne transfère pas forcément beaucoup de données : son coût peut se situer côté serveur, dans le traitement, sans rien de visible dans le poids de la page.
 
@@ -170,12 +172,12 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), déjà citée aux critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que citent aussi les critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
 
 - « Inform users about media length, format, and expected data use. »
 - « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives. »
 
-Ces deux phrases correspondent aux deux volets de la « Mise en œuvre » du RGESN : informer avant l'usage (durée, format, volume de données), puis proposer une alternative plus sobre. Le W3C parle de volume de données (« expected data use ») plutôt que d'impact environnemental. C'est l'information la plus simple à calculer et à vérifier, et c'est aussi celle que le RGESN cite en premier (« une information relative au poids du fichier »).
+Ces deux phrases correspondent aux deux volets de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN : informer avant l'usage (durée, format, volume de données), puis proposer une alternative plus sobre. Le W3C parle de volume de données (« expected data use ») plutôt que d'impact environnemental. C'est l'information la plus simple à calculer et à vérifier, et c'est aussi celle que le RGESN cite en premier (« une information relative au poids du fichier »).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -188,9 +190,13 @@ Ces deux phrases correspondent aux deux volets de la « Mise en œuvre » du RGE
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la première voie prévue par le moyen de test, l'absence de fonctionnalité concernée : « Le service ne contient pas de fonctionnalité avec un impact environnemental significatif, par rapport à d'autres : pas de vidéo ou autre média consommateur ni de téléchargements avec un poids élevé. » La justification nomme les catégories examinées (vidéo, médias, téléchargements) et raisonne par comparaison (« par rapport à d'autres »), comme le demande le critère. C'est ce qui la rend auditable par un tiers.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la première voie prévue par le moyen de test, l'absence de fonctionnalité concernée : « Le service ne contient pas de fonctionnalité avec un impact environnemental significatif, par rapport à d'autres : pas de vidéo ou autre média consommateur ni de téléchargements avec un poids élevé. » La justification nomme les catégories examinées (vidéo, médias, téléchargements) et raisonne par comparaison, ce qui la rend vérifiable par un tiers.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque lui aussi ce critère **« Validé »**, avec une nuance intéressante : « Aucune fonctionnalité ayant un impact environnemental significatif n'a été détectée, hormis les batchs qui [sont] exécutés sans lien avec l'utilisation du produit. » L'examen a donc bien identifié un poste coûteux, les traitements par lots, mais l'a écarté du critère parce qu'aucun utilisateur ne le déclenche. C'est cohérent avec le 4.12, qui porte sur l'information **avant l'utilisation** d'une fonctionnalité : l'impact des batchs relève plutôt des critères Backend et Hébergement du RGESN. Le fait de le mentionner rend néanmoins l'examen plus transparent pour un auditeur.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque aussi **« Validé »** : « Aucune fonctionnalité ayant un impact environnemental significatif n'a été détectée, hormis les batchs qui [sont] exécutés sans lien avec l'utilisation du produit. » L'examen a repéré un poste coûteux, les traitements par lots, mais l'a écarté parce qu'aucun utilisateur ne le déclenche. C'est cohérent avec le 4.12, qui porte sur l'information **avant l'utilisation** d'une fonctionnalité ; le mentionner rend l'examen plus transparent.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Non applicable »** : « N'ayant pas de fonctionnalités ayant des impacts environnementaux importants, ce critère est non applicable » (évaluation du 28 mai 2024). Le critère n'est pourtant « N/A » que pour un service sans interface : en l'absence de fonctionnalité concernée, le moyen de test prévoit de le marquer **« Validé »**, comme DiaLog.
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« En cours de validation »** : « Ces informations ne sont pas encore intégrées. » La déclaration ne dit pas quelles fonctionnalités sont concernées ; ses vidéos YouTube intégrées en sont une candidate.
 
 {{% /tab %}}
 
@@ -198,14 +204,10 @@ Ces deux phrases correspondent aux deux volets de la « Mise en œuvre » du RGE
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Ce critère généralise le [critère 4.11](../4-11_poids-formats-fichiers/) (poids et formats de fichier attendus). Le 4.11 demande d'afficher le poids de **tous** les fichiers de plus de 10 Mo. Le 4.12 demande d'informer avant toute **fonctionnalité** significativement plus coûteuse que le reste du service, même quand elle ne produit pas de fichier : visionnage d'une vidéo, traitement long, recherche lourde. Pour un fichier téléchargeable volumineux, les deux critères demandent la même chose, et une seule information (le poids, affiché avant le téléchargement) répond aux deux.
-
-Le RGESN rattache explicitement ce critère à deux autres :
-
+- le [critère 4.11](../4-11_poids-formats-fichiers/) (poids et formats de fichier attendus) : le 4.11 demande le poids de tous les fichiers de plus de 10 Mo, le 4.12 une information avant toute **fonctionnalité** coûteuse, même sans fichier (vidéo, traitement long). Pour un gros fichier, une seule information, le poids, répond aux deux ;
 - le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) (objectifs environnementaux), dont l'analyse d'impact « peut permettre d'identifier les fonctionnalités avec un poids environnemental significatif » ;
-- le [critère 5.5](../../contenus/5-5_ecoute-seule/) (mode « écoute seule » pour les vidéos), qui fournit l'exemple type de « fonctionnalité substituable » à proposer.
-
-Le [critère 4.15](../4-15_controle-usages/) prolonge ce critère à l'échelle du service entier : une information globale sur l'empreinte des usages, et un mode sobre qui s'applique partout plutôt qu'une alternative proposée au cas par cas.
+- le [critère 5.5](../../contenus/5-5_ecoute-seule/) (mode « écoute seule » pour les vidéos), l'exemple type de « fonctionnalité substituable » ;
+- le [critère 4.15](../4-15_controle-usages/) (contrôle des usages) : une information sur l'ensemble du service et un mode sobre qui s'applique partout, plutôt qu'au cas par cas.
 
 {{% /tab %}}
 {{< /tabs >}}

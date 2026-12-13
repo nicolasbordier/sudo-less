@@ -4,7 +4,7 @@ title: "4.6 - Contenu vidéo, audio et animé porteur d'information"
 description: "Critère 4.6 du RGESN : pourquoi et comment limiter le contenu vidéo, audio et animé aux seuls usages porteurs d'information, plutôt que purement décoratifs."
 icon: "smart_display"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -149,19 +149,6 @@ Les animations utilisées comme simples « fioritures décoratives » perturbent
 
 {{% /tab %}}
 
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère à travers deux recommandations complémentaires :
-
-- [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) : « Only include media when it supports user experience or improves understanding and keep the number of media items to a minimum. »
-- [**« Design to assist and not to distract »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) (déjà citée au [critère 4.2](../4-2_defilement-infini/)) : « Use decorative design only when it improves the user experience, and make optional assets removable or turned off by default. »
-
-Les deux fiches posent la même question de fond que le RGESN, sous un angle légèrement différent : plutôt que d'interdire le contenu décoratif dans l'absolu, elles conditionnent sa présence à une amélioration réelle et démontrable de l'expérience utilisateur — charge à l'équipe projet de documenter cette justification, exactement comme le demande le « Moyen de test » du critère RGESN.
-
-{{% /tab %}}
-
 {{% tab tabName="Gauthier Roussilhe" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
@@ -178,6 +165,19 @@ Le guide va jusqu'à relier la question à la captation de l'attention plutôt q
 Sa recommandation pratique, formulée sans détour : « Il est plus important d'avoir les bons mots plutôt qu'une vidéo de remplissage » — un rappel qu'un contenu textuel bien écrit peut parfois remplacer une vidéo, plutôt que la compléter ou l'habiller.
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Designer`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
+
+- [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) : « Only include media when it supports user experience or improves understanding and keep the number of media items to a minimum. »
+- [**« Design to assist and not to distract »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) (que cite aussi le [critère 4.2](../4-2_defilement-infini/)) : « Use decorative design only when it improves the user experience, and make optional assets removable or turned off by default. »
+
+Plutôt que d'interdire le contenu décoratif, les deux fiches conditionnent sa présence à une amélioration de l'expérience utilisateur. Cette justification est à documenter, comme le demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) du RGESN.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -188,7 +188,13 @@ Sa recommandation pratique, formulée sans détour : « Il est plus important d'
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »**, avec une justification simple : « Le service numérique n'intègre pas de contenu vidéo, audio et animé. » Comme pour le critère voisin 4.5 sur cette même déclaration, il s'agit d'une conformité obtenue par l'absence du risque plutôt que par un arbitrage explicite entre contenu décoratif et contenu informatif — cohérent avec un service de consultation de données principalement textuel et graphique (histogrammes, camemberts, tableaux).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Le service numérique n'intègre pas de contenu vidéo, audio et animé. » Pour un service de consultation de données (tableaux, graphiques), le critère est rempli par l'absence de média, sans arbitrage à faire.
+
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) le marque **« Validé »** avec une formule proche : le service « n'intègre pas de contenu vidéo, audio et animé à titre purement décoratif ».
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident en donnant la raison des vidéos conservées (évaluation du 28 mai 2024) : ce sont des « interview réalisés par nos soins ou des vidéos utiles d'illustration de l'article ». C'est le motif que le moyen de test demande de documenter, donné ici par catégorie plutôt que vidéo par vidéo.
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide : « Aucun média purement décoratif n'est présenté, ce qui devrait être intégré directement dans la charte éditoriale. » Inscrire la règle dans la charte éditoriale correspond à l'étape 5 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). La justification ne dit rien en revanche des animations déclenchées au défilement par la bibliothèque GSAP, que charge la page d'accueil (relevé du 13 décembre 2026).
 
 {{% /tab %}}
 
