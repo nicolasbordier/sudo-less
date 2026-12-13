@@ -4,7 +4,7 @@ title: "5.2 - Niveau de compression adapté à chaque image"
 description: "Critère 5.2 du RGESN : redimensionner les images, régler leur qualité de compression d'après le rendu plutôt qu'avec une valeur fixe, proposer plusieurs résolutions et documenter sa politique de qualité."
 icon: "compress"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -84,7 +84,7 @@ Profil(s) métier concerné(s) : `Développeur`
 
 **1. Redimensionner d'abord.** C'est le levier le plus important (voir l'onglet [Designers Éthiques](#sources-designers-ethiques)). Aucune image ne devrait être plus large que sa plus grande taille d'affichage, multipliée au besoin par la densité d'écran visée.
 
-**2. Régler la qualité d'après le rendu, avec [Squoosh](https://squoosh.app/).** Squoosh, déjà présenté au [critère 5.1](../5-1_format-images/), affiche côte à côte l'original et l'image compressée, avec un curseur de comparaison et le poids obtenu en direct. Plutôt que d'appliquer une valeur fixe, on cherche pour chaque image la qualité la plus basse qui reste visuellement acceptable :
+**2. Régler la qualité d'après le rendu, avec [Squoosh](https://squoosh.app/).** Squoosh, que cite aussi le [critère 5.1](../5-1_format-images/), affiche côte à côte l'original et l'image compressée, avec un curseur de comparaison et le poids obtenu en direct. Plutôt que d'appliquer une valeur fixe, on cherche pour chaque image la qualité la plus basse qui reste visuellement acceptable :
 
 1. Ouvrir l'image et la **redimensionner** dans Squoosh à sa taille d'affichage réelle. Les défauts de compression ne se jugent qu'à cette taille : agrandis, ils paraissent toujours plus graves.
 2. Choisir le format (AVIF ou WebP) et partir de la valeur de référence du RGESN (56 en AVIF, 72 en WebP).
@@ -123,6 +123,8 @@ La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `siz
 
 **5. Contrôler sur différents terminaux**, comme le demande le moyen de test. Dans les outils de développement, le mode d'émulation des terminaux permet de simuler un mobile. En survolant une image dans l'onglet **Éléments**, on compare sa taille affichée (*rendered size*) à sa taille réelle (*intrinsic size*) : un écart important signale une image trop grande pour son affichage. Un contrôle final sur un vrai smartphone reste utile pour juger le rendu.
 
+**6. Documenter dans la déclaration** la politique de qualité de l'étape 3, comme l'exige le moyen de test. Par exemple : « Photos en AVIF qualité 52 (repli WebP 70), 1 200 pixels de large au plus, déclinées en 480 et 960 pixels ; captures d'écran en WebP sans perte. Rendu contrôlé sur mobile et sur ordinateur le 13 décembre 2026. »
+
 {{% /tab %}}
 {{< /tabs >}}
 
@@ -136,7 +138,7 @@ La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `siz
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le critère 5.2 prolonge le [critère incontournable du GR491](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) déjà cité au [critère 5.1](../5-1_format-images/), dont le second test porte précisément sur la compression : « Chaque image utilise-t-elle un degré de compression adapté au rendu de l'image sur le service numérique ? »
+Le critère 5.2 prolonge le [critère incontournable du GR491](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) que cite aussi le [critère 5.1](../5-1_format-images/), dont le second test porte précisément sur la compression : « Chaque image utilise-t-elle un degré de compression adapté au rendu de l'image sur le service numérique ? »
 
 Deux critères de la [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) (« Implémenter des solutions techniques dont l'impact est le plus faible ») apportent des précisions utiles :
 
@@ -170,24 +172,11 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 | Après redimensionnement et qualité à 70 % | 640 × 874 px | 90 Ko |
 | Après redimensionnement, qualité et compression | 640 × 874 px | 72 Ko |
 
-Le tableau montre l'ordre des priorités. Le **redimensionnement** fait passer la photo de 1,4 Mo à 123 Ko, soit plus de 90 % de gain à lui seul. Le réglage de la qualité et la compression font ensuite descendre de 123 à 72 Ko. Le guide rappelle qu'une photo non redimensionnée fait souvent « entre 2000 et 4000 pixels de largeur », pour être affichée « à environ 700 ou 800 pixels de largeur ».
+Le **redimensionnement** apporte à lui seul plus de 90 % du gain. Le guide rappelle qu'une photo non redimensionnée fait souvent « entre 2000 et 4000 pixels de largeur », pour être affichée « à environ 700 ou 800 pixels de largeur ».
 
 Le guide met aussi en garde contre une pratique courante des sites écoconçus, le tramage (*dithering*) : « la perte de poids n'est pas systématique », et ce rendu « peut également gêner la compréhension et l'interprétation des images pour certains publics avec un handicap visuel ».
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) reprend la valeur de référence du RGESN : « On estime qu'un JPEG peut être compressé de 70 % tout en restant visuellement acceptable. »
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C, déjà citée aux critères [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) et [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), couvre les deux volets du critère 5.2 :
-
-- **Optimized media** : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
-- **Media management and use** : « Create a media management and usage policy. Include guidance on compression, rendering performance, file formats, data retention, storage, review, and deletion. »
-
-Le second critère de succès fait écho à l'exigence documentaire du RGESN (« documenter dans la déclaration d'écoconception la politique de paramétrage de la qualité »), mais sur un périmètre plus large. Le W3C demande une politique écrite pour **tous** les médias, qui couvre aussi la durée de conservation et la suppression. Ce dernier point rejoint le [critère 5.8](../5-8_archivage-suppression/) du RGESN (archivage et suppression des contenus obsolètes).
 
 {{% /tab %}}
 
@@ -206,6 +195,19 @@ L'auteur le dit lui-même : « Results with different encoders may vary », et s
 Ces valeurs sont un bon **point de départ**, en particulier pour convertir une qualité JPEG connue vers WebP ou AVIF. Elles ne remplacent pas un réglage sur les images du service lui-même, d'autant que le GR491 rappelle qu'une illustration et une photo de produit n'ont pas les mêmes besoins. C'est la démarche proposée dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), que citent aussi les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) et [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), couvre les deux volets du critère 5.2 :
+
+- **Optimized media** : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
+- **Media management and use** : « Create a media management and usage policy. Include guidance on compression, rendering performance, file formats, data retention, storage, review, and deletion. »
+
+Le second critère de succès fait écho à l'exigence documentaire du RGESN (« documenter dans la déclaration d'écoconception la politique de paramétrage de la qualité »), mais sur un périmètre plus large. Le W3C demande une politique écrite pour **tous** les médias, qui couvre aussi la durée de conservation et la suppression. Ce dernier point rejoint le [critère 5.8](../5-8_archivage-suppression/) du RGESN (archivage et suppression des contenus obsolètes).
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -216,14 +218,14 @@ Ces valeurs sont un bon **point de départ**, en particulier pour convertir une 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec deux éléments :
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec deux éléments :
 
 - « Présence de résolutions multiples : certaines images sont retirées en vue mobile car elle perdrait en visibilité. » Pour une image qui ne serait pas lisible sur un petit écran, la meilleure résolution mobile est parfois l'absence d'image.
 - « Politique de paramétrage de la qualité, lors de l'enregistrement des images : N/A côté entrée utilisateur, oui côté images statiques. » La déclaration distingue les images du service, dont la qualité est maîtrisée, des images envoyées par les utilisateurs, qui ne sont pas retraitées. Elle indique en revanche qu'une politique existe sans en donner les valeurs. Publier le tableau de cette politique (format, qualité, taille maximale), comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), rendrait la déclaration vérifiable.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non applicable »**, avec la même justification qu'au critère 5.1 : « Les seules images utilisées sont les logos et bannières chargées une seule fois (produit web de type SPA), dont le poids de données transférés est inférieur à 40 ko. » La même réserve s'applique : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle (voir le [critère 5.1](../5-1_format-images/)).
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non applicable »**, avec la justification et la réserve du [critère 5.1](../5-1_format-images/#plus-loin-retours-dexperiences) : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle.
 
-Sur le site de [Niji](https://www.niji.fr/fr/), déjà cité aux critères [4.15](../../ux-ui/4-15_controle-usages/) et 5.1, chaque photo de la page d'accueil est proposée en deux largeurs (375 et 768 pixels) dans chacun des trois formats (AVIF, WebP, JPEG), avec un attribut `sizes` qui laisse le navigateur choisir (constaté le 20 octobre 2026).
+Sur le site de [Niji](https://www.niji.fr/fr/), que citent aussi les critères [4.15](../../ux-ui/4-15_controle-usages/) et [5.1](../5-1_format-images/), chaque photo de la page d'accueil est proposée en deux largeurs (375 et 768 pixels) dans chacun des trois formats (AVIF, WebP, JPEG), avec un attribut `sizes` qui laisse le navigateur choisir (constaté le 20 octobre 2026).
 
 {{% /tab %}}
 
@@ -231,13 +233,11 @@ Sur le site de [Niji](https://www.niji.fr/fr/), déjà cité aux critères [4.15
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Ce critère forme une paire avec le [critère 5.1](../5-1_format-images/) (format de fichier adapté). Le 5.1 porte sur le **format** (AVIF, WebP, SVG…), le 5.2 sur la **taille** et la **qualité** d'encodage. Les deux se cumulent : un bon format mal dimensionné reste lourd, une bonne compression dans un format ancien aussi.
-
-Le volet « résolutions multiples » rejoint le [critère 2.5](../../specifications/2-5_terminaux-affichage/) (terminaux d'affichage), dont il est la traduction pour les images : servir à chaque terminal une image adaptée à sa taille d'écran, sans dupliquer l'interface. Le [critère 6.4](../../frontend/6-4_dimensions-images/) (dimensions des images) en détaille la mise en œuvre : `srcset` et `sizes`, densité des écrans et redimensionnement à l'envoi des images des contributeurs.
-
-Enfin, un niveau de compression plus fort peut faire partie d'un mode sobre au sens du [critère 4.15](../../ux-ui/4-15_controle-usages/). Les Designers Éthiques y citent par exemple « l'affichage des images au clic ».
-
-Le RGESN demande de ne pas confondre ce critère avec le [critère 6.3](../../frontend/6-3_compression-ressources/), qui porte sur la compression des fichiers texte pendant le transfert (gzip, Brotli). Une image JPEG ou WebP, déjà compressée, n'y gagne rien ; une image SVG, qui est un fichier texte, en relève.
+- le [critère 5.1](../5-1_format-images/) (format de fichier adapté) : le 5.1 choisit le **format**, le 5.2 règle la **taille** et la **qualité**. Les deux se cumulent : un bon format mal dimensionné reste lourd, une bonne compression dans un format ancien aussi ;
+- le [critère 2.5](../../specifications/2-5_terminaux-affichage/) (terminaux d'affichage) : les résolutions multiples en sont la traduction pour les images ;
+- le [critère 6.4](../../frontend/6-4_dimensions-images/) (dimensions des images) : il détaille `srcset` et `sizes`, la densité des écrans et le redimensionnement des images envoyées par les contributeurs ;
+- le [critère 4.15](../../ux-ui/4-15_controle-usages/) (contrôle des usages) : une compression plus forte peut faire partie d'un mode sobre ;
+- le [critère 6.3](../../frontend/6-3_compression-ressources/) (compression des ressources transférées) : sa [« Mise en œuvre »](../../frontend/6-3_compression-ressources/#rgesn-mise-en-oeuvre) demande de ne pas le confondre avec le 5.2. Il porte sur la compression des fichiers texte pendant le transfert (gzip, Brotli) : une image JPEG ou WebP n'y gagne rien, une image SVG, fichier texte, en relève.
 
 {{% /tab %}}
 {{< /tabs >}}

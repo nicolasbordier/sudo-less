@@ -4,7 +4,7 @@ title: "5.4 - Mode de compression des vidéos efficace et adapté"
 description: "Critère 5.4 du RGESN : encoder les vidéos de 720p et plus avec un codec efficace (AV1, VP9 ou HEVC) et H.264 en repli, en débit variable plafonné, vérifier leur décodage matériel et adapter l'encodage audio."
 icon: "video_settings"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -150,9 +150,9 @@ Testé sur une séquence de 10 secondes, 5 secondes d'aplat de couleur puis 5 se
 
 Le plafond contient la scène complexe, au prix de sa qualité. Ce n'est pas une limite stricte : SVT-AV1 autorise un dépassement de 50 % ([`mbr-overshoot-pct`](https://gitlab.com/AOMediaCodec/SVT-AV1/-/blob/master/Docs/Parameters.md)), et l'encodeur VP9 `libvpx-vp9` le respecte encore moins.
 
-**5. Vérifier le décodage matériel** sur des terminaux représentatifs du parc. Dans Chrome ou Edge, ouvrir le panneau **Media** des outils de développement (menu « More tools ») : pendant la lecture, **Hardware decoder** vaut `true` si la vidéo est décodée par le processeur graphique. Dans **Decoder name**, `Dav1dVideoDecoder` (AV1) ou `VpxVideoDecoder` (VP9) signalent un décodage logiciel.
+**5. Vérifier le décodage matériel** sur des terminaux représentatifs du parc. Dans Chrome ou Edge, ouvrir le panneau **Media** des outils de développement (menu « Plus d'outils ») : pendant la lecture, **Hardware decoder** vaut `true` si la vidéo est décodée par le processeur graphique. Dans **Decoder name**, `Dav1dVideoDecoder` (AV1) ou `VpxVideoDecoder` (VP9) signalent un décodage logiciel.
 
-**6. Documenter**, comme l'exige le moyen de test, dans la déclaration d'écoconception. Par exemple :
+**6. Documenter dans la déclaration** les codecs et le type d'encodage de chaque définition, comme l'exige le moyen de test. Par exemple :
 
 | Définition | Codec vidéo | Encodage vidéo | Codec audio | Encodage audio |
 |---|---|---|---|---|
@@ -184,6 +184,26 @@ Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repl
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur les codecs vidéo. Son conseil sur l'audio, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4) ([recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=3)), pose pourtant le compromis au cœur du 5.4 : la compression réduit les données échangées, mais demande « plus de ressources CPU pour décoder ».
+
+Le RGESN le tranche par l'accélération matérielle : un codec très efficace, mais décodé par le processeur, déplace l'impact du réseau vers le terminal.
+
+{{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
+
+Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importation sur un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0098-optimiser-et-generer-les-medias-avant-importation-sur-un-cms) (priorité 5/5) recommande d'encoder les médias avant de les importer, avec FFmpeg par exemple, plutôt que par des plugins de CMS « consommateurs en terme de CPU, de mémoire vive, de réseau et de stockage ».
+
+{{% /tab %}}
+
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
@@ -211,16 +231,6 @@ La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-A
 
 {{% /tab %}}
 
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
-
-Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importation sur un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0098-optimiser-et-generer-les-medias-avant-importation-sur-un-cms) (priorité 5/5) recommande d'encoder les médias avant de les importer, avec FFmpeg par exemple, plutôt que par des plugins de CMS « consommateurs en terme de CPU, de mémoire vive, de réseau et de stockage ».
-
-{{% /tab %}}
-
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
@@ -233,16 +243,6 @@ La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR
 Un lecteur qui décode lui-même la vidéo, en JavaScript ou en WebAssembly, se prive du décodeur matériel du terminal.
 
 {{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur les codecs vidéo. Son conseil sur l'audio, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4) ([recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=3)), pose pourtant le compromis au cœur du 5.4 : la compression réduit les données échangées, mais demande « plus de ressources CPU pour décoder ».
-
-Le RGESN le tranche par l'accélération matérielle : un codec très efficace, mais décodé par le processeur, déplace l'impact du réseau vers le terminal.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -253,7 +253,9 @@ Le RGESN le tranche par l'accélération matérielle : un codec très efficace, 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf)) marque les critères [5.3](../5-3_definition-videos/), 5.4 et [5.5](../5-5_ecoute-seule/) **« Non-applicable »** : « Pas de vidéo », le cas prévu par le RGESN.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque les critères [5.3](../5-3_definition-videos/), 5.4 et [5.5](../5-5_ecoute-seule/) **« Non-applicable »** : « Pas de vidéo ». C'est le cas prévu par le RGESN pour le 5.4, pas pour le [5.3](../5-3_definition-videos/#plus-loin-retours-dexperiences).
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« Validé »**, comme les critères [5.3](../5-3_definition-videos/#plus-loin-retours-dexperiences) et [5.6](../5-6_compression-audio/), en s'en remettant aux plateformes : « L'optimisation des vidéos est prise en charge directement par Youtube. » Le moyen de test demande pourtant de documenter les codecs, le type d'encodage et le débit audio de chaque définition : la déclaration n'en donne aucun.
 
 Netflix indique, dans un [billet de son blog technique](https://netflixtechblog.com/av1-now-powering-30-of-netflix-streaming-02f592242d80) de décembre 2025 repris par [Streaming Media Blog](https://www.streamingmediablog.com/2025/12/netflix-av1.html), qu'AV1 représente environ **30 %** des visionnages, derrière H.264. Les sessions en AV1 consomment **un tiers de bande passante en moins**, avec **45 %** d'interruptions pour chargement en moins. **88 %** des téléviseurs et boîtiers certifiés entre 2021 et 2025 prennent en charge AV1. Netflix garde H.264 pour les autres terminaux : c'est le schéma du 5.4, un codec efficace accompagné d'un repli.
 
@@ -263,11 +265,10 @@ Netflix indique, dans un [billet de son blog technique](https://netflixtechblog.
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le 5.4 forme une paire avec le [critère 5.3](../5-3_definition-videos/) : le 5.3 porte sur la **définition**, le 5.4 sur le **codec**. Sous 720p, le moyen de test du 5.4 accepte H.264 seul, à condition d'un encodage en débit variable.
-
+- le [critère 5.3](../5-3_definition-videos/) (définition vidéo) : le 5.3 porte sur la **définition**, le 5.4 sur le **codec**. Sous 720p, le moyen de test du 5.4 accepte H.264 seul, à condition d'un encodage en débit variable ;
 - le [critère 5.6](../5-6_compression-audio/) (compression audio) : le choix entre mono et stéréo ;
 - le [critère 5.5](../5-5_ecoute-seule/) (écoute seule) : la piste son est alors tout ce qui est transféré ;
-- le [critère 2.10](../../specifications/2-10_services-tiers/) (services tiers) : une vidéo YouTube intégrée doit aussi valider le 5.4. Un clic droit sur le lecteur, puis « Stats for nerds », affiche les codecs reçus ;
+- le [critère 2.10](../../specifications/2-10_services-tiers/) (services tiers) : une vidéo YouTube intégrée doit aussi valider le 5.4. Un clic droit sur le lecteur, puis « Statistiques avancées », affiche les codecs reçus ;
 - le [critère 2.3](../../specifications/2-3_connexion-bas-debit/) (bas débit) : le débit de référence pour choisir le plafond.
 
 {{% /tab %}}

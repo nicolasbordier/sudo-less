@@ -4,7 +4,7 @@ title: "5.3 - Définition vidéo adaptée au contenu et au terminal"
 description: "Critère 5.3 du RGESN : plafonner la définition des vidéos par défaut selon le terminal (480p à 1440p), proposer un mode « sobriété énergétique » mémorisé et documenter ces choix dans la déclaration d'écoconception."
 icon: "hd"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -94,7 +94,7 @@ Pour valider ce critère, documenter dans la déclaration d'écoconception les d
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-**Cas 1 : une seule définition par vidéo**, le cas le plus courant. Le RGESN demande alors 720p, ou 1080p si la vidéo contient du texte en petits caractères. Avec ffmpeg :
+**1. Encoder une seule définition par vidéo**, le cas le plus courant. Le RGESN demande alors 720p, ou 1080p si la vidéo contient du texte en petits caractères. Avec ffmpeg :
 
 ```bash
 ffmpeg -i source.mp4 -vf "scale=-2:720" -c:v libx264 -crf 23 -preset slow \
@@ -103,7 +103,7 @@ ffmpeg -i source.mp4 -vf "scale=-2:720" -c:v libx264 -crf 23 -preset slow \
 
 `scale=-2:720` ramène la hauteur à 720 pixels en conservant les proportions. Pour une vidéo verticale, la définition se lit sur la largeur : utiliser `scale=720:-2`. Le choix du codec relève du critère [5.4](../5-4_compression-videos/).
 
-**Cas 2 : plusieurs définitions, en streaming adaptatif** (HLS ou DASH). Le lecteur choisit la définition selon le débit : sur une bonne connexion, un smartphone peut recevoir du 1080p. Il faut donc **plafonner** la définition selon le terminal et le mode choisi. Avec [hls.js](https://github.com/video-dev/hls.js) :
+**2. Ou proposer plusieurs définitions, en streaming adaptatif** (HLS ou DASH). Le lecteur choisit la définition selon le débit : sur une bonne connexion, un smartphone peut recevoir du 1080p. Il faut donc **plafonner** la définition selon le terminal et le mode choisi. Avec [hls.js](https://github.com/video-dev/hls.js) :
 
 ```js
 const PLAFONDS = {
@@ -130,7 +130,7 @@ hls.on(Hls.Events.MANIFEST_PARSED, () => {
 - **`capLevelToPlayerSize: true`** limite en plus la définition à la taille réelle du lecteur : une vignette ne charge pas une définition de plein écran.
 - **`localStorage`** mémorise le mode choisi, comme l'exige le RGESN. Un bouton « Économie de données » près du lecteur fait basculer cette valeur (voir l'exemple du [critère 4.15](../../ux-ui/4-15_controle-usages/)).
 
-**Vérifier les fichiers**, « y compris périodiquement », comme le demande le moyen de test. `ffprobe`, fourni avec FFmpeg, donne la définition, la fréquence d'images et la durée :
+**3. Vérifier les fichiers**, « y compris périodiquement », comme le demande le moyen de test. `ffprobe`, fourni avec FFmpeg, donne la définition, la fréquence d'images et la durée :
 
 ```bash
 ffprobe -v error -select_streams v:0 \
@@ -149,14 +149,14 @@ done
 
 Chaque dépassement doit être justifié, par exemple par du texte en petits caractères. Sans terminal, [MediaInfo](https://mediaarea.net/fr/MediaInfo) affiche les mêmes informations.
 
-**Vérifier la lecture.** Dans le cas 2, seule la lecture montre la définition réellement chargée. En émulation smartphone puis en taille PC, lancer la vidéo dans chaque mode, attendre une dizaine de secondes, puis lire la définition dans la console :
+**4. Vérifier la lecture.** En streaming adaptatif, seule la lecture montre la définition réellement chargée. En émulation smartphone puis en taille PC, lancer la vidéo dans chaque mode, attendre une dizaine de secondes, puis lire la définition dans la console :
 
 ```js
 const v = document.querySelector('video');
 `${v.videoWidth}×${v.videoHeight}`
 ```
 
-**Documenter** dans la déclaration d'écoconception : les définitions par terminal et par mode, l'emplacement du bouton « Économie de données », la mémorisation du choix et les définitions relevées.
+**5. Documenter dans la déclaration** les définitions par terminal et par mode, l'emplacement du bouton « Économie de données », la mémorisation du choix et les définitions relevées, comme l'exige le moyen de test.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -167,6 +167,14 @@ const v = document.querySelector('video');
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« Est-ce que la durée des vidéos ayant été validées comme nécessaires est optimisée ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-limpact-des-flux-video-est-lie-a-8fef04) (priorité **High**), que « l'impact des flux vidéo est lié à la durée de la vidéo, à la qualité des images et du son, au nombre de diffusion ». La définition n'est qu'un levier : raccourcir le montage réduit aussi le volume transféré.
+
+{{% /tab %}}
+
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
@@ -187,7 +195,7 @@ Son principe de validation : **aucune** vidéo en 1080p ou plus sur smartphone, 
 
 Profil(s) métier concerné(s) : `Porteur de projet`
 
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.3 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Il ajoute un critère de choix, le **type de contenu** : « pour une conférence, une interview ou un MOOC, 480p est suffisant pour un tutoriel, préférer 720p ».
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.3 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Il ajoute un critère de choix, le **type de contenu** : « pour une conférence, une interview ou un MOOC, 480p est suffisant » ; pour un tutoriel, le guide préfère le 720p.
 
 Les deux logiques se complètent : le RGESN fixe des **plafonds par terminal**, le guide aide à descendre **sous** ces plafonds selon ce que montre la vidéo. Il invite aussi à questionner la vidéo elle-même : « Puis-je la faire plus courte ? », ou « proposer uniquement le son pour la musique ou les conférences ».
 
@@ -195,19 +203,11 @@ Sa ressource [« RGESN, ce que doivent faire les designers »](https://designers
 
 {{% /tab %}}
 
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
-
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demande : « Ensure users can control playback and resolution » et « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives ». Le RGESN va plus loin : des plafonds chiffrés, un mode sobre **mémorisé** et une définition **par défaut** déjà plafonnée.
-
-{{% /tab %}}
-
 {{% tab tabName="Recommandation de l'Arcom" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
 
-La [recommandation de l'Arcom du 26 juillet 2023](https://www.arcom.fr/nos-ressources/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen), détaillée au [critère 4.15](../../ux-ui/4-15_controle-usages/), demande aux services vidéo :
+La [recommandation de l'Arcom du 26 juillet 2023](https://www.arcom.fr/se-documenter/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen), détaillée au [critère 4.15](../../ux-ui/4-15_controle-usages/), demande aux services vidéo :
 
 - une fonctionnalité « sobriété énergétique » « aisément accessible », par exemple « en un ou deux « clics » », qui applique « automatiquement l'ensemble des réglages les plus respectueux de l'environnement » ;
 - de valoriser « la proposition par défaut […] d'une qualité d'image sobre énergétiquement ».
@@ -216,11 +216,11 @@ L'Arcom ne fixe pas de définition maximale : le RGESN la complète avec ses pla
 
 {{% /tab %}}
 
-{{% tab tabName="INR - GR491" %}}
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
 
-Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« Est-ce que la durée des vidéos ayant été validées comme nécessaires est optimisée ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-limpact-des-flux-video-est-lie-a-8fef04) (priorité **High**), que « l'impact des flux vidéo est lié à la durée de la vidéo, à la qualité des images et du son, au nombre de diffusion ». La définition n'est qu'un levier : raccourcir le montage réduit aussi le volume transféré.
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demande : « Ensure users can control playback and resolution » et « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives ». Le RGESN va plus loin : des plafonds chiffrés, un mode sobre **mémorisé** et une définition **par défaut** déjà plafonnée.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -233,7 +233,9 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) et [DiaLog](https://dialog.beta.gouv.fr/ecoconception) marquent ce critère **« Non applicable »**, faute de vidéo. C'est la façon la plus sobre de traiter le sujet, si c'est un choix : le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/) demande de préférer le format le plus léger capable de porter l'information.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) et [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marquent ce critère **« Non applicable »**, faute de vidéo. Le RGESN ne prévoit pourtant la non-applicabilité que pour la diffusion multicast ou broadcast : sans vidéo, le critère est rempli d'office. Se passer de vidéo reste la façon la plus sobre de traiter le sujet, si c'est un choix : le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/) demande de préférer le format le plus léger capable de porter l'information.
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« Validé »** : « L'optimisation des vidéos est prise en charge directement par Youtube. » Le moyen de test demande pourtant de documenter les définitions par terminal, l'emplacement du mode sobre et la mémorisation du choix, dont la déclaration ne dit rien. Un lecteur YouTube intégré choisit lui-même sa définition : le service ne la maîtrise pas (voir l'onglet [« Critère associé »](#plus-loin-critere-associe)).
 
 L'[aide de Netflix](https://help.netflix.com/fr/node/87) (consultée le 20 octobre 2026) donne la mesure des écarts, par heure de visionnage :
 
@@ -252,13 +254,11 @@ Netflix **mémorise** le réglage par profil, mais l'option par défaut, « Auto
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
 
-Ce critère précise, pour la vidéo :
-
-- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) : informer l'utilisateur avant le mode « haute qualité » ;
-- le [critère 4.15](../../ux-ui/4-15_controle-usages/) : le mode « sobriété énergétique » en est la déclinaison pour la vidéo ;
-- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) : pas de lecture sans action de l'utilisateur.
-
-Le **porteur de projet** décide en amont d'héberger ses vidéos ou de les intégrer depuis une plateforme. Dans le second cas, la définition par défaut et le mode sobre dépendent de la plateforme, et le service ne peut plus garantir le critère (voir aussi le [critère 4.4](../../ux-ui/4-4_activation-service-tiers/)). Les critères [5.4](../5-4_compression-videos/) (compression) et [5.5](../5-5_ecoute-seule/) (écoute seule) complètent celui-ci.
+- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : informer l'utilisateur avant le mode « haute qualité » ;
+- le [critère 4.15](../../ux-ui/4-15_controle-usages/) (mode sobre) : le mode « sobriété énergétique » en est la déclinaison pour la vidéo ;
+- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) (lecture automatique) : pas de lecture sans action de l'utilisateur ;
+- le [critère 4.4](../../ux-ui/4-4_activation-service-tiers/) (activation d'un service tiers) : le **porteur de projet** décide en amont d'héberger ses vidéos ou de les intégrer depuis une plateforme. Dans le second cas, la définition par défaut et le mode sobre dépendent de la plateforme, et le service ne peut plus garantir le critère ;
+- les critères [5.4](../5-4_compression-videos/) (compression des vidéos) et [5.5](../5-5_ecoute-seule/) (mode « écoute seule ») : ils complètent celui-ci.
 
 {{% /tab %}}
 {{< /tabs >}}

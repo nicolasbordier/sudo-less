@@ -4,7 +4,7 @@ title: "5.8 - Archivage et suppression des contenus obsolètes"
 description: "Critère 5.8 du RGESN : fixer une durée de vie à chaque type de contenu, purger automatiquement ce qui expire, prévoir une revue manuelle, respecter le RGPD et le droit des archives publiques, et suivre l'occupation du stockage."
 icon: "auto_delete"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -114,7 +114,7 @@ DROP TABLE journal_acces_2025_10;
 
 Supprimer une partition « is far faster than a bulk operation » ([PostgreSQL](https://www.postgresql.org/docs/current/ddl-partitioning.html)) et évite le `VACUUM` d'un `DELETE` massif. Pour les journaux en fichiers, `logrotate` fait le même travail :
 
-```
+```text
 /var/log/mon-service/*.log {
     weekly
     rotate 52
@@ -132,7 +132,7 @@ Supprimer une partition « is far faster than a bulk operation » ([PostgreSQL](
 define( 'WP_POST_REVISIONS', 5 );
 ```
 
-C'est la fiche [RWP 4.03](https://rwp.greenit.fr/fr/fiches/RWP_4.03-limiter-le-nombre-de-revisions) du [RWP](https://rwp.greenit.fr/), la déclinaison WordPress de RWEB. Sa fiche [RWP 8.01](https://rwp.greenit.fr/fr/fiches/RWP_8.01-entretenir-son-site-regulierement), version WordPress de RWEB 0116, ajoute trois nettoyages : les médias inutilisés de la bibliothèque, les résidus en base (commentaires indésirables, brouillons, données d'extensions supprimées) et les anciennes sauvegardes.
+C'est la fiche [RWP 4.03](https://rwp.greenit.fr/fr/fiches/RWP_4.03-limiter-le-nombre-de-revisions) du [RWP](https://rwp.greenit.fr/), la déclinaison WordPress de RWEB. Sa fiche [RWP 8.01](https://rwp.greenit.fr/fr/fiches/RWP_8.01-entretenir-son-site-regulierement), version WordPress de [RWEB 0116](#sources-rweb-greenit), ajoute trois nettoyages : les médias inutilisés de la bibliothèque, les résidus en base (commentaires indésirables, brouillons, données d'extensions supprimées) et les anciennes sauvegardes.
 
 **5. Prévoir la revue manuelle** des contenus dont l'obsolescence demande un jugement : une date de dernière revue sur chaque contenu, et chaque année, la liste des contenus non revus depuis plus d'un an. Un contenu ancien encore utile peut être allégé et présenté comme une archive.
 
@@ -151,7 +151,7 @@ Après un `DELETE`, PostgreSQL ne rend pas l'espace au système : le `VACUUM` st
 
 **7. Ne pas oublier les sauvegardes.** Une donnée supprimée subsiste dans les sauvegardes jusqu'à leur expiration : leur durée fixe le délai réel de disparition.
 
-**8. Documenter** la stratégie dans la déclaration d'écoconception : le tableau de l'étape 1, les mécanismes automatiques (tâche, fréquence), le processus manuel (qui, quand) et la durée de conservation des sauvegardes.
+**8. Documenter dans la déclaration** la stratégie, comme l'exige le moyen de test : le tableau de l'étape 1, les mécanismes automatiques (tâche, fréquence), le processus manuel (qui, quand) et la durée de conservation des sauvegardes.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -162,20 +162,6 @@ Après un `DELETE`, PostgreSQL ne rend pas l'espace au système : le `VACUUM` st
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Architecte Logiciel`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une fiche explicitement étiquetée « RGESN 5.8 » : [**RWEB 0114 — « Avoir une stratégie de fin de vie des contenus »**](https://rweb.greenit.fr/fr/fiches/RWEB_0114-avoir-une-strategie-de-fin-de-vie-des-contenus). Elle vise les contenus **dépubliés**, à supprimer des supports actifs, ou à conserver si besoin « sur des supports de stockage froids ». Son principe de validation : **aucun** contenu stocké et non accessible sur les pages web.
-
-Trois autres fiches complètent le dispositif :
-
-- [**RWEB 0023 — « Réduire le volume de données stockées au strict nécessaire »**](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire) donne un cycle complet : un rapport annuel sur SSD à sa sortie, archivé un mois plus tard, supprimé au bout de dix ans. Son délai de « 18 mois » pour respecter le RGPD n'a pas de valeur générale : chaque durée se déduit de la finalité du traitement ;
-- [**RWEB 0116 — « Entretenir son site régulièrement »**](https://rweb.greenit.fr/fr/fiches/RWEB_0116-entretenir-son-site-regulierement) apporte le volet **manuel** : zéro contenu non revu depuis plus d'**un an** ;
-- [**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees) affirme que « de nombreux SGBDR » gèrent une durée de vie nativement. Ce n'est pas le cas de PostgreSQL ni de MySQL, qui demandent un traitement planifié.
-
-{{% /tab %}}
-
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`
@@ -190,15 +176,21 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angl
 
 {{% /tab %}}
 
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+{{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la sécurité informatique`
+Profil(s) métier concerné(s) : `Architecte Logiciel`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a trois fiches étiquetées « RGESN 5.8 ». La plus directe est [**RWEB 0114 — « Avoir une stratégie de fin de vie des contenus »**](https://rweb.greenit.fr/fr/fiches/RWEB_0114-avoir-une-strategie-de-fin-de-vie-des-contenus). Elle vise les contenus **dépubliés**, à supprimer des supports actifs, ou à conserver si besoin « sur des supports de stockage froids ». Son principe de validation : **aucun** contenu stocké et non accessible sur les pages web.
 
-> « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
+Les deux autres élargissent le périmètre :
 
-La fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
+- [**RWEB 0023 — « Réduire le volume de données stockées au strict nécessaire »**](https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire), étiquetée aussi 7.2, donne un cycle complet : un rapport annuel sur SSD à sa sortie, archivé un mois plus tard, supprimé au bout de dix ans. Son délai de « 18 mois » pour respecter le RGPD n'a pas de valeur générale : chaque durée se déduit de la finalité du traitement ;
+- [**RWEB 0115 — « Mettre en place un plan de fin de vie du site »**](https://rweb.greenit.fr/fr/fiches/RWEB_0115-mettre-en-place-un-plan-de-fin-de-vie-du-site), étiquetée aussi 2.7, traite la fin de vie du site entier : la liste de « toutes les ressources à décommissionner, supprimer ou sauvegarder », avec un porteur et une date pour chacune.
+
+Deux fiches non rattachées au 5.8 complètent le dispositif :
+
+- [**RWEB 0116 — « Entretenir son site régulièrement »**](https://rweb.greenit.fr/fr/fiches/RWEB_0116-entretenir-son-site-regulierement) apporte le volet **manuel** : zéro contenu non revu depuis plus d'**un an** ;
+- [**RWEB 0079 — « Mettre en place une politique d'expiration et suppression des données »**](https://rweb.greenit.fr/fr/fiches/RWEB_0079-mettre-en-place-une-politique-d-expiration-et-suppression-des-donnees) affirme que « de nombreux SGBDR » gèrent une durée de vie nativement. Ce n'est pas le cas de PostgreSQL ni de MySQL, qui demandent un traitement planifié.
 
 {{% /tab %}}
 
@@ -220,9 +212,9 @@ La décision se prend en concevant les parcours ; la purge se programme ensuite.
 
 Profil(s) métier concerné(s) : `Responsable Juridique`, `Architecte Logiciel`
 
-Le **responsable juridique** est concerné par deux régimes, que le [guide de la CNIL sur les durées de conservation](https://www.cnil.fr/fr/les-durees-de-conservation-des-donnees) articule.
+Le **responsable juridique** est concerné par deux régimes, que la CNIL articule dans son [guide pratique sur les durées de conservation](https://www.cnil.fr/sites/cnil/files/atoms/files/guide_durees_de_conservation.pdf), rédigé avec le Service interministériel des archives de France.
 
-**Le RGPD** ne fixe pas de durée : le responsable de traitement doit la déterminer « en fonction de la finalité du traitement ». La CNIL distingue trois phases :
+**Le RGPD** ne fixe pas de durée : d'après la [page de la CNIL sur le sujet](https://www.cnil.fr/fr/les-durees-de-conservation-des-donnees), le responsable de traitement doit la déterminer « en fonction de la finalité du traitement ». Le guide distingue trois phases :
 
 | Phase | Ce qu'elle recouvre |
 |---|---|
@@ -235,6 +227,18 @@ C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
 **Les archives publiques.** Pour un service public, les données produites sont des archives publiques (Code du patrimoine, article L. 211-1), dont l'élimination est soumise à « l'autorisation d'élimination du responsable du contrôle scientifique et technique ». Un service public fixe donc ses durées avec son service d'archives ; la purge automatique applique ensuite des règles autorisées. Sans cette autorisation, c'est une élimination non autorisée.
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la sécurité informatique`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
+
+> « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
+
+La fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -245,7 +249,11 @@ C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) ([déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf)) marque le critère **« Non validé »** : « Une règle d'archivage automatique des brouillons après 6 mois est prévue et sera mise en place prochainement. » Son [code source](https://github.com/MTES-MCT/dialog), consulté le 20 octobre 2026, ne la contient pas encore. Le mécanisme existe pourtant pour un autre type de donnée : `cron.json` lance chaque nuit `app:user_tokens:purge`, qui supprime les jetons expirés. La règle des brouillons tient dans le même schéma.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque le critère **« Non validé »** : « Une règle d'archivage automatique des brouillons après 6 mois est prévue et sera mise en place prochainement. » Son [code source](https://github.com/MTES-MCT/dialog), consulté le 20 octobre 2026, ne la contient pas encore. Le mécanisme existe pourtant pour un autre type de donnée : `cron.json` lance chaque nuit `app:user_tokens:purge`, qui supprime les jetons expirés. La règle des brouillons tient dans le même schéma.
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque aussi **« Non validé »** : « Aucune stratégie identifiée à ce jour. » L'inventaire de l'étape 1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) en est le point de départ.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Validé »** (évaluation du 28 mai 2024) : « Nous intervenons manuellement à la suppression de contenu non-utile, en nous basant sur le nombre de vue des pages ou si celui-ci n'est plus maintenu. » Ils gardent leurs articles, car « il est primordiale pour un média de conserver sa mémoire historique ». Le moyen de test demande pourtant des mécanismes automatiques **et** des processus manuels : sans purge automatique, la revue manuelle seule ne suffit pas.
 
 [PeerTube](https://joinpeertube.org/) montre une stratégie réglable par type de donnée, d'après son [fichier de configuration](https://github.com/Chocobozzz/PeerTube/blob/develop/config/production.yaml.example) par défaut :
 
@@ -264,14 +272,11 @@ L'historique de visionnage est une donnée personnelle, dont le RGPD impose de f
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
 
-Le 5.8 traite la fin de vie des contenus. D'autres critères en traitent le début ou le contexte :
-
-- le [critère 1.6](../../strategie/1-6_collecte-donnees/) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
-- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) : la fin de vie du **service** entier ;
-- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) : la limite de poids freine la croissance du stockage, la durée de vie l'arrête ;
-- le [critère 5.7](../5-7_format-documents/) : un document compressé reste stocké tant qu'il n'est pas supprimé.
-
-Le [critère 7.2](../../backend/7-2_durees-conservation/) du RGESN (durées de conservation), dans la famille Backend, en est le pendant côté données.
+- le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte de données) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
+- le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) (maintenance et décommissionnement) : la fin de vie du **service** entier, que la fiche [RWEB 0115](#sources-rweb-greenit) rattache aussi au 5.8 ;
+- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) (poids et formats des fichiers) : la limite de poids freine la croissance du stockage, la durée de vie l'arrête ;
+- le [critère 5.7](../5-7_format-documents/) (format des documents) : un document compressé reste stocké tant qu'il n'est pas supprimé ;
+- le [critère 7.2](../../backend/7-2_durees-conservation/) (durées de conservation des données) : le pendant du 5.8 côté données, dans la famille Backend.
 
 {{% /tab %}}
 {{< /tabs >}}

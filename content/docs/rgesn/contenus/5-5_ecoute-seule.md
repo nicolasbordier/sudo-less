@@ -4,7 +4,7 @@ title: "5.5 - Mode « écoute seule » pour les vidéos"
 description: "Critère 5.5 du RGESN : proposer un mode « écoute seule » qui ne télécharge plus que le son, le déclencher automatiquement quand la vidéo n'est plus affichée et documenter son fonctionnement."
 icon: "headphones"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -169,14 +169,14 @@ Au retour, la vidéo reprend à la bonne position après 3 à 4 secondes de char
 **6. Avec une plateforme tierce sans mode « écoute seule »**, le moyen de test accepte un enregistrement audio sous chaque vidéo, sans préchargement de la vidéo associée :
 
 ```html
-<!-- Lecteur tiers chargé seulement au clic : voir le critère 4.4 -->
+<!-- Lecteur tiers chargé seulement au clic -->
 <p>Écouter seulement :</p>
 <audio controls preload="none" src="conference-audio.m4a"></audio>
 ```
 
 Le lecteur tiers ne doit alors être chargé qu'au clic (voir le [critère 4.4](../../ux-ui/4-4_activation-service-tiers/)).
 
-**7. Documenter** dans la déclaration d'écoconception, comme l'exige le moyen de test. Par exemple : « Un bouton « Écoute seule », sous chaque lecteur vidéo, remplace la vidéo par sa piste son (Opus, 24 kbit/s mono). Le passage en écoute seule est automatique quand l'onglet est masqué ou l'écran éteint ; la vidéo reprend au retour sur l'onglet. »
+**7. Documenter dans la déclaration** l'emplacement et le fonctionnement du mode « écoute seule », comme l'exige le moyen de test. Par exemple : « Un bouton « Écoute seule », sous chaque lecteur vidéo, remplace la vidéo par sa piste son (Opus, 24 kbit/s mono). Le passage en écoute seule est automatique quand l'onglet est masqué ou l'écran éteint ; la vidéo reprend au retour sur l'onglet. »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -187,40 +187,6 @@ Le lecteur tiers ne doit alors être chargé qu'au clic (voir le [critère 4.4](
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
-{{% tab tabName="D'où vient l'étude citée ?" %}}
-
-Profil(s) métier concerné(s) : `Responsable IT`
-
-L'étude citée dans l'objectif du critère (le RGESN écrit « Priest ») est l'article de Chris Preist, Paul Shabajee et Daniel Schien, [**« Evaluating Sustainable Interaction Design of Digital Services: The Case of YouTube »**](https://research-information.bris.ac.uk/en/publications/evaluating-sustainable-interaction-design-of-digital-services-the/) (CHI 2019). Selon son résumé et le [communiqué de l'université de Bristol](https://www.sciencedaily.com/releases/2019/05/190506080833.htm) :
-
-- la diffusion de YouTube représentait environ **10 MtCO2e** en 2016, « approximately that of a city the size of Glasgow » ;
-- ne plus envoyer d'images à ceux qui ne font qu'écouter économiserait **100 à 500 ktCO2e** par an, soit **1 à 5 %** de ce total ;
-- « most of the energy is used in the network, particularly the mobile network ».
-
-C'est une **estimation**, fondée sur des données publiques, pas la mesure d'un bouton existant. Elle chiffre le trafic évité ; l'écran éteint, second objectif du critère, s'y ajoute côté terminal.
-
-{{% /tab %}}
-
-{{% tab tabName="Designers Éthiques" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
-
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.5 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Il va plus loin : « proposer uniquement le son pour la musique ou les conférences ». Pour une conférence filmée en plan fixe, la version audio peut devenir le format principal, la vidéo l'option (voir le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/)).
-
-Il rappelle aussi l'inverse : « 85% des vidéos Facebook sont regardées sans le son ». Les sous-titres et la transcription servent ceux qui regardent ou lisent sans écouter.
-
-{{% /tab %}}
-
-{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-La fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) recommande l'API Page Visibility, celle qui détecte qu'une vidéo n'est plus affichée. Mais son exemple **met en pause** le média quand la page est masquée. Le RGESN demande autre chose : **continuer le son et arrêter l'image**. Pour une vidéo écoutée pendant une autre activité, la pause supprimerait l'usage au lieu de l'alléger.
-
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) demande d'« offer lower-bandwidth alternatives » : la version audio d'une vidéo en est une.
-
-{{% /tab %}}
-
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
@@ -236,6 +202,40 @@ Profil(s) métier concerné(s) : `Développeur`
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 5.5 ». [**RWEB 0106 — « Éviter la lecture et le chargement automatique des vidéos et des sons »**](https://rweb.greenit.fr/fr/fiches/RWEB_0106-eviter-la-lecture-et-le-chargement-automatique-des-videos-et-des-sons) répond pourtant à une condition du moyen de test, une version audio « sans préchargement de la vidéo associée » : elle demande `preload="none"` sur **toutes** les balises `<video>` et `<audio>`.
 
 {{% /tab %}}
+
+{{% tab tabName="Designers Éthiques" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.5 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Il va plus loin : « proposer uniquement le son pour la musique ou les conférences ». Pour une conférence filmée en plan fixe, la version audio peut devenir le format principal, la vidéo l'option (voir le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/)).
+
+Il rappelle aussi l'inverse : « 85% des vidéos Facebook sont regardées sans le son ». Les sous-titres et la transcription servent ceux qui regardent ou lisent sans écouter.
+
+{{% /tab %}}
+
+{{% tab tabName="D'où vient l'étude citée ?" %}}
+
+Profil(s) métier concerné(s) : `Responsable IT`
+
+L'étude citée dans l'objectif du critère (le RGESN écrit « Priest ») est l'article de Chris Preist, Paul Shabajee et Daniel Schien, [**« Evaluating Sustainable Interaction Design of Digital Services: The Case of YouTube »**](https://research-information.bris.ac.uk/en/publications/evaluating-sustainable-interaction-design-of-digital-services-the/) (CHI 2019). Selon son résumé et le [communiqué de l'université de Bristol](https://www.sciencedaily.com/releases/2019/05/190506080833.htm) :
+
+- la diffusion de YouTube représentait environ **10 MtCO2e** en 2016, « approximately that of a city the size of Glasgow » ;
+- ne plus envoyer d'images à ceux qui ne font qu'écouter économiserait **100 à 500 ktCO2e** par an, soit **1 à 5 %** de ce total ;
+- « most of the energy is used in the network, particularly the mobile network ».
+
+C'est une **estimation**, fondée sur des données publiques, pas la mesure d'un bouton existant. Elle chiffre le trafic évité ; l'écran éteint, second objectif du critère, s'y ajoute côté terminal.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+La fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) recommande l'API Page Visibility, celle qui détecte qu'une vidéo n'est plus affichée. Mais son exemple **met en pause** le média quand la page est masquée. Le RGESN demande autre chose : **continuer le son et arrêter l'image**. Pour une vidéo écoutée pendant une autre activité, la pause supprimerait l'usage au lieu de l'alléger.
+
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) demande d'« offer lower-bandwidth alternatives » : la version audio d'une vidéo en est une.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -246,7 +246,11 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas d
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf)) marque les critères [5.3](../5-3_definition-videos/), [5.4](../5-4_compression-videos/) et 5.5 **« Non-applicable »** : « Pas de vidéo ».
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque les critères [5.3](../5-3_definition-videos/), [5.4](../5-4_compression-videos/) et 5.5 **« Non-applicable »** : « Pas de vidéo ».
+
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« Validé »**, alors que sa justification dit l'inverse : « Ce mode est proposé via les intégrations Youtube mais uniquement pour les utilisateurs premium de ce service. De toute façon, cette fonctionnalité ne semble pas pertinente pour les vidéos proposées ici. » Un mode réservé aux abonnés payants d'une plateforme tierce n'est pas proposé par le service. Le moyen de test prévoit justement ce cas : un enregistrement audio sous chaque vidéo (étape 6 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)).
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Non validé »** (évaluation du 28 mai 2024) : « Nos interviews vidéos sont aussi disponible au format podcast mais nous n'avons pas intégré visuellement cette possibilité sur le média. » Si ces interviews sont des vidéos YouTube intégrées, un lecteur de l'épisode sous chaque vidéo, sans préchargement de la vidéo, suffirait au moyen de test.
 
 [PeerTube](https://joinpeertube.org/), le logiciel libre de diffusion vidéo de Framasoft, intègre le mode « écoute seule » depuis sa version 6.3.0. D'après son [journal des modifications](https://github.com/Chocobozzz/PeerTube/blob/develop/CHANGELOG.md), quand l'administrateur sépare les flux audio et vidéo, « an "Audio only" resolution is available in the HLS player ». L'option est désactivée par défaut (`split_audio_and_video: false` dans le [fichier de configuration](https://github.com/Chocobozzz/PeerTube/blob/develop/config/production.yaml.example)). D'après l'API publique de quatre instances en version 8.3.1, constaté le 20 octobre 2026 :
 
@@ -264,12 +268,10 @@ Sur Framatube, la version audio existe, mais le manifeste HLS ne la déclare pas
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Ce critère prolonge les deux précédents :
-
-- le [critère 5.3](../5-3_definition-videos/) (définition) : l'écoute seule en est le cas extrême, une définition nulle, que PeerTube nomme d'ailleurs « 0p » ;
-- le [critère 5.4](../5-4_compression-videos/) (compression) : la piste son est alors tout ce qui reste, et son encodage devient décisif (voir aussi le [critère 5.6](../5-6_compression-audio/)).
-
-Côté UX/UI, le bouton « Écoute seule » est l'un des moyens de contrôle du [critère 4.15](../../ux-ui/4-15_controle-usages/). Une vidéo tierce doit aussi valider le 5.5 (critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/)).
+- le [critère 5.3](../5-3_definition-videos/) (définition vidéo) : l'écoute seule en est le cas extrême, une définition nulle, que PeerTube nomme d'ailleurs « 0p » ;
+- le [critère 5.4](../5-4_compression-videos/) (compression des vidéos) : la piste son est alors tout ce qui reste, et son encodage devient décisif (voir aussi le [critère 5.6](../5-6_compression-audio/)) ;
+- le [critère 4.15](../../ux-ui/4-15_controle-usages/) (mode sobre) : le bouton « Écoute seule » est l'un de ses moyens de contrôle ;
+- les critères [2.10](../../specifications/2-10_services-tiers/) (services tiers) et [4.4](../../ux-ui/4-4_activation-service-tiers/) (activation d'un service tiers) : une vidéo tierce doit aussi valider le 5.5.
 
 {{% /tab %}}
 {{< /tabs >}}

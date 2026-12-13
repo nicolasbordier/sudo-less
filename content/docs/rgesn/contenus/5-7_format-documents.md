@@ -4,7 +4,7 @@ title: "5.7 - Format de fichier adapté à chaque document"
 description: "Critère 5.7 du RGESN : choisir le format adapté à l'usage (HTML, PDF, vectoriel), compresser les documents à la source sans perdre leur accessibilité et documenter sa stratégie de compression."
 icon: "description"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -113,9 +113,9 @@ pdfimages -list rapport-web.pdf
 
 `Tagged: yes` confirme que le balisage est conservé, `Optimized: yes` que le fichier est linéarisé. La colonne `x-ppi` de `pdfimages` signale les images de résolution excessive ; si une même image apparaît sur plusieurs lignes avec le même numéro d'objet, elle n'est stockée qu'une fois.
 
-**5. Proposer un lien plutôt qu'un document intégré** (fiche RWEB 0033, W3C) : pas d'`<iframe>` ni d'`<embed>` qui télécharge le PDF à chaque affichage de la page. Le lien indique le format et le poids (voir le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/)), et le navigateur ouvre le PDF dans sa propre visionneuse si l'utilisateur clique.
+**5. Proposer un lien plutôt qu'un document intégré** (fiche [RWEB 0033](#sources-rweb-greenit), [W3C](#sources-w3c-web-sustainability-guidelines)) : pas d'`<iframe>` ni d'`<embed>` qui télécharge le PDF à chaque affichage de la page. Le lien indique le format et le poids (voir le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/)), et le navigateur ouvre le PDF dans sa propre visionneuse si l'utilisateur clique.
 
-**6. Documenter** la stratégie dans la déclaration d'écoconception, comme l'exige le moyen de test (« documentée et auditable par un tiers »). Par exemple : « Les contenus destinés à la lecture en ligne sont publiés en HTML. Les PDF sont exportés depuis LibreOffice, balisés, avec des images limitées à 150 ppi et une qualité JPEG de 75, puis linéarisés avec qpdf. Les données chiffrées sont proposées en CSV. »
+**6. Documenter dans la déclaration** la stratégie, comme l'exige le moyen de test (« documentée et auditable par un tiers »). Par exemple : « Les contenus destinés à la lecture en ligne sont publiés en HTML. Les PDF sont exportés depuis LibreOffice, balisés, avec des images limitées à 150 ppi et une qualité JPEG de 75, puis linéarisés avec qpdf. Les données chiffrées sont proposées en CSV. »
 
 {{% /tab %}}
 
@@ -135,11 +135,11 @@ Pour comparer les outils, le PDF du RGESN lui-même ([version de mai 2024](https
 
 Trois constats :
 
-- **Ghostscript supprime le balisage.** Les trois réglages produisent un PDF non balisé : la structure qui permet à un lecteur d'écran de lire les titres, listes et tableaux dans l'ordre disparaît. Pour un service public, soumis au RGAA, c'est une régression. C'est aussi la condition « accessibles » du GR491 et du W3C.
+- **Ghostscript supprime le balisage.** Les trois réglages produisent un PDF non balisé : la structure qui permet à un lecteur d'écran de lire les titres, listes et tableaux dans l'ordre disparaît. Pour un service public, soumis au RGAA, c'est une régression.
 - **La compression forte dégrade les images.** Le réglage `/screen` divise le poids par deux en réduisant les images à 72 ppi : elles deviennent floues et bruitées dès qu'on zoome. Les réglages `/ebook` et `/printer` gagnent peu, car les images de ce document, à 200 ppi, sont déjà proches de leur cible.
 - **qpdf optimise sans perte.** Il réorganise le fichier, compresse mieux sa structure interne et le linéarise, sans toucher aux images ni au balisage.
 
-La leçon : la compression des images se règle **à la source**, au moment de l'export depuis le traitement de texte, qui produit un PDF balisé. qpdf intervient ensuite pour optimiser et linéariser sans perte. Un outil qui réécrit tout le PDF ne s'emploie que sur un document dont l'accessibilité a été vérifiée après coup.
+La leçon : la compression des images se règle **à la source**, au moment de l'export depuis le traitement de texte, qui produit un PDF balisé. Un outil qui réécrit tout le PDF ne s'emploie que sur un document dont l'accessibilité a été vérifiée après coup.
 
 **Linéarisé** désigne un PDF organisé pour l'affichage en ligne (« Fast Web View », « Optimisé pour le Web ») : la première page peut s'afficher avant la fin du téléchargement. C'est le sens du « format de fichier optimisé pour une visualisation en ligne » du RGESN, quand le document reste un PDF.
 
@@ -152,20 +152,6 @@ La leçon : la compression des images se règle **à la source**, au moment de l
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches explicitement étiquetées « RGESN 5.7 ».
-
-[**RWEB 0109 — « Optimiser les PDF »**](https://rweb.greenit.fr/fr/fiches/RWEB_0109-optimiser-les-pdf) demande de vérifier, avant la mise en ligne, le « taux d'échantillonnage et de compression des images, polices incorporées, résolution ». Pour un rapport annuel, elle recommande des images « fortement compressées et à une résolution maximale de 72 dpi », de « n'inclure que les principales polices » et de découper le rapport en chapitres. La valeur de 72 dpi vaut pour un document lu à l'écran. Pour un document destiné à être imprimé, elle est trop basse : c'est là que le RGESN demande de s'adapter au « contexte d'utilisation » (voir l'onglet [« Compression et accessibilité »](#complement-compression-et-accessibilite)).
-
-[**RWEB 0033 — « Ne pas afficher les documents à l'intérieur des pages »**](https://rweb.greenit.fr/fr/fiches/RWEB_0033-ne-pas-afficher-les-documents-a-l-interieur-des-pages) part d'un constat simple : « À chaque consultation de la page, le fichier est téléchargé pour être affiché ». Elle recommande un lien de téléchargement, « afin que seuls les utilisateurs concernés le téléchargent ». Son principe de validation : **aucun** document affiché dans un contenu.
-
-La fiche [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), présentée au [critère 5.4](../5-4_compression-videos/), propose de compresser les documents en ZIP, « sauf si la compression n'apporte pas un gain évident (par exemple, cas d'un PDF parfaitement optimisé pour le Web) ». Elle est rattachée aux critères [5.2](../5-2_compression-images/), 5.4 et [5.6](../5-6_compression-audio/), pas au 5.7. Sur le PDF du RGESN lui-même, une archive ZIP fait gagner 32 % ; mais l'utilisateur doit alors la décompresser avant de lire le document, que le navigateur n'affiche plus directement. Optimiser le PDF lui-même reste préférable.
-
-{{% /tab %}}
-
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
@@ -182,18 +168,32 @@ Le conseil [« Dans le cas d'un long document de type PDF, est-il possible de le
 
 {{% /tab %}}
 
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches explicitement étiquetées « RGESN 5.7 ».
+
+[**RWEB 0109 — « Optimiser les PDF »**](https://rweb.greenit.fr/fr/fiches/RWEB_0109-optimiser-les-pdf) demande de vérifier, avant la mise en ligne, le « taux d'échantillonnage et de compression des images, polices incorporées, résolution ». Pour un rapport annuel, elle recommande des images « fortement compressées et à une résolution maximale de 72 dpi », de « n'inclure que les principales polices » et de découper le rapport en chapitres. La valeur de 72 dpi vaut pour un document lu à l'écran. Pour un document destiné à être imprimé, elle est trop basse : c'est là que le RGESN demande de s'adapter au « contexte d'utilisation » (voir l'onglet [« Compression et accessibilité »](#complement-compression-et-accessibilite)).
+
+[**RWEB 0033 — « Ne pas afficher les documents à l'intérieur des pages »**](https://rweb.greenit.fr/fr/fiches/RWEB_0033-ne-pas-afficher-les-documents-a-l-interieur-des-pages) part d'un constat simple : « À chaque consultation de la page, le fichier est téléchargé pour être affiché ». Elle recommande un lien de téléchargement, « afin que seuls les utilisateurs concernés le téléchargent ». Son principe de validation : **aucun** document affiché dans un contenu.
+
+La fiche [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), que cite aussi le [critère 5.4](../5-4_compression-videos/), propose de compresser les documents en ZIP, « sauf si la compression n'apporte pas un gain évident ». Elle est rattachée aux critères [5.2](../5-2_compression-images/), 5.4 et [5.6](../5-6_compression-audio/), pas au 5.7. Sur le PDF du RGESN lui-même, une archive ZIP fait gagner 32 % ; mais l'utilisateur doit alors la décompresser avant de lire le document, que le navigateur n'affiche plus directement. Optimiser le PDF lui-même reste préférable.
+
+{{% /tab %}}
+
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.7 dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), déjà présentée au [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids : « Compresser les documents et choisir le format de fichier adapté à l'usage permet de valider le critère 5.7 ».
+Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.7 dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), que cite aussi le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids : « Compresser les documents et choisir le format de fichier adapté à l'usage permet de valider le critère 5.7 ».
 
 Sur la compression, le guide demande d'éviter « la surqualité des documents à télécharger » et rappelle que « dans PowerPoint ou Keynote, il existe une option pour compresser et réduire la taille des images et du fichier ». Il cite aussi le service en ligne iLovePDF pour compresser les PDF. Comme le relève le critère 4.11, envoyer un document à un service en ligne pose une question de protection des données ; les outils locaux de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) l'évitent.
 
 Sur le format, le guide reprend l'analyse de Praticable ([« Le pdf, ce format en carton »](https://praticable.fr/publications/le-probleme-des-etudes)) : un PDF est « Non responsive donc peu confortable à lire sur mobile », « Peu accessible », « Non référencé », et pose une « Difficulté à mettre à jour ». D'où deux conseils :
 
 - **Fournir un résumé** dans la page, pour éviter un téléchargement inutile ;
-- **Proposer plusieurs versions** d'un même document. Le guide donne l'exemple d'un rapport de GreenIT.fr proposé en rapport complet (PDF de 40 pages, 716 Ko), en page HTML, en synthèse (PDF de 13 pages, 289 Ko) et en infographie (PNG, 222 Ko).
+- **Proposer plusieurs versions** d'un même document. Le guide donne l'exemple d'un rapport de GreenIT.fr proposé en PDF complet, en page HTML, en synthèse et en infographie.
 
 {{% /tab %}}
 
@@ -201,13 +201,13 @@ Sur le format, le guide reprend l'analyse de Praticable ([« Le pdf, ce format e
 
 Profil(s) métier concerné(s) : `Développeur`
 
-La fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), déjà citée au [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
+La fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), que cite aussi le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
 
 - **Optimized documents** : « Optimize and compress downloadable documents, provide them in accessible formats that suit different user needs, and choose open, widely supported formats (such as HTML) over proprietary file formats. »
 - **Optimized delivery** : « When a document is reused, generate and store it once on the server so it can be reused efficiently ».
 - **Labels and choice** : « Avoid embedding documents directly in pages; instead provide download or browser-view links. »
 
-Le premier point associe, comme le GR491, compression et **accessibilité**, et cite HTML comme format de référence : c'est le « format de fichier optimisé pour une visualisation en ligne » du RGESN. Le deuxième vise les documents générés à la demande (attestations, exports) : les produire une fois et les conserver, plutôt que de les régénérer à chaque téléchargement. Le troisième rejoint la fiche RWEB 0033 : un lien, que le navigateur ouvre dans sa propre visionneuse si l'utilisateur le souhaite, plutôt qu'un document intégré dans la page.
+Le premier point associe, comme le GR491, compression et **accessibilité**, et cite HTML comme format de référence : c'est le « format de fichier optimisé pour une visualisation en ligne » du RGESN. Le deuxième vise les documents générés à la demande (attestations, exports) : les produire une fois et les conserver, plutôt que de les régénérer à chaque téléchargement. Le troisième correspond à l'étape 5 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -220,9 +220,13 @@ Le premier point associe, comme le GR491, compression et **accessibilité**, et 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-**Le référentiel lui-même.** Le PDF du RGESN (mai 2024, 4,18 Mo) illustre la « Mise en œuvre » de son critère 5.7. D'après `pdfimages`, ses 11 images pleine page à 200 ppi, dont la couverture et les pages d'ouverture de chapitre, pèsent à elles seules 2,19 Mo, soit **plus de la moitié du fichier**. Les pages de chapitre montrent un triangle en dégradé, son contour et un court texte, le tout enregistré comme une photo JPEG de 1 654 × 2 338 pixels (146 Ko pour la page « Contenus »). Le même triangle, dessiné en SVG, tient en **420 octets**, le texte restant du texte. C'est exactement l'exemple du RGESN : « utiliser une image vectorielle si c'est plus pertinent qu'une image matricielle ».
+**Le référentiel lui-même.** Le PDF du RGESN (mai 2024, 4,18 Mo) illustre la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) de son critère 5.7. D'après `pdfimages`, ses 11 images pleine page à 200 ppi pèsent à elles seules 2,19 Mo, soit **plus de la moitié du fichier**. Les pages de chapitre, un triangle en dégradé et un court texte, sont enregistrées comme des photos JPEG de 1 654 × 2 338 pixels (146 Ko pour la page « Contenus »). Le même triangle, dessiné en SVG, tient en **420 octets**, le texte restant du texte. C'est exactement l'exemple du RGESN : « utiliser une image vectorielle si c'est plus pertinent qu'une image matricielle ».
 
-[DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr, [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf)) marque le critère **« Validé »** : « Stratégie de compression des documents : le fichier Word que l'utilisateur peut exporter est léger (en dessous de 100 Ko) ». La déclaration donne le résultat, pas la stratégie elle-même (format, réglages, outils), que le moyen de test demande de rendre « auditable par un tiers ». Le PDF de la déclaration a d'ailleurs été compressé : son nom se termine par « _compressed » et ses métadonnées indiquent iLovePDF comme logiciel producteur. Il pèse 185 Ko pour 13 pages, mais n'est pas balisé.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque le critère **« Validé »** : « Stratégie de compression des documents : le fichier Word que l'utilisateur peut exporter est léger (en dessous de 100 Ko) ». La déclaration donne le résultat, pas la stratégie elle-même (format, réglages, outils), que le moyen de test demande de rendre « auditable par un tiers ». Le PDF de la déclaration, compressé avec iLovePDF d'après ses métadonnées, pèse 185 Ko pour 13 pages, mais n'est pas balisé.
+
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non validé »** : « Le produit génère des rapports au format PDF de faible poids. Mais aucune stratégie n'a été encore définie. » Des fichiers légers ne suffisent pas : le moyen de test demande une stratégie documentée.
+
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Non applicable »** (évaluation du 28 mai 2024), alors qu'ils valident le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/#plus-loin-retours-dexperiences) en affichant le poids de leurs fichiers téléchargeables. Le critère ne serait « N/A » que si le service ne proposait aucun fichier.
 
 {{% /tab %}}
 
@@ -230,14 +234,11 @@ Le premier point associe, comme le GR491, compression et **accessibilité**, et 
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Ce critère est le pendant, pour les documents, de plusieurs autres critères :
-
 - le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) (poids et formats des fichiers) : le 4.11 demande d'**annoncer** le poids et le format, le 5.7 de les **réduire**. Le 4.11 présente aussi la compression des PDF **téléversés** par les utilisateurs, avec le cas mesuré de Territoires en Transitions ;
 - le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/) (choix du format le plus sobre) : avant de choisir le format d'un fichier, se demander si un fichier est nécessaire ;
 - les critères [5.1](../5-1_format-images/) et [5.2](../5-2_compression-images/) (format et compression des images) : les images d'un document obéissent aux mêmes règles que celles d'une page, vectoriel quand c'est possible et résolution adaptée à l'affichage ;
-- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : un export de document généré à la demande en fait partie.
-
-Le critère suivant du RGESN, le [5.8](../5-8_archivage-suppression/) (archivage et suppression des contenus obsolètes), complète celui-ci : le document le plus léger reste celui qu'on a retiré quand il n'était plus utile.
+- le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : un export de document généré à la demande en fait partie ;
+- le [critère 5.8](../5-8_archivage-suppression/) (archivage et suppression des contenus obsolètes) : le document le plus léger reste celui qu'on a retiré quand il n'était plus utile.
 
 {{% /tab %}}
 {{< /tabs >}}
