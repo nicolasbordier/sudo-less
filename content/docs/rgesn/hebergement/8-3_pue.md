@@ -77,7 +77,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 **1. Identifier le centre de données** qui héberge le service, au bout de la chaîne d'hébergement ([critère 8.1](../8-1_demarche-hebergeur/)). Une plateforme peut s'appuyer sur plusieurs sites, avec un PUE chacun.
 
-**2. Demander le PUE réel de ce site**, avec les cinq points de l'onglet [« Lire un PUE »](#complement-lire-un-pue). Un centre de données de 500 kW ou plus le déclare chaque année avant le 15 mai, depuis la loi de 2025 (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
+**2. Demander le PUE réel de ce site**, avec les cinq points de l'onglet [« Lire un PUE »](#complement-lire-un-pue). Un centre de données de 500 kW de puissance informatique ou plus publie chaque année, au plus tard le 15 mai, les données de son PUE (voir l'onglet « Ce que la loi impose » du [critère 8.1](../8-1_demarche-hebergeur/#sources-ce-que-la-loi-impose)).
 
 **3. Comparer au seuil** : moins de 1,5 en réel. Pour un site récent, 1,3 au plus « by design », avec une date de réévaluation deux ans après la mise en service.
 
@@ -105,7 +105,7 @@ Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de d
 
 **Un ratio n'est pas une consommation.** D'après son [rapport environnemental 2026](https://sustainability.google/google-2026-environmental-report/), Google a gardé un PUE moyen de 1,09 en 2025. Dans le même temps, l'électricité consommée par ses centres de données est passée de 30,6 à 42,4 TWh, soit 38 % de plus. Un bon PUE ne dit rien de la croissance du parc.
 
-**Un exemple de publication complète.** Les [indicateurs 2025 d'OVHcloud](https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf), sur l'exercice clos fin août 2025, donnent pour chaque site le PUE, sa catégorie, le WUE et la part d'électricité renouvelable, avec l'historique sur trois ans. En France : Roubaix 1,30, Gravelines 1,21, Strasbourg 1,19, tous en catégorie 2.
+**Un exemple de publication complète.** Les [indicateurs 2025 d'OVHcloud](https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf), sur l'exercice clos fin août 2025, donnent pour chaque site le PUE, sa catégorie, le WUE et la part d'électricité renouvelable, avec l'historique du PUE sur trois ans. En France : Roubaix 1,30, Gravelines 1,21, Strasbourg 1,19, tous en catégorie 2.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -115,21 +115,28 @@ Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de d
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="RWEB, GR491 et W3C" %}}
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
 
-Les trois référentiels demandent le PUE, avec des seuils différents :
+Le [GR491](https://gr491.isit-europe.org/) (INR) demande le PUE en priorité **High**, avec un test plus exigeant que le RGESN : [« Le PUE est-il inférieur ou égal à 1,2 ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-la-puissance-totale-consommee-par-le-datacenter-dc3f58) La note passe de 100 à 1,2 ou moins, à 0 au-delà de 1,8. Un hébergement à 1,4 valide le RGESN, qui demande moins de 1,5 en réel, mais n'obtient que 75 points sur 100 au GR491.
 
-| Référentiel | Exigence |
-|---|---|
-| RGESN 8.3 | Moins de 1,5 en réel, ou 1,3 au plus « by design » pour un site de moins de deux ans |
-| [RWEB 0096](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable) | Principe de validation : PUE de l'hébergeur de 1,5 au plus |
-| [GR491](https://gr491.isit-europe.org/crit.php?id=1-hebergement-la-puissance-totale-consommee-par-le-datacenter-dc3f58), priorité **High** | Test : « Le PUE est-il inférieur ou égal à 1,2 ? » La note passe de 100 à 1,2 ou moins, à 0 au-delà de 1,8 |
-| [W3C](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), « Provider selection » | Privilégier les fournisseurs qui publient leur PUE, sans seuil |
+{{% /tab %}}
 
-Le GR491 est le plus exigeant. Un hébergement à 1,4 valide le RGESN et RWEB, mais n'obtient que 75 points sur 100 au GR491.
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.3 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable). Son principe de validation demande un PUE de l'hébergeur de 1,5 au plus, le seuil du RGESN pour un PUE réel. Elle ne prévoit pas le seuil de 1,3 que le RGESN fixe pour un PUE « by design ».
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans le critère de succès « Provider selection » de la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les fournisseurs qui publient leur PUE. Elles ne fixent pas de seuil.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -142,19 +149,19 @@ Le GR491 est le plus exigeant. Un hébergement à 1,4 valide le RGESN et RWEB, m
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 13 décembre 2026.
 
 | Site | Déclaration | PUE déclaré | Méthode et période |
 |---|---|---:|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | **Non validé** | 1,64 | Moyenne pondérée des fournisseurs d'Outscale, 2021 |
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non validé | 1,64 | Moyenne pondérée des fournisseurs d'Outscale, 2021 |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | En cours de validation | — | — |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Validé | 1,46 | Non précisées |
 
 **DiaLog** est le plus précis sur la méthode, et c'est ce qui montre la limite de sa valeur. D'après la [page RGESN de Scalingo](https://doc.scalingo.com/compliance/rgesn), ce PUE pondéré est « une moyenne des PUE des fournisseurs de datacentre, proportionnellement au nombre de baies ». Il date de 2021 et dépasse le seuil de 1,5. Le PUE du site qui héberge réellement le service reste inconnu.
 
-**Le Musée d'arts de Nantes** écrit que « Le PUE dépend des fournisseurs de Data Centers d'Ecritel ». C'est vrai, mais il suffit de le leur demander : c'est désormais un indicateur déclaré chaque année pour les grands sites.
+**Le Musée d'arts de Nantes** écrit que « Le PUE dépend des fournisseurs de Data Centers d'Ecritel ». Le musée peut le leur demander : pour un site de 500 kW de puissance informatique ou plus, l'exploitant publie désormais chaque année les données du PUE (voir le [critère 8.1](../8-1_demarche-hebergeur/#sources-ce-que-la-loi-impose)).
 
-**FACE** déclare un PUE de 1,46, sous le seuil, mais sans période ni catégorie. Sa déclaration justifie aussi le critère 8.7 par un PUE « inférieur ou égal à 1,2 », qui contredit cette valeur (voir le [critère 8.7](../8-7_chaleur-fatale/)).
+**FACE** déclare un PUE de 1,46, sous le seuil, mais sans période ni catégorie. Sa déclaration justifie aussi le [critère 8.7](../8-7_chaleur-fatale/) par un PUE « inférieur ou égal à 1,2 », qui contredit cette valeur.
 
 {{% /tab %}}
 

@@ -4,7 +4,7 @@ title: "Retours d'expérience"
 description: "Tous les retours d'expérience réels cités dans les fiches RGESN de ce site, des déclarations publiques à l'hébergement, regroupés par thème."
 icon: "reviews"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -120,7 +120,7 @@ La dernière colonne renvoie aux fiches qui citent chaque cas. « 2.1 à 2.10 »
 | Ecritel (hébergement du Musée d'arts de Nantes) | Un hébergeur sans centre de données propre : PUE et WUE à demander à ses fournisseurs, électricité « 100 % renouvelable » sans preuve, couloirs froids cités pour la chaleur fatale alors qu'ils relèvent du PUE | [8.1](../rgesn/hebergement/8-1_demarche-hebergeur/) à [8.7](../rgesn/hebergement/8-7_chaleur-fatale/) |
 | Hébergement ECO du ministère (FACE) | Une offre interne mutualisée : machines virtuelles sans élasticité, adhésion au Code de conduite européen en cours, électricité bas carbone à 93 % mais renouvelable à 28 %, redondance identique pour tous les services | [3.2](../rgesn/architecture/3-2_architecture-elastique/), [8.1](../rgesn/hebergement/8-1_demarche-hebergeur/) à [8.7](../rgesn/hebergement/8-7_chaleur-fatale/), [8.9](../rgesn/hebergement/8-9_duplication-donnees/) |
 | GitHub Pages (site du RGESN) | Une plateforme qui ne se règle pas : 10 minutes de cache pour tous les fichiers et gzip seulement, mais un CDN qui sert les pages depuis Paris | [6.2](../rgesn/frontend/6-2_cache-navigateur/), [6.3](../rgesn/frontend/6-3_compression-ressources/), [7.1](../rgesn/backend/7-1_cache-serveur/), [8.6](../rgesn/hebergement/8-6_localisation/) |
-| GitHub Actions (tâches planifiées de DiaLog) | L'import quotidien des arrêtés tourne sur un serveur dont la localisation n'est ni choisie ni déclarée, à 17 h 15 en hiver, l'une des heures les plus carbonées | [8.6](../rgesn/hebergement/8-6_localisation/), [8.10](../rgesn/hebergement/8-10_decalage-asynchrone/) |
+| GitHub Actions (tâches planifiées de DiaLog) | L'import des arrêtés, chaque jour ouvré, tourne sur un serveur dont la localisation n'est ni choisie ni déclarée, à 17 h 15 en hiver, l'une des heures les plus carbonées | [8.6](../rgesn/hebergement/8-6_localisation/), [8.10](../rgesn/hebergement/8-10_decalage-asynchrone/) |
 
 {{% /tab %}}
 

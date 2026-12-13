@@ -4,7 +4,7 @@ title: "8.8 - Données chaudes et froides hébergées séparément"
 description: "Critère 8.8 du RGESN : au-delà de 10 To, séparer les données utilisées des archives et sauvegardes, et placer ces dernières sur un stockage froid adapté à leur fréquence de consultation."
 icon: "ac_unit"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -109,7 +109,7 @@ Le RGESN demande de réfléchir au support, car « toutes n'ont pas nécessairem
 | Classe d'archivage d'un stockage objet | Archives, sauvegardes anciennes | Selon la technologie de l'hébergeur | De quelques minutes à quelques heures |
 | Bande magnétique | Archives de long terme | Aucune consommation hors lecture | Plusieurs minutes, souvent des heures |
 
-**La bonne question est la fréquence de consultation.** Une archive lue une fois par an n'a pas besoin d'un support immédiat, et une restauration de quelques heures lui convient. À l'inverse, des données lues chaque jour placées en archive coûtent des restaurations répétées.
+**Le stockage se choisit selon la fréquence de consultation.** Une archive lue une fois par an n'a pas besoin d'un support immédiat, et une restauration de quelques heures lui convient. À l'inverse, des données lues chaque jour placées en archive coûtent des restaurations répétées.
 
 **Le volume compte aussi.** Moins de copies et des sauvegardes incrémentales réduisent le stockage froid lui-même (voir le [critère 8.9](../8-9_duplication-donnees/)).
 
@@ -121,12 +121,18 @@ Le RGESN demande de réfléchir au support, car « toutes n'ont pas nécessairem
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="GR491 et W3C" %}}
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans la famille Backend, [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f), avec l'exemple d'un « stockage lent pour les données "mortes" ». Dans la famille Hébergement, [« Est-ce que les solutions de stockage permettent de réduire le nombre de composants ? »](https://gr491.isit-europe.org/crit.php?id=3-hebergement-la-densite-des-espaces-de-stockage-conditionne-a76903) (priorité **Medium**) propose un indicateur : le « ratio entre l'espace consommé et le volume de données ».
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans la fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « to energy-efficient storage ».
 
@@ -141,7 +147,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 13 décembre 2026.
 
 | Site | Déclaration | Justification |
 |---|---|---|
@@ -151,7 +157,7 @@ Les déclarations ont été relues le 30 octobre 2026.
 
 **FACE** applique la règle d'applicabilité comme prévu : sous 10 To, le critère ne s'applique pas.
 
-**Le Musée d'arts de Nantes** valide le critère en séparant le site de ses sauvegardes. La déclaration ne donne pas le volume hébergé. Pour le site d'un musée, il est sans doute sous 10 To, ce qui rendrait le critère non applicable. S'il s'applique, un serveur de sauvegarde distinct sépare bien les données, mais le moyen de test demande aussi un stockage adapté à leur empreinte : le type de support reste à préciser.
+**Le Musée d'arts de Nantes** valide le critère en séparant le site de ses sauvegardes. La déclaration ne donne pas le volume hébergé : sous 10 To, le critère serait non applicable. S'il s'applique, un serveur de sauvegarde distinct sépare bien les données, mais le moyen de test demande aussi un stockage adapté à leur empreinte : le type de support reste à préciser.
 
 **DiaLog** n'évalue pas le critère dans sa déclaration. Il faudrait au moins indiquer le volume, pour le déclarer non applicable s'il est sous 10 To.
 

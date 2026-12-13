@@ -96,7 +96,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 | ISO 14001, ISO 50001 | Le certificat et son périmètre | Le certificat doit couvrir le site qui héberge le service |
 | « Neutralité carbone » | La part de réduction et la part de compensation | Sans vérification par un tiers, le RGESN y voit un risque d'écoblanchiment |
 
-**3. Inscrire ces demandes dans le marché.** Pour un achat public, ces éléments peuvent figurer parmi les critères de sélection. L'obligation de publication rend ces valeurs disponibles pour les grands centres de données.
+**3. Inscrire ces demandes dans le marché.** Pour un achat public, ces éléments peuvent figurer parmi les critères de sélection. L'obligation de publication (onglet [« Ce que la loi impose »](#sources-ce-que-la-loi-impose)) rend ces valeurs disponibles pour les centres de données de 500 kW de puissance informatique ou plus.
 
 **4. Documenter** dans la déclaration d'écoconception : chaque acteur de la chaîne, ses engagements, les cadres qu'il suit et la date des données.
 
@@ -133,6 +133,17 @@ Pour trouver ces données, la base ouverte [DCWatch](https://dcwatch.hubblo.org/
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+
+Dans la [famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR), deux critères en priorité **High** couvrent le 8.1 :
+
+- [« L'hébergeur adhère-t-il aux meilleures pratiques de son secteur d'activité ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-le-domaine-de-lhebergement-se-struture-pour-d84a04) pose la même question que le RGESN : le centre de données suit-il le Code de conduite européen ? Sa notation donne 50 points à une adhésion « en cours » ;
+- [« Le fournisseur expose-t-il tous ses indicateurs ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-le-niveau-de-maturite-nr-des-operateurs-935f7c), en recommandation incontournable, ajoute une réserve : « La communication d'indicateurs ne présume pas de la pertinence et de la fiabilité des indicateurs », dont la méthode doit aussi être publiée.
+
+{{% /tab %}}
+
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
@@ -143,14 +154,18 @@ Ce dernier point va à l'encontre du RGESN, qui met en garde contre les communic
 
 {{% /tab %}}
 
-{{% tab tabName="INR - GR491" %}}
+{{% tab tabName="Ce que la loi impose" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
 
-Dans la [famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR), deux critères en priorité **High** couvrent le 8.1 :
+Depuis la directive européenne 2023/1791 sur l'efficacité énergétique, une partie des indicateurs du 8.1 est obligatoire. La France l'a transposée par la loi n° 2025-391 du 30 avril 2025 et le [décret n° 2025-1382 du 29 décembre 2025](https://aida.ineris.fr/reglementation/decret-ndeg-2025-1382-291225-relatif-a-transposition-directive-ue-ndeg-20231791) (articles L. 236-1 et suivants du Code de l'énergie), d'après le [cabinet CMS](https://cms.law/en/fra/publication/performances-energetiques-des-data-centers-de-nouvelles-obligations) et le [site du ministère chargé de l'écologie](https://www.ecologie.gouv.fr/politiques-publiques/efficacite-energetique-centres-donnees-datacenters) :
 
-- [« L'hébergeur adhère-t-il aux meilleures pratiques de son secteur d'activité ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-le-domaine-de-lhebergement-se-struture-pour-d84a04) pose la même question que le RGESN : le centre de données suit-il le Code de conduite européen ? Sa notation donne 50 points à une adhésion « en cours » ;
-- [« Le fournisseur expose-t-il tous ses indicateurs ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-le-niveau-de-maturite-nr-des-operateurs-935f7c), en recommandation incontournable, ajoute une réserve : « La communication d'indicateurs ne présume pas de la pertinence et de la fiabilité des indicateurs », dont la méthode doit aussi être publiée.
+| Centre de données | Obligation |
+|---|---|
+| 500 kW de puissance informatique installée ou plus | Transmettre ses indicateurs annuels d'énergie et de durabilité sur la plateforme européenne du règlement délégué (UE) 2024/1364, et les publier sur son site, au plus tard le 15 mai de chaque année |
+| 1 MW ou plus | Récupérer sa chaleur fatale (voir le [critère 8.7](../8-7_chaleur-fatale/)) |
+
+Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison de ne pas fournir son PUE, son WUE et sa part d'électricité renouvelable : l'exploitant du centre doit déjà publier chaque année les données dont ils découlent.
 
 {{% /tab %}}
 
@@ -164,21 +179,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 - « Efficient operation » demande de suivre ces indicateurs dans la durée, que l'hébergement soit externe ou interne.
 
 {{% /tab %}}
-
-{{% tab tabName="Ce que la loi impose" %}}
-
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
-
-Depuis la directive européenne 2023/1791 sur l'efficacité énergétique, une partie des indicateurs du 8.1 est obligatoire. La France l'a transposée par la loi n° 2025-391 du 30 avril 2025 et le décret n° 2025-1382 du 29 décembre 2025 (articles L. 236-1 et suivants du Code de l'énergie), d'après le [cabinet CMS](https://cms.law/en/fra/publication/performances-energetiques-des-data-centers-de-nouvelles-obligations) :
-
-| Centre de données | Obligation |
-|---|---|
-| 500 kW de puissance installée ou plus | Transmettre et publier, au plus tard le 15 mai de chaque année, ses indicateurs annuels d'énergie et de durabilité, sur la plateforme du règlement délégué (UE) 2024/1364 |
-| 1 MW ou plus | Récupérer sa chaleur fatale (voir le [critère 8.7](../8-7_chaleur-fatale/)) |
-
-Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison de ne pas fournir son PUE, son WUE et sa part d'électricité renouvelable : il les déclare déjà.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -189,17 +189,17 @@ Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 13 décembre 2026.
 
 | Site | Déclaration | Hébergeur |
 |---|---|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | **Non validé** | Scalingo, sur l'infrastructure de 3DS Outscale |
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non validé | Scalingo, sur l'infrastructure de 3DS Outscale |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | En cours de validation | Ecritel, dans des centres de données de ses fournisseurs |
-| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | **Non validé** | Plateforme (PaaS) sur l'hébergement ECO4 |
+| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non validé | Plateforme (PaaS) sur l'hébergement ECO4 |
 
-**DiaLog** décrit la chaîne complète dans sa [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) : Scalingo, Outscale, puis Telehouse, signataire du Code de conduite européen. Les autres fournisseurs d'Outscale ne le sont pas, mais ont signé le Climate Neutral Data Centre Pact, une initiative du secteur que le RGESN ne cite pas. Sa source, la [page RGESN de Scalingo](https://doc.scalingo.com/compliance/rgesn), date du 26 mai 2023, donne un PUE de 2021 et suit les questions de la version précédente du référentiel. Une page à jour, sur la version 2024, permettrait aux clients de Scalingo de documenter le 8.1 sans enquête.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) décrit la chaîne complète : Scalingo, Outscale, puis Telehouse, signataire du Code de conduite européen. Les autres fournisseurs d'Outscale ne le sont pas, mais ont signé le Climate Neutral Data Centre Pact, une initiative du secteur que le RGESN ne cite pas. Sa source, la [page RGESN de Scalingo](https://doc.scalingo.com/compliance/rgesn), date du 26 mai 2023, donne un PUE de 2021 et suit les questions de la version précédente du référentiel. Une page à jour, sur la version 2024, permettrait aux clients de Scalingo de documenter le 8.1 sans enquête.
 
-**Le Musée d'arts de Nantes** l'écrit : « Ecritel n'est pas signataire du Code de Conduite sur les Datacenters. Ceux-ci ne leur appartiennent pas et sont gérés par leurs fournisseurs. » Ecritel a réalisé son bilan carbone en juin 2024 et finalise un plan de décarbonation. La chaîne compte donc deux maillons, et les indicateurs du 8.1 sont à demander au second.
+**Le Musée d'arts de Nantes** l'écrit : « Ecritel n'est pas signataire du Code de Conduite sur les Datacenters. Ceux-ci ne leur appartiennent pas et sont gérés par leurs fournisseurs. » La déclaration ajoute : « Ecritel a réalisé notre bilan carbone en juin 2024, et est en phase de finalisation de son plan de décarbonisation. » La chaîne compte donc deux maillons, et les indicateurs du 8.1 sont à demander au second.
 
 **FACE** précise que l'hébergement ECO4 « n'est pas encore signataire du Code de Conduite européen », et que « le processus est en cours pour 2025 ». Le critère sera à réévaluer une fois l'adhésion obtenue.
 

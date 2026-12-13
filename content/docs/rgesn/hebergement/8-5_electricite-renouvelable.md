@@ -83,7 +83,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 **3. Vérifier la part majoritaire** sur l'électricité du site qui héberge le service, pas sur les bureaux de l'hébergeur.
 
-**4. Documenter** dans la déclaration d'écoconception : la part renouvelable, sa répartition par moyen et le lien vers la documentation de l'hébergeur. Si la part n'est pas majoritaire, le dire, comme FACE (voir les retours d'expériences).
+**4. Documenter** dans la déclaration d'écoconception : la part renouvelable, sa répartition par moyen et le lien vers la documentation de l'hébergeur. Si la part n'est pas majoritaire, le dire, comme FACE (voir l'onglet [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
 
 {{% /tab %}}
 
@@ -91,7 +91,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
 
-En France, la distinction décide du critère. D'après [Electricity Maps](https://www.electricitymaps.com/grid-in-review-2025/france), l'électricité consommée en 2025 était :
+En France, la distinction décide du critère. D'après [Electricity Maps](https://www.electricitymaps.com/grid-in-review-2025/france), la part de l'électricité consommée en France était :
 
 | Part de l'électricité consommée en France | 2024 | 2025 |
 |---|---:|---:|
@@ -100,11 +100,11 @@ En France, la distinction décide du critère. D'après [Electricity Maps](https
 
 Un centre de données français alimenté par le réseau, sans contrat particulier, consomme donc une électricité très peu carbonée, mais **pas majoritairement renouvelable**. Il valide le [critère 8.6](../8-6_localisation/) (localisation), pas le 8.5.
 
-Pour atteindre une part majoritaire, l'hébergeur dispose de trois moyens, du plus au moins solide selon le RGESN :
+Pour atteindre une part majoritaire, l'hébergeur dispose de trois moyens, que le RGESN demande de détailler ; il juge les PPA de meilleure qualité que les garanties d'origine :
 
 | Moyen | Ce que c'est | Ce qu'il faut demander |
 |---|---|---|
-| PPA hors site | Un contrat d'achat de long terme avec un parc éolien ou solaire précis, qui finance sa construction | La quantité annuelle et le site de production |
+| PPA hors site | Un contrat d'achat de long terme avec un parc éolien ou solaire précis, qui peut en financer la construction | La quantité annuelle et le site de production |
 | Autoconsommation | Une production sur le site du centre de données | La quantité produite et consommée sur place |
 | Garanties d'origine | Un certificat par MWh renouvelable produit, acheté séparément de l'électricité | La quantité, l'origine, et la preuve d'additionnalité |
 
@@ -120,14 +120,30 @@ L'indicateur REF de la norme ISO/IEC 30134-3 donne la part renouvelable, mais pa
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="3" id="sources" >}}
-{{% tab tabName="RWEB (GreenIT) et GR491" %}}
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
+
+Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans sa [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) : « L'électricité provient-elle d'énergies renouvelables ? »
+
+{{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.5 la fiche [**RWEB 0095 — « Privilégier un fournisseur d'électricité écoresponsable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0095-privilegier-un-fournisseur-d-electricite-ecoresponsable). Elle reconnaît qu'« il n'existe pas de mécanisme solide » pour garantir l'origine de l'électricité consommée. Son principe de validation se contente pourtant de la preuve d'achat de garanties d'origine. Le RGESN va plus loin : il place les PPA avant les garanties d'origine, et demande, pour ces dernières, de prouver l'additionnalité.
 
-Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans sa [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) : « L'électricité provient-elle d'énergies renouvelables ? »
+{{% /tab %}}
+
+{{% tab tabName="RCP de l'ADEME" %}}
+
+Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
+
+Le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), la méthode d'ACV des services numériques, ne retient pas les mêmes moyens que le 8.5. Il calcule l'électricité avec le mix moyen du pays. Seule une production sur site réduit l'empreinte évaluée : autoconsommée, si aucun certificat n'en a été revendu, ou achetée par un PPA sur site. Les garanties d'origine ne comptent pas. Les PPA hors site non plus : le RCP envisage de les admettre quand un cadre normatif permettra de prouver qu'ils financent une nouvelle production.
+
+Valider le 8.5 avec des garanties d'origine ou un PPA hors site ne réduit donc pas l'empreinte calculée selon le RCP.
 
 {{% /tab %}}
 
@@ -143,16 +159,6 @@ Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sust
 Une garantie d'origine annuelle, achetée dans un autre pays, ne respecte pas cette correspondance de lieu et de moment.
 
 {{% /tab %}}
-
-{{% tab tabName="RCP de l'ADEME" %}}
-
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
-
-Le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), la méthode d'ACV des services numériques, ne retient pas les mêmes moyens que le 8.5. Il calcule l'électricité avec le mix moyen du pays. Seule une production sur site réduit l'empreinte évaluée : autoconsommée, si aucun certificat n'en a été revendu, ou achetée par un PPA sur site. Les garanties d'origine ne comptent pas. Les PPA hors site non plus : le RCP envisage de les admettre quand un cadre normatif permettra de prouver qu'ils financent une nouvelle production.
-
-Valider le 8.5 avec des garanties d'origine ou un PPA hors site ne réduit donc pas l'empreinte calculée selon le RCP.
-
-{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -163,17 +169,17 @@ Valider le 8.5 avec des garanties d'origine ou un PPA hors site ne réduit donc 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 13 décembre 2026.
 
 | Site | Déclaration | Justification |
 |---|---|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | **Non validé** | Un « contrat énergie verte » pour les fournisseurs d'Outscale, non détaillé |
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non validé | Un « contrat énergie verte » pour les fournisseurs d'Outscale, non détaillé |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Validé | Centres de données « 100% fournis en énergies renouvelables » |
-| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | **Non validé** | Électricité du réseau français, bas carbone mais minoritairement renouvelable |
+| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non validé | Électricité du réseau français, bas carbone mais minoritairement renouvelable |
 
-**FACE** fait le raisonnement attendu : la France produit une électricité « très majoritairement bas carbone (93% sur une année) », mais elle reste « minoritairement d'origine renouvelable (28 % sur une année) ». Le critère n'est donc pas validé, et la déclaration l'explique.
+**FACE** distingue bas carbone et renouvelable : la France produit une électricité « très majoritairement bas carbone (93% sur une année) », mais elle reste « minoritairement d'origine renouvelable (28 % sur une année) ». Le critère n'est donc pas validé, et la déclaration l'explique.
 
-**DiaLog** l'écrit aussi : le contrat n'étant pas détaillé, « il n'est pas possible de savoir s'il s'agit d'une part majoritaire ». C'est exactement ce qu'il faut demander à Outscale : la quantité et le moyen.
+**DiaLog** l'écrit aussi : le contrat n'étant pas détaillé, « il n'est pas possible de savoir s'il s'agit d'une part majoritaire ». C'est ce qu'il faut demander à Outscale : la quantité et le moyen.
 
 **Le Musée d'arts de Nantes** valide le critère sur la parole de ses centres de données, « 100% fournis en énergies renouvelables », sans en préciser le moyen ni la quantité contractée. Le moyen de test demande ces deux éléments. Sans précision, cette alimentation peut reposer sur des garanties d'origine, dont il faudrait alors prouver l'additionnalité.
 

@@ -4,7 +4,7 @@ title: "8.10 - Calculs et transferts asynchrones au bon moment"
 description: "Critère 8.10 du RGESN : planifier sauvegardes, imports et mises à jour hors des pics du réseau et quand l'électricité est la moins carbonée, avec les données ouvertes d'éCO2mix, et reporter les transferts mobiles au Wi-Fi."
 icon: "schedule"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -121,7 +121,7 @@ val envoi = OneTimeWorkRequestBuilder<EnvoiStatistiquesWorker>()
 WorkManager.getInstance(context).enqueue(envoi)
 ```
 
-`UNMETERED` désigne un réseau non facturé au volume, en pratique le Wi-Fi. Sur iOS, `allowsExpensiveNetworkAccess = false`, dans la configuration de `URLSession`, interdit les transferts sur réseau mobile.
+`UNMETERED` désigne un réseau non facturé au volume, en pratique le Wi-Fi, et `setRequiresCharging(true)` attend que l'appareil soit en charge. Sur iOS, `allowsExpensiveNetworkAccess = false`, dans la configuration de `URLSession`, interdit les transferts sur réseau mobile.
 
 **4. Documenter** dans la déclaration d'écoconception : les traitements décalés, la règle appliquée (seuil, fenêtre, délai maximal) et la source des données.
 
@@ -137,7 +137,7 @@ RTE publie chaque quart d'heure une estimation des émissions de la production f
 |---|---:|
 | 0 h – 9 h | 27 à 30 g/kWh |
 | 10 h – 15 h | 17 à 24 g/kWh, minimum entre 12 h et 14 h |
-| 16 h – 23 h | 29 à 33 g/kWh, maximum vers 19 h |
+| 16 h – 23 h | 29 à 33 g/kWh, palier de 17 h à 23 h |
 
 Deux enseignements :
 
@@ -166,14 +166,20 @@ Le décalage ne réduit pas non plus la quantité de calcul. Il est complémenta
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="W3C et RWEB" %}}
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.10 deux fiches, [RWEB 0017](https://rweb.greenit.fr/fr/fiches/RWEB_0017-eviter-le-transfert-d-une-grande-quantite-de-donnees-pour-realiser-un-traitement) (traiter les données dans la base plutôt que de les transférer) et [RWEB 0025](https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing) (regrouper les appels à un service tiers). Elles réduisent le volume des transferts, mais ne disent rien de leur moment, qui est le sujet du 8.10.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.10 deux fiches, [RWEB 0017](https://rweb.greenit.fr/fr/fiches/RWEB_0017-eviter-le-transfert-d-une-grande-quantite-de-donnees-pour-realiser-un-traitement) (traiter les données dans la base plutôt que de les transférer) et [RWEB 0025](https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing) (regrouper les appels à un service tiers). Elles réduisent le volume des transferts, mais ne disent rien de leur moment, qui est le sujet du 8.10.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -186,11 +192,11 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues et le code source de DiaLog consulté le 30 octobre 2026.
+Les déclarations ont été relues et le code source de DiaLog consulté le 13 décembre 2026.
 
 | Site | Déclaration | Justification |
 |---|---|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | **Non validé** | « Les tâches asynchrones d'import de données ont lieu à heure fixe le lundi entre 16h et 18h. » |
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non validé | « Les tâches asynchrones d'import de données ont lieu à heure fixe le lundi entre 16h et 18h. » |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | En cours de validation | Traitements possibles la nuit, à l'heure choisie par le client |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable | « Le service numérique n'inclut pas de calculs ou transferts de données asynchrones. » |
 
@@ -202,7 +208,7 @@ Les déclarations ont été relues et le code source de DiaLog consulté le 30 o
 
 Si le besoin métier le permet, l'import pourrait passer en milieu de journée, ou être lancé par un script comme celui de l'étape 2.
 
-**Le Musée d'arts de Nantes** propose les traitements « la nuit ». C'est un bon choix pour le réseau et les serveurs. Pour l'électricité, en France, le milieu de journée peut être plus favorable, comme le montre le relevé d'éCO2mix.
+**Le Musée d'arts de Nantes** propose les traitements « la nuit ». La nuit, la demande sur le réseau et la charge des serveurs sont faibles. Pour l'électricité, en France, le milieu de journée peut être plus favorable, comme le montre le relevé d'éCO2mix.
 
 {{% /tab %}}
 

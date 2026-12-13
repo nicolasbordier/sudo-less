@@ -77,14 +77,14 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 
 ```sh
 ip=$(dig +short exemple.fr | tail -n 1)
-curl -s "https://rdap.db.ripe.net/ip/$ip" | jq -r '.name, .country'
+curl -sL "https://rdap.db.ripe.net/ip/$ip" | jq -r '.name, .country'
 ```
 
-La requête RDAP a été testée le 30 octobre 2026 sur les sites des retours d'expériences. Le pays affiché est celui de l'enregistrement de l'adresse, pas forcément celui du serveur. Derrière un CDN, l'adresse est celle du serveur de cache le plus proche du visiteur, et l'origine reste à demander à l'hébergeur.
+La requête RDAP a été testée le 30 octobre et le 13 décembre 2026 sur les sites des retours d'expériences. Pour une adresse enregistrée hors d'Europe, la requête est redirigée vers le registre concerné, qui n'indique pas toujours le pays. Le pays affiché est celui de l'enregistrement de l'adresse, pas forcément celui du serveur. Derrière un CDN, l'adresse est celle du serveur de cache le plus proche du visiteur, et l'origine reste à demander à l'hébergeur.
 
 Pour situer le centre de données lui-même, la [carte DCWatch](https://datacenters.hubblo.org/) de Hubblo recense plus de 2 200 centres de données européens en activité, avec leur exploitant et leurs coordonnées, en données ouvertes sous licence ODbL.
 
-**3. Recenser tout ce qui calcule pour le service** : tâches planifiées, intégration continue, services tiers de traitement. Une tâche qui tourne ailleurs que chez l'hébergeur déclaré a sa propre localisation (voir les retours d'expériences).
+**3. Recenser tout ce qui calcule pour le service** : tâches planifiées, intégration continue, services tiers de traitement. Une tâche qui tourne ailleurs que chez l'hébergeur déclaré a sa propre localisation (voir l'onglet [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
 
 **4. Vérifier l'intensité carbone du pays** sur [Electricity Maps](https://app.electricitymaps.com/map) : moyenne annuelle, sous 100 gCO2eq/kWh.
 
@@ -108,7 +108,7 @@ Le seuil de 100 gCO2eq/kWh s'applique à la moyenne annuelle du pays. Pour la Fr
 
 Toutes sont très en dessous du seuil de 100 g, et du seuil de 80 g qui s'appliquera à partir de 2030. L'écart entre elles compte quand on compare des pays : il faut comparer des valeurs de la même source, de la même année et de la même méthode.
 
-Le lien du RGESN vers le guide du SBTi, à l'origine de ces seuils, commence par `chrome-extension://` : il ne s'ouvre que dans le navigateur de la personne qui l'a copié. L'adresse directe est donnée dans l'onglet « Moyen de test ou de contrôle » ci-dessus.
+Le lien du RGESN vers le guide du SBTi, à l'origine de ces seuils, commence par `chrome-extension://` : il ne s'ouvre que dans le navigateur de la personne qui l'a copié. L'adresse directe est donnée dans l'onglet [« Moyen de test ou de contrôle »](#rgesn-moyen-de-test-ou-de-controle).
 
 {{% /tab %}}
 
@@ -128,14 +128,20 @@ La proximité ne doit pas l'emporter sur l'intensité carbone. Un centre de donn
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="GR491 et W3C" %}}
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable Logistique`
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) ajoute un argument propre au **responsable logistique** : [« Le datacenter est-il situé à proximité de l'activité principale ? »](https://gr491.isit-europe.org/crit.php?id=2-hebergement-les-deplacements-physiques-sur-les-datacenters-sont-d74b7a). Les équipes techniques doivent parfois se rendre sur place, et la distance « doit être minimisée pour réduire les impacts de ces déplacements ». Un conseil voisin demande si les trajets sont possibles « en transport en commun ou mobilité douce ».
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). Pour un public local, la fiche sur les CDN conseille aussi un hébergement proche plutôt qu'une distribution mondiale (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). La fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) conseille aussi, dans son critère de succès « Global CDNs », de préférer un hébergement géographiquement proche à un CDN pour un public exclusivement local (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -148,7 +154,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues et les adresses des sites vérifiées le 30 octobre 2026.
+Les déclarations ont été relues et les adresses des sites vérifiées le 13 décembre 2026.
 
 | Site | Déclaration | Réseau de l'adresse (RDAP) | Localisation déclarée | Intensité carbone déclarée |
 |---|---|---|---|---:|
@@ -156,13 +162,13 @@ Les déclarations ont été relues et les adresses des sites vérifiées le 30 o
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Validé | Ecritel, France | Clichy | 56 g, « en 2023 » |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Validé | Non vérifiable (connexion requise) | Grenoble, trois centres de données | 53 g |
 | [SPOTE](https://spote.developpement-durable.gouv.fr/) | Non détaillé | Ministère de la Transition écologique, France | — | — |
-| [Site du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) | — | GitHub, États-Unis | — | — |
+| [Site du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) | Non conforme (RGESN 2022) | GitHub, États-Unis | « Ne sais pas » | — |
 
-**Les trois déclarations valident le critère, avec trois valeurs** pour le même pays : 33, 53 et 56 g. Elles datent d'années différentes et ne citent pas toutes leur méthode. Le critère est validé dans les trois cas, car toutes sont sous 100 g.
+**DiaLog, le Musée et FACE valident le critère, avec trois valeurs** pour le même pays : 33, 53 et 56 g. Elles datent d'années différentes et ne citent pas toutes leur méthode. Le critère est validé dans les trois cas, car toutes sont sous 100 g.
 
 **DiaLog** a une partie de ses calculs ailleurs que chez Outscale. D'après son [code source](https://github.com/MTES-MCT/dialog), l'import des arrêtés depuis Litteralis tourne chaque jour ouvré sur un serveur de GitHub Actions (`runs-on: ubuntu-latest`), qui se connecte ensuite à la base de Scalingo. La localisation de ce serveur n'est ni choisie ni déclarée.
 
-**Le site du RGESN** est servi par GitHub Pages. L'adresse est enregistrée aux États-Unis, mais la réponse vient d'un cache à Paris (`X-Served-By: cache-par-…`). Pour un site statique, c'est ce cache qui sert les visiteurs français ; l'origine n'est pas publiée.
+**Le site du RGESN** est servi par GitHub Pages. Sa [déclaration d'écoconception](https://ecoresponsable.numerique.gouv.fr/declaration-ecoconception/), publiée le 28 février 2023 sur la version 2022 du référentiel, juge le critère de localisation, alors numéroté 8.8, « non conforme » dans son [tableau de diagnostic](https://ecoresponsable.numerique.gouv.fr/docs/2023/NumEcoDiag-site-ecoresponsable-numerique-gouv-fr-2023-02-28.ods), avec pour justification « Ne sais pas », comme les onze autres critères d'hébergement. L'adresse est enregistrée aux États-Unis, mais la réponse vient d'un cache à Paris (`X-Served-By: cache-par-…`). Pour un site statique, c'est ce cache qui sert les visiteurs français ; l'origine n'est pas publiée.
 
 {{% /tab %}}
 

@@ -4,7 +4,7 @@ title: "8.2 - Gestion durable des équipements de l'hébergeur"
 description: "Critère 8.2 du RGESN : choisir un hébergeur qui publie la durée de vie de ses équipements, vise plus de huit ans, répare et réemploie, et trace la fin de vie de son matériel."
 icon: "recycling"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -89,19 +89,19 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
 
-L'[API de Boavizta](https://api.boavizta.org/) (version 2.5.0, interrogée le 30 octobre 2026) estime, pour un serveur type Dell PowerEdge R740 :
+L'[API de Boavizta](https://api.boavizta.org/) (version 3.0.0, interrogée le 13 décembre 2026) estime, pour un serveur type Dell PowerEdge R740 :
 
-- la fabrication à **900 kgCO2e**, hors fin de vie ;
-- une consommation moyenne de **536 W**, soit environ 4 700 kWh par an.
+- la fabrication à **1 200 kgCO2e**, hors fin de vie, dans une fourchette de 634 à 2 102 kg ;
+- une consommation moyenne de **557 W**, soit environ 4 900 kWh par an.
 
-Boavizta compte l'électricité française à 98 gCO2e/kWh, une valeur publiée en 2021. Avec 46 g, la valeur 2025 de la Base Empreinte de l'ADEME pour le mix moyen consommé, amont compris ([reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone)), l'usage émet environ 216 kgCO2e par an, hors refroidissement :
+Boavizta compte l'électricité française à 98 gCO2e/kWh, une valeur publiée en 2021. Avec 46 g, la valeur 2025 de la Base Empreinte de l'ADEME pour le mix moyen consommé, amont compris ([reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone)), l'usage émet environ 225 kgCO2e par an, hors refroidissement :
 
 | Durée de vie | Fabrication | Usage | Total par an |
 |---|---:|---:|---:|
-| 4 ans | 900 kg | 866 kg | 441 kg |
-| 8 ans | 900 kg | 1 732 kg | 329 kg |
+| 4 ans | 1 200 kg | 898 kg | 525 kg |
+| 8 ans | 1 200 kg | 1 797 kg | 375 kg |
 
-Sur 4 ans, la fabrication représente la moitié de l'empreinte du serveur. Le garder 8 ans réduit son empreinte annuelle d'environ 25 %. Un serveur neuf qui consommerait 20 % de moins ne ferait gagner que 43 kg par an, soit 21 ans pour amortir sa fabrication.
+Sur 4 ans, la fabrication représente plus de la moitié de l'empreinte du serveur (57 %). Le garder 8 ans réduit son empreinte annuelle de près de 30 %. Un serveur neuf qui consommerait 20 % de moins ne ferait gagner que 45 kg par an, soit 27 ans pour amortir sa fabrication.
 
 Le calcul ne porte que sur le climat. La fabrication pèse plus encore sur l'épuisement des ressources abiotiques, que le [8.1](../8-1_demarche-hebergeur/) demande aussi de suivre.
 
@@ -113,17 +113,7 @@ Le calcul ne porte que sur le climat. La fabrication pèse plus encore sur l'ép
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
-{{% tab tabName="RWEB (GreenIT) et W3C" %}}
-
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.2 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), dont deux points relèvent des équipements : la gestion des déchets électroniques (DEEE) et la « politique d'achat responsable ». Elle ne mentionne pas la durée de vie, au cœur du 8.2.
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) en font un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
@@ -136,6 +126,22 @@ La [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.or
 Un troisième conseil semble aller dans l'autre sens : [« Est-ce que les serveurs et routeurs sont renouvelés lorsque les technologies permettent une meilleure efficacité énergétique ? »](https://gr491.isit-europe.org/crit.php?id=4-hebergement-les-avancees-technologiques-et-lefficacite-des-composants-a0aa09). En France, où l'électricité est peu carbonée, un serveur plus efficace compense rarement la fabrication de son remplaçant (onglet [« Pourquoi huit ans »](#complement-pourquoi-huit-ans)).
 
 {{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.2 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), dont deux points relèvent des équipements : la gestion des déchets électroniques (DEEE) et la « politique d'achat responsable ». Elle ne mentionne pas la durée de vie, au cœur du 8.2.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) font de la durée de vie du matériel un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -146,15 +152,15 @@ Un troisième conseil semble aller dans l'autre sens : [« Est-ce que les serveu
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 13 décembre 2026.
 
 | Site | Déclaration | Durée de vie publiée |
 |---|---|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | **Non validé** | Non |
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non validé | Non |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | En cours de validation | Non |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Validé | Non |
 
-**DiaLog** reprend la réponse de Scalingo : « Outscale n'a pas de politique des gestion durable des équipements ». La réparation est prioritaire, puis le matériel du cloud est « revendu à un prestataire ». Le critère est logiquement non validé.
+**DiaLog** reprend la réponse de Scalingo : « Outscale n'a pas de politique des gestion durable des équipements ». La réparation est prioritaire, puis le matériel du cloud est « revendu à un prestataire ». Le critère est donc non validé.
 
 **Le Musée d'arts de Nantes** décrit le plan d'Ecritel : il couvre la « durée de vie moyenne du parc d'équipements », l'impact de l'achat et la fin de vie. La politique d'achat durable est « en cours de rédaction ». Le plan existe, mais la déclaration n'en donne ni le lien ni la durée : il faudrait les ajouter pour valider le critère.
 

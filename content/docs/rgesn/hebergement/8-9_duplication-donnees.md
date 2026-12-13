@@ -4,7 +4,7 @@ title: "8.9 - Duplication des données selon le besoin"
 description: "Critère 8.9 du RGESN : fixer un niveau de service (SLA, RPO, RTO) par fonctionnalité, choisir la stratégie de reprise la plus légère qui le respecte, ne dupliquer que les données critiques et sauvegarder de façon incrémentale."
 icon: "content_copy"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -124,7 +124,7 @@ Les quatre stratégies du RGESN se rangent selon ces objectifs, et selon ce qu'e
 | Stratégie | RTO typique | Ce qui tourne en permanence |
 |---|---|---|
 | Sauvegarde et restauration | Quelques heures | La production seule, plus le stockage des sauvegardes |
-| Pilot Light | Moins d'une heure | Une copie de la base, sans serveurs d'application |
+| Pilot Light | De l'ordre d'une heure | Une copie de la base, sans serveurs d'application |
 | Warm Standby | Quelques minutes | Une seconde production, réduite |
 | Hot Standby multisite | Aucune interruption | Deux productions complètes |
 
@@ -137,16 +137,6 @@ Les quatre stratégies du RGESN se rangent selon ces objectifs, et selon ce qu'e
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte/Ingénieur Systèmes`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.9 la fiche [**RWEB 0091 — « Adapter la qualité de service et le niveau de disponibilité »**](https://rweb.greenit.fr/fr/fiches/RWEB_0091-adapter-la-qualite-de-service-et-le-niveau-de-disponibilite), également liée aux critères [3.1](../../architecture/3-1_architecture-composants/) et [3.2](../../architecture/3-2_architecture-elastique/). Elle juge inutile de « répliquer la base de données en continu sur plusieurs centres de données », surtout si les utilisateurs acceptent une disponibilité de 99 % ou moins pour un service non critique.
-
-Elle rappelle pourquoi : plus un centre de données est disponible, plus son empreinte est élevée, car « tout est redondé et actif », alimentation comme refroidissement. Son principe de validation : **aucune** hausse du niveau de disponibilité quand le niveau actuel suffit.
-
-{{% /tab %}}
-
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Ingénieur en stockage de données`, `Responsable de la sécurité informatique`
@@ -157,6 +147,16 @@ La [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.or
 - [« Le système de sauvegarde est-il incrémentiel ? »](https://gr491.isit-europe.org/crit.php?id=3-hebergement-la-securite-est-un-des-points-cle-ca3cd7), avec le test : « Quel est le volume des sauvegardes quotidiennes ? » Les données non modifiées « n'ont pas de raison d'encombrer inutilement des espaces de sauvegarde ».
 
 Un conseil de la recommandation n°6 tire en sens inverse : disposer de [plusieurs centres de données distants de plus de 100 km](https://gr491.isit-europe.org/crit.php?id=6-hebergement-les-impacts-des-cataclysmes-naturels-ou-industriels-c39f4c). Le 8.9 demande de réserver ce niveau aux fonctions qui l'exigent.
+
+{{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte/Ingénieur Systèmes`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.9 la fiche [**RWEB 0091 — « Adapter la qualité de service et le niveau de disponibilité »**](https://rweb.greenit.fr/fr/fiches/RWEB_0091-adapter-la-qualite-de-service-et-le-niveau-de-disponibilite), également liée aux critères [3.1](../../architecture/3-1_architecture-composants/) et [3.2](../../architecture/3-2_architecture-elastique/). Elle juge inutile de « répliquer la base de données en continu sur plusieurs centres de données », surtout si les utilisateurs acceptent une disponibilité de 99 % ou moins pour un service non critique.
+
+Elle rappelle pourquoi : plus un centre de données est disponible, plus son empreinte est élevée, car « tout est redondé et actif », alimentation comme refroidissement. Son principe de validation : **aucune** hausse du niveau de disponibilité quand le niveau actuel suffit.
 
 {{% /tab %}}
 
@@ -177,17 +177,17 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 13 décembre 2026.
 
 | Site | Déclaration | Justification |
 |---|---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non évalué | — |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | En cours de validation | Données dupliquées en temps réel sur deux serveurs physiques, bascule en 5 minutes |
-| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | **Non validé** | « Les données sont redondées selon les critères de l'hébergeur, mais aucun ajustement n'a été identifié pour ce produit numérique. » |
+| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non validé | « Les données sont redondées selon les critères de l'hébergeur, mais aucun ajustement n'a été identifié pour ce produit numérique. » |
 
-**FACE** identifie précisément le manque : la redondance est celle que l'hébergeur applique à tous, pas un niveau choisi pour le service. Le critère est donc non validé.
+**FACE** identifie le manque : la redondance est celle que l'hébergeur applique à tous, pas un niveau choisi pour le service. Le critère est donc non validé.
 
-**Le Musée d'arts de Nantes** décrit un niveau élevé : une duplication « en temps réel sur 2 serveurs physique », avec une bascule automatique en 5 minutes au plus : c'est proche d'un Warm Standby. Pour le site d'un musée, une interruption de quelques heures serait sans doute acceptable, et une sauvegarde avec restauration suffirait. Le moyen de test demande un SLA « ajusté selon les besoins » : il manque l'analyse qui justifie ce niveau.
+**Le Musée d'arts de Nantes** décrit un niveau élevé : une duplication « en temps réel sur 2 serveurs physique », avec une bascule automatique en 5 minutes au plus : c'est proche d'un Warm Standby. La déclaration ne dit pas si une interruption de quelques heures serait acceptable ; si c'est le cas, une sauvegarde avec restauration suffirait. Le moyen de test demande un SLA « ajusté selon les besoins » : il manque l'analyse qui justifie ce niveau.
 
 **DiaLog** n'évalue pas le critère. Sa déclaration n'indique ni sa disponibilité visée ni sa stratégie de sauvegarde.
 

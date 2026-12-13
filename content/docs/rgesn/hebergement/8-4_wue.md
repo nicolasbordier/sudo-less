@@ -73,7 +73,7 @@ La méthodologie de calcul et le type de WUE – réel ou by design – calculé
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-**1. Demander le WUE réel du site** qui héberge le service, avec sa méthode, sa période, son dénominateur (énergie informatique ou totale) et l'eau comptée, prélevée ou consommée (voir l'onglet [« Lire un WUE »](#complement-lire-un-wue)). Comme le PUE, il fait partie des indicateurs que les centres de données de 500 kW ou plus déclarent chaque année (voir le [critère 8.1](../8-1_demarche-hebergeur/)).
+**1. Demander le WUE réel du site** qui héberge le service, avec sa méthode, sa période, son dénominateur (énergie informatique ou totale) et l'eau comptée, prélevée ou consommée (voir l'onglet [« Lire un WUE »](#complement-lire-un-wue)). Comme pour le PUE, un centre de données de 500 kW de puissance informatique ou plus en publie chaque année les données, au plus tard le 15 mai (voir l'onglet « Ce que la loi impose » du [critère 8.1](../8-1_demarche-hebergeur/#sources-ce-que-la-loi-impose)).
 
 **2. Demander le type de refroidissement** et l'origine de l'eau : réseau d'eau potable, forage, eau de pluie ou eau industrielle.
 
@@ -87,7 +87,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
 
-**Le dénominateur est l'énergie informatique.** Le RGESN décrit le WUE comme un ratio avec « l'énergie totale utilisée par le centre de données ». La norme ISO/IEC 30134-9 le définit avec l'énergie des **équipements informatiques**, comme le PUE : OVHcloud publie d'ailleurs le sien en « L/kWh IT ». Pour un même site, le WUE est donc plus élevé avec la norme, dans le rapport du PUE.
+**Le dénominateur est l'énergie informatique.** Le RGESN décrit le WUE comme un ratio avec « l'énergie totale utilisée par le centre de données ». La norme ISO/IEC 30134-9 le définit avec l'énergie des **équipements informatiques**, comme le PUE : OVHcloud [publie d'ailleurs le sien](https://corporate.ovhcloud.com/en/newsroom/press-kit/sustainability/) en « L/kWh IT ». Pour un même site, le WUE est donc plus élevé avec la norme, dans le rapport du PUE.
 
 **Eau prélevée ou eau consommée.** Un centre de données prélève de l'eau, en rejette une partie et consomme le reste, surtout par évaporation dans le refroidissement. D'après l'[article de Hubblo sur l'empreinte eau des data centers](https://hubblo.org/fr/articles/data-center-water-consumption-assessment/) (27 août 2026), c'est l'eau évaporée qui mesure la consommation, et les conditions du rejet restent mal connues. Une valeur publiée peut porter sur l'une ou l'autre : il faut demander laquelle.
 
@@ -117,8 +117,8 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable R
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="GR491, RWEB et W3C" %}}
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
 
@@ -128,7 +128,21 @@ La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.or
 - [« L'eau utilisée ne provient-elle pas du réseau d'eau potable ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-il-ny-a-pas-de-traitement-superflu-92d198) : refroidir avec de l'eau potable, c'est la traiter pour rien ;
 - deux conseils sur les nappes phréatiques et la qualité de l'eau rejetée.
 
-[RWEB 0096](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), rattachée au 8.4, et le critère « Provider selection » des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) du W3C demandent de privilégier les hébergeurs qui publient leur WUE, sans fixer de seuil.
+{{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.4 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable). Elle compte le WUE parmi les indicateurs d'efficience du centre de données, avec le PUE et le CUE, mais ne lui fixe pas de seuil.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans le critère de succès « Provider selection » de la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les hébergeurs qui publient leur WUE. Elles ne fixent pas de seuil.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -141,19 +155,19 @@ La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.or
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 13 décembre 2026.
 
 | Site | Déclaration | WUE déclaré |
 |---|---|---|
-| [DiaLog](https://dialog.beta.gouv.fr/) | **Non validé** | « Inconnu » |
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non validé | « Inconnu » |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | En cours de validation | « Le WUE dépend des fournisseurs de Data Centers d'Ecritel » |
-| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | **Non validé** | « Des études sont en cours pour évaluer le WUE et le minimiser. » |
+| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non validé | « Des études sont en cours pour évaluer le WUE et le minimiser. » |
 
-**Aucun des trois services ne connaît le WUE de son hébergement.** C'est le critère le moins documenté de la famille, comme le RGESN l'annonçait.
+**Aucun des trois services ne connaît le WUE de son hébergement.** Le RGESN l'annonçait : la consommation d'eau est « encore relativement peu documentée ».
 
 **DiaLog** s'appuie sur la [page RGESN de Scalingo](https://doc.scalingo.com/compliance/rgesn), où le WUE « n'est pas suivi » et « pourra constituer néanmoins une piste d'amélioration pour l'année 2023 ». La page n'a pas été mise à jour depuis le 26 mai 2023.
 
-Pour ces trois services, la loi de 2025 change la donne : si leurs centres de données atteignent 500 kW, le WUE est désormais déclaré chaque année, et il suffit de le demander.
+Pour ces trois services, la loi de 2025 apporte une source : si leurs centres de données atteignent 500 kW de puissance informatique, l'exploitant publie désormais chaque année leur consommation d'eau (voir le [critère 8.1](../8-1_demarche-hebergeur/#sources-ce-que-la-loi-impose)).
 
 {{% /tab %}}
 
