@@ -4,7 +4,7 @@ title: "1.6 - Collecte de données"
 description: "Critère 1.6 du RGESN : comment collecter, stocker et conserver les données d'un service numérique de façon responsable et raisonnée, au-delà des seules obligations RGPD."
 icon: "article"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -51,7 +51,7 @@ Il s'agira donc d'œuvrer à **réduire la quantité de données collectées**, 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Définir clairement les **données nécessaires** au fonctionnement du service, en cohérence avec les **cibles utilisatrices** et leurs **attentes** telles que définies au [critère 1.2](../1-2_cibles-utilisatrices/) du présent référentiel. Si une **donnée ne contribue pas** directement à l'amélioration de l'expérience utilisateur ou au fonctionnement du service, mieux vaut envisager de **ne pas la collecter**. La **collecte de métadonnées** dans une perspective de profilage des utilisateurs devra être **évitée**.
+Définir clairement les **données nécessaires** au fonctionnement du service, en cohérence avec les **cibles utilisatrices** et leurs **attentes** telles que définies au critère 1.2 du présent référentiel. Si une **donnée ne contribue pas** directement à l'amélioration de l'expérience utilisateur ou au fonctionnement du service, mieux vaut envisager de **ne pas la collecter**. La **collecte de métadonnées** dans une perspective de profilage des utilisateurs devra être **évitée**.
 
 Pour chaque type de donnée jugée essentielle au fonctionnement du service et aux besoins des utilisateurs, **définir les conditions de collecte** qui devront expressément respecter les dispositifs du **RGPD** concernant les données personnelles. Pour les **données non personnelles**, la **durée de conservation** devra également être **minimisée** afin d'éviter leur stockage excessif.
 
@@ -64,9 +64,9 @@ Contrôler le **type** et la **quantité de données** collectées, traitées et
 
 En ce qui concerne les données personnelles, indépendamment des enjeux d'écoconception, la minimisation de la collecte de ces données est un impératif du RGPD et doit être strictement suivie par le responsable de traitement.
 
-De façon plus large, pour l'ensemble des données collectées (y compris non personnelles), **justifier dans la déclaration d'écoconception** du service le besoin de cette collecte au regard des cibles utilisatrices du service ([critère 1.2](../1-2_cibles-utilisatrices/)), la limitation de leur traitement et de la durée de conservation, et documenter les outils de recueil du consentement le cas échéant. En ce qui concerne les données personnelles, un renvoi pourra être fait au registre de traitements des données personnelles tel que prévu par le RGPD.
+De façon plus large, pour l'ensemble des données collectées (y compris non personnelles), **justifier dans la déclaration d'écoconception** du service le besoin de cette collecte au regard des cibles utilisatrices du service (critère 1.2), la limitation de leur traitement et de la durée de conservation, et documenter les outils de recueil du consentement le cas échéant. En ce qui concerne les données personnelles, un renvoi pourra être fait au registre de traitements des données personnelles tel que prévu par le RGPD.
 
-Ne pas collecter des métadonnées servant au profilage de l'utilisateur, sauf si cette collecte est essentielle aux besoins et cibles utilisatrices du service ([critère 1.2](../1-2_cibles-utilisatrices/)) ou au fonctionnement de ce dernier, et si l'utilisateur a donné son consentement explicite et éclairé et qu'il peut désactiver cette collecte à tout moment. Le cas échéant, ces éléments devront être documentés dans la déclaration d'écoconception du service numérique.
+Ne pas collecter des métadonnées servant au profilage de l'utilisateur, sauf si cette collecte est essentielle aux besoins et cibles utilisatrices du service (critère 1.2) ou au fonctionnement de ce dernier, et si l'utilisateur a donné son consentement explicite et éclairé et qu'il peut désactiver cette collecte à tout moment. Le cas échéant, ces éléments devront être documentés dans la déclaration d'écoconception du service numérique.
 
 {{% /tab %}}
 {{< /tabs >}}

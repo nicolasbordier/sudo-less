@@ -4,7 +4,7 @@ title: "6.6 - Usage des capteurs limité au besoin du service"
 description: "Critère 6.6 du RGESN : ne déclencher la géolocalisation, la caméra ou le micro qu'à la demande de l'utilisateur, proposer une alternative sans capteur, arrêter le capteur dès qu'il ne sert plus et désactiver les capteurs inutilisés avec l'en-tête Permissions-Policy."
 icon: "sensors"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -118,7 +118,7 @@ add_header Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyro
 
 Un service qui géolocalise ses utilisateurs remplace `geolocation=()` par `geolocation=(self)`.
 
-**5. Vérifier.** À l'ouverture de chaque page, aucune demande d'autorisation ne doit apparaître. Le panneau **Sensors** des outils de développement de Chrome simule une position ou une orientation. Pour « examiner périodiquement » la durée d'utilisation, mesurer dans le code le temps entre l'ouverture et l'arrêt du capteur.
+**5. Vérifier.** À l'ouverture de chaque page, aucune demande d'autorisation ne doit apparaître. Le panneau **Capteurs** (Sensors) des outils de développement de Chrome simule une position ou une orientation. Pour « examiner périodiquement » la durée d'utilisation, mesurer dans le code le temps entre l'ouverture et l'arrêt du capteur.
 
 **6. Documenter** dans la déclaration d'écoconception. Par exemple : « Géolocalisation proposée en option, au clic, en précision standard ; recherche par commune ou code postal toujours disponible. Caméra arrêtée dès la fin de la lecture du document. Autres capteurs désactivés par l'en-tête Permissions-Policy. » Un service sans capteur marque le critère « Non applicable ».
 
@@ -222,9 +222,9 @@ Une position, une image ou un son sont des données personnelles : l'objectif du
 
 Les pages ont été relevées le 30 octobre 2026 dans Chromium 155, en émulation smartphone. Les appels aux API de capteurs (géolocalisation, caméra, micro, orientation, mouvement) ont été surveillés dès le chargement, puis pendant le défilement.
 
-**Aucun des sites des fiches précédentes n'utilise de capteur**, et aucun n'envoie d'en-tête `Permissions-Policy`. Leurs déclarations le disent de deux façons :
+**Ni DiaLog, ni le Musée d'arts de Nantes, ni SPOTE, ni le site du RGESN n'utilisent de capteur**, et aucun n'envoie d'en-tête `Permissions-Policy`. Les déclarations le disent de deux façons :
 
-- [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) et [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) marquent le critère **« Non applicable »** : « Pas d'usage de capteurs des terminaux utilisateurs » (DiaLog). Le relevé le confirme pour DiaLog, y compris sur sa carte des restrictions. Son JavaScript contient pourtant `getCurrentPosition` et `watchPosition` : c'est le contrôle de géolocalisation de MapLibre, livré avec la bibliothèque, mais absent de la carte ;
+- [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) et [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marquent le critère **« Non applicable »** : « Pas d'usage de capteurs des terminaux utilisateurs » (DiaLog). Le relevé le confirme pour DiaLog, y compris sur sa carte des restrictions. Son JavaScript contient pourtant `getCurrentPosition` et `watchPosition` : c'est le contrôle de géolocalisation de MapLibre, livré avec la bibliothèque, mais absent de la carte ;
 - le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) le marque **« Validé »** : « Les capteurs des terminaux utilisateurs ne sont pas utilisés. » Le RGESN prévoit « Non applicable » dans ce cas, et un critère non applicable ne compte pas dans le score.
 
 [Prix des carburants](https://www.prix-carburants.gouv.fr/) montre un usage sobre. La recherche se fait « Par commune ou code postal » ; la géolocalisation est une option, que la page ne déclenche pas à l'ouverture. Son en-tête `Permissions-Policy` n'autorise la géolocalisation que pour le site lui-même (`geolocation=(self)`) et désactive les autres capteurs : `accelerometer=()`, `camera=()`, `gyroscope=()`, `magnetometer=()`, `microphone=()`…

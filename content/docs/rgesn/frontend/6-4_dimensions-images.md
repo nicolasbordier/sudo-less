@@ -189,6 +189,18 @@ Ces durées sont courtes sur un ordinateur récent, mais se répètent à chaque
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`
+
+La [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) du [GR491](https://gr491.isit-europe.org/) (INR) demande : [« Les alternatives de formats d'images sont-elles mises à disposition via srcset ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-la-selection-des-differentes-tailles-dimages-disponibles-acd0d6) Elle ajoute une réserve : « Cette technique n'est pas toujours la plus efficace du point de vue NR », d'où son test : « Les gains ont-ils été mesurés avec l'utilisation de srcset ? »
+
+La réserve est fondée : `srcset` choisit l'image la plus **nette** pour l'écran, pas la plus légère. Sur smartphone, les photos de la page d'accueil du Musée d'arts de Nantes pèsent 1 460 Ko à la densité 3, contre 899 Ko à la densité 2 (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)).
+
+Le critère [« Les redimensionnements d'images sont-ils traités en amont et en statique (côté serveur) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-les-services-utilisent-plusieurs-tailles-dune-meme-d5e548), en priorité **High**, est détaillé au [critère 5.2](../../contenus/5-2_compression-images/).
+
+{{% /tab %}}
+
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
@@ -203,18 +215,6 @@ Pour les images vectorielles, [**RWEB 0038 — « Eviter d'utiliser des images m
 
 {{% /tab %}}
 
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`
-
-La [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) du [GR491](https://gr491.isit-europe.org/) (INR) demande : [« Les alternatives de formats d'images sont-elles mises à disposition via srcset ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-la-selection-des-differentes-tailles-dimages-disponibles-acd0d6) Elle ajoute une réserve : « Cette technique n'est pas toujours la plus efficace du point de vue NR », d'où son test : « Les gains ont-ils été mesurés avec l'utilisation de srcset ? »
-
-La réserve est fondée : `srcset` choisit l'image la plus **nette** pour l'écran, pas la plus légère. Sur smartphone, les photos de la page d'accueil du Musée d'arts de Nantes pèsent 1 460 Ko à la densité 3, contre 899 Ko à la densité 2 (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)).
-
-Le critère [« Les redimensionnements d'images sont-ils traités en amont et en statique (côté serveur) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-les-services-utilisent-plusieurs-tailles-dune-meme-d5e548), en priorité **High**, est détaillé au [critère 5.2](../../contenus/5-2_compression-images/).
-
-{{% /tab %}}
-
 {{% tab tabName="Designers Éthiques" %}}
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
@@ -224,7 +224,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 - **la version mobile dépend de la densité de l'écran.** Un smartphone de 375 pixels de large et de densité 3 affiche 1 125 pixels physiques : une version mobile de 375 pixels y serait floue ;
 - **l'exemple de code fait de la direction artistique.** `<picture>` avec des conditions `media` impose une version selon la largeur de l'écran, sans tenir compte de sa densité. C'est la technique pour un **cadrage** différent ; pour la même image en plusieurs tailles, `srcset` et `sizes` laissent le navigateur choisir.
 
-Le guide renvoie aussi à [« La petite clinique des images responsives »](https://talks.nicolas-hoizey.com/b23Bwm/la-petite-clinique-des-images-responsives) de Nicolas Hoizey, qui passe en revue les erreurs courantes.
+Le guide renvoie aussi à [« La petite clinique des images responsives »](https://nicolas-hoizey.com/talks/2018/10/06/la-petite-clinique-des-images-responsives/) de Nicolas Hoizey, qui passe en revue les erreurs courantes.
 
 {{% /tab %}}
 
@@ -255,7 +255,7 @@ Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, 
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/) | 9 à 11 | toutes | 1 / 0 / 0 | ~24 Ko (1 %) |
 | [Site du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) | 2 | 0 | 2 / 1 / 2 | ~77 Ko (14 %) |
 
-**DiaLog** marque le critère **« Non validé »** dans sa [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf), à cause de son fond de carte, qui « devrait prévoir plusieurs variantes pour s'adapter à la taille de l'écran ». Le relevé lui donne raison : cette image d'arrière-plan fait 2 377 pixels de large pour 1 366 affichés, et pèse 211 Ko au lieu d'environ 110.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque le critère **« Non validé »**, à cause de son fond de carte, qui « devrait prévoir plusieurs variantes pour s'adapter à la taille de l'écran ». Le relevé lui donne raison : cette image d'arrière-plan fait 2 377 pixels de large pour 1 366 affichés, et pèse 211 Ko au lieu d'environ 110.
 
 **Le Musée d'arts de Nantes** marque le critère **« Validé »** dans sa [déclaration d'écoconception](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/). Chaque photo existe bien en quatre à neuf largeurs. Mais la plus grande version de chaque photo est l'**original envoyé** par le contributeur : l'image en tête de page y figure en JPEG de qualité maximale, **4,7 Mo** contre 628 Ko pour la version de 1 720 pixels. Sur un ordinateur de densité 2, le navigateur la choisit, et la page passe de 2,1 à 6,2 Mo. C'est le redimensionnement à l'envoi, demandé par le moyen de test, qui manque.
 
@@ -267,15 +267,13 @@ Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, 
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Les images sont souvent la plus grosse part du poids d'une page : le 6.4 est un levier majeur du budget du [critère 6.1](../6-1_poids-requetes-ecran/), à mesurer sur plusieurs densités d'écran.
-
+- les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/) (contenu vidéo, audio et animé porteur d'information) et [4.7](../../ux-ui/4-7_choix-sobre-format/) (choix du format le plus sobre) : avant tout, ils demandent si l'image est utile ;
+- le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : les images sont souvent la plus grosse part du poids d'une page, le 6.4 est donc un levier majeur de ce budget, à mesurer sur plusieurs densités d'écran ;
 - le [critère 5.1](../../contenus/5-1_format-images/) (format) : une image vectorielle entre d'office dans la première catégorie ;
 - le [critère 5.2](../../contenus/5-2_compression-images/) (compression) : le 6.4 règle le nombre de pixels, le 5.2 le poids de chaque pixel ;
-- le [critère 2.5](../../specifications/2-5_terminaux-affichage/) (terminaux d'affichage) présente les images responsives ;
-- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) : informer les contributeurs des dimensions attendues et réduire l'image avant l'envoi ;
-- le [critère 6.5](../6-5_chargement-ressources/) : le chargement différé et les images téléchargées sans être affichées.
-
-Avant tout, les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/) et [4.7](../../ux-ui/4-7_choix-sobre-format/) demandent si l'image est utile.
+- le [critère 2.5](../../specifications/2-5_terminaux-affichage/) (terminaux d'affichage) : il présente les images responsives ;
+- le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) (information sur les poids et formats de fichier attendus) : informer les contributeurs des dimensions attendues et réduire l'image avant l'envoi ;
+- le [critère 6.5](../6-5_chargement-ressources/) (chargement des seules ressources utiles) : le chargement différé et les images téléchargées sans être affichées.
 
 {{% /tab %}}
 {{< /tabs >}}

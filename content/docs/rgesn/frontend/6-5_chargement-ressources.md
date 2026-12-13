@@ -4,7 +4,7 @@ title: "6.5 - Chargement des seules ressources utiles"
 description: "Critère 6.5 du RGESN : différer le chargement des images, iframes et vidéos hors écran sans retarder l'image principale, charger le JavaScript d'une fonctionnalité quand elle sert, limiter les styles aux composants utilisés et repérer les ressources téléchargées sans jamais être affichées."
 icon: "downloading"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -103,13 +103,13 @@ new IntersectionObserver(async (entrees, observateur) => {
 }, { rootMargin: '600px' }).observe(conteneur);
 ```
 
-Les outils de build font de chaque `import()` un fichier séparé, sauf si la bibliothèque est aussi importée de façon statique ailleurs. Avec Symfony, un contrôleur Stimulus se charge à la demande grâce au commentaire `/* stimulusFetch: 'lazy' */`, placé avant `export default class` ([documentation de StimulusBundle](https://symfony.com/bundles/StimulusBundle/current/index.html#lazy-stimulus-controllers)).
+Les outils de build font de chaque `import()` un fichier séparé, sauf si la bibliothèque est aussi importée de façon statique ailleurs. Avec Symfony, un contrôleur Stimulus se charge à la demande grâce au commentaire `/* stimulusFetch: 'lazy' */`, placé avant `export default class` ([documentation de StimulusBundle](https://symfony.com/bundles/StimulusBundle#lazy-stimulus-controllers)).
 
-**4. CSS : ne charger que les composants utilisés.** Le [DSFR](https://github.com/GouvernementFR/dsfr#readme) se charge par composant, et chaque fichier existe en version `.main`, sans les styles pour Internet Explorer 11 : compressé, `dsfr.main.min.css` 1.15.4 pèse 77,5 Ko au lieu de 94,3 Ko, le noyau seul 24,9 Ko. Avec un autre framework CSS, [PurgeCSS](https://purgecss.com/) retire les sélecteurs inutilisés ; avec Hugo, l'option [`build.buildStats`](https://gohugo.io/configuration/build/#build-stats) lui fournit les classes de toutes les pages.
+**4. CSS : ne charger que les composants utilisés.** Le [DSFR](https://github.com/GouvernementFR/dsfr#readme) se charge par composant, et chaque fichier existe en version `.main`, sans les styles pour Internet Explorer 11 : compressé, `dsfr.main.min.css` 1.15.4 pèse 77,3 Ko au lieu de 94,1 Ko, le noyau seul 24,9 Ko. Avec un autre framework CSS, [PurgeCSS](https://purgecss.com/) retire les sélecteurs inutilisés ; avec Hugo, l'option [`build.buildStats`](https://gohugo.io/configuration/build/#build-stats) lui fournit les classes de toutes les pages.
 
-**5. Vérifier chaque préchargement.** Chaque `preload`, `prefetch` ou `preconnect` doit servir à tous les visiteurs de la page. La console de Chrome signale un `preload` inutilisé, le panneau **Performance** un « Unused preconnect ».
+**5. Vérifier chaque préchargement.** Chaque `preload`, `prefetch` ou `preconnect` doit servir à tous les visiteurs de la page. La console de Chrome signale un `preload` inutilisé, le panneau **Performances** (Performance) une « Préconnexion inutilisée » (« Unused preconnect »).
 
-**6. Mesurer le code inutilisé.** Dans Chrome et Edge, ouvrir le panneau [Coverage](https://developer.chrome.com/docs/devtools/coverage) (`Ctrl+Maj+P`, « Show Coverage »), cliquer sur **Reload**, puis utiliser la page. Il mesure ce qui n'a pas servi pendant l'enregistrement, pas ce qui est inutile : sur les quatre sites relevés, 61 à 91 % du code ne sert pas à la page d'accueil. Le levier, ce sont les gros blocs inutiles à **tous** les visiteurs, comme une bibliothèque qui ne sert que sur une autre page. [webpack-bundle-analyzer](https://github.com/webpack-contrib/webpack-bundle-analyzer) ou [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer) montrent les bibliothèques que contient un fichier.
+**6. Mesurer le code inutilisé.** Dans Chrome et Edge, ouvrir le panneau [Couverture](https://developer.chrome.com/docs/devtools/coverage) (Coverage) avec `Ctrl+Maj+P`, « Afficher la couverture », cliquer sur son bouton d'actualisation, puis utiliser la page. Il mesure ce qui n'a pas servi pendant l'enregistrement, pas ce qui est inutile : sur les quatre sites relevés, 61 à 91 % du code ne sert pas à la page d'accueil. Le levier, ce sont les gros blocs inutiles à **tous** les visiteurs, comme une bibliothèque qui ne sert que sur une autre page. [webpack-bundle-analyzer](https://github.com/webpack/webpack-bundle-analyzer) ou [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer) montrent les bibliothèques que contient un fichier.
 
 **7. Repérer les images téléchargées sans être affichées**, avec ce script à coller dans la console après avoir fait défiler la page (l'icône du site y apparaît aussi ; c'est normal) :
 
@@ -142,7 +142,7 @@ console.log(`${lignes.length} image(s) téléchargée(s) sans élément visible`
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-**Le navigateur charge d'avance.** Une image en `loading="lazy"` est téléchargée quand elle approche de l'écran. Testé le 30 octobre 2026, Chromium 155 charge tout ce qui se trouve à moins de cette distance sous l'écran, comme le prévoit son [code source](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/frame/settings.json5) :
+**Le navigateur charge d'avance.** Une image en `loading="lazy"` est téléchargée quand elle approche de l'écran. Testé le 30 octobre 2026, Chromium 155 charge tout ce qui se trouve à moins de cette distance sous l'écran, comme le prévoit son [code source](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/core/frame/settings.json5) :
 
 | Connexion estimée par Chromium | Images | Iframes |
 |---|---:|---:|
@@ -192,20 +192,6 @@ Exemple : la fenêtre « Paramètres d'affichage » du DSFR, fermée, appelle se
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
-{{% tab tabName="RWEB (GreenIT)" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
-
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache six fiches au critère 6.5 :
-
-- [**RWEB 0051 — « Utiliser le chargement paresseux »**](https://rweb.greenit.fr/fr/fiches/RWEB_0051-utiliser-le-chargement-paresseux) (priorité 5/5) : `loading="lazy"` sur les images et iframes « en dessous de la ligne de flottaison » ;
-- [**RWEB 0046 — « Ne charger des données ou du code que lorsque c'est indispensable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0046-ne-charger-des-donneesdu-code-que-lorsqu-elles-sontil-est-necessaire) : pas de `preload`, `prefetch` ou `preconnect` pour une ressource « utilisée uniquement sous certaines conditions » ;
-- [**RWEB 0015 — « N'utilisez que les portions indispensables des bibliothèques JavaScript et frameworks CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0015-n-utilisez-que-les-portions-indispensables-des-bibliotheques-javascript-et-frameworks-css) (priorité 5/5). Les « 17 Ko » économisés par la version « slim » de jQuery sont non compressés : l'écart n'est que de 6 Ko en gzip ;
-- [**RWEB 0035 — « Limiter le nombre de CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0035-limiter-le-nombre-de-css) (priorité 5/5) : une feuille par media query, que le navigateur « dépriorise ». Il la télécharge quand même : dans Chromium 155 et Firefox 158, une feuille `media="print"` est téléchargée à chaque chargement ;
-- [**RWEB 0069 — « Bien choisir son thème et limiter les extensions dans un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0069-bien-choisir-son-theme-et-limiter-le-nombre-d-extensions-dans-un-cms) et [**RWEB 0022 — « Favoriser un développement sur-mesure à l'usage d'un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0022-favoriser-un-developpement-sur-mesure-a-l-usage-d-un-cms), car « chaque extension ajoute ses données en base, ses fichiers CSS et JavaScript ». Sous WordPress, le [RWP](https://rwp.greenit.fr/) conseille de supprimer les extensions inutilisées ([RWP 3.05](https://rwp.greenit.fr/fr/fiches/RWP_3.05-limiter-le-nombre-d_extensions)) et, dès l'installation, ce qui ne sert pas, comme le script des émojis ajouté à chaque page ([RWP 1.02](https://rwp.greenit.fr/fr/fiches/RWP_1.02-nettoyer-des-l-installation), dont le code pour les dégradés utilise une fonction obsolète depuis WordPress 6.3).
-
-{{% /tab %}}
-
 {{% tab tabName="INR - GR491" %}}
 
 Profil(s) métier concerné(s) : `Développeur`
@@ -214,6 +200,20 @@ Dans la famille Frontend du [GR491](https://gr491.isit-europe.org/) (INR) :
 
 - la [recommandation n°9](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) demande : [« Est-ce que le lazy load apporte un gain (poids de la page, ressource CPU) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-lors-du-chargement-du-service-sur-le-29fe88) Elle estime qu'il agit « sans vraiment réduire le volume de chargement ». Il le réduit pourtant pour chaque visiteur qui ne fait pas défiler toute la page : 528 Ko au Musée d'arts de Nantes ;
 - la [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) contient deux critères en priorité **High** : [« Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-bien-souvent-les-composants-issus-de-bibliotheques-83dc17) et [« Les dépendances non utilisées sont-elles identifiées et retirées ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-les-arbres-de-dependance-donnent-la-cartographie-d4ea50), à contrôler avec « CHROME : console / coverage ».
+
+{{% /tab %}}
+
+{{% tab tabName="RWEB (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache six fiches au critère 6.5 :
+
+- [**RWEB 0051 — « Utiliser le chargement paresseux »**](https://rweb.greenit.fr/fr/fiches/RWEB_0051-utiliser-le-chargement-paresseux) (notée **5/5** en impact environnemental et **5/5** en priorité) : `loading="lazy"` sur les images et iframes « en dessous de la ligne de flottaison » ;
+- [**RWEB 0046 — « Ne charger des données ou du code que lorsque c'est indispensable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0046-ne-charger-des-donneesdu-code-que-lorsqu-elles-sontil-est-necessaire) : pas de `preload`, `prefetch` ou `preconnect` pour une ressource « utilisée uniquement sous certaines conditions » ;
+- [**RWEB 0015 — « N'utilisez que les portions indispensables des bibliothèques JavaScript et frameworks CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0015-n-utilisez-que-les-portions-indispensables-des-bibliotheques-javascript-et-frameworks-css) (notée **4/5** en impact environnemental et **5/5** en priorité). Les « 17 Ko » économisés par la version « slim » de jQuery sont non compressés : l'écart n'est que de 6 Ko en gzip ;
+- [**RWEB 0035 — « Limiter le nombre de CSS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0035-limiter-le-nombre-de-css) (notée **4/5** en impact environnemental et **5/5** en priorité) : une feuille par media query, que le navigateur « dépriorise ». Il la télécharge quand même : dans Chromium 155 et Firefox 158, une feuille `media="print"` est téléchargée à chaque chargement ;
+- [**RWEB 0069 — « Bien choisir son thème et limiter les extensions dans un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0069-bien-choisir-son-theme-et-limiter-le-nombre-d-extensions-dans-un-cms) et [**RWEB 0022 — « Favoriser un développement sur-mesure à l'usage d'un CMS »**](https://rweb.greenit.fr/fr/fiches/RWEB_0022-favoriser-un-developpement-sur-mesure-a-l-usage-d-un-cms), car « chaque extension ajoute ses données en base, ses fichiers CSS et JavaScript ». Sous WordPress, le [RWP](https://rwp.greenit.fr/) conseille de supprimer les extensions inutilisées ([RWP 3.05](https://rwp.greenit.fr/fr/fiches/RWP_3.05-limiter-le-nombre-d_extensions)) et, dès l'installation, ce qui ne sert pas, comme le script des émojis ajouté à chaque page ([RWP 1.02](https://rwp.greenit.fr/fr/fiches/RWP_1.02-nettoyer-des-l-installation), dont le code pour les dégradés utilise une fonction obsolète depuis WordPress 6.3).
 
 {{% /tab %}}
 
@@ -252,7 +252,7 @@ Attention à l'exemple de [**« Defer the loading of non-critical resources »**
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Quatre pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155, sans cache ni consentement aux cookies, sur un écran de 1 366 × 768 pixels, puis après défilement complet. Le code non utilisé est mesuré comme le fait le panneau Coverage.
+Quatre pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155, sans cache ni consentement aux cookies, sur un écran de 1 366 × 768 pixels, puis après défilement complet. Le code non utilisé est mesuré comme le fait le panneau Couverture.
 
 | Site | Poids au chargement | Ajouté par le défilement | JavaScript : transféré, non exécuté | CSS : transféré, non utilisé |
 |---|---:|---:|---:|---:|
@@ -263,7 +263,7 @@ Quatre pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155,
 
 Ces proportions sont courantes (voir l'étape 6 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre)) ; les constats ci-dessous portent sur ce qui ne sert à aucun visiteur.
 
-**DiaLog** marque le critère **« Validé »** dans sa [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf). Pourtant, sa page d'accueil, sans carte, télécharge MapLibre GL JS, la bibliothèque cartographique (276 Ko compressée) : dans le [code source](https://github.com/MTES-MCT/dialog), quatre contrôleurs Stimulus l'importent sans le commentaire `stimulusFetch: 'lazy'`. Les rendre différés ramènerait l'accueil sous le budget de 900 Ko que DiaLog s'est fixé (voir le [critère 6.1](../6-1_poids-requetes-ecran/)).
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque le critère **« Validé »**. Pourtant, sa page d'accueil, sans carte, télécharge MapLibre GL JS, la bibliothèque cartographique (276 Ko compressée) : dans le [code source](https://github.com/MTES-MCT/dialog), quatre contrôleurs Stimulus l'importent sans le commentaire `stimulusFetch: 'lazy'`. Les rendre différés ramènerait l'accueil sous le budget de 900 Ko que DiaLog s'est fixé (voir le [critère 6.1](../6-1_poids-requetes-ecran/)).
 
 **Le Musée d'arts de Nantes** classe le critère **« En cours de validation »** dans sa [déclaration d'écoconception](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/). Son chargement différé est efficace : 528 Ko d'images ne sont téléchargés qu'au défilement. Mais l'image principale (628 Ko) porte `loading="lazy"` à côté de `fetchpriority="high"` : elle n'est demandée qu'à 0,28 s, après la feuille de style.
 
@@ -277,12 +277,11 @@ Ces proportions sont courantes (voir l'étape 6 de l'onglet [« Mise en œuvre �
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Le 6.5 complète les leviers du budget fixé par le [critère 6.1](../6-1_poids-requetes-ecran/) : le cache ([6.2](../6-2_cache-navigateur/)), la compression ([6.3](../6-3_compression-ressources/)) et le redimensionnement ([6.4](../6-4_dimensions-images/)) allègent une ressource, le 6.5 la retire. Voir aussi :
-
-- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) : `preload="none"` pour les vidéos et les sons ;
-- le [critère 4.2](../../ux-ui/4-2_defilement-infini/) : la pagination plutôt que le défilement infini ;
-- les critères [2.10](../../specifications/2-10_services-tiers/) et [4.4](../../ux-ui/4-4_activation-service-tiers/) : la façade pour les services tiers ;
-- les critères [2.9](../../specifications/2-9_composants-interface/) et [3.1](../../architecture/3-1_architecture-composants/) : choisir des bibliothèques modulaires avant le développement.
+- le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : le 6.5 complète les leviers de ce budget ; le cache ([6.2](../6-2_cache-navigateur/)), la compression ([6.3](../6-3_compression-ressources/)) et le redimensionnement ([6.4](../6-4_dimensions-images/)) allègent une ressource, le 6.5 la retire ;
+- le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) (désactivation de la lecture automatique) : `preload="none"` pour les vidéos et les sons ;
+- le [critère 4.2](../../ux-ui/4-2_defilement-infini/) (absence de défilement infini) : la pagination plutôt que le défilement infini ;
+- les critères [2.10](../../specifications/2-10_services-tiers/) (impacts environnementaux des services tiers) et [4.4](../../ux-ui/4-4_activation-service-tiers/) (décision de l'utilisateur sur l'activation d'un service tiers) : la façade pour les services tiers ;
+- les critères [2.9](../../specifications/2-9_composants-interface/) (composants d'interface prêts à l'emploi) et [3.1](../../architecture/3-1_architecture-composants/) (architecture, ressources et composants écoconçus) : choisir des bibliothèques modulaires avant le développement.
 
 {{% /tab %}}
 {{< /tabs >}}

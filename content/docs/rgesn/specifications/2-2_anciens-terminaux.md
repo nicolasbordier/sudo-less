@@ -4,7 +4,7 @@ title: "2.2 - Anciens modèles de terminaux"
 description: "Critère 2.2 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique sur des équipements anciens (7 à 10 ans), pour limiter leur renouvellement prématuré."
 icon: "history"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -67,7 +67,7 @@ Quelques précisions importantes :
 Selon la nature du service :
 
 - **Application native** : tester les fonctionnalités critiques sur un équipement (smartphone, tablette, TV connectée…) mis sur le marché il y a 7 ans ou plus, dans la dernière version d'OS proposée par cet équipement.
-- **Navigateur web** : tester les fonctionnalités critiques sur un PC portable (ou tout autre terminal cohérent avec les cibles utilisatrices définies au [critère 1.2](../../strategie/1-2_cibles-utilisatrices/)) équipé d'un microprocesseur mis sur le marché il y a 10 ans ou plus.
+- **Navigateur web** : tester les fonctionnalités critiques sur un PC portable (ou tout autre terminal cohérent avec les cibles utilisatrices définies au critère 1.2) équipé d'un microprocesseur mis sur le marché il y a 10 ans ou plus.
 - **Autres services** : tester sur un terminal mis sur le marché il y a 7 ans ou plus.
 
 Les **caractéristiques matérielles et logicielles** de l'équipement ancien testé doivent être indiquées dans la **déclaration d'écoconception**. Tenir compte du moment où l'évaluation est réalisée, et non de la date de mise en ligne du service. Le critère est validé si le service est utilisable dans ces conditions.

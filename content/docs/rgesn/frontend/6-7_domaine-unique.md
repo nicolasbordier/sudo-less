@@ -4,7 +4,7 @@ title: "6.7 - Ressources statiques sur un même domaine"
 description: "Critère 6.7 du RGESN : servir toutes les ressources en HTTP/2 ou HTTP/3, regrouper les ressources statiques sur un seul nom de domaine et vérifier le protocole et les domaines de chaque page."
 icon: "dns"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-30T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -70,7 +70,7 @@ Le critère est validé si (conditions cumulatives) :
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
 
-**1. Relever le protocole et les domaines de chaque type de page.** Dans l'onglet **Réseau** des outils de développement, afficher les colonnes **Protocol** (`h2`, `h3` ou `http/1.1`) et **Domain**. Ou coller ce script dans la console, après le chargement :
+**1. Relever le protocole et les domaines de chaque type de page.** Dans l'onglet **Réseau** des outils de développement, afficher les colonnes **Protocole** (`h2`, `h3` ou `http/1.1`) et **Domaine** (Protocol et Domain en anglais). Ou coller ce script dans la console, après le chargement :
 
 ```js
 const hotes = {};
@@ -125,23 +125,23 @@ Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="INR - GR491" %}}
+
+Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+
+Dans la [recommandation n°6 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=6) du [GR491](https://gr491.isit-europe.org/) (INR), le critère [« Combien de domaines différents sont utilisés ? »](https://gr491.isit-europe.org/crit.php?id=6-frontend-les-mecanismes-de-cache-et-la-mise-2613c3), en priorité **Low**, demande : « Utilisez-vous plus de 5 domaines différents ? Est-ce vraiment justifié ? » Ses précisions : « L'utilisation de nombreux domaines est inefficace à la fois d'un point de vue performance et NR », alors que le cache et l'accès aux ressources sont facilités « lorsque le nombre de sources sont réduites ».
+
+{{% /tab %}}
+
 {{% tab tabName="RWEB (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache trois fiches au critère 6.7 :
 
-- [**RWEB 0083 — « Privilégier HTTP/2 à HTTP/1 »**](https://rweb.greenit.fr/fr/fiches/RWEB_0083-privilegier-http2-a-http1) (priorité 5/5) présente le multiplexage, la priorisation et la compression des en-têtes. Son principe de validation : **aucune** requête en HTTP/1. Elle cite aussi le « push serveur », à ne plus utiliser : Chrome l'a [désactivé](https://developer.chrome.com/blog/removing-push) en 2022, dans sa version 106, au profit de la réponse `103 Early Hints` ;
-- [**RWEB 0082 — « Limiter le nombre de domaines servant les ressources »**](https://rweb.greenit.fr/fr/fiches/RWEB_0082-limiter-le-nombre-de-domaines-servant-les-ressources) : chaque domaine demande une connexion de plus. Son seuil de **cinq** domaines est celui du GR491 ; le RGESN est plus strict pour les ressources statiques, avec **un seul** domaine, hors services tiers ;
-- [**RWEB 0081 — « Héberger les ressources statiques sur un domaine sans cookie »**](https://rweb.greenit.fr/fr/fiches/RWEB_0081-heberger-les-ressources-cssjs-sur-un-domaine-sans-cookie) propose un domaine séparé, `media.domain.tld`, pour ne pas envoyer les cookies avec chaque image. C'est une pratique pensée pour HTTP/1.1 : HTTP/2 compresse les en-têtes répétés ([HPACK, RFC 7541](https://www.rfc-editor.org/rfc/rfc7541)), alors qu'un domaine de plus coûte toujours une connexion de plus.
-
-{{% /tab %}}
-
-{{% tab tabName="INR - GR491" %}}
-
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
-
-Dans la [recommandation n°6 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=6) du [GR491](https://gr491.isit-europe.org/) (INR), le critère [« Combien de domaines différents sont utilisés ? »](https://gr491.isit-europe.org/crit.php?id=6-frontend-les-mecanismes-de-cache-et-la-mise-2613c3), en priorité **Low**, demande : « Utilisez-vous plus de 5 domaines différents ? Est-ce vraiment justifié ? » Ses précisions : « L'utilisation de nombreux domaines est inefficace à la fois d'un point de vue performance et NR », alors que le cache et l'accès aux ressources sont facilités « lorsque le nombre de sources sont réduites ».
+- [**RWEB 0083 — « Privilégier HTTP/2 à HTTP/1 »**](https://rweb.greenit.fr/fr/fiches/RWEB_0083-privilegier-http2-a-http1) (notée **4/5** en impact environnemental et **5/5** en priorité) présente le multiplexage, la priorisation et la compression des en-têtes. Son principe de validation : **aucune** requête en HTTP/1. Elle cite aussi le « push serveur », à ne plus utiliser : Chrome l'a [désactivé](https://developer.chrome.com/blog/removing-push) en 2022, dans sa version 106, au profit de la réponse `103 Early Hints` ;
+- [**RWEB 0082 — « Limiter le nombre de domaines servant les ressources »**](https://rweb.greenit.fr/fr/fiches/RWEB_0082-limiter-le-nombre-de-domaines-servant-les-ressources) : chaque domaine demande une connexion de plus. Son seuil de **cinq** domaines est celui du GR491 ; le RGESN est plus strict pour les ressources statiques, avec **un seul** domaine, hors services tiers. Sa seule exception est un domaine séparé pour les ressources statiques : son exemple sépare le serveur applicatif, `www.domain.tld`, du serveur de médias « cookie-less », `media.domain.tld`, pour ne pas envoyer un cookie avec chaque image. C'est une pratique pensée pour HTTP/1.1 : HTTP/2 compresse les en-têtes répétés ([HPACK, RFC 7541](https://www.rfc-editor.org/rfc/rfc7541)), alors qu'un domaine de plus coûte toujours une connexion de plus ;
+- [**RWEB 0081 — « Héberger les ressources statiques sur un domaine sans cookie »**](https://rweb.greenit.fr/fr/fiches/RWEB_0081-heberger-les-ressources-cssjs-sur-un-domaine-sans-cookie) part du stockage : pour ne pas multiplier les domaines, « le plus simple est de regrouper toutes les ressources statiques sur un seul service de stockage en ligne », comme le service S3 d'Amazon. Son principe de validation rejoint le RGESN : **au plus un** domaine servant des ressources statiques avec un cookie.
 
 {{% /tab %}}
 
@@ -151,7 +151,7 @@ Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent les deux conditions du critère :
 
-- le critère de succès « Protocol efficiency » de la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing), déjà cité au [critère 3.3](../../architecture/3-3_evolution-protocoles/), demande d'« adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead » ;
+- le critère de succès « Protocol efficiency » de la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing), que cite aussi le [critère 3.3](../../architecture/3-3_evolution-protocoles/), demande d'« adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead » ;
 - la fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) touche la seconde, car un CDN sert souvent les ressources statiques depuis un domaine à part. Le W3C ne le recommande « only where it provides clear benefits », et pour un public uniquement local, conseille de « prefer geographically close hosting instead ».
 
 {{% /tab %}}
@@ -177,13 +177,13 @@ Les pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155, au
 
 **Tous regroupent leurs ressources statiques sur leur propre domaine.** Aucun n'annonce HTTP/3 pour ce domaine, ce qui n'est pas exigé.
 
-**Le Musée d'arts de Nantes** marque le critère **« Validé »** dans sa [déclaration d'écoconception](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) : « Les ressources statiques sont bien regroupées sur un même domaine (mais les cookies ne devraient pas être utilisés pour ceux-ci). » Le regroupement est confirmé, mais le site répond en **HTTP/1.1**, au navigateur comme à curl : la première condition n'est pas remplie. Le navigateur ouvre six connexions chiffrées vers le site, et chaque requête porte ses en-têtes en entier, dont 455 octets de cookies sur onze ressources statiques. Le serveur étant Nginx, activer HTTP/2 tient en une ligne et réglerait aussi la question des cookies.
+**Le Musée d'arts de Nantes** marque le critère **« Validé »** dans sa [déclaration d'écoconception](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) : « Les ressources statiques sont bien regroupées sur un même domaine (mais les cookies ne devraient pas être utilisés pour ceux-ci). » Le regroupement est confirmé, mais le site répond en **HTTP/1.1**, au navigateur comme à curl : la première condition n'est pas remplie. Le navigateur ouvre six connexions chiffrées vers le site, et chaque requête porte ses en-têtes en entier, cookies compris. Le serveur étant Nginx, activer HTTP/2 tient en une ligne et réglerait aussi la question des cookies.
 
-**DiaLog** marque le critère **« Validé »** dans sa [déclaration du 23 avril 2025](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) : les ressources hébergées sont « distribuées via du HTTP2 depuis notre propre domaine ». C'est exact pour la page d'accueil, dont la mesure d'audience vient d'un service tiers, stats.beta.gouv.fr. La page de la carte charge en plus les icônes et les polices du style de carte depuis openmaptiles.github.io et openmaptiles.geo.data.gouv.fr, ce dernier en HTTP/1.1. Hébergées sur dialog.beta.gouv.fr, elles passeraient par la connexion déjà ouverte. Les tuiles de l'IGN (data.geopf.fr) restent un service tiers.
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque le critère **« Validé »** : les ressources hébergées sont « distribuées via du HTTP2 depuis notre propre domaine ». C'est exact pour la page d'accueil, dont la mesure d'audience vient d'un service tiers, stats.beta.gouv.fr. La page de la carte charge en plus les icônes et les polices du style de carte depuis openmaptiles.github.io et openmaptiles.geo.data.gouv.fr, ce dernier en HTTP/1.1. Hébergées sur dialog.beta.gouv.fr, elles passeraient par la connexion déjà ouverte. Les tuiles de l'IGN (data.geopf.fr) restent un service tiers.
 
-**SPOTE** envoie un cookie d'une cinquantaine d'octets avec chacune de ses 34 ressources statiques : moins de 2 Ko en tout, en HTTP/2. Un domaine sans cookie, comme le propose RWEB 0081, n'apporterait presque rien.
+**SPOTE** envoie un cookie d'une cinquantaine d'octets avec chacune de ses 34 ressources statiques : moins de 2 Ko en tout, en HTTP/2. Un domaine sans cookie, comme le propose l'exemple de RWEB 0082, n'apporterait presque rien.
 
-**Le site du RGESN**, hébergé sur GitHub Pages comme celui-ci, sert tout en HTTP/2 depuis son propre domaine ; seule sa mesure d'audience vient de stats.data.gouv.fr. [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) marque le critère « Validé » : « Toutes les ressources sont hébergées sur face.din.developpement-durable.gouv.fr », et son serveur répond lui aussi en HTTP/2.
+**Le site du RGESN**, hébergé sur GitHub Pages, sert tout en HTTP/2 depuis son propre domaine ; seule sa mesure d'audience vient de stats.data.gouv.fr. [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque le critère « Validé » : « Toutes les ressources sont hébergées sur face.din.developpement-durable.gouv.fr », et son serveur répond lui aussi en HTTP/2.
 
 {{% /tab %}}
 

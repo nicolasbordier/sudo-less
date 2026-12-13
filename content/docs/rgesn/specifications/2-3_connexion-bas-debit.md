@@ -4,7 +4,7 @@ title: "2.3 - Connexion bas débit ou hors connexion"
 description: "Critère 2.3 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique via une connexion bas débit (3G, 512 Kbit/s) ou hors connexion."
 icon: "wifi_off"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -80,7 +80,7 @@ Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 | 3G, profil « Regular 3G » des outils de développement de Firefox | 750 kbit/s | 250 kbit/s | 100 ms |
 | Fixe bas débit | 512 kbit/s | 256 kbit/s | 100 ms |
 
-**2. Calculer le temps minimal** avant de tester : le poids transféré fixe un plancher. À 512 kbit/s, chaque Mo transféré demande au moins 16 secondes (8 000 kbit ÷ 512), latence non comprise : un parcours qui transfère 3 Mo ne descend pas sous 47 secondes. C'est le budget du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) qui rend un service utilisable à bas débit.
+**2. Calculer le temps minimal** avant de tester : le poids transféré fixe un plancher. À 512 kbit/s, chaque Mo transféré demande près de 16 secondes (8 000 kbit ÷ 512), latence non comprise : un parcours qui transfère 3 Mo ne descend pas sous 47 secondes. C'est le budget du [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) qui rend un service utilisable à bas débit.
 
 **3. Tester les parcours critiques sous chaque profil**, au navigateur avec un profil personnalisé des outils de développement (voir [« Outils de test »](#complement-outils-de-test)), ou automatiquement. Avec sitespeed.io, d'après sa documentation, le profil fixe s'écrit ainsi (sous Linux, la limitation demande d'abord `sudo modprobe ifb numifbs=1` sur la machine hôte) :
 
