@@ -187,7 +187,7 @@ Elle donne ainsi des repères que le RGESN ne chiffre pas : **un ou deux clics**
 
 Profil(s) métier concerné(s) : `Développeur`
 
-La fiche [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) propose de respecter les préférences **déjà** exprimées dans le système ou le navigateur. Leur prise en charge est très inégale :
+La fiche [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) propose de respecter les préférences **déjà** exprimées dans le système ou le navigateur. Leur prise en charge est très inégale :
 
 - **`prefers-reduced-motion`** est prise en charge partout. Préférence d'accessibilité, elle supprime aussi des animations coûteuses en calcul ;
 - **`prefers-reduced-data`** n'est prise en charge par aucun navigateur, d'après [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-data), et l'en-tête **`Save-Data`** reste [expérimental](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Save-Data).

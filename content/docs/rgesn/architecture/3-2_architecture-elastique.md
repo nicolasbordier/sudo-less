@@ -173,7 +173,7 @@ Les cinq autres portent sur les connexions aux bases de données ([RWEB 0024](ht
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une recommandation qui correspond au [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) du critère, dans le critère de succès « Automated scaling » de la fiche [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely) : « Regularly review infrastructure utilization and reduce allocated capacity when resources are consistently underused. […] Use autoscaling, buffering, throttling and other techniques to scale resource utilization to avoid overprovisioning. »
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une recommandation qui correspond au [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) du critère, dans le critère de succès « Automated scaling » de la fiche [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely) : « Regularly review infrastructure utilization and reduce allocated capacity when resources are consistently underused. […] Use autoscaling, buffering, throttling and other techniques to scale resource utilization to avoid overprovisioning. »
 
 {{% /tab %}}
 {{< /tabs >}}

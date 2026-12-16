@@ -183,7 +183,7 @@ Cette recommandation élargit la question au-delà du seul responsive design, en
 
 Profil(s) métier concerné(s) : `Designer`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère dans [**« Ensure layouts work for different devices and requirements »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-layouts-work-for-different-devices-and-requirements). Le critère de succès « Device-adaptable » demande un affichage qui fonctionne « across devices and screen sizes such as phones, tablets, laptops, desktops, TVs, and emerging platforms ». « Progressive enhancement » demande de partir d'une base en HTML, sans dépendre du style ni de l'interaction pour les fonctions essentielles, ce qui rejoint le [critère 2.4](../2-4_anciennes-versions-os/).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère dans [**« Ensure layouts work for different devices and requirements »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-layouts-work-for-different-devices-and-requirements). Le critère de succès « Device-adaptable » demande un affichage qui fonctionne « across devices and screen sizes such as phones, tablets, laptops, desktops, TVs, and emerging platforms ». « Progressive enhancement » demande de partir d'une base en HTML, sans dépendre du style ni de l'interaction pour les fonctions essentielles, ce qui rejoint le [critère 2.4](../2-4_anciennes-versions-os/).
 
 {{% /tab %}}
 {{< /tabs >}}

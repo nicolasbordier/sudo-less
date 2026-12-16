@@ -184,7 +184,7 @@ Deux limites de l'article 25 expliquent l'intérêt du critère RGESN :
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Marketing`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une fiche dédiée, [**« Avoid being manipulative or deceptive »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-being-manipulative-or-deceptive). Son premier critère de succès, « Deceptive design patterns », demande : « Avoid deceptive design patterns that pressure or mislead users. This includes practices such as bait and switch, hidden fees, or fake scarcity. »
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« Avoid being manipulative or deceptive »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-being-manipulative-or-deceptive). Son premier critère de succès, « Deceptive design patterns », demande : « Avoid deceptive design patterns that pressure or mislead users. This includes practices such as bait and switch, hidden fees, or fake scarcity. »
 
 La fiche étend le sujet à trois domaines que le RGESN ne range pas dans ce critère :
 

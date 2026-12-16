@@ -220,7 +220,7 @@ La déclinaison WordPress de RWEB, le [RWP](https://rwp.greenit.fr/), reprend le
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont un critère de succès « Server-side caching » dans la fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access). Il reprend le 7.1 (« Ensure cached content is invalidated and/or refreshed when the underlying content changes ») et ajoute deux réserves :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont un critère de succès « Server-side caching » dans la fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access). Il reprend le 7.1 (« Ensure cached content is invalidated and/or refreshed when the underlying content changes ») et ajoute deux réserves :
 
 - n'appliquer le cache que là où il apporte « a clear benefit », car un cache se maintient ;
 - quand une copie dépend des droits de l'utilisateur, la réserver aux personnes autorisées, et seulement tant qu'elles le restent.

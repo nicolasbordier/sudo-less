@@ -191,7 +191,7 @@ Son exemple, présenté comme « une base Oracle en Java », utilise en fait Ber
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent le 7.2 dans deux fiches :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le 7.2 dans deux fiches :
 
 - dans [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), que cite aussi le critère [5.8](../../contenus/5-8_archivage-suppression/), le critère de succès « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
 - dans [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Data lifecycle controls » cite la durée de vie (« Time-to-Live (TTL) »), l'anonymisation et la minimisation des données stockées.

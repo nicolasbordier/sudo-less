@@ -188,7 +188,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers trois recommandations complémentaires :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers trois recommandations complémentaires :
 
 - [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) : « Disable autoplay for audio, video, and other media by default. Ensure users can control playback and resolution. Inform users about media length, format, and expected data use. »
 - [**« Ensure animation is proportionate and easy to control »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-animation-is-proportionate-and-easy-to-control) : « Let users start, pause, stop, or control animated and moving content » et limiter le nombre et la fréquence des animations pour réduire la distraction et la charge de rendu.

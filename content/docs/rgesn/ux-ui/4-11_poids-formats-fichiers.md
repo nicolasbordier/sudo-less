@@ -230,7 +230,7 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent le volet téléchargement dans la fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « Labels and choice » :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le volet téléchargement dans la fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « Labels and choice » :
 
 - « Show users the document name, format, size, and a short summary before download. »
 - « Let users choose the most suitable format and language. »

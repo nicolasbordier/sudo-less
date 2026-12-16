@@ -194,7 +194,7 @@ Dans une [interview donnée aux Designers Éthiques](https://livre-ethique-numer
 
 Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
 
 - [**« Design efficient and streamlined user journeys »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-efficient-and-streamlined-user-journeys) : « Design user journeys that are clear and efficient. Use established design patterns that people already understand. » La même fiche recommande de fournir un plan de site lisible par un humain pour les services complexes, et une navigation claire permettant de trouver rapidement le contenu recherché.
 - [**« Audit and test for bugs or issues requiring resolution »**](https://www.w3.org/TR/web-sustainability-guidelines/#audit-and-test-for-bugs-or-issues-requiring-resolution), critère de succès « Performance testing » : « Identify and resolve bottlenecks or issues in the underlying code or infrastructure which could impact sustainability and performance to encourage a smooth, frictionless user journey. Account for both simulated and real-world metrics. Monitor performance across every release cycle using appropriate tooling or through research and auditing. » Ce suivi à chaque publication correspond au suivi dans la durée demandé par le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).

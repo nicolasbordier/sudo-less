@@ -176,7 +176,7 @@ Le guide met en avant la stratégie du **System Font Stack** (utiliser en priori
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont une fiche dédiée, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), que cite aussi le [critère 2.9](../../specifications/2-9_composants-interface/) : « Limit the number and complexity of downloaded fonts. When using variable fonts, restrict supported axes and ranges to only those required by the project to reduce file size. »
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), que cite aussi le [critère 2.9](../../specifications/2-9_composants-interface/) : « Limit the number and complexity of downloaded fonts. When using variable fonts, restrict supported axes and ranges to only those required by the project to reduce file size. »
 
 Elle détaille aussi le sous-ensemble de caractères, que le RGESN évoque seulement (« l'usage des glyphes nécessaires ») : « Remove unused font styles, weights, and character sets. Subset fonts based on explicitly supported languages, scripts, and Unicode ranges required by the project. »
 

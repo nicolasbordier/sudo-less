@@ -153,7 +153,7 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent les deux volets du critère :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent les deux volets du critère :
 
 - [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support) demande de tester avec des connexions lentes, limitées ou instables (« slow, restricted or unstable connections ») ;
 - [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access) demande de garder les contenus et fonctions essentiels disponibles pendant une coupure du réseau (« Keep essential content and functionality available during network interruptions »), par exemple avec une Progressive Web App et un Service Worker. Elle étend ainsi au web le mode hors ligne que le RGESN recommande aux applications natives.

@@ -172,7 +172,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que citent aussi les critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que citent aussi les critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
 
 - « Inform users about media length, format, and expected data use. »
 - « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives. »

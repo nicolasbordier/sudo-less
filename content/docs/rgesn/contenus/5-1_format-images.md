@@ -211,7 +211,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 Profil(s) métier concerné(s) : `Développeur`
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), que cite aussi le [critère 5.2](../5-2_compression-images/#sources-w3c-web-sustainability-guidelines), couvre le 5.1 dans son critère de succès **Optimized media** : « Use widely supported, efficient formats that enable native presentation or playback where possible. » Son exemple de code est un élément `<picture>` qui propose l'AVIF, puis le WebP, avec un JPEG en dernier recours : le schéma de l'étape 3 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que cite aussi le [critère 5.2](../5-2_compression-images/#sources-w3c-web-sustainability-guidelines), couvre le 5.1 dans son critère de succès **Optimized media** : « Use widely supported, efficient formats that enable native presentation or playback where possible. » Son exemple de code est un élément `<picture>` qui propose l'AVIF, puis le WebP, avec un JPEG en dernier recours : le schéma de l'étape 3 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
 {{% /tab %}}
 {{< /tabs >}}

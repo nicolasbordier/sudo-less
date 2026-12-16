@@ -71,30 +71,30 @@ Le critère est validé si le service numérique démontre dans sa déclaration 
 
 Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
 
-**1. Choisir le plus petit modèle qui atteint le niveau de satisfaction** du [critère 9.1](../9-1_necessite-entrainement/), en comparant plusieurs tailles sur des questions réelles du service. Pour une tâche de classement ou d'extraction, essayer d'abord un modèle spécialisé ([critère 9.2](../9-2_methode-apprentissage/)).
+**1. Choisir le plus petit modèle qui atteint le niveau de satisfaction** du [critère 9.1](../9-1_necessite-entrainement/), en comparant plusieurs tailles sur des questions réelles du service. Pour une tâche de classement ou d'extraction, essayer d'abord un modèle spécialisé ([critère 9.2](../9-2_methode-apprentissage/)). Pour une première sélection, l'[AI Energy Score](https://huggingface.github.io/AIEnergyScore/) de Hugging Face compare, tâche par tâche, l'énergie mesurée de nombreux modèles sur une même carte graphique, avec une note d'une à cinq étoiles ; il ne dit rien de la qualité des réponses.
 
-**2. Limiter la longueur des réponses et du contexte envoyé** : un plafond de jetons (`max_tokens` dans la plupart des API) adapté au besoin, et une consigne de concision dans les instructions du modèle. En entrée, n'envoyer que les passages utiles d'un document plutôt que le document entier. Pour une longue conversation, résumer ou tronquer l'historique plutôt que de le renvoyer en entier à chaque question (voir l'onglet « Ordres de grandeur »).
+**2. Limiter la longueur des réponses et du contexte envoyé** : un plafond de jetons (`max_tokens` dans la plupart des API) adapté au besoin, et une consigne de concision dans les instructions du modèle. En entrée, n'envoyer que les passages utiles d'un document plutôt que le document entier. Pour une longue conversation, résumer ou tronquer l'historique plutôt que de le renvoyer en entier à chaque question (voir l'onglet [« Ordres de grandeur »](#complement-ordres-de-grandeur)).
 
 **3. N'appeler le modèle que sur une action de l'utilisateur**, jamais à chaque frappe ([critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/)).
 
-**4. Réutiliser les réponses aux questions identiques**, avec un cache à durée limitée ([critère 7.1](../../backend/7-1_cache-serveur/)), comme le fait compar:IA (voir les retours d'expériences).
+**4. Réutiliser les réponses aux questions identiques**, avec un cache à durée limitée ([critère 7.1](../../backend/7-1_cache-serveur/)), comme le fait compar:IA (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
 
 **5. Fixer des quotas** par utilisateur ou par adresse, pour écarter les usages automatisés.
 
 **6. Héberger l'inférence en France**, ou dans un pays dont l'électricité est peu carbonée ([critère 8.6](../../hebergement/8-6_localisation/)), sur des modèles compressés si possible ([critère 9.6](../9-6_compression-modeles/)).
 
-**7. Estimer l'énergie de chaque réponse**, à partir des jetons produits que le service journalise déjà. Avec EcoLogits :
+**7. Estimer l'énergie de chaque réponse**, à partir des jetons que le service journalise déjà. Avec EcoLogits :
 
 ```python
-from ecologits.tracers.utils import llm_impacts
+from ecologits.estimations import text_impacts
 
-impacts = llm_impacts(provider="mistralai", model_name="mistral-small-latest",
-                      output_token_count=400, request_latency=5.0,
-                      electricity_mix_zone="FRA")
+impacts = text_impacts("mistralai/mistral-small-latest",
+                       input_tokens=1200, output_tokens=400,
+                       datacenter_location="FRA", request_latency=5.0)
 print(impacts.energy.value, impacts.gwp.value)   # kWh, kgCO2eq
 ```
 
-Testé le 30 octobre 2026 : 0,099 Wh et 0,007 gCO2eq pour cette réponse. Pour un modèle dont l'architecture n'est pas publiée, EcoLogits renvoie une fourchette. Il ne compte pas les jetons lus : journaliser aussi leur nombre permet de suivre la taille du contexte envoyé.
+Testé le 16 décembre 2026 avec EcoLogits 0.12.0, qui remplace l'ancienne fonction `llm_impacts` : 0,099 Wh et 0,007 gCO2eq pour cette réponse. Pour un modèle dont l'architecture n'est pas publiée, EcoLogits renvoie une fourchette. La fonction demande le nombre de jetons lus, mais ne le prend pas encore en compte : le journaliser permet déjà de suivre la taille du contexte envoyé.
 
 **8. Rapporter l'énergie à la satisfaction**, comme le demande le RGESN : par exemple, l'énergie par réponse jugée utile par l'utilisateur, plutôt que par requête.
 
@@ -106,7 +106,7 @@ Testé le 30 octobre 2026 : 0,099 Wh et 0,007 gCO2eq pour cette réponse. Pour u
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
 
-Estimations de la méthode [EcoLogits](https://ecologits.ai/latest/) (version 0.11.3), utilisée par compar:IA, calculées le 30 octobre 2026. Les hypothèses sont celles de la méthode : cartes graphiques de 80 Go, 64 requêtes traitées en parallèle, paramètres sur 16 bits. Le PUE retenu est de 1,2.
+Estimations de la méthode [EcoLogits](https://ecologits.ai/latest/) (version 0.12.0), utilisée par compar:IA, recalculées le 16 décembre 2026. Les hypothèses sont celles de la méthode : cartes graphiques de 80 Go, 64 requêtes traitées en parallèle, paramètres sur 16 bits. Le PUE retenu est de 1,2.
 
 | Taille du modèle | Cartes | Réponse de 100 jetons | Réponse de 400 jetons |
 |---|---:|---:|---:|
@@ -119,7 +119,7 @@ Trois leviers en ressortent :
 
 - **la longueur de la réponse** : l'énergie est proportionnelle au nombre de jetons produits, quatre fois plus pour une réponse quatre fois plus longue ;
 - **la taille du modèle** : un modèle de 70 milliards de paramètres consomme environ sept fois plus qu'un modèle de 8 milliards, car il occupe quatre cartes au lieu d'une ;
-- **le lieu** : pour le modèle de 123 milliards et 400 jetons, les émissions dues à l'électricité sont de 0,015 g en France, contre 0,12 g en Allemagne et 0,14 g aux États-Unis. En France, la fabrication des cartes (0,032 g) pèse plus que l'électricité. À l'échelle mondiale, où 56 % des centres de données d'IA sont aux États-Unis et 16 % en Chine, l'électricité représente 92 % des impacts de l'IA en 2025 et la fabrication 7 % ([association Green IT](https://greenit.eco/wp-content/uploads/2026/10/29092026-rapport-etude-2026-impacts-environnementaux-intelligence-artificielle-dans-le-monde-association-green-it-compressedpdf.pdf), 2026) : c'est le lieu d'hébergement qui décide lequel des deux domine.
+- **le lieu** : pour le modèle de 123 milliards et 400 jetons, les émissions dues à l'électricité sont de 0,015 g en France, contre 0,12 g en Allemagne et 0,14 g aux États-Unis. En France, la fabrication des cartes (0,032 g) pèse plus que l'électricité. À l'échelle mondiale, l'[association Green IT](https://greenit.eco/wp-content/uploads/2026/10/29092026-rapport-etude-2026-impacts-environnementaux-intelligence-artificielle-dans-le-monde-association-green-it-compressedpdf.pdf) (2026) attribue 92 % des impacts de l'IA en 2025 à l'électricité et 7 % à la fabrication, en retenant une répartition des centres de données d'IA à 56 % aux États-Unis et 16 % en Chine : c'est le lieu d'hébergement qui décide lequel des deux domine.
 
 Ces valeurs sont des ordres de grandeur pour comparer des choix, pas des mesures.
 
@@ -131,7 +131,7 @@ Ces valeurs sont des ordres de grandeur pour comparer des choix, pas des mesures
 | 900 | 100 | 0,08 Wh |
 | 100 | 900 | 0,3 Wh |
 
-Un jeton lu coûte donc environ quatre fois moins qu'un jeton produit. Mais un service peut en envoyer des centaines pour chaque jeton produit. Le cabinet Nuageo a appliqué EcoLogits à son propre usage quotidien d'un assistant d'IA générative : il a relevé [189 jetons lus pour chaque jeton produit](https://nuageo.fr/2026/11/mesurer-limpact-de-lia-generative-avec-les-donnees-quon-a/), dont 95 % relus depuis le cache du fournisseur. Un long contexte coûte aussi par la mémoire qu'il occupe sur la carte graphique : il réduit le nombre de requêtes traitées en parallèle, ce qui renchérit chacune d'elles, d'après la même étude. Pour un service qui envoie de longs contextes, l'estimation d'EcoLogits est donc un plancher.
+Un jeton lu coûte donc environ quatre fois moins qu'un jeton produit. Mais un service peut en envoyer des centaines pour chaque jeton produit. Le cabinet Nuageo a appliqué EcoLogits à son propre usage quotidien d'un assistant d'IA générative : il a relevé [189 jetons lus pour chaque jeton produit](https://nuageo.fr/2026/11/mesurer-limpact-de-lia-generative-avec-les-donnees-quon-a/), dont 95 % relus depuis le cache du fournisseur. Un long contexte coûte aussi par la mémoire qu'il occupe sur la carte graphique : il réduit le nombre de requêtes traitées en parallèle, ce qui renchérit chacune d'elles, d'après la même étude. Pour un service qui envoie de longs contextes, l'estimation d'EcoLogits est donc un plancher. L'analyse du cycle de vie de Mistral AI, qui porte sur un modèle de 123 milliards de paramètres, publie d'ailleurs des émissions vingt-quatre fois plus élevées pour une réponse de 400 jetons, en partie à cause du lieu des centres de données qu'il utilise (onglet [« Mistral AI »](#sources-mistral-ai)).
 
 {{% /tab %}}
 
@@ -149,17 +149,7 @@ Le 9.7 porte aussi sur le nombre de requêtes, et l'utilisateur en décide une p
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
-{{% tab tabName="W3C et état de l'art" %}}
-
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
-
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
-
-L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
-
-{{% /tab %}}
-
+{{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RIA (GreenIT)" %}}
 
 Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
@@ -176,13 +166,42 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, référentiel de bonnes 
 | 6. Hébergement | [0004](https://ria.greenit.fr/fr/fiches/RIA_0004-choisir-un-modele-heberge-ou-le-kwh-a-un-impact-minimal), [0005](https://ria.greenit.fr/fr/fiches/RIA_0005-choisir-centre-de-donnees-avec-une-bonne-performance-environnementale) et [0006](https://ria.greenit.fr/fr/fiches/RIA_0006-choisir-un-hebergeur-avec-des-engagements-ambitieux) : électricité, PUE et WUE, engagements de l'hébergeur |
 | 7. Estimer l'énergie | [0016](https://ria.greenit.fr/fr/fiches/RIA_0016-reporter-les-impacts-environnementaux-generes-par-l-ia) : afficher après chaque appel une estimation de ses impacts |
 
-Il ajoute trois leviers :
+Il ajoute quatre leviers :
 
+- [0007](https://ria.greenit.fr/fr/fiches/RIA_0007-minimiser-le-nombre-de-requetes) : obtenir le résultat attendu en un minimum de requêtes, en soignant la formulation des instructions ; son principe de validation fixe au plus 1,5 requête en moyenne par résultat ;
 - [0013](https://ria.greenit.fr/fr/fiches/RIA_0013-maximiser-le-prompt-caching), la mise en cache des prompts : répéter à l'identique les instructions communes, au même endroit du prompt, pour que le fournisseur les garde en cache ;
 - [0010](https://ria.greenit.fr/fr/fiches/RIA_0010-regrouper-les-taches-a-effectuer) : regrouper plusieurs tâches en une seule requête, au prix d'un cache moins efficace ;
 - [0011](https://ria.greenit.fr/fr/fiches/RIA_0011-eviter-de-generer-des-images) et [0012](https://ria.greenit.fr/fr/fiches/RIA_0012-eviter-de-generer-des-videos) : éviter de générer des images et des vidéos, bien plus coûteuses que du texte.
 
 Le RIA rattache certaines fiches à des critères web plutôt qu'à la famille 9 : il relie par exemple la mise en cache au 6.2, le cache du navigateur, alors qu'elle relève du [critère 7.1](../../backend/7-1_cache-serveur/).
+
+{{% /tab %}}
+
+{{% tab tabName="L'état de l'art" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+
+L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
+
+{{% /tab %}}
+
+{{% tab tabName="Mistral AI" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+
+L'[analyse du cycle de vie](https://mistral.ai/fr/news/our-contribution-to-a-global-environmental-standard-for-ai) publiée par Mistral AI le 22 juillet 2025, présentée au [critère 9.3](../9-3_quantite-entrainement/#sources-afnor-spec-2314) pour l'ensemble du cycle de vie, donne aussi les impacts marginaux de l'inférence : pour une réponse de 400 jetons de son assistant Le Chat, 1,14 gCO2eq, 45 mL d'eau et 0,16 mg Sb eq. Ces chiffres comprennent la fabrication des serveurs, mais pas l'entraînement.
+
+L'étude porte sur Mistral Large 2, un modèle de 123 milliards de paramètres. Pour un modèle de cette taille hébergé en France, EcoLogits estime 0,047 gCO2eq pour la même réponse, fabrication comprise (onglet [« Ordres de grandeur »](#complement-ordres-de-grandeur)) : vingt-quatre fois moins. Les deux chiffres ne se comparent pas terme à terme : Mistral AI part des centres de données qu'il utilise, dont les processeurs sont « souvent situés dans des régions où l'électricité est fortement carbonée ». L'écart rappelle cependant que l'estimation d'EcoLogits est basse.
+
+L'étude confirme aussi l'étape 1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) : « un modèle dix fois plus grand générera un impact d'un ordre de grandeur supérieur à ceux d'un plus petit modèle, et ce, pour une même quantité de tokens générés ».
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -195,19 +214,30 @@ Le RIA rattache certaines fiches à des critères web plutôt qu'à la famille 9
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-La déclaration et le [code source](https://github.com/betagouv/languia) de compar:IA ont été consultés le 30 octobre 2026. DiaLog, le Musée d'arts de Nantes et FACE déclarent le critère non applicable : ils n'utilisent pas de modèle.
+Le [code source](https://github.com/betagouv/ComparIA) de compar:IA a été consulté, et les déclarations relues, le 16 décembre 2026.
+
+| Site | Déclaration |
+|---|---|
+| [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
+| [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
+| [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
+| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % (autodiagnostic de décembre 2025) |
+
+DiaLog, le Musée d'arts de Nantes et FACE n'utilisent pas de modèle.
 
 **compar:IA**, service du ministère de la Culture, fait comparer deux modèles conversationnels et affiche l'énergie estimée de chaque réponse, avec EcoLogits. Sa [déclaration d'écoconception](https://arene.comparia.beta.gouv.fr/eco-design), du 26 août 2026, et son code montrent plusieurs leviers de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) :
 
 | Levier | Dans compar:IA |
 |---|---|
 | Plusieurs tailles de modèles | « la présentation de modèles de tailles et de caractéristiques différentes » |
-| Cache des réponses identiques | Jusqu'à 5 réponses gardées par couple modèle et question, pendant 48 heures, servies une fois sur deux pour garder de la variété. Le cache est désactivé par défaut dans le code et s'active par configuration |
-| Quotas | Par défaut dans le code, 20 conversations par heure et par adresse, dont 5 au plus avec le même couple de modèles |
+| Cache des réponses identiques | Pour la première question d'une conversation : jusqu'à 5 réponses gardées par couple modèle et question, servies une fois sur deux pour garder de la variété, pendant 48 heures après la dernière demande. Le cache est désactivé par défaut dans le code et s'active par configuration |
+| Quotas | Par défaut dans le code, 20 conversations par heure et par adresse, dont 5 au plus avec le même couple de modèles. Chaque session a aussi un budget de 100 000 caractères vers les modèles les plus coûteux et de 500 000 au total, remis à zéro deux heures après le dernier message. Un même long message (500 caractères et plus) ne peut être envoyé que 30 fois par heure, tous utilisateurs confondus, ce qui freine les envois automatisés |
 | Longueur des réponses | Plafond de 16 384 jetons par réponse |
 | Information de l'utilisateur | Énergie et émissions estimées, présentées comme un « ordre de grandeur, pas d'une mesure directe » |
 
 Le plafond de 16 384 jetons est élevé, mais il correspond à l'usage : comparer les réponses complètes des modèles. Un service qui répond à une question précise peut viser beaucoup moins.
+
+Sur le cache, le code s'écarte de la déclaration, qui le dit « temporaire » et prévoit d'en mesurer l'efficacité « sans prolongation indéfinie ». Chaque demande relance les 48 heures, et c'est voulu : « popular prompts stay cached as long as they're asked », précise un commentaire du code. Une question posée souvent peut donc rester en cache indéfiniment. Une durée maximale comptée depuis la première mise en cache, que les demandes ne relancent pas, tiendrait l'engagement.
 
 La déclaration reconnaît aussi ses limites : le matériel et le centre de données de chaque fournisseur ne sont pas connus, et le routage via des prestataires brouille l'estimation. Son plan d'amélioration prévoit « le suivi de la longueur des questions et réponses » et « la documentation des fournisseurs, régions et modèles réellement utilisés ».
 

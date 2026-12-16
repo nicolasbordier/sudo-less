@@ -155,7 +155,7 @@ Le guide cite un chiffre de 2021 : **37 % des Français** ont changé de smartph
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) traitent ce critère dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support). Elles demandent d'éviter l'obsolescence programmée (« Avoid planned obsolescence ») et de tester dans des conditions variées, dont les terminaux anciens ou peu puissants (« older or low-performance devices »).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent ce critère dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support). Elles demandent d'éviter l'obsolescence programmée (« Avoid planned obsolescence ») et de tester dans des conditions variées, dont les terminaux anciens ou peu puissants (« older or low-performance devices »).
 
 {{% /tab %}}
 {{< /tabs >}}

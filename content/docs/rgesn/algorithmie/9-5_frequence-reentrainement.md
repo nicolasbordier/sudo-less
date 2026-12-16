@@ -71,11 +71,11 @@ Profil(s) métier concerné(s) : `Data Scientist`, `Porteur de projet`
 
 **1. Constituer un échantillon de contrôle** : quelques centaines d'entrées récentes, annotées, renouvelées régulièrement. C'est lui qui montre si le modèle se dégrade.
 
-**2. Écrire les conditions de déclenchement** du tableau précédent, avec leurs seuils, avant la mise en production.
+**2. Écrire les conditions de déclenchement**, sur le modèle du tableau de l'onglet [« Déclencher sur un signal »](#complement-declencher-sur-un-signal), avec leurs seuils, avant la mise en production.
 
 **3. Suivre les trois familles d'indicateurs** que cite le moyen de test : performance (précision sur l'échantillon), satisfaction (retours, corrections) et consommation (énergie de chaque entraînement, mesurée comme au [critère 9.3](../9-3_quantite-entrainement/)).
 
-**4. Préférer un affinage à un réentraînement complet** quand un signal se déclenche : seules les nouvelles données sont apprises.
+**4. Préférer un affinage à un réentraînement complet** quand un signal se déclenche : le modèle apprend les nouvelles données, avec un échantillon des anciennes pour ne pas oublier ce qu'il savait.
 
 **5. Planifier l'entraînement au bon moment**, quand l'électricité est peu carbonée ([critère 8.10](../../hebergement/8-10_decalage-asynchrone/)).
 
@@ -96,9 +96,7 @@ Un réentraînement « tous les mois » se déclenche même quand le modèle fon
 | Retours des utilisateurs | Signalements d'erreurs, taux de correction manuelle | Hausse durable sur plusieurs semaines |
 | Contrainte légale | Nouvelle réglementation, données à retirer | Dès qu'elle s'applique |
 
-Une **évolution technologique**, comme un nouveau modèle publié, n'est un signal que si elle apporte un gain mesuré sur l'une de ces lignes.
-
-Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs proches dans sa fiche [0019 « Définir des critères stricts justifiant un réentrainement »](https://ria.greenit.fr/fr/fiches/RIA_0019-definir-des-criteres-stricts-justifiant-un-reentrainement) : données de bien meilleure qualité, retours des utilisateurs, nouveaux publics ou nouvelles fonctionnalités. Il la rattache au critère 9.3, mais elle relève du 9.5.
+Une **évolution technologique**, comme un nouveau modèle publié, n'est un signal que si elle apporte un gain mesuré sur l'une de ces lignes. L'onglet [« RIA (GreenIT) »](#sources-ria-greenit) propose d'autres déclencheurs.
 
 **Le chef de produit marketing** a ici un rôle, car la pression concurrentielle pousse à mettre à jour plus souvent. Le RGESN la cite parmi les éléments à considérer, mais demande de minimiser la fréquence : une nouvelle version doit apporter un gain que l'utilisateur perçoit.
 
@@ -110,14 +108,22 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="W3C" %}}
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="RIA (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Chef de produit marketing`
+
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs proches dans sa fiche [0019 « Définir des critères stricts justifiant un réentrainement »](https://ria.greenit.fr/fr/fiches/RIA_0019-definir-des-criteres-stricts-justifiant-un-reentrainement) : données de bien meilleure qualité, retours des utilisateurs, nouveaux publics ou nouvelles fonctionnalités. Son principe de validation : aucun entraînement sans que son retour sur investissement ait été qualifié. Il rattache cette fiche au critère 9.3, mais elle relève du 9.5.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
 
-Dans la fiche sur l'IA, le critère « Environmental responsibilities » demande de mesurer les impacts sur tout le cycle de vie du modèle : chaque réentraînement en fait partie.
+Dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), le critère « Environmental responsibilities » demande de mesurer les impacts « throughout their lifecycle » : chaque réentraînement en fait partie.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -130,13 +136,14 @@ Dans la fiche sur l'IA, le critère « Environmental responsibilities » demande
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 16 décembre 2026.
 
 | Site | Déclaration |
 |---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
+| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % (autodiagnostic de décembre 2025) |
 
 Aucun des services relevés n'entraîne ni ne réentraîne de modèle. **compar:IA** pose la même question pour la liste des modèles qu'il propose : sa [déclaration d'écoconception](https://arene.comparia.beta.gouv.fr/eco-design) cite « la sélection et le suivi des modèles proposés » parmi ses actions.
 
@@ -147,7 +154,7 @@ Aucun des services relevés n'entraîne ni ne réentraîne de modèle. **compar:
 Profil(s) métier concerné(s) : `Data Scientist`
 
 - le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : chaque réentraînement se mesure comme le premier ;
-- le [critère 9.4](../9-4_donnees-apprentissage/) (données) : un réentraînement n'a besoin que des données nouvelles ou corrigées ;
+- le [critère 9.4](../9-4_donnees-apprentissage/) (données) : un affinage n'a besoin que des données nouvelles ou corrigées, et d'un échantillon des anciennes ;
 - le [critère 8.10](../../hebergement/8-10_decalage-asynchrone/) (traitements décalés) : un réentraînement peut presque toujours attendre quelques heures.
 
 {{% /tab %}}

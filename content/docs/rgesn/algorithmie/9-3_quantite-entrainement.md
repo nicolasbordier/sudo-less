@@ -80,17 +80,18 @@ Profil(s) métier concerné(s) : `Data Scientist`
 ```python
 from codecarbon import OfflineEmissionsTracker
 
-suivi = OfflineEmissionsTracker(country_iso_code="FRA", save_to_file=False)
+# output_methods=[] : pas de fichier CSV
+suivi = OfflineEmissionsTracker(country_iso_code="FRA", output_methods=[])
 suivi.start()
 modele.fit(X_entrainement, y_entrainement)
-emissions = suivi.stop()                                 # kgCO2eq
-energie = suivi.final_emissions_data.energy_consumed     # kWh
+emissions = suivi.stop()                              # kgCO2eq
+energie = suivi.final_emissions_data.energy_consumed  # kWh
 precision = modele.score(X_test, y_test)
 ```
 
-Testé le 30 octobre 2026 avec CodeCarbon 3.3.2 (voir le [critère 9.2](../9-2_methode-apprentissage/)). Sans accès en lecture aux compteurs RAPL du processeur (`/sys/class/powercap`), CodeCarbon se replie sur une estimation à partir de la charge du processeur, et l'indique dans son journal. Pour une mesure, il faut lui donner cet accès.
+Testé le 16 décembre 2026 avec CodeCarbon 3.3.3 (voir le [critère 9.2](../9-2_methode-apprentissage/)), qui remplace l'ancien paramètre `save_to_file` par `output_methods`. Sans accès en lecture aux compteurs RAPL du processeur (`/sys/class/powercap`), CodeCarbon se replie sur une estimation à partir de la charge du processeur, et l'indique dans son journal, avec la commande qui donne cet accès. Pour une mesure, il faut le lui donner.
 
-**3. Arrêter l'entraînement quand la qualité ne progresse plus.** La plupart des bibliothèques le permettent : `early_stopping=True` dans scikit-learn, le rappel `EarlyStopping` dans Keras. L'entraînement s'interrompt dès que la précision sur un jeu de validation stagne.
+**3. Arrêter l'entraînement quand la qualité ne progresse plus.** La plupart des bibliothèques le permettent : `early_stopping=True` dans scikit-learn, le rappel `EarlyStopping` dans Keras. L'entraînement s'interrompt dès que le score sur un jeu de validation cesse de progresser.
 
 **4. Tracer la courbe précision–énergie** des essais successifs : au-delà d'un certain point, chaque point de précision coûte beaucoup plus d'énergie que le précédent. Le niveau de satisfaction du [critère 9.1](../9-1_necessite-entrainement/) indique où s'arrêter.
 
@@ -113,7 +114,7 @@ Du moins coûteux au plus coûteux :
 | Affinage complet d'un modèle pré-entraîné | Tous les paramètres, à partir d'un point de départ |
 | Entraînement depuis zéro | Tous les paramètres, depuis le hasard |
 
-**L'état de l'art se consulte avant de concevoir**, comme le demande le moyen de test : catalogues de modèles par tâche (le Hub de Hugging Face, par exemple), articles et modèles publiés par la communauté. Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT en fait sa fiche [0018 « Utiliser des modèles déjà entraînés »](https://ria.greenit.fr/fr/fiches/RIA_0018-utiliser-des-modeles-deja-entraines), qui cite aussi les catalogues de Kaggle et de TensorFlow.
+**L'état de l'art se consulte avant de concevoir**, comme le demande le moyen de test : catalogues de modèles par tâche (le Hub de Hugging Face, par exemple), articles et modèles publiés par la communauté. D'autres catalogues sont cités dans l'onglet [« RIA (GreenIT) »](#sources-ria-greenit).
 
 **L'affinage partiel change l'ordre de grandeur.** Pour GPT-3, les auteurs de [LoRA](https://arxiv.org/abs/2106.09685) indiquent que la méthode « can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times », par rapport à un affinage complet.
 
@@ -125,14 +126,42 @@ Du moins coûteux au plus coûteux :
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="AFNOR et W3C" %}}
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="AFNOR SPEC 2314" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
 
 L'[AFNOR Spec 2314](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) propose une méthode d'évaluation des impacts sur tout le cycle de vie du service d'IA, entraînement compris : c'est le cadre des indicateurs que le 9.3 demande de suivre.
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency » et de mesurer les impacts « throughout their lifecycle », y compris ceux des tiers, avec « credible estimates » à défaut de données directes.
+Mistral AI l'a appliquée à son modèle Mistral Large 2, dans une [analyse du cycle de vie](https://mistral.ai/fr/news/our-contribution-to-a-global-environmental-standard-for-ai) publiée le 22 juillet 2025. L'étude a été menée avec Carbone 4 et le soutien de l'ADEME, et relue par les cabinets Resilio et Hubblo. Elle chiffre l'empreinte de Mistral Large 2 en janvier 2025, « après 18 mois d'utilisation » : 20,4 ktCO2eq, 281 000 m³ d'eau consommée et 660 kg d'équivalent antimoine. Ce total couvre tout le cycle de vie du modèle à cette date, fabrication du matériel comprise ; l'entraînement et l'inférence en font ensemble 85,5 % des émissions, sans que la part de chacun soit publiée. L'éditeur juge essentiels trois indicateurs : l'impact absolu de l'entraînement, l'impact marginal de chaque inférence ([critère 9.7](../9-7_strategie-inference/)), et la part de l'inférence dans l'impact de tout le cycle de vie, qui montre si l'entraînement est suffisamment amorti.
+
+{{% /tab %}}
+
+{{% tab tabName="RIA (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT en fait sa fiche [0018 « Utiliser des modèles déjà entraînés »](https://ria.greenit.fr/fr/fiches/RIA_0018-utiliser-des-modeles-deja-entraines) : aucun modèle développé sans recherche préalable d'un modèle déjà entraîné qui réponde au besoin. Elle cite les catalogues de modèles de Kaggle, de Hugging Face et de TensorFlow.
+
+Il rattache aussi au 9.3 sa fiche 0019, sur les critères qui justifient un réentraînement, qui relève plutôt du [critère 9.5](../9-5_frequence-reentrainement/).
+
+{{% /tab %}}
+
+{{% tab tabName="Ce que la loi impose" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+Le [règlement européen sur l'intelligence artificielle](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689) (règlement (UE) 2024/1689) impose, depuis le 2 août 2025, aux fournisseurs de modèles d'IA à usage général une documentation technique qui comprend « les ressources informatiques utilisées pour entraîner le modèle » et « la consommation d'énergie connue ou estimée du modèle » (article 53 et annexe XI). Si elle est inconnue, la consommation « peut être estimée en s'appuyant sur des informations concernant les ressources informatiques utilisées ».
+
+Cette documentation est fournie, sur demande, au Bureau de l'IA et aux autorités nationales ; elle n'est pas publique. Les modèles publiés sous licence libre, poids compris, en sont dispensés, sauf s'ils présentent un risque systémique. Un service qui utilise ou affine un modèle existant n'est en général pas visé : d'après les [lignes directrices de la Commission européenne](https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-gpai-providers) (juillet 2025), celui qui affine un modèle n'en devient le fournisseur que si l'affinage mobilise plus du tiers du calcul de l'entraînement initial. Pour les autres, le suivi que demande le 9.3 reste une démarche volontaire.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency » et de mesurer les impacts « throughout their lifecycle », y compris ceux des tiers, avec « credible estimates » à défaut de données directes.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -145,15 +174,16 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 16 décembre 2026.
 
 | Site | Déclaration |
 |---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
+| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % (autodiagnostic de décembre 2025) |
 
-**compar:IA** illustre la première ligne du tableau « Réutiliser plutôt qu'entraîner » : il n'entraîne aucun modèle et fait appel à des modèles existants. Sa [déclaration d'écoconception](https://arene.comparia.beta.gouv.fr/eco-design) reconnaît une limite : l'impact de l'entraînement de ces modèles, réalisé par leurs éditeurs, ne peut pas être mesuré directement.
+**compar:IA** illustre la première ligne du tableau de l'onglet [« Réutiliser plutôt qu'entraîner »](#complement-reutiliser-plutot-quentrainer) : il n'entraîne aucun modèle et fait appel à des modèles existants. Sa [déclaration d'écoconception](https://arene.comparia.beta.gouv.fr/eco-design) reconnaît une limite : l'impact de l'entraînement de ces modèles, réalisé par leurs éditeurs, ne peut pas être mesuré directement.
 
 {{% /tab %}}
 

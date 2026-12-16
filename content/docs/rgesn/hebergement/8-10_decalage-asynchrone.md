@@ -179,7 +179,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -232,7 +232,7 @@ C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la sécurité informatique`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
 
 > « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
 

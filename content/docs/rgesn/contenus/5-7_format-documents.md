@@ -201,7 +201,7 @@ Sur le format, le guide reprend l'analyse de [Praticable](https://praticable.fr/
 
 Profil(s) métier concerné(s) : `Développeur`
 
-La fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), que cite aussi le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
+La fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que cite aussi le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
 
 - **Optimized documents** : « Optimize and compress downloadable documents, provide them in accessible formats that suit different user needs, and choose open, widely supported formats (such as HTML) over proprietary file formats. »
 - **Optimized delivery** : « When a document is reused, generate and store it once on the server so it can be reused efficiently ».

@@ -139,7 +139,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) font de la durée de vie du matériel un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) font de la durée de vie du matériel un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
 
 {{% /tab %}}
 {{< /tabs >}}

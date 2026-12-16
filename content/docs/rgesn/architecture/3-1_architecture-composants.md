@@ -160,7 +160,7 @@ Ce classement est discuté. L'étude [« It's Not Easy Being Green: On the Energ
 
 Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ont trois recommandations qui recoupent directement le critère 3.1 :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont trois recommandations qui recoupent directement le critère 3.1 :
 
 - [**« Use the latest stable language version »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-latest-stable-language-version) : utiliser la dernière version stable du langage et du framework choisis, comme la fiche [RWEB 0029](#sources-rweb-greenit).
 - [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : revoir régulièrement les dépendances pour retirer les bibliothèques inutilisées, limiter les dépendances externes au strict nécessaire, et ne pas remplacer des bibliothèques de sécurité éprouvées par des implémentations maison au nom de la sobriété.

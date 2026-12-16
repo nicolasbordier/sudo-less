@@ -209,7 +209,7 @@ Le RGESN cite comme métiers concernés le développeur et l'architecte logiciel
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ne mentionnent pas l'autocomplétion en tant que telle, mais la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) en pose le principe général, dans son critère de succès « API requests » :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ne mentionnent pas l'autocomplétion en tant que telle, mais la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) en pose le principe général, dans son critère de succès « API requests » :
 
 - « Only call client-side or server-side APIs when needed. »
 - « Ensure only data required for the task is included in requests and responses. »

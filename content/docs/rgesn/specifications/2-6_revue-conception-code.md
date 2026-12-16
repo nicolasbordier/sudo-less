@@ -146,7 +146,7 @@ Le critère 2.6 rejoint la [recommandation n°1 de la famille Frontend](https://
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) placent cette revue dès l'idéation, dans [**« Integrate sustainability into every stage of the ideation process »**](https://www.w3.org/TR/web-sustainability-guidelines/#integrate-sustainability-into-every-stage-of-the-ideation-process). Le critère de succès « Wireframes and prototypes » demande de tester les idées tôt, avec des maquettes et des prototypes rapides, pour « avoid unnecessary development work and resource use ». « Environmental ideation » demande de prendre en compte les limites planétaires dès cette phase, par exemple avec des récits utilisateur propres au climat (« climate-specific user stories »).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) placent cette revue dès l'idéation, dans [**« Integrate sustainability into every stage of the ideation process »**](https://www.w3.org/TR/web-sustainability-guidelines/#integrate-sustainability-into-every-stage-of-the-ideation-process). Le critère de succès « Wireframes and prototypes » demande de tester les idées tôt, avec des maquettes et des prototypes rapides, pour « avoid unnecessary development work and resource use ». « Environmental ideation » demande de prendre en compte les limites planétaires dès cette phase, par exemple avec des récits utilisateur propres au climat (« climate-specific user stories »).
 
 {{% /tab %}}
 {{< /tabs >}}

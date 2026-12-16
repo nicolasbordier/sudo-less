@@ -202,7 +202,7 @@ C'est le « mode dégradé » du RGESN : l'usage essentiel reste possible sans c
 
 Profil(s) métier concerné(s) : `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) ne parlent pas des capteurs, mais deux critères de succès s'y appliquent :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ne parlent pas des capteurs, mais deux critères de succès s'y appliquent :
 
 - « API requests », dans la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) : « Only call client-side or server-side APIs when needed » ;
 - « Data ownership », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : « Only collect and retain personal data for a defined purpose and for no longer than necessary ».

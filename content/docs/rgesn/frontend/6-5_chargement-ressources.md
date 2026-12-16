@@ -233,7 +233,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) :
 
 - [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) : des modules « that load only when needed », sans découpage excessif, qui « can increase overhead, reduce caching efficiency » ;
 - [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) : « Identify and remove unused or dead code » ;

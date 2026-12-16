@@ -173,7 +173,7 @@ Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison
 
 Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) traitent l'hébergement dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting). Deux de ses critères de succès correspondent au 8.1 :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent l'hébergement dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting). Deux de ses critères de succès correspondent au 8.1 :
 
 - « Provider selection » demande de privilégier les fournisseurs qui publient « their environmental policies and related performance indicators » : PUE, WUE, CUE, part d'électricité renouvelable, engagements de réduction et pratiques de maintenance du matériel ;
 - « Efficient operation » demande de suivre ces indicateurs dans la durée, que l'hébergement soit externe ou interne.

@@ -141,7 +141,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) ajoute un argument propre au **
 
 Profil(s) métier concerné(s) : `Responsable de l'hébergement`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). La fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) conseille aussi, dans son critère de succès « Global CDNs », de préférer un hébergement géographiquement proche à un CDN pour un public exclusivement local (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). La fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) conseille aussi, dans son critère de succès « Global CDNs », de préférer un hébergement géographiquement proche à un CDN pour un public exclusivement local (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
 
 {{% /tab %}}
 {{< /tabs >}}

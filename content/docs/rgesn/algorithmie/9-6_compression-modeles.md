@@ -104,9 +104,7 @@ Les principales méthodes citées par le RGESN :
 | Parcimonie (*sparsification*) | Forcer une grande partie des paramètres à zéro, pour ne calculer que les autres |
 | *Batch norm folding* | Fusionner les couches de normalisation dans les couches voisines, une fois l'entraînement terminé |
 
-Le RGESN cite aussi le *local scaling*, qui sert à limiter la perte de précision due à la quantification.
-
-Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0021 « Compresser les modèles »](https://ria.greenit.fr/fr/fiches/RIA_0021-compresser-les-modeles), retient trois de ces méthodes (distillation, élagage, quantification) et demande d'évaluer la compression pour chaque modèle utilisé.
+Le RGESN cite aussi le *local scaling*, qui sert à limiter la perte de précision due à la quantification. Le RIA du Collectif GreenIT retient trois des méthodes du tableau (onglet [« RIA (GreenIT) »](#sources-ria-greenit)).
 
 **Un exemple publié : la distillation.** Les auteurs de [DistilBERT](https://arxiv.org/abs/1910.01108) ont réduit la taille de BERT « by 40% », en conservant « 97% of its language understanding capabilities » et en étant « 60% faster ».
 
@@ -116,17 +114,19 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0021 « C
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
 
-**Sur un petit modèle, testé.** Le 30 octobre 2026, la régression logistique du [critère 9.2](../9-2_methode-apprentissage/) (788 460 paramètres) a été stockée sur moins de bits :
+**Sur un petit modèle, testé.** Le 16 décembre 2026, les paramètres de la régression logistique du [critère 9.2](../9-2_methode-apprentissage/) (788 460 coefficients) ont été stockés sur moins de bits : en nombres à virgule plus courts, puis en entiers, avec une échelle par thème pour retrouver l'ordre de grandeur des valeurs d'origine :
 
-| Précision des paramètres | Poids du modèle | Précision du classement |
+| Format des paramètres | Poids du modèle | Précision du classement |
 |---|---:|---:|
-| 64 bits | 6,31 Mo | 68,96 % |
-| 32 bits | 3,15 Mo | 68,96 % |
-| 16 bits | 1,58 Mo | 68,96 % |
+| Nombres à virgule, 64 bits | 6,31 Mo | 67,49 % |
+| Nombres à virgule, 32 bits | 3,15 Mo | 67,49 % |
+| Nombres à virgule, 16 bits | 1,58 Mo | 67,49 % |
+| Entiers, 8 bits | 0,79 Mo | 67,46 % |
+| Entiers, 4 bits | 0,39 Mo | 64,92 % |
 
-Le modèle pèse quatre fois moins, sans perte de précision.
+Sur 16 bits, le modèle pèse quatre fois moins, sans perte de précision. En entiers sur 8 bits, il pèse huit fois moins, pour 0,03 point de précision. Sur 4 bits, il perd 2,6 points : c'est le niveau de satisfaction du [critère 9.1](../9-1_necessite-entrainement/) qui dit s'il faut s'arrêter avant.
 
-**Sur un grand modèle de langage, estimé.** D'après la méthode [EcoLogits](https://ecologits.ai/latest/) (version 0.11.3), le nombre de cartes graphiques nécessaires dépend de la mémoire qu'occupe le modèle. Pour un modèle de 70 milliards de paramètres et une réponse de 400 jetons :
+**Sur un grand modèle de langage, estimé.** D'après la méthode [EcoLogits](https://ecologits.ai/latest/) (version 0.12.0), le nombre de cartes graphiques nécessaires dépend de la mémoire qu'occupe le modèle. Pour un modèle de 70 milliards de paramètres et une réponse de 400 jetons :
 
 | Quantification | Mémoire du modèle | Cartes de 80 Go | Énergie estimée par réponse |
 |---|---:|---:|---:|
@@ -142,18 +142,42 @@ L'estimation ne tient compte que du nombre de cartes : elle ne dit rien de la qu
 ---
 
 ###
+### Ce qu'en disent d'autres sources
+
+{{< tabs tabTotal="2" id="sources" >}}
+{{% tab tabName="RIA (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0021 « Compresser les modèles »](https://ria.greenit.fr/fr/fiches/RIA_0021-compresser-les-modeles), retient trois des méthodes citées par le RGESN : la distillation, l'élagage et la quantification. Son principe de validation : aucun modèle utilisé sans que l'intérêt d'une compression ait été évalué.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ouvrent la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) sur l'usage de données et de modèles « suitably sized », de taille adaptée. Son critère de succès « Environmental responsibilities » demande d'« Optimize models and deployment processes for efficiency » : la compression en est un moyen direct.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+---
+
+###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 16 décembre 2026.
 
 | Site | Déclaration |
 |---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
+| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % (autodiagnostic de décembre 2025) |
 
 Aucun des services relevés n'entraîne de modèle. **compar:IA** utilise des modèles entraînés par d'autres, et ne choisit pas leur compression. Sa [déclaration d'écoconception](https://arene.comparia.beta.gouv.fr/eco-design) cite en revanche « la présentation de modèles de tailles et de caractéristiques différentes ». Comparer un petit modèle à un grand, sur une même question, permet à l'utilisateur de juger si la différence de taille se voit dans la réponse.
 

@@ -235,7 +235,7 @@ La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-A
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) rejoint le 5.4 :
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) rejoint le 5.4 :
 
 - « Use widely supported, efficient formats that enable native presentation or playback where possible. »
 - « Use hardware-accelerated playback when available and compatible with security requirements. »

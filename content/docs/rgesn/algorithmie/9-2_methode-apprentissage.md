@@ -87,17 +87,48 @@ Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
 
 Profil(s) métier concerné(s) : `Data Scientist`
 
-Testé le 30 octobre 2026 avec scikit-learn 1.9.1, sur le jeu de données public **20 Newsgroups**. Il s'agit de classer des messages en 20 thèmes : 11 314 textes d'entraînement, 7 532 de test, représentés par 39 423 termes (TF-IDF). L'énergie est l'estimation de CodeCarbon 3.3.2, à partir de la charge d'un processeur AMD Ryzen 7 7735HS.
+Testé le 16 décembre 2026 avec scikit-learn 1.10.0, sur le jeu de données public **20 Newsgroups**, sans les en-têtes, signatures et citations des messages. Il s'agit de classer des messages en 20 thèmes : 11 314 textes d'entraînement, 7 532 de test, représentés par les 39 423 termes présents dans au moins deux textes (TF-IDF). La précision est la part des messages de test bien classés. L'énergie est l'estimation de CodeCarbon 3.3.3, à partir de la charge d'un processeur AMD Ryzen 7 7735HS.
 
 | Méthode | Précision | Entraînement | Énergie estimée |
 |---|---:|---:|---:|
 | Naive Bayes (ComplementNB) | **71,4 %** | moins de 0,1 s | moins de 0,001 Wh |
-| Régression logistique | 69,0 % | 15 s | 0,31 Wh |
-| Réseau de neurones (une couche cachée de 256) | 70,8 % | 169 s | 1,6 Wh |
+| Régression logistique | 67,5 % | 10 s | 0,2 Wh |
+| Réseau de neurones (une couche cachée de 256, arrêt précoce) | 71,0 % | 140 s | 1,4 Wh |
 
-**La méthode la plus simple est ici la plus précise.** Le réseau de neurones coûte cinq fois plus d'énergie que la régression logistique, et plus de mille fois plus de temps que Naive Bayes, pour une précision inférieure.
+**La méthode la plus simple est ici la plus précise.** Le réseau de neurones demande plus de mille fois plus de temps que Naive Bayes, pour une précision légèrement inférieure, et sept fois plus d'énergie que la régression logistique. Celle-ci, plus coûteuse que Naive Bayes, est la moins précise des trois : seule la mesure permet de classer les méthodes.
 
 Le résultat dépend du jeu de données : sur des images ou des textes longs et ambigus, un réseau peut faire mieux. C'est précisément ce que la mesure doit montrer, avant de choisir.
+
+Le script du test, pour le refaire ou l'adapter à d'autres données :
+
+```python
+import time
+from codecarbon import OfflineEmissionsTracker
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import ComplementNB
+from sklearn.neural_network import MLPClassifier
+
+sans = ("headers", "footers", "quotes")      # en-têtes, signatures, citations
+entr = fetch_20newsgroups(subset="train", remove=sans)
+test = fetch_20newsgroups(subset="test", remove=sans)
+tfidf = TfidfVectorizer(min_df=2)            # termes présents dans au moins deux textes
+X, X_test = tfidf.fit_transform(entr.data), tfidf.transform(test.data)
+
+for modele in (ComplementNB(), LogisticRegression(max_iter=1000),
+               MLPClassifier(hidden_layer_sizes=(256,), early_stopping=True, random_state=0)):
+    suivi = OfflineEmissionsTracker(country_iso_code="FRA", output_methods=[], log_level="warning")
+    suivi.start()
+    debut = time.perf_counter()
+    modele.fit(X, entr.target)
+    duree = time.perf_counter() - debut
+    suivi.stop()
+    print(type(modele).__name__, f"{modele.score(X_test, test.target):.1%}", f"{duree:.1f} s",
+          f"{suivi.final_emissions_data.energy_consumed * 1000:.3f} Wh")
+```
+
+La durée et l'énergie varient d'une exécution et d'une machine à l'autre ; les précisions, elles, se retrouvent à l'identique.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -107,14 +138,20 @@ Le résultat dépend du jeu de données : sur des images ou des textes longs et 
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="2" id="sources" >}}
-{{% tab tabName="AFNOR et W3C" %}}
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="AFNOR SPEC 2314" %}}
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
 
 L'[AFNOR Spec 2314](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) traite le 9.2 sous l'angle de l'**efficience** du système : à besoin égal, le modèle qui consomme le moins.
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent de « Prioritize approaches that minimize negative environmental impacts ».
+{{% /tab %}}
+
+{{% tab tabName="RIA (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Porteur de projet`
+
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0002 « Ne pas utiliser de l'IA générative s'il est possible de répondre au besoin avec un algorithme plus léger »](https://ria.greenit.fr/fr/fiches/RIA_0002-envisager-un-algorithme-plus-leger), constate que des règles de gestion classiques ou d'autres méthodes d'apprentissage automatique sont souvent plus efficaces. Il s'appuie sur l'étude de Luccioni et al. présentée dans l'onglet [« L'état de l'art »](#sources-letat-de-lart). Son principe de validation : aucune fonctionnalité d'IA générative sans recherche d'une alternative technique.
 
 {{% /tab %}}
 
@@ -129,6 +166,14 @@ Dans [**« Power Hungry Processing: Watts Driving the Cost of AI Deployment? »*
 Pour classer des textes, extraire des informations ou détecter un sujet, un modèle spécialisé est donc la référence de départ. Un grand modèle génératif, entraîné ou affiné pour une tâche simple, doit prouver ce qu'il apporte de plus.
 
 {{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent de « Prioritize approaches that minimize negative environmental impacts ».
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ---
@@ -139,15 +184,16 @@ Pour classer des textes, extraire des informations ou détecter un sujet, un mod
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 16 décembre 2026.
 
 | Site | Déclaration |
 |---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
+| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % (autodiagnostic de décembre 2025) |
 
-Aucun des services relevés n'entraîne de modèle : le critère ne s'applique pas. Le test de l'onglet [« Un test : simple ou réseau de neurones »](#complement-un-test-simple-ou-reseau-de-neurones) montre la démarche attendue d'un service qui en entraînerait un.
+Aucun des services relevés n'entraîne de modèle : le critère ne s'applique pas. compar:IA ne publie que le score de la famille, sans détail par critère. Le test de l'onglet [« Un test : simple ou réseau de neurones »](#complement-un-test-simple-ou-reseau-de-neurones) montre la démarche attendue d'un service qui en entraînerait un.
 
 {{% /tab %}}
 

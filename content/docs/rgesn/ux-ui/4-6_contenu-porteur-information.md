@@ -164,7 +164,7 @@ Sa recommandation pratique : « Il est plus important d'avoir les bons mots plut
 
 Profil(s) métier concerné(s) : `Développeur`, `Designer`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
 
 - [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) : « Only include media when it supports user experience or improves understanding and keep the number of media items to a minimum. »
 - [**« Design to assist and not to distract »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) (que cite aussi le [critère 4.2](../4-2_defilement-infini/)) : « Use decorative design only when it improves the user experience, and make optional assets removable or turned off by default. »

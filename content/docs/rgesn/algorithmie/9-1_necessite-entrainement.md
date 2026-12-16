@@ -121,20 +121,38 @@ Quelques exemples d'alternatives sans apprentissage :
 ###
 ### Ce qu'en disent d'autres sources
 
-RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de famille consacrée à l'apprentissage automatique. Les sources de la famille Algorithmie sont donc surtout le référentiel de l'AFNOR sur l'IA frugale et les Web Sustainability Guidelines du W3C.
+RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de famille consacrée à l'apprentissage automatique. Les sources de la famille Algorithmie sont donc surtout le référentiel de l'AFNOR sur l'IA frugale, le RIA du Collectif GreenIT, consacré à l'IA générative, le document de cadrage d'EcoInfo et les Web Sustainability Guidelines du W3C.
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="AFNOR, EcoInfo, W3C et RIA" %}}
+{{< tabs tabTotal="4" id="sources" >}}
+{{% tab tabName="AFNOR SPEC 2314" %}}
 
 Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
 
 L'[**AFNOR Spec 2314 « Référentiel général pour l'IA frugale »**](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (juin 2024, 100 pages, consultation gratuite) est né d'une initiative du ministère de la Transition écologique, dans la continuité du RGESN. Il propose une méthode d'évaluation des impacts sur tout le cycle de vie et des fiches de bonnes pratiques. Il distingue la **frugalité** d'un service d'IA, qui interroge le besoin et l'usage, de l'**efficience** du système technique. Le 9.1 relève de la première.
 
-Le [document de cadrage « Évaluation environnementale de projets impliquant des méthodes d'IA »](https://hal.science/hal-03853135) d'EcoInfo (CNRS, version du 15 mars 2022) a été rédigé à la demande du même ministère, pour ses appels à projets. Il fait d'abord justifier le choix de l'IA : est-elle adaptée au contexte, et quels bénéfices et impacts apporte-t-elle par rapport à d'autres méthodes ? Quand un projet annonce un bénéfice environnemental, il fait aussi comparer deux scénarios, l'un sans IA, l'autre avec. Il fait ensuite lister les effets possibles du projet : obsolescence, effets rebond directs ou indirects, transformations de la société. Pour chacun, il demande une contre-mesure et l'efficacité qu'on en attend ; une compensation carbone n'en est pas une. Ces questions complètent celles de l'onglet [« Avant d'entraîner »](#complement-avant-dentrainer), qui portent sur le besoin.
+{{% /tab %}}
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) le formulent dans le critère de succès « Environmental responsibilities » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use. »
+{{% tab tabName="RIA (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
 
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT pose les mêmes questions pour l'IA générative : ne pas l'utiliser si l'on peut répondre au besoin sans IA, par des règles de gestion, des statistiques ou une assistance humaine ([0001](https://ria.greenit.fr/fr/fiches/RIA_0001-envisager-de-se-passer-d-ia)), ou avec un algorithme plus léger ([0002](https://ria.greenit.fr/fr/fiches/RIA_0002-envisager-un-algorithme-plus-leger)). Leur principe de validation : aucune fonctionnalité d'IA générative sans recherche d'alternative.
+
+{{% /tab %}}
+
+{{% tab tabName="EcoInfo (CNRS)" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable R&D`
+
+Le [document de cadrage « Évaluation environnementale de projets impliquant des méthodes d'IA »](https://hal.science/hal-03853135) d'EcoInfo (CNRS, version du 15 mars 2022) a été rédigé à la demande du même ministère, pour ses appels à projets. Il fait d'abord justifier le choix de l'IA : est-elle adaptée au contexte, et quels bénéfices et impacts apporte-t-elle par rapport à d'autres méthodes ? Quand un projet annonce un bénéfice environnemental, il fait aussi comparer deux scénarios, l'un sans IA, l'autre avec. Il fait ensuite lister les effets possibles du projet : obsolescence, effets rebond directs ou indirects, transformations de la société. Pour chacun, il demande une contre-mesure et l'efficacité qu'on en attend ; une compensation carbone n'en est pas une. Ces questions complètent celles de l'onglet [« Avant d'entraîner »](#complement-avant-dentrainer), qui portent sur le besoin.
+
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) en font un critère de succès, « Environmental responsibilities », dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use. »
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -147,14 +165,14 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT pose les mêmes questions
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 16 décembre 2026.
 
 | Site | Déclaration | Justification |
 |---|---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable | « pas d'utilisation de l'IA à l'heure actuelle », pour toute la famille |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Validé | « Le site n'intègre pas de mécanisme d'apprentissage automatique. » |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Validé | — |
-| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % | Le service compare des modèles existants, sans en entraîner |
+| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % (autodiagnostic de décembre 2025) | — (score de la famille seulement) |
 
 **Le Musée d'arts de Nantes** applique le critère comme prévu : un service sans apprentissage le valide, en le disant.
 

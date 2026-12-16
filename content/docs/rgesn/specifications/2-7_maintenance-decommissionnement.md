@@ -188,7 +188,7 @@ Elle illustre aussi la démarche par un exemple concret (fin de vie d'un site vi
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) couvrent les deux volets du critère :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent les deux volets du critère :
 
 - [**« Avoid maintaining unnecessary virtualized environments or containers »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-maintaining-unnecessary-virtualized-environments-or-containers) demande de désactiver ou de supprimer les environnements virtuels et physiques inutilisés ou redondants (« unused or redundant virtual and physical environments »), conteneurs et machines virtuelles compris, sans réduire les garanties de sécurité, d'isolation ou de conformité requises ;
 - [**« Plan for a digital product or service's care and end-of-life »**](https://www.w3.org/TR/web-sustainability-guidelines/#plan-for-a-digital-product-or-service-s-care-and-end-of-life) demande de documenter l'arrêt d'un projet et d'informer les utilisateurs du sort de leurs données, avec des consignes de fin de vie écrites (« data disposal, archiving, file deletion »).

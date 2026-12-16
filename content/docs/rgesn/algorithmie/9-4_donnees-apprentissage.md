@@ -77,7 +77,7 @@ Le critère est validé si le service utilise, dès que cela est possible, des b
 
 Profil(s) métier concerné(s) : `Data Scientist`, `Développeur`
 
-**1. Chercher des données existantes avant d'en collecter** : jeux ouverts de [data.gouv.fr](https://www.data.gouv.fr/), catalogues de jeux de données pour l'apprentissage, données déjà détenues par le service.
+**1. Chercher des données existantes avant d'en collecter** : jeux ouverts de [data.gouv.fr](https://www.data.gouv.fr/), catalogues de jeux de données pour l'apprentissage (l'onglet [« RIA (GreenIT) »](#sources-ria-greenit) en cite plusieurs), données déjà détenues par le service.
 
 **2. Tracer la courbe d'apprentissage** de l'onglet [« Combien de données suffisent ? »](#complement-combien-de-donnees-suffisent), pour connaître la quantité utile.
 
@@ -95,21 +95,19 @@ Profil(s) métier concerné(s) : `Data Scientist`, `Développeur`
 
 Profil(s) métier concerné(s) : `Data Scientist`
 
-La précision n'augmente pas en proportion des données. Testé le 30 octobre 2026 sur le jeu **20 Newsgroups**, avec le même modèle Naive Bayes qu'au [critère 9.2](../9-2_methode-apprentissage/), entraîné sur une part croissante des textes :
+La précision n'augmente pas en proportion des données. Testé le 16 décembre 2026 sur le jeu **20 Newsgroups**, avec le modèle Naive Bayes et les réglages du [critère 9.2](../9-2_methode-apprentissage/). Le modèle est entraîné sur une part croissante des textes, les premiers du jeu, déjà mélangé, et la représentation TF-IDF est refaite sur ces seuls textes, comme si l'on ne disposait que d'eux :
 
 | Part des données | Textes | Précision |
 |---:|---:|---:|
-| 10 % | 1 131 | 60,4 % |
-| 25 % | 2 828 | 66,4 % |
-| 50 % | 5 657 | 69,5 % |
-| 75 % | 8 485 | 70,7 % |
+| 10 % | 1 131 | 57,5 % |
+| 25 % | 2 828 | 64,9 % |
+| 50 % | 5 657 | 69,0 % |
+| 75 % | 8 485 | 70,2 % |
 | 100 % | 11 314 | 71,4 % |
 
-La seconde moitié des données n'apporte que 1,9 point. Si le niveau de satisfaction fixé au [critère 9.1](../9-1_necessite-entrainement/) est de 69 %, la moitié des textes suffit : deux fois moins de données à collecter, stocker et traiter.
+La seconde moitié des données n'apporte que 2,4 points. Si le niveau de satisfaction fixé au [critère 9.1](../9-1_necessite-entrainement/) est de 68 %, la moitié des textes suffit : deux fois moins de données à collecter, stocker et traiter.
 
 Cette courbe d'apprentissage se trace avant toute nouvelle collecte, sur les données déjà disponibles. Si elle est plate, collecter davantage ne servira pas.
-
-Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT le demande aussi, dans sa fiche [0020 « Minimiser la taille des jeux de données d'entraînement »](https://ria.greenit.fr/fr/fiches/RIA_0020-minimiser-la-taille-des-jeux-de-donnees-d-entrainement) : aucun entraînement sans avoir qualifié la taille et la qualité du jeu. Elle cite des jeux ouverts à réutiliser avant de collecter (Kaggle, Hugging Face, portail open data de l'ADEME).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -119,14 +117,28 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT le demande aussi, dans sa
 ###
 ### Ce qu'en disent d'autres sources
 
-{{< tabs tabTotal="1" id="sources" >}}
-{{% tab tabName="CNIL et W3C" %}}
+{{< tabs tabTotal="3" id="sources" >}}
+{{% tab tabName="RIA (GreenIT)" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+
+Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0020 « Minimiser la taille des jeux de données d'entraînement »](https://ria.greenit.fr/fr/fiches/RIA_0020-minimiser-la-taille-des-jeux-de-donnees-d-entrainement), ne veut aucun entraînement sans avoir qualifié la taille et la qualité du jeu de données. Elle cite des jeux ouverts à réutiliser avant de collecter : ceux de Kaggle, de Hugging Face et de TensorFlow, et le portail open data de l'ADEME.
+
+{{% /tab %}}
+
+{{% tab tabName="CNIL" %}}
 
 Profil(s) métier concerné(s) : `Responsable de la protection des données`, `Data Scientist`
 
 Le rapport cité par le RGESN est le neuvième cahier Innovation et prospective de la CNIL, [**« Données, empreinte et libertés »**](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) (juin 2023). Il montre que plusieurs principes du RGPD réduisent aussi l'empreinte : la **minimisation** des données, la limitation des **durées de conservation** et la limitation des **finalités**. Le **responsable de la protection des données** et le data scientist poursuivent donc ici le même but.
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) le demandent dans le critère « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : des jeux de données « no larger than necessary for the task ».
+{{% /tab %}}
+
+{{% tab tabName="W3C - Web Sustainability Guidelines" %}}
+
+Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), des jeux de données « no larger than necessary for the task ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -139,15 +151,16 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 {{< tabs tabTotal="2" id="plus-loin" >}}
 {{% tab tabName="Retours d'expériences" %}}
 
-Les déclarations ont été relues le 30 octobre 2026.
+Les déclarations ont été relues le 16 décembre 2026.
 
 | Site | Déclaration |
 |---|---|
 | [DiaLog](https://dialog.beta.gouv.fr/) | Non applicable |
 | [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) | Non applicable |
 | [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) | Non applicable |
+| [compar:IA](https://arene.comparia.beta.gouv.fr/eco-design) | Famille « Apprentissage automatique » à 100 % (autodiagnostic de décembre 2025) |
 
-**compar:IA** est du côté de ceux qui fournissent les données. Les questions posées et les votes sont publiés librement, après anonymisation, sur [data.gouv.fr](https://www.data.gouv.fr/datasets/compar-ia/) et sur [Hugging Face](https://huggingface.co/datasets/ministere-culture/comparia-fr-arena). Le service les présente comme une ressource pour affiner les modèles sur le français. Pour un service qui veut adapter un modèle au français, c'est un jeu existant à réutiliser plutôt qu'une collecte à lancer.
+**compar:IA** est du côté de ceux qui fournissent les données. Les questions posées et les votes sont publiés sous licence ouverte sur [data.gouv.fr](https://www.data.gouv.fr/datasets/compar-ia) et sur [Hugging Face](https://huggingface.co/datasets/ministere-culture/comparia-fr-arena), où l'accès demande un compte et l'acceptation de conditions. D'après la fiche du jeu sur Hugging Face, les conversations où une détection automatique a repéré des données personnelles en sont exclues. Le service présente ces données comme une ressource pour améliorer les IA conversationnelles en français. Pour un service qui veut adapter un modèle au français, c'est un jeu existant à réutiliser plutôt qu'une collecte à lancer.
 
 {{% /tab %}}
 

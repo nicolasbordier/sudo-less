@@ -148,7 +148,7 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 
 Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de maintenir la compatibilité « for as long as reasonably possible », tant que les composants encore utilisés respectent les exigences de sécurité et d'exploitation. Elles demandent aussi d'indiquer si une mise à jour est majeure, au risque de dégrader les performances, ou si elle corrige seulement des défauts ou des failles (« smaller updates that fix issues or improve security »).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de maintenir la compatibilité « for as long as reasonably possible », tant que les composants encore utilisés respectent les exigences de sécurité et d'exploitation. Elles demandent aussi d'indiquer si une mise à jour est majeure, au risque de dégrader les performances, ou si elle corrige seulement des défauts ou des failles (« smaller updates that fix issues or improve security »).
 
 {{% /tab %}}
 {{< /tabs >}}

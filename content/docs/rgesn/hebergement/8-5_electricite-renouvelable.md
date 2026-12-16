@@ -151,7 +151,7 @@ Valider le 8.5 avec des garanties d'origine ou un PPA hors site ne réduit donc 
 
 Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
 
-Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), deux critères de succès encadrent le 8.5 :
+Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), deux critères de succès encadrent le 8.5 :
 
 - « Low-carbon electricity » demande de mesurer l'intensité carbone avec les données du réseau local (*location-based*), avant tout achat de certificats ;
 - « Remaining emissions » accepte les certificats pour les émissions restantes, à condition qu'ils correspondent « the time and location of the electricity used », et qu'ils ne soient pas comptés deux fois.

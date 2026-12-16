@@ -200,7 +200,7 @@ Ces valeurs sont un bon **point de départ**, en particulier pour convertir une 
 
 Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026), que citent aussi les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) et [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), couvre les deux volets du critère 5.2 :
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que citent aussi les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) et [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), couvre les deux volets du critère 5.2 :
 
 - **Optimized media** : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
 - **Media management and use** : « Create a media management and usage policy. Include guidance on compression, rendering performance, file formats, data retention, storage, review, and deletion. »

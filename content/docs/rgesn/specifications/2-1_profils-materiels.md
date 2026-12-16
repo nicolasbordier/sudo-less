@@ -139,7 +139,7 @@ Un profil calé sur le matériel de l'équipe projet exclut d'abord ces terminau
 
 Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions (« Document supported devices, operating systems, and browsers, including version ranges »), et de revoir cette liste à chaque nouvelle version. C'est le profil minimum que le critère 2.1 demande d'afficher dans la déclaration d'écoconception.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions (« Document supported devices, operating systems, and browsers, including version ranges »), et de revoir cette liste à chaque nouvelle version. C'est le profil minimum que le critère 2.1 demande d'afficher dans la déclaration d'écoconception.
 
 {{% /tab %}}
 {{< /tabs >}}

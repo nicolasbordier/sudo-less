@@ -232,7 +232,7 @@ Le guide renvoie aussi à [« La petite clinique des images responsives »](http
 
 Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
+La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
 
 Les mots « user needs » vont plus loin que le RGESN : une personne qui agrandit la page pour la lire a besoin d'images plus nettes. Plafonner la résolution des images (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)) est donc un choix à faire en connaissance de cause.
 

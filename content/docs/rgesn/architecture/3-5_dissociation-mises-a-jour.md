@@ -185,7 +185,7 @@ Une politique « LTS » n'a rien d'universel : la vérifier pour le langage, le 
 
 Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 11 décembre 2026) recoupent ce critère dans la fiche [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), critère de succès « Maintaining compatibility » :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), critère de succès « Maintaining compatibility » :
 
 - « Clearly explain whether updates are major changes that may affect performance or smaller updates that fix issues or improve security » : c'est le premier point du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), le journal des modifications qui sépare corrections et évolutions ;
 - « Maintain compatibility for as long as reasonably possible » : c'est le deuxième point, des évolutions qui n'empêchent pas le service de fonctionner pendant la durée de maintenance des systèmes supportés.
