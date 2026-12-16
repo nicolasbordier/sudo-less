@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique duplique-t-il les données uniquement lorsque cela est nécessaire ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.9` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service n'utilise pas d'hébergement` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Ingénieur en stockage de données` `Responsable de la sécurité informatique` `Architecte/Ingénieur Systèmes` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.9/ |
+| **Type** | Hébergement |
+| **Critère** | 8.9 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service n'utilise pas d'hébergement |
+| **Métiers concernés** | Responsable de l'hébergement, Ingénieur en stockage de données, Responsable de la sécurité informatique, Architecte/Ingénieur Systèmes |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.9/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -68,13 +64,12 @@ Pour valider ce critère, vérifier la présence d'un SLA (Service Level Agreeme
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte/Ingénieur Systèmes`, `Ingénieur en stockage de données`
+Profil(s) métier concerné(s) : Architecte/Ingénieur Systèmes, Ingénieur en stockage de données
 
 **1. Fixer le niveau de service par fonctionnalité**, avec les métiers, comme le demande le GR491. Par exemple, à adapter :
 
@@ -103,7 +98,7 @@ Seuls les blocs modifiés sont envoyés à chaque sauvegarde. La seconde command
 
 {{% tab tabName="Choisir le niveau de service" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte/Ingénieur Systèmes`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Architecte/Ingénieur Systèmes
 
 Trois grandeurs définissent le niveau de service :
 
@@ -133,13 +128,12 @@ Les quatre stratégies du RGESN se rangent selon ces objectifs, et selon ce qu'e
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Ingénieur en stockage de données`, `Responsable de la sécurité informatique`
+Profil(s) métier concerné(s) : Ingénieur en stockage de données, Responsable de la sécurité informatique
 
 La [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR) contient deux critères en priorité **High** :
 
@@ -152,7 +146,7 @@ Un conseil de la recommandation n°6 tire en sens inverse : disposer de [plusieu
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte/Ingénieur Systèmes`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Architecte/Ingénieur Systèmes
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.9 la fiche [**RWEB 0091 — « Adapter la qualité de service et le niveau de disponibilité »**](https://rweb.greenit.fr/fr/fiches/RWEB_0091-adapter-la-qualite-de-service-et-le-niveau-de-disponibilite), également liée aux critères [3.1](../../architecture/3-1_architecture-composants/) et [3.2](../../architecture/3-2_architecture-elastique/). Elle juge inutile de « répliquer la base de données en continu sur plusieurs centres de données », surtout si les utilisateurs acceptent une disponibilité de 99 % ou moins pour un service non critique.
 
@@ -162,7 +156,7 @@ Elle rappelle pourquoi : plus un centre de données est disponible, plus son emp
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Ingénieur en stockage de données`, `Responsable de la sécurité informatique`
+Profil(s) métier concerné(s) : Ingénieur en stockage de données, Responsable de la sécurité informatique
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent les sauvegardes dans la fiche [**« Back up critical data at routine intervals »**](https://www.w3.org/TR/web-sustainability-guidelines/#back-up-critical-data-at-routine-intervals). Son critère « Data backups » demande des sauvegardes « secure and incremental », à l'accès limité, et des mécanismes qui évitent de conserver longtemps des informations permettant d'identifier les utilisateurs.
 
@@ -171,7 +165,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -195,7 +188,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte/Ingénieur Systèmes`
+Profil(s) métier concerné(s) : Architecte/Ingénieur Systèmes
 
 - le [critère 3.2](../../architecture/3-2_architecture-elastique/) (architecture élastique) : une seconde production réduite peut grandir au besoin ;
 - le [critère 8.8](../8-8_donnees-chaudes-froides/) (données chaudes et froides) : les sauvegardes anciennes vont sur un stockage froid ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique est-il utilisable sur d'anciens modèles de terminaux ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.2` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Responsable IT` `Responsable RSE/Numérique soutenable` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.2/ |
+| **Type** | Spécifications |
+| **Critère** | 2.2 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Responsable IT, Responsable RSE/Numérique soutenable, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.2/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -77,13 +73,12 @@ Les **caractéristiques matérielles et logicielles** de l'équipement ancien te
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 **1. Calculer le seuil à la date du test**, et non à la date de mise en ligne. Le moyen de test demande un équipement mis sur le marché il y a au moins 10 ans pour un service web, 7 ans pour une application native ou un autre service. Pour un test en décembre 2026, il faut donc un processeur sorti en décembre 2016 ou avant, ou un smartphone sorti en décembre 2019 ou avant, dans la dernière version d'OS qu'il reçoit. Un équipement qui atteint le seuil une année l'atteint aussi les suivantes : il suffit de se le procurer une fois (voir [« Outils de test »](#complement-outils-de-test)).
 
@@ -115,7 +110,7 @@ Lancer le même scénario sur un poste récent donne l'écart à commenter dans 
 
 {{% tab tabName="Outils de test" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Pour tester réellement sur un équipement ancien plutôt que de se fier à une émulation :
 
@@ -129,13 +124,12 @@ Pour tester réellement sur un équipement ancien plutôt que de se fier à une 
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 Le critère 2.2 rejoint directement la [recommandation n°4 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), « Réduire les effets d'obsolescence », que cite aussi le [critère 1.9](../../strategie/1-9_technologies-standard/) : la plage de rétro-compatibilité visée est-elle définie ? Une version plus légère du service est-elle disponible pour les équipements anciens ou les connexions limitées ? Les équipements plus anciens resteront-ils compatibles, et dans quelles limites ?
 
@@ -143,7 +137,7 @@ Le critère 2.2 rejoint directement la [recommandation n°4 de la famille Fronte
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/8-tester-evaluer-et-maintenir) du guide des Designers Éthiques cite explicitement ce critère : tester le service sur d'anciens terminaux permet de valider le critère 2.2, tester sur d'anciennes versions de navigateurs et d'OS valide le [critère 2.4](../2-4_anciennes-versions-os/).
 
@@ -153,7 +147,7 @@ Le guide cite un chiffre de 2021 : **37 % des Français** ont changé de smartph
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent ce critère dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support). Elles demandent d'éviter l'obsolescence programmée (« Avoid planned obsolescence ») et de tester dans des conditions variées, dont les terminaux anciens ou peu puissants (« older or low-performance devices »).
 
@@ -162,7 +156,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -180,7 +173,7 @@ L'[analyse de cycle de vie de la messagerie Treebal](https://gauthierroussilhe.c
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 - le [critère 2.1](../2-1_profils-materiels/) (profils de matériels) : les terminaux anciens à retenir ;
 - le [critère 2.4](../2-4_anciennes-versions-os/) (anciennes versions d'OS et de navigateurs) : un terminal ancien a souvent un système ancien ;

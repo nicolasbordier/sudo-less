@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il des techniques de compression pour les modèles utilisés lors de la phase d'entraînement ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Algorithmie` |
-| **Critère**  | `9.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique n'inclut pas de phase d'entraînement` |
-| **Métiers concernés** | `Data Scientist` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.6/ |
+| **Type** | Algorithmie |
+| **Critère** | 9.6 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique n'inclut pas de phase d'entraînement |
+| **Métiers concernés** | Data Scientist, Architecte Logiciel, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -68,7 +64,6 @@ Le critère est validé si le service numérique justifie de la mise en œuvre d
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 La compression se fait pendant ou après l'entraînement, mais c'est surtout l'**inférence** qui en profite : un modèle plus petit demande moins de mémoire, moins de calcul et souvent moins de cartes graphiques, à chaque utilisation ([critère 9.7](../9-7_strategie-inference/)).
@@ -76,7 +71,7 @@ La compression se fait pendant ou après l'entraînement, mais c'est surtout l'*
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : Data Scientist
 
 **1. Mesurer la référence** avant toute compression : qualité sur le jeu de test, taille du modèle, temps de réponse, mémoire occupée.
 
@@ -92,7 +87,7 @@ Profil(s) métier concerné(s) : `Data Scientist`
 
 {{% tab tabName="Les méthodes" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Data Scientist, Architecte Logiciel
 
 Les principales méthodes citées par le RGESN :
 
@@ -112,7 +107,7 @@ Le RGESN cite aussi le *local scaling*, qui sert à limiter la perte de précisi
 
 {{% tab tabName="Ce que la quantification change" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
 **Sur un petit modèle, testé.** Le 16 décembre 2026, les paramètres de la régression logistique du [critère 9.2](../9-2_methode-apprentissage/) (788 460 coefficients) ont été stockés sur moins de bits : en nombres à virgule plus courts, puis en entiers, avec une échelle par thème pour retrouver l'ordre de grandeur des valeurs d'origine :
 
@@ -141,13 +136,12 @@ L'estimation ne tient compte que du nombre de cartes : elle ne dit rien de la qu
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="RIA (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Data Scientist, Architecte Logiciel
 
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0021 « Compresser les modèles »](https://ria.greenit.fr/fr/fiches/RIA_0021-compresser-les-modeles), retient trois des méthodes citées par le RGESN : la distillation, l'élagage et la quantification. Son principe de validation : aucun modèle utilisé sans que l'intérêt d'une compression ait été évalué.
 
@@ -155,7 +149,7 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0021 « C
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ouvrent la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) sur l'usage de données et de modèles « suitably sized », de taille adaptée. Son critère de succès « Environmental responsibilities » demande d'« Optimize models and deployment processes for efficiency » : la compression en est un moyen direct.
 
@@ -164,7 +158,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -185,7 +178,7 @@ Aucun des services relevés n'entraîne de modèle. **compar:IA** utilise des mo
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : Data Scientist
 
 - le [critère 9.7](../9-7_strategie-inference/) (inférence) : c'est là que la compression produit ses gains ;
 - le [critère 9.2](../9-2_methode-apprentissage/) (méthode) : un modèle plus simple n'a pas besoin d'être compressé ;

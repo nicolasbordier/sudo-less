@@ -36,6 +36,21 @@
 
     const hideFlexsearchBtn = document.getElementById('hideFlexsearch');
 
+    // sudo-less : zone d'annonce des messages de la recherche, lue par les lecteurs d'écran (RGAA 7.5)
+    const searchStatus = document.createElement('div');
+    searchStatus.className = 'visually-hidden';
+    searchStatus.setAttribute('role', 'status');
+    flexsearchContainer.appendChild(searchStatus);
+    function announce(text) {
+        searchStatus.textContent = text;
+    }
+    // sudo-less : à la fermeture, rendre le focus au bouton qui ouvre la recherche (RGAA 12.8)
+    function closeSearch() {
+        const wasOpen = flexsearchContainer.classList.contains('show');
+        flexsearchContainerCollapse.hide();
+        if (wasOpen) document.getElementById('flexsearch-button').focus();
+    }
+
     const configObject = { toggle: false }
     const flexsearchContainerCollapse = new Collapse(flexsearchContainer, configObject) // initialized with no keyboard
 
@@ -52,9 +67,7 @@
         });
     }
 
-    hideFlexsearchBtn.addEventListener('click', () =>{
-        flexsearchContainerCollapse.hide()
-    })
+    hideFlexsearchBtn.addEventListener('click', closeSearch)
 
     function inputFocus(e) {
         if (e.ctrlKey && e.key === '/') {
@@ -62,9 +75,7 @@
             flexsearchContainerCollapse.toggle();
         }
         if (e.key === 'Escape' ) {
-            search.blur();
-            // suggestions.classList.add('d-none');
-            flexsearchContainerCollapse.hide();
+            closeSearch();
         }
     };
 
@@ -196,6 +207,7 @@
         message.innerHTML = html;
         message.classList.add("suggestion__no-results");
         suggestions.appendChild(message);
+        announce(message.textContent);
     }
 
     async function show_results(){
@@ -241,6 +253,7 @@
                 noResultsMessage.innerHTML = {{ i18n "search_no_results" | default "No results for" }} + ` "<strong>${sanitizeHTML(searchQuery)}</strong>"`
                 noResultsMessage.classList.add("suggestion__no-results");
                 suggestions.appendChild(noResultsMessage);
+                announce(noResultsMessage.textContent);
                 return;
             }
         }
@@ -268,6 +281,8 @@
 
             if(suggestions.childElementCount == maxResult) break;
         }
+        const count = suggestions.childElementCount;
+        announce(count + (count > 1 ? ' résultats, ' : ' résultat, ') + 'flèche bas pour les parcourir');
     }
     }());
 </script>

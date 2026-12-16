@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique héberge-t-il de façon distincte les données « chaudes » et « froides » ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.8` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique repose sur l'hébergement de moins de l'équivalent de 10 To de données` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` `Architecte de bases de données` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.8/ |
+| **Type** | Hébergement |
+| **Critère** | 8.8 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique repose sur l'hébergement de moins de l'équivalent de 10 To de données |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable, Architecte de bases de données |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.8/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,7 +59,6 @@ Pour valider ce critère, s'assurer que des stratégies de stockage appropriées
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 Le [critère 7.2](../../backend/7-2_durees-conservation/) fixe **quand** une donnée devient froide, puis quand elle est supprimée. Le 8.8 porte sur **où** elle est stockée entre les deux.
@@ -71,7 +66,7 @@ Le [critère 7.2](../../backend/7-2_durees-conservation/) fixe **quand** une don
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Architecte de bases de données, Responsable de l'hébergement
 
 **1. Mesurer le volume** pour savoir si le critère s'applique : bases, fichiers déposés, sauvegardes et archives. En dessous de 10 To, il est non applicable.
 
@@ -98,7 +93,7 @@ Le déplacement bloque la partition pendant la copie : à planifier en dehors de
 
 {{% tab tabName="Quel stockage froid ?" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Architecte de bases de données`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Architecte de bases de données
 
 Le RGESN demande de réfléchir au support, car « toutes n'ont pas nécessairement le même impact ». Les principaux, des plus chauds aux plus froids :
 
@@ -118,13 +113,12 @@ Le RGESN demande de réfléchir au support, car « toutes n'ont pas nécessairem
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Architecte de bases de données, Responsable de l'hébergement
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans la famille Backend, [« Est-ce que les données "vivantes" et "mortes" sont gérées de manière différentes ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-donnees-dhistoriques-doivent-etre-conservees-pour-8a647f), avec l'exemple d'un « stockage lent pour les données "mortes" ». Dans la famille Hébergement, [« Est-ce que les solutions de stockage permettent de réduire le nombre de composants ? »](https://gr491.isit-europe.org/crit.php?id=3-hebergement-la-densite-des-espaces-de-stockage-conditionne-a76903) (priorité **Medium**) propose un indicateur : le « ratio entre l'espace consommé et le volume de données ».
 
@@ -132,7 +126,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans la famill
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte de bases de données`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Architecte de bases de données, Responsable de l'hébergement
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans la fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « to energy-efficient storage ».
 
@@ -141,7 +135,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -165,7 +158,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte de bases de données`
+Profil(s) métier concerné(s) : Architecte de bases de données
 
 - le [critère 7.2](../../backend/7-2_durees-conservation/) (durées de conservation) : fixe la date de passage au froid, puis la suppression ;
 - le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage des contenus) : la même démarche pour les contenus publiés ;

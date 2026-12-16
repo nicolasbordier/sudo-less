@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique informe-t-il l'utilisateur, avant le transfert, des poids et formats de fichier attendus ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.11` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur un transfert de fichier client/serveur dans le cadre d'un formulaire` |
-| **Métiers concernés** | `Concepteur UX / UI` `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.11/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.11 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur un transfert de fichier client/serveur dans le cadre d'un formulaire |
+| **Métiers concernés** | Concepteur UX / UI, Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.11/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Contrôler la mise en œuvre en vérifiant que les limites de poids et de format
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Inventorier les fichiers échangés**, dans les deux sens. Par exemple, pour un service fictif :
 
@@ -153,13 +148,12 @@ Il vérifie aussi le **type réel** du fichier, à partir de son contenu, plutô
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le critère 4.11 a une correspondance directe dans la [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), dont trois critères de la catégorie « Transferts » couvrent le volet téléversement :
 
@@ -175,7 +169,7 @@ Le troisième critère va plus loin que le RGESN : plutôt que de refuser une im
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.11 dans sa section [**7.9 Documents**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-9-documents-a-telecharger), et en traite les deux sens :
 
@@ -190,7 +184,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 {{% tab tabName="Système de design de l'État (DSFR)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Pour les services publics français, le [Système de design de l'État](https://www.systeme-de-design.gouv.fr/) (DSFR) rend l'affichage du poids et du format obligatoire. Sa [variante « lien de téléchargement »](https://github.com/GouvernementFR/dsfr/blob/main/src/dsfr/component/link/_part/doc/design/index.md) demande de « Préciser le format et le poids du fichier de façon systématique », en plus de « Précéder le nom du document de la mention "Télécharger" » et d'« Indiquer la langue du document si elle est différente de la langue de la page courante ».
 
@@ -209,7 +203,7 @@ Le DSFR propose aussi de remplir ce détail automatiquement avec l'attribut `dat
 
 {{% tab tabName="Gauthier Roussilhe" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/DOCS.html), que cite aussi le [critère 4.8](../4-8_polices-caracteres/), consacre une fiche entière à la **gestion des documents téléversés**, à partir du cas de « Territoires en Transitions ». Les conseillers y déposent des « documents preuves », PDF à 90 %. La fiche part d'un constat : « Le stockage des documents preuves peut représenter à terme le plus gros poids du service ».
 
@@ -228,7 +222,7 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le volet téléchargement dans la fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « Labels and choice » :
 
@@ -244,7 +238,6 @@ Pour le téléversement, la fiche [**« Reduce data transfer with compression »
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -262,7 +255,7 @@ Pour le téléversement, la fiche [**« Reduce data transfer with compression »
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - le [critère 4.10](../4-10_format-saisie/) (format de saisie attendu) : la même logique, appliquée aux fichiers. Un texte refusé coûte quelques kilo-octets, un fichier refusé après envoi plusieurs mégaoctets ;
 - le [critère 4.7](../4-7_choix-sobre-format/) (format le plus sobre) : le 4.7 choisit le format, le 4.11 en annonce le poids ;

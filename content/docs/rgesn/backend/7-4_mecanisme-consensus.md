@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique s'appuie-t-il sur un mécanisme de consensus qui minimise sa consommation de ressources ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Backend` |
-| **Critère**  | `7.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service ne repose pas sur un mécanisme de consensus` |
-| **Métiers concernés** | `Développeur` `Administrateur Système` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.4/ |
+| **Type** | Backend |
+| **Critère** | 7.4 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service ne repose pas sur un mécanisme de consensus |
+| **Métiers concernés** | Développeur, Administrateur Système, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -71,13 +67,12 @@ Le choix de la blockchain et la pertinence de l'algorithme de consensus choisi a
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Administrateur Système, Développeur
 
 **1. Justifier le recours à une blockchain**, en comparant avec les alternatives de l'onglet [« Faut-il une blockchain ? »](#complement-faut-il-une-blockchain). Le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité du service) s'applique aussi à ce choix technique.
 
@@ -109,7 +104,7 @@ Au plus un bloc toutes les cinq secondes quand il y a des transactions, et au pl
 
 {{% tab tabName="Faut-il une blockchain ?" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 Le mécanisme le plus sobre reste de ne pas en avoir. La CNIL, dans [« Blockchain et RGPD : quelles solutions pour un usage responsable en présence de données personnelles ? »](https://www.cnil.fr/fr/technologies/blockchain-et-rgpd-quelles-solutions-pour-un-usage-responsable-en-presence-de-donnees-personnelles) (20 septembre 2018), demande de justifier, dès la conception, le recours « à la technologie Blockchain plutôt qu'à une technologie alternative ».
 
@@ -127,7 +122,7 @@ Pour les besoins les plus courants, d'autres solutions existent :
 
 {{% tab tabName="Les mécanismes de consensus" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Logiciel
 
 | Mécanisme | Qui valide les blocs | Ce qui consomme | Critère 7.4 |
 |---|---|---|---|
@@ -144,7 +139,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`
 
 {{% tab tabName="Ordres de grandeur" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
+Profil(s) métier concerné(s) : Architecte Logiciel, Administrateur Système
 
 **Ethereum** est passé de la preuve de travail à la preuve d'enjeu le 15 septembre 2022, lors de la « [Merge](https://ethereum.org/roadmap/merge/) ». D'après l'étude du Crypto Carbon Ratings Institute (CCRI) citée par [ethereum.org](https://ethereum.org/energy-consumption/), ce changement a réduit la consommation électrique annuelle du réseau de « more than 99.988% ».
 
@@ -163,7 +158,6 @@ Le même réseau, aux mêmes usages, consomme environ 8 000 fois moins sans mina
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 Aucune fiche de RWEB, aucune recommandation du GR491 ni des Web Sustainability Guidelines du W3C ne porte sur la blockchain. Les onglets de cette fiche s'appuient donc sur la CNIL, le droit européen et les projets eux-mêmes.
@@ -171,7 +165,7 @@ Aucune fiche de RWEB, aucune recommandation du GR491 ni des Web Sustainability G
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="Réglementation MiCA" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Logiciel
 
 Le règlement européen sur les marchés de crypto-actifs (MiCA, règlement (UE) 2023/1114) oblige les prestataires de services sur crypto-actifs à publier, sur leur site, les principales incidences négatives sur le climat et l'environnement du mécanisme de consensus de chaque crypto-actif proposé (article 66, paragraphe 5). Les émetteurs le font dans leur livre blanc.
 
@@ -187,7 +181,6 @@ MiCA ne concerne que les crypto-actifs. Un service public qui utilise une blockc
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -210,7 +203,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Logiciel
 
 - le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité) : une blockchain doit répondre à un besoin qu'une base de données ne couvre pas ;
 - le [critère 3.1](../../architecture/3-1_architecture-composants/) (composants écoconçus) : son moyen de test cite le minage parmi les « briques technologiques particulièrement énergivores » ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique propose-t-il des contenus audios dont le mode de compression est adapté au contenu et au contexte d'écoute ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Contenus` |
-| **Critère**  | `5.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique ne propose pas de contenu audio` |
-| **Métiers concernés** | `Développeur` `Responsable IT` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.6/ |
+| **Type** | Contenus |
+| **Critère** | 5.6 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique ne propose pas de contenu audio |
+| **Métiers concernés** | Développeur, Responsable IT |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Le critère est validé si le service remplit les conditions suivantes :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 **1. Encoder une fois, avant la mise en ligne** (fiche [RWEB 0104](#sources-rweb-greenit)), à partir du fichier original non compressé. Selon le contenu :
 
@@ -128,7 +123,7 @@ Testée le 20 octobre 2026 sur une source de test de 60 secondes (bruit et son s
 
 {{% tab tabName="Le seuil de 1 Mo par minute" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le seuil de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) se convertit en débit : 1 Mo par minute (1 000 000 octets) correspond à environ **133 kbit/s**. Le poids d'un fichier audio dépend presque uniquement de son débit et de sa durée. Pour une minute, au débit nominal :
 
@@ -154,7 +149,7 @@ Le [guide de The Shift Project](../5-4_compression-videos/#sources-the-shift-pro
 
 {{% tab tabName="Formats et compatibilité" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 D'après [Can I use](https://caniuse.com/) (consulté le 13 décembre 2026), en part des navigateurs utilisés dans le monde :
 
@@ -176,13 +171,12 @@ Deux autres critères entrent dans le choix :
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) consacre deux conseils au son. Le premier, [« Est-ce que la définition du son est adaptée ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-les-sons-diffuses-par-le-service-sont-fea704), dans la [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9), propose un test simple : « La qualité de son attendue est-elle spécifiée ? » Il énumère les leviers : « leurs durées, le nombre de répétitions, la qualité du son et enfin le type d'encodage (Codec) utilisé ».
 
@@ -194,7 +188,7 @@ Les deux conseils mettent en garde contre le coût du décodage : certains codec
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches étiquetées « RGESN 5.6 ». La plus directe est [**RWEB 0105 — « Adapter les sons aux contextes d'écoute »**](https://rweb.greenit.fr/fr/fiches/RWEB_0105-adapter-les-sons-aux-contextes-d-ecoute). C'est d'elle que vient le seuil du RGESN : son principe de validation compte les « pistes audio dont le ratio poids en méga octet/durée en minute est supérieur à 1 », avec un objectif de **zéro**.
 
@@ -208,7 +202,7 @@ La seconde fiche étiquetée 5.6, [**RWEB 0108 — « Compresser les documents �
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.6 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons), que citent aussi les critères [5.3](../5-3_definition-videos/) à [5.5](../5-5_ecoute-seule/) : « Proposer des audios dont le mode de compression est efficace et adapté au contenu et au contexte d'écoute permet de valider le critère 5.6 ».
 
@@ -220,7 +214,7 @@ Il ajoute que « dans le secteur musical ou cinématographique, il sera préfér
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le 5.6 dans deux fiches. [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que cite aussi le [critère 5.4](../5-4_compression-videos/#sources-w3c-web-sustainability-guidelines), demande d'utiliser des formats « widely supported, efficient ». [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) ajoute, dans son critère de succès **Media compression** : « Compress media files such as images, video, and audio before uploading anywhere to reduce storage and transfer requirements. » C'est l'étape 1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) : encoder avant la mise en ligne.
 
@@ -229,7 +223,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -256,7 +249,7 @@ Tous ces fichiers utilisent un codec efficace au sens du RGESN : la condition de
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 - le [critère 5.4](../5-4_compression-videos/) (compression des vidéos) renvoie au 5.6 pour la piste son des vidéos : mêmes codecs, même choix entre mono et stéréo ;
 - le [critère 5.5](../5-5_ecoute-seule/) (mode « écoute seule ») : seule la piste son est transférée, et son débit fixe le gain ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique informe-t-il l'utilisateur du format de saisie attendu, en évitant les requêtes serveur inutiles pour la soumission d'un formulaire ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.10` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur un formulaire` |
-| **Métiers concernés** | `Concepteur UX / UI` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.10/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.10 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur un formulaire |
+| **Métiers concernés** | Concepteur UX / UI, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.10/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Le critère est validé si l'utilisateur est informé des formats de saisie atte
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Inventorier les champs et leur format.** Pour chaque formulaire, noter le format attendu, la façon de le contraindre et le message d'erreur. Par exemple, pour un service fictif :
 
@@ -142,7 +137,7 @@ C'est `preventDefault()` qui supprime l'aller-retour serveur : tant qu'un champ 
 {{% /tab %}}
 {{% tab tabName="Accessibilité : au-delà de l'écoconception" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le premier volet du critère 4.10 — informer l'utilisateur du format attendu — est aussi une **exigence d'accessibilité** à part entière. Le [critère 11.10 du RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.10) (« Dans chaque formulaire, le contrôle de saisie est-il utilisé de manière pertinente ? ») demande notamment, dans son test 11.10.5, qu'une indication du type de données ou du format obligatoire soit « visible dans l'étiquette ou le passage de texte associé au champ préalablement à la validation du formulaire ». Il s'appuie sur les critères WCAG [3.3.1 « Identification des erreurs »](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) et [3.3.2 « Étiquettes ou instructions »](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html). Un formulaire conforme au RGAA sur ce point remplit déjà la moitié du critère RGESN.
 
@@ -155,13 +150,12 @@ Les deux approches ne sont pas incompatibles : il est possible de valider **côt
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le critère 4.10 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), « Faciliter la perception des contenus par l'utilisateur », via son [critère consacré aux formulaires](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-saisies-de-donnees-dans-les-formulaires-549d87) : « Est-ce que la validité des données est contrôlée avant la soumission du formulaire ? »
 
@@ -176,7 +170,7 @@ Les précisions du critère en résument le mécanisme environnemental : « Si l
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 4.10 ». La fiche [**RWEB 0014 — « Préférer la saisie assistée à l'autocomplétion »**](https://rweb.greenit.fr/fr/fiches/RWEB_0014-preferer-la-saisie-assistee-a-l-autocompletion), que cite le [critère 4.9](../4-9_requetes-saisie-utilisateur/), rejoint pourtant son premier volet : la « saisie assistée » consiste à « guider l'utilisateur par un ensemble d'informations et d'indices gérés localement, ce qui réduit les échanges avec le serveur ». Indiquer le format attendu sous chaque champ en est la forme la plus simple.
 
@@ -184,7 +178,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas d
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.10 dans sa section [**7.7 Formulaires**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-7-formulaires) : « Informer l'utilisateur du format de saisie attendu avant la soumission du formulaire permet de valider le critère 4.10 ». Il en explique le mécanisme du point de vue de l'utilisateur : « Si l'utilisateur ne sait pas à l'avance le format de saisie attendu, il risque de répondre de façon incorrecte et de soumettre le formulaire à plusieurs reprises, générant ainsi des requêtes superflues. » Et recommande de :
 
@@ -204,7 +198,6 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -224,7 +217,7 @@ Enfin, le [guide des Designers Éthiques](https://designersethiques.org/fr/thema
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - le [critère 4.9](../4-9_requetes-saisie-utilisateur/) (requêtes lors de la saisie) : le 4.9 porte sur les requêtes déclenchées **pendant** la saisie, le 4.10 sur celles de la **soumission**. Un formulaire sans autocomplétion mais validé seulement par le serveur respecte l'un et pas l'autre ;
 - le [critère 4.11](../4-11_poids-formats-fichiers/) (poids et formats de fichier attendus) : la même logique pour les fichiers, où une erreur coûte le transfert du fichier entier ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique fournit-il à l'utilisateur un moyen de contrôle sur ses usages afin de suivre et de réduire les impacts environnementaux associés ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.15` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne comporte pas d'IHM` |
-| **Métiers concernés** | `Concepteur UX / UI` `Développeur` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.15/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.15 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne comporte pas d'IHM |
+| **Métiers concernés** | Concepteur UX / UI, Développeur, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.15/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ Le critère est validé si le service numérique respecte les conditions cumulat
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) pose trois conditions cumulatives : une information sur l'empreinte de l'usage, un mode sobre, et leur documentation.
 
@@ -140,13 +135,12 @@ Masquer une balise `<img>` par une classe CSS n'empêche pas son téléchargemen
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le critère 4.15 correspond à la [recommandation n°6 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=6) du [GR491](https://gr491.isit-europe.org/) (INR), « Permettre aux utilisateurs de réduire leurs impacts ». Son [critère principal](https://gr491.isit-europe.org/crit.php?id=6-uxui-les-equipements-utilisateurs-sont-de-plus-en-4faa80) apporte deux précisions :
 
@@ -159,7 +153,7 @@ Il ajoute un argument social : les services qui exploitent les terminaux récent
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques donne trois exemples de mode sobre : « résolution plus faible des vidéos, affichage des images au clic, actualisation de la boîte de réception espacée… ». Le dernier montre qu'un mode sobre peut aussi réduire les échanges avec le serveur, sans rien changer de visible.
 
@@ -169,7 +163,7 @@ La section [**7.10 Options par défaut**](https://designersethiques.org/fr/thema
 
 {{% tab tabName="Arcom et RCP de l'ADEME" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Concepteur UX / UI
 
 **La recommandation de l'Arcom.** Le RGESN renvoie à la [recommandation de l'Arcom du 26 juillet 2023](https://www.arcom.fr/se-documenter/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen) (loi REEN). Destinée aux services vidéo, elle décrit un dispositif transposable :
 
@@ -185,7 +179,7 @@ Elle donne ainsi des repères que le RGESN ne chiffre pas : **un ou deux clics**
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 La fiche [**« Use media queries that support sustainability goals »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-media-queries-that-support-sustainability-goals) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) propose de respecter les préférences **déjà** exprimées dans le système ou le navigateur. Leur prise en charge est très inégale :
 
@@ -199,7 +193,6 @@ Le service doit donc proposer son propre réglage, dont ces préférences peuven
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -222,7 +215,7 @@ Aucun des deux ne publie de gain chiffré propre à son mode sobre, alors que le
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Concepteur UX / UI
 
 - le [critère 4.12](../4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : le 4.12 informe **au moment** d'utiliser une fonctionnalité coûteuse, le 4.15 donne une information **globale** et un réglage **durable** pour tout le service ;
 - le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) (objectifs environnementaux) : l'information sur l'empreinte suppose d'avoir évalué celle du service ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique est-il utilisable sur d'anciennes versions de système d'exploitation et de navigateurs web ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur un système d'exploitation ou un navigateur web` |
-| **Métiers concernés** | `Responsable IT` `Responsable RSE/Numérique soutenable` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.4/ |
+| **Type** | Spécifications |
+| **Critère** | 2.4 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur un système d'exploitation ou un navigateur web |
+| **Métiers concernés** | Responsable IT, Responsable RSE/Numérique soutenable, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -73,13 +69,12 @@ Si certaines fonctionnalités requièrent une version plus récente, indiquer le
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 **1. Calculer les versions minimales à la date du test.** Le critère compte depuis la première version stable : deux ans pour les navigateurs, cinq ans pour les systèmes d'une application native. Les données de compatibilité de MDN donnent les dates de sortie des navigateurs, en quelques dizaines de Ko par navigateur (sous macOS, remplacer `date -d '2 years ago'` par `date -v-2y`) :
 
@@ -111,7 +106,7 @@ Le 12 décembre 2026, elle donne Chrome et Edge 131, Firefox 133 et Safari 18.2 
 
 {{% tab tabName="Outils de test" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Pour définir et vérifier une plage de compatibilité logicielle plutôt que de la découvrir après coup :
 
@@ -124,13 +119,12 @@ Pour définir et vérifier une plage de compatibilité logicielle plutôt que de
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 Le critère 2.4 rejoint la [recommandation n°4 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), « Réduire les effets d'obsolescence », que cite aussi le [critère 2.2](../2-2_anciens-terminaux/) pour le matériel : la plage de rétro-compatibilité visée est-elle définie ? Ici appliquée aux versions logicielles plutôt qu'au matériel, la question devient : jusqu'à quelle ancienneté de navigateur ou d'OS le service reste-t-il garanti fonctionnel, et cette limite est-elle documentée ?
 
@@ -138,7 +132,7 @@ Le critère 2.4 rejoint la [recommandation n°4 de la famille Frontend](https://
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/8-tester-evaluer-et-maintenir) du guide des Designers Éthiques mentionne explicitement ce critère, dans la continuité directe du [critère 2.2](../2-2_anciens-terminaux/) : « il conviendra aussi au critère 2.4 de tester sur de vieilles versions de navigateurs et systèmes d'exploitation ». Le même effort de test sur matériel ancien (2.2) doit donc être complété par un test sur **versions logicielles anciennes**, les deux dimensions (matériel et logiciel) pouvant diverger : un terminal ancien peut faire tourner un navigateur à jour, et inversement.
 
@@ -146,7 +140,7 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de maintenir la compatibilité « for as long as reasonably possible », tant que les composants encore utilisés respectent les exigences de sécurité et d'exploitation. Elles demandent aussi d'indiquer si une mise à jour est majeure, au risque de dégrader les performances, ou si elle corrige seulement des défauts ou des failles (« smaller updates that fix issues or improve security »).
 
@@ -155,7 +149,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -175,7 +168,7 @@ L'[analyse de cycle de vie de la messagerie Treebal](https://gauthierroussilhe.c
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 - le [critère 2.2](../2-2_anciens-terminaux/) (anciens terminaux) : les deux critères se testent ensemble ;
 - le [critère 1.9](../../strategie/1-9_technologies-standard/) (technologies standard) : les standards restent pris en charge par les anciennes versions ;

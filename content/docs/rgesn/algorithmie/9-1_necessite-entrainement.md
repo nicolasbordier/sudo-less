@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il interrogé la nécessité d'une phase d'entraînement pour éviter un usage non justifié et déraisonné ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Algorithmie` |
-| **Critère**  | `9.1` |
-| **Phase** | `Exploration` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Porteur de projet` `Responsable R&D` `Responsable RSE/Numérique soutenable` `Data Scientist` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.1/ |
+| **Type** | Algorithmie |
+| **Critère** | 9.1 |
+| **Phase** | Exploration |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Faible |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Porteur de projet, Responsable R&D, Responsable RSE/Numérique soutenable, Data Scientist |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -69,13 +65,12 @@ Le critère est validé si le service n'intègre pas d'apprentissage non justifi
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable R&D`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable R&D
 
 **1. Partir des besoins documentés** : les études, entretiens et personas du [critère 1.2](../../strategie/1-2_cibles-utilisatrices/). Le moyen de test demande de les rendre accessibles.
 
@@ -93,7 +88,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable R&D`
 
 {{% tab tabName="Avant d'entraîner" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
 Pour chaque fonctionnalité qui semble demander de l'apprentissage, poser les questions dans l'ordre, et s'arrêter à la première réponse positive :
 
@@ -118,7 +113,6 @@ Quelques exemples d'alternatives sans apprentissage :
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de famille consacrée à l'apprentissage automatique. Les sources de la famille Algorithmie sont donc surtout le référentiel de l'AFNOR sur l'IA frugale, le RIA du Collectif GreenIT, consacré à l'IA générative, le document de cadrage d'EcoInfo et les Web Sustainability Guidelines du W3C.
@@ -126,7 +120,7 @@ RWEB ne rattache aucune fiche à la famille Algorithmie, et le GR491 n'a pas de 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="AFNOR SPEC 2314" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 L'[**AFNOR Spec 2314 « Référentiel général pour l'IA frugale »**](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) (juin 2024, 100 pages, consultation gratuite) est né d'une initiative du ministère de la Transition écologique, dans la continuité du RGESN. Il propose une méthode d'évaluation des impacts sur tout le cycle de vie et des fiches de bonnes pratiques. Il distingue la **frugalité** d'un service d'IA, qui interroge le besoin et l'usage, de l'**efficience** du système technique. Le 9.1 relève de la première.
 
@@ -134,7 +128,7 @@ L'[**AFNOR Spec 2314 « Référentiel général pour l'IA frugale »**](https://
 
 {{% tab tabName="RIA (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT pose les mêmes questions pour l'IA générative : ne pas l'utiliser si l'on peut répondre au besoin sans IA, par des règles de gestion, des statistiques ou une assistance humaine ([0001](https://ria.greenit.fr/fr/fiches/RIA_0001-envisager-de-se-passer-d-ia)), ou avec un algorithme plus léger ([0002](https://ria.greenit.fr/fr/fiches/RIA_0002-envisager-un-algorithme-plus-leger)). Leur principe de validation : aucune fonctionnalité d'IA générative sans recherche d'alternative.
 
@@ -142,7 +136,7 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT pose les mêmes questions
 
 {{% tab tabName="EcoInfo (CNRS)" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable R&D`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable R&D
 
 Le [document de cadrage « Évaluation environnementale de projets impliquant des méthodes d'IA »](https://hal.science/hal-03853135) d'EcoInfo (CNRS, version du 15 mars 2022) a été rédigé à la demande du même ministère, pour ses appels à projets. Il fait d'abord justifier le choix de l'IA : est-elle adaptée au contexte, et quels bénéfices et impacts apporte-t-elle par rapport à d'autres méthodes ? Quand un projet annonce un bénéfice environnemental, il fait aussi comparer deux scénarios, l'un sans IA, l'autre avec. Il fait ensuite lister les effets possibles du projet : obsolescence, effets rebond directs ou indirects, transformations de la société. Pour chacun, il demande une contre-mesure et l'efficacité qu'on en attend ; une compensation carbone n'en est pas une. Ces questions complètent celles de l'onglet [« Avant d'entraîner »](#complement-avant-dentrainer), qui portent sur le besoin.
 
@@ -150,7 +144,7 @@ Le [document de cadrage « Évaluation environnementale de projets impliquant de
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) en font un critère de succès, « Environmental responsibilities », dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use. »
 
@@ -159,7 +153,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -184,7 +177,7 @@ Les déclarations ont été relues le 16 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 - le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (utilité) : la même question, posée au service entier ;
 - le [critère 1.2](../../strategie/1-2_cibles-utilisatrices/) (cibles) : les besoins qui justifient, ou non, l'apprentissage ;

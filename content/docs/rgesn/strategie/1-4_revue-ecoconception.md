@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique réalise-t-il régulièrement des revues pour s’assurer du respect de sa démarche d’écoconception ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.4` |
-| **Phase** | `Toutes les phases` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Responsable RSE/Numérique soutenable` `Responsable IT` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.4/ |
+| **Type** | Stratégie |
+| **Critère** | 1.4 |
+| **Phase** | Toutes les phases |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Responsable RSE/Numérique soutenable, Responsable IT, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.4/ |
 {{< /table >}}
 
 ---
 
-### 
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Pour valider ce critère, il convient de **mettre en œuvre une revue ou autoév
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="6" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 **1. Fixer le rythme.** Le critère ne fixe pas de fréquence. Un rythme courant : une auto-évaluation complète du RGESN chaque année et à chaque changement significatif (refonte, fonctionnalité majeure, changement d'hébergeur), et des mesures automatiques à chaque mise en production. Dans un système d'information qui compte de nombreux services, le [diagnostic rapide EROOM](https://boavizta.org/eroom/diagnostic-rapide) de Boavizta (16 questions, 10 à 15 minutes par service) aide à choisir lesquels revoir en premier, avant l'auto-évaluation complète.
 
@@ -127,7 +122,7 @@ Le rapport HTML exporté garde la trace de chaque revue. Le nombre d'utilisateur
 
 {{% tab tabName="Site Web" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Le chapitre « **Évaluer l'impact du parcours utilisateur** » de la page [Évaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer) du guide des **Designers Éthiques** explique comment évaluer périodiquement l'empreinte d'un site avec [`GreenIT-Analysis`](https://github.com/cnumr/GreenIT-Analysis) ([Chrome](https://chromewebstore.google.com/detail/greenit-analysis/mofbfhffeklkbebfclfaiifefjflcpad?pli=1), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/greenit-analysis/)), l'extension du [Collectif GreenIT](https://collectif.greenit.fr/).
 
@@ -146,7 +141,7 @@ Pour automatiser la revue :
 
 {{% tab tabName="Application mobile" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le poids d'une page ne suffit pas pour une application native : il faut mesurer la **consommation réelle sur le terminal** (processeur, batterie, réseau).
 
@@ -173,7 +168,7 @@ Pour la revue du code lui-même, les extensions SonarQube [creedengo](https://gi
 
 {{% tab tabName="Application Backend (API, batch …)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Pour une API ou un traitement batch, il faut mesurer la consommation **au niveau du processus**, pas seulement de la machine.
 
@@ -185,7 +180,7 @@ Pour une API ou un traitement batch, il faut mesurer la consommation **au niveau
 
 {{% tab tabName="Infrastructure / Architecture" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`
+Profil(s) métier concerné(s) : Responsable IT
 
 Pour une revue régulière de l'infrastructure :
 
@@ -198,7 +193,7 @@ Pour une revue régulière de l'infrastructure :
 
 {{% tab tabName="Déclaration d'écoconception" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable
 
 La déclaration d'écoconception sert de preuve pour ce critère (revue documentée) et pour le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs suivis dans le temps). L'Arcep et l'Arcom en proposent des **gabarits officiels** :
 
@@ -222,13 +217,12 @@ Un critère « Prioritaire », comme le 1.4, pèse donc plus qu'un critère « M
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable IT`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Responsable IT
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C rejoignent ce critère dans deux recommandations :
 
@@ -240,7 +234,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -256,7 +249,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable IT`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Responsable IT
 
 - le [critère 1.3](../1-3_referent-ecoconception/) (référent écoconception) : la personne qui organise les revues ;
 - le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : chaque revue mesure l'écart aux objectifs ;

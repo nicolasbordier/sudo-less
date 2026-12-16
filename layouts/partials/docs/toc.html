@@ -1,0 +1,10 @@
+{{- /* sudo-less : copie de partials/docs/toc.html du thème Lotus Docs v0.3.0. Titre en français
+       (critère RGAA 8.7) et <div> à la place de l'élément inconnu <toc> (critère 8.2). */ -}}
+<div class="docs-toc-content">
+    <div class="fw-bold text-uppercase mb-2">Sur cette page</div>
+    {{ if eq .Site.Params.docs.scrollSpy true -}}
+        {{ .TableOfContents | replaceRE "<nav id=\"TableOfContents\">" "<nav id=\"toc\">" | safeHTML }}
+    {{ else -}}
+        {{ .TableOfContents }}
+    {{ end -}}
+</div>

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique informe-t-il l'utilisateur d'un traitement en cours en arrière-plan ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Backend` |
-| **Critère**  | `7.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique ne fait pas de traitement en arrière-plan` |
-| **Métiers concernés** | `Développeur` `Responsable Produit` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.3/ |
+| **Type** | Backend |
+| **Critère** | 7.3 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique ne fait pas de traitement en arrière-plan |
+| **Métiers concernés** | Développeur, Responsable Produit |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -59,13 +55,12 @@ Réaliser des tests fonctionnels permettant de vérifier que lorsqu'une action e
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 **1. Lister les traitements qui prennent du temps**, comme le demande le GR491 : envoi de formulaire, export, import, conversion de fichier. Le journal des temps de réponse du [critère 7.1](../7-1_cache-serveur/) les fait apparaître.
 
@@ -126,7 +121,7 @@ Si la demande existe déjà, le serveur renvoie la même page de confirmation.
 
 {{% tab tabName="Le double clic" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Testé le 30 octobre 2026 dans Chromium 155, sur un serveur local qui répond en deux secondes : un double clic sur le bouton d'envoi d'un formulaire `POST`, à 150 puis à 600 ms d'intervalle.
 
@@ -148,13 +143,12 @@ Testé le 30 octobre 2026 dans Chromium 155, sur un serveur local qui répond en
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 Le critère 7.3 reprend presque mot pour mot un conseil de la [recommandation n°2 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR) : [« Est-ce que l'utilisateur est informé d'un traitement en cours en arrière-plan ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-certains-traitements-sont-invisibles-du-point-de-051131). Ses précisions en donnent la raison : certains traitements « peuvent produire des délais de réponse incompris et inciter l'utilisateur à renouveler ses opérations ». Son test : « La liste des traitements qui ne nécessitent pas un résultat immédiat est-elle établie ? »
 
@@ -164,7 +158,7 @@ Le conseil voisin, [« Est-ce que l'intégration d'un traitement asynchrone a é
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) ne rattache aucune fiche au 7.3. [**RWEB 0007 — « Proposer un traitement asynchrone lorsque c'est possible »**](https://rweb.greenit.fr/fr/fiches/RWEB_0007-proposer-un-traitement-asynchrone-lorsque-c-est-possible) en traite le cas le plus long : l'utilisateur lance le traitement, puis est prévenu à la fin, « via la réception d'un e-mail ou d'une notification ». Son principe de validation : **aucun** traitement synchrone de plus d'une minute.
 
@@ -172,7 +166,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) ne rattac
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 Les Designers Éthiques, dans [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), rangent le 7.3 parmi les interactions à concevoir. Sans information, l'utilisateur « risque de relancer l'action et de générer des requêtes superflues ».
 
@@ -180,7 +174,7 @@ Les Designers Éthiques, dans [**« RGESN, ce que doivent faire les designers »
 
 {{% tab tabName="Accessibilité" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 **Le message d'attente doit être annoncé.** Le critère 7.5 du [RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/), qui correspond au critère 4.1.3 des WCAG (niveau AA), porte sur les messages de statut. Un message de résultat utilise `role="status"` (test 7.5.1). Un message qui indique la progression d'un processus utilise `role="log"`, `role="progressbar"` ou `role="status"` (test 7.5.3). Sans ce rôle, un lecteur d'écran n'annonce pas forcément le message.
 
@@ -193,7 +187,6 @@ Le GOV.UK propose `data-prevent-double-click="true"`, qui ignore un second clic.
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -221,7 +214,7 @@ Le message de l'export remplace le texte du lien, sans zone `role="status"`, que
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 - le [critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/) (requêtes pendant la saisie) : limiter les requêtes avant l'envoi, comme le 7.3 les limite pendant ;
 - le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (impacts des fonctionnalités) : informer avant de lancer un traitement coûteux, quand le 7.3 informe pendant ;

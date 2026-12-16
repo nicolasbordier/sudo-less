@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique propose-t-il d'installer des mises à jour correctives indépendamment des mises à jour évolutives de façon transparente ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Architecture` |
-| **Critère**  | `3.5` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne propose pas de mises à jour évolutives (non essentielles)` |
-| **Métiers concernés** | `Architecte Logiciel` `Porteur de projet` `Responsable Qualité` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.5/ |
+| **Type** | Architecture |
+| **Critère** | 3.5 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne propose pas de mises à jour évolutives (non essentielles) |
+| **Métiers concernés** | Architecte Logiciel, Porteur de projet, Responsable Qualité |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.5/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -74,13 +70,12 @@ Pour valider ce critère :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
 **1. Classer chaque modification dès le commit.** La convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) préfixe chaque message : `fix:` pour une correction, `feat:` pour une fonctionnalité, `BREAKING CHANGE` pour une rupture de compatibilité. Ces préfixes correspondent aux niveaux du [« Semantic Versioning »](#complement-semantic-versioning) : `fix` donne une version PATCH, `feat` une version MINOR. Des outils comme [release-please](https://github.com/googleapis/release-please) ou [semantic-release](https://github.com/semantic-release/semantic-release) en déduisent le numéro de version et génèrent le [« Changelog »](#complement-changelog), corrections et nouveautés séparées : le premier point du moyen de test est rempli sans saisie manuelle.
 
@@ -124,7 +119,7 @@ Une forte hausse des `feat` d'une année à l'autre est un signal d'obésiciel �
 
 {{% tab tabName="Semantic Versioning" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
 Pour les API, bibliothèques et frameworks que vise en priorité le critère, la convention de numérotation de référence est le [Semantic Versioning](https://semver.org/lang/fr/) (SemVer), `MAJOR.MINOR.PATCH`, suivie par npm et la plupart des gestionnaires de paquets :
 
@@ -138,7 +133,7 @@ L'utilisateur, ou son gestionnaire de dépendances, distingue ainsi une mise à 
 
 {{% tab tabName="Changelog" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Porteur de projet`
+Profil(s) métier concerné(s) : Architecte Logiciel, Porteur de projet
 
 Le critère demande explicitement un « journal de modifications (changelog) ». [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) est la convention la plus largement adoptée pour structurer ce document : chaque version y liste ses changements sous des catégories fixes — `Ajouté`, `Modifié`, `Déprécié`, `Supprimé`, `Corrigé`, `Sécurité` — la catégorie `Corrigé`/`Sécurité` correspondant directement aux mises à jour correctives du critère, les autres aux mises à jour évolutives.
 
@@ -148,7 +143,7 @@ L'utilisateur voit ainsi, pour chaque version, si elle ne contient que des corre
 
 {{% tab tabName="Support à long terme (LTS)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
 Le critère encourage les versions « long-term support », une politique qui varie beaucoup d'un langage à l'autre :
 
@@ -177,13 +172,12 @@ Une politique « LTS » n'a rien d'universel : la vérifier pour le langage, le 
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), critère de succès « Maintaining compatibility » :
 
@@ -197,7 +191,6 @@ Les WSG ne demandent ni l'installation dissociée des correctifs ni de versions 
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -209,7 +202,7 @@ Les WSG ne demandent ni l'installation dissociée des correctifs ni de versions 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
 - le [critère 3.4](../3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : la durée pendant laquelle les correctifs sont fournis ;
 - le [critère 3.6](../3-6_mises-a-jour-incrementielles/) (mises à jour incrémentielles) : des mises à jour qui ne transfèrent que ce qui change ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il défini la liste des profils de matériels que les utilisateurs vont pouvoir employer pour y accéder ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.1` |
-| **Phase** | `Exploration` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Responsable IT` `Responsable RSE/Numérique soutenable` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.1/ |
+| **Type** | Spécifications |
+| **Critère** | 2.1 |
+| **Phase** | Exploration |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Responsable IT, Responsable RSE/Numérique soutenable, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Si certaines fonctionnalités nécessitent une version plus récente, **indiquer
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 **1. Recenser les équipements réels des cibles** définies au [critère 1.2](../../strategie/1-2_cibles-utilisatrices/). La source dépend du service :
 
@@ -105,13 +100,12 @@ Revoir ce profil à chaque revue du [critère 1.4](../../strategie/1-4_revue-eco
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable IT, Responsable RSE/Numérique soutenable
 
 Le critère 2.1 du RGESN rejoint la [recommandation n°5 de la famille Spécifications](https://gr491.isit-europe.org/?famille=specifications&num_reco=5) du [GR491](https://gr491.isit-europe.org/) (INR) : « Préparer le suivi du cycle de vie du projet et des indicateurs de performance / bénéfice NR ». Elle pousse le questionnement au-delà de la seule définition initiale du profil matériel :
 
@@ -123,7 +117,7 @@ Le critère 2.1 du RGESN rejoint la [recommandation n°5 de la famille Spécific
 
 {{% tab tabName="ARCEP - Baromètre du numérique" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Développeur`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Développeur
 
 Pour fonder le profil sur le parc réel plutôt que sur les derniers modèles, le [Baromètre du numérique](https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/barometre-du-numerique/le-barometre-du-numerique-edition-2026.html) (Arcep, Arcom, CGE et ANCT, enquête du CRÉDOC auprès de 4 145 personnes, édition de février 2026) donne l'équipement des Français en 2025 :
 
@@ -137,7 +131,7 @@ Un profil calé sur le matériel de l'équipe projet exclut d'abord ces terminau
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions (« Document supported devices, operating systems, and browsers, including version ranges »), et de revoir cette liste à chaque nouvelle version. C'est le profil minimum que le critère 2.1 demande d'afficher dans la déclaration d'écoconception.
 
@@ -146,7 +140,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -160,7 +153,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 - le [critère 1.2](../../strategie/1-2_cibles-utilisatrices/) (cibles utilisatrices) : les profils de matériels se déduisent des cibles ;
 - le [critère 2.2](../2-2_anciens-terminaux/) (anciens terminaux) : le profil le plus ancien fixe ce qu'il faut tester ;

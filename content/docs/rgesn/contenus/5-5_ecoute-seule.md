@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique propose-t-il un mode « écoute seule » pour ses vidéos ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Contenus` |
-| **Critère**  | `5.5` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique ne propose pas de contenu vidéo avec piste audio` |
-| **Métiers concernés** | `Développeur` `Responsable IT` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.5/ |
+| **Type** | Contenus |
+| **Critère** | 5.5 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique ne propose pas de contenu vidéo avec piste audio |
+| **Métiers concernés** | Développeur, Responsable IT |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.5/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -77,13 +73,12 @@ Le critère est validé si :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 **1. Ce que le navigateur ne fait pas seul.** Depuis Chrome 62, le navigateur désactive la piste vidéo d'une vidéo lue en arrière-plan, mais seulement en streaming MSE ([Chrome for Developers](https://developer.chrome.com/blog/media-updates-in-chrome-61)). Pour un fichier classique, le test de l'étape 4 montre que Chromium continue de télécharger la vidéo. Comme l'image et le son sont entrelacés dans le fichier, il faut une **version audio séparée**.
 
@@ -183,13 +178,12 @@ Le lecteur tiers ne doit alors être chargé qu'au clic (voir le [critère 4.4](
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur le mode « écoute seule », mais suit le mouvement inverse avec [« Est-ce que le son de la vidéo peut-être restitué sous forme texte ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-lacces-au-son-est-difficile-ou-impossible-236851), en priorité **High**. La transcription donne accès au contenu sans le son, et c'est la plus légère des versions. Pour une conférence, proposer la vidéo, le son seul et la transcription couvre les trois usages.
 
@@ -197,7 +191,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur le mode
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 5.5 ». [**RWEB 0106 — « Éviter la lecture et le chargement automatique des vidéos et des sons »**](https://rweb.greenit.fr/fr/fiches/RWEB_0106-eviter-la-lecture-et-le-chargement-automatique-des-videos-et-des-sons) répond pourtant à une condition du moyen de test, une version audio « sans préchargement de la vidéo associée » : elle demande `preload="none"` sur **toutes** les balises `<video>` et `<audio>`.
 
@@ -205,7 +199,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas d
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.5 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Il va plus loin : « proposer uniquement le son pour la musique ou les conférences ». Pour une conférence filmée en plan fixe, la version audio peut devenir le format principal, la vidéo l'option (voir le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/)).
 
@@ -215,7 +209,7 @@ Il rappelle aussi l'inverse : « 85% des vidéos Facebook sont regardées sans l
 
 {{% tab tabName="D'où vient l'étude citée ?" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`
+Profil(s) métier concerné(s) : Responsable IT
 
 L'étude citée dans l'objectif du critère (le RGESN écrit « Priest ») est l'article de Chris Preist, Paul Shabajee et Daniel Schien, [**« Evaluating Sustainable Interaction Design of Digital Services: The Case of YouTube »**](https://research-information.bris.ac.uk/en/publications/evaluating-sustainable-interaction-design-of-digital-services-the/) (CHI 2019). Selon son résumé et le [communiqué de l'université de Bristol](https://www.sciencedaily.com/releases/2019/05/190506080833.htm) :
 
@@ -229,7 +223,7 @@ C'est une **estimation**, fondée sur des données publiques, pas la mesure d'un
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 La fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recommande l'API Page Visibility, celle qui détecte qu'une vidéo n'est plus affichée. Mais son exemple **met en pause** le média quand la page est masquée. Le RGESN demande autre chose : **continuer le son et arrêter l'image**. Pour une vidéo écoutée pendant une autre activité, la pause supprimerait l'usage au lieu de l'alléger.
 
@@ -240,7 +234,6 @@ La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -266,7 +259,7 @@ Sur Framatube, la version audio existe, mais le manifeste HLS ne la déclare pas
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 - le [critère 5.3](../5-3_definition-videos/) (définition vidéo) : l'écoute seule en est le cas extrême, une définition nulle, que PeerTube nomme d'ailleurs « 0p » ;
 - le [critère 5.4](../5-4_compression-videos/) (compression des vidéos) : la piste son est alors tout ce qui reste, et son encodage devient décisif (voir aussi le [critère 5.6](../5-6_compression-audio/)) ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il uniquement du contenu vidéo, audio et animé porteur d'informations ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Développeur` `Designer` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.6/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.6 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Faible |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Développeur, Designer |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Le critère est validé si le service ne contient pas de contenu vidéo, audio o
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 **1. Inventorier les médias et les animations**, page par page ou par modèle de page. Ce script, à coller dans la console des outils de développement (`F12`), liste les vidéos, les sons, les lecteurs intégrés et les GIF, puis les animations en cours, CSS ou JavaScript (Web Animations) :
 
@@ -116,13 +111,12 @@ Testé le 13 décembre 2026 dans Chromium 158. `document.getAnimations()` ne voi
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 Le critère 4.6 rejoint la [recommandation n°8 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=8) du [GR491](https://gr491.isit-europe.org/) (INR), « Ingénierie média : alléger au maximum les médias du service numérique (images, animations, contenu…) ». L'un de ses critères pose une question voisine, centrée sur la valeur pour l'utilisateur plutôt que sur l'information portée, et sans mention du son : « Les vidéos et animations sont-elles utilisées uniquement lorsqu'elles apportent une valeur pour l'utilisateur ? »
 
@@ -137,7 +131,7 @@ La pertinence d'un média (4.6) et le poids technique de son implémentation (4.
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement le critère 4.6** dans sa section [**7.3 Animations**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-3-animations) : « Utiliser des animations uniquement si elles apportent de l'information permet de valider en partie le critère 4.6 du référentiel général de l'écoconception des services numériques (il conviendra de faire la même chose pour les vidéos et sons). »
 
@@ -147,7 +141,7 @@ Le guide note que les animations, « souvent utilisées comme simple "fioritures
 
 {{% tab tabName="Gauthier Roussilhe" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/VIDEOS.html) (accompagnement de la startup d'État « Territoires en Transitions », 2020-2022) pose la question du critère dans sa fiche sur les vidéos : « Est-ce que ma vidéo a une réelle valeur pour l'utilisateur ou sert-elle plutôt à capter des données ? »
 
@@ -162,7 +156,7 @@ Sa recommandation pratique : « Il est plus important d'avoir les bons mots plut
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
 
@@ -176,7 +170,6 @@ Plutôt que d'interdire le contenu décoratif, les deux fiches conditionnent sa 
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -194,7 +187,7 @@ Plutôt que d'interdire le contenu décoratif, les deux fiches conditionnent sa 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 - le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique) : un média utile se lance à la demande ;
 - le [critère 4.7](../4-7_choix-sobre-format/) (format le plus sobre) : le format le plus léger qui porte la même information ;

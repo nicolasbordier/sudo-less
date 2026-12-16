@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il une stratégie d'archivage et de suppression, automatique ou manuelle, des contenus obsolètes ou périmés ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Contenus` |
-| **Critère**  | `5.8` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service ne gère pas de contenu` |
-| **Métiers concernés** | `Architecte Logiciel` `Data Scientist` `Responsable de la sécurité informatique` `Responsable Juridique` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.8/ |
+| **Type** | Contenus |
+| **Critère** | 5.8 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service ne gère pas de contenu |
+| **Métiers concernés** | Architecte Logiciel, Data Scientist, Responsable de la sécurité informatique, Responsable Juridique |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.8/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Pour valider ce critère, vérifier l'existence d'une stratégie d'archivage et 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Data Scientist`
+Profil(s) métier concerné(s) : Architecte Logiciel, Data Scientist
 
 **1. Dresser l'inventaire des contenus et de leur durée de vie.** C'est la « stratégie clairement définie » du moyen de test. Par exemple, à adapter :
 
@@ -158,13 +153,12 @@ Après un `DELETE`, PostgreSQL ne rend pas l'espace au système : le `VACUUM` st
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Logiciel
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angles.
 
@@ -178,7 +172,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) aborde le sujet sous trois angl
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Logiciel
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a trois fiches étiquetées « RGESN 5.8 ». La plus directe est [**RWEB 0114 — « Avoir une stratégie de fin de vie des contenus »**](https://rweb.greenit.fr/fr/fiches/RWEB_0114-avoir-une-strategie-de-fin-de-vie-des-contenus). Elle vise les contenus **dépubliés**, à supprimer des supports actifs, ou à conserver si besoin « sur des supports de stockage froids ». Son principe de validation : **aucun** contenu stocké et non accessible sur les pages web.
 
@@ -196,7 +190,7 @@ Deux fiches non rattachées au 5.8 complètent le dispositif :
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Juridique
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques demande d'« identifier les durées requises de conservation des contenus pour les utilisateurs : brouillons, posts, historique... » dès la phase de recherche, car « mieux vaut fixer les règles de gestion en amont de la collecte des données ». Trois questions à trancher :
 
@@ -210,7 +204,7 @@ La décision se prend en concevant les parcours ; la purge se programme ensuite.
 
 {{% tab tabName="RGPD et archives publiques" %}}
 
-Profil(s) métier concerné(s) : `Responsable Juridique`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable Juridique, Architecte Logiciel
 
 Le **responsable juridique** est concerné par deux régimes, que la CNIL articule dans son [guide pratique sur les durées de conservation](https://www.cnil.fr/sites/cnil/files/atoms/files/guide_durees_de_conservation.pdf), rédigé avec le Service interministériel des archives de France.
 
@@ -230,7 +224,7 @@ C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la sécurité informatique`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable de la sécurité informatique
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
 
@@ -243,7 +237,6 @@ La fiche [**« Store data according to the needs of users »**](https://www.w3.o
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -270,7 +263,7 @@ L'historique de visionnage est une donnée personnelle, dont le RGPD impose de f
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Juridique`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Juridique
 
 - le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte de données) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;
 - le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) (maintenance et décommissionnement) : la fin de vie du **service** entier, que la fiche [RWEB 0115](#sources-rweb-greenit) rattache aussi au 5.8 ;

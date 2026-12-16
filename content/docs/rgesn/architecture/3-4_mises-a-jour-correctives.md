@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique garantit-il la mise à disposition de mises à jour correctives pendant toute la durée de vie prévue des équipements et des logiciels liés au service ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Architecture` |
-| **Critère**  | `3.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A pour les services numériques qui ne sont pas commercialisés avec un terminal associé` |
-| **Métiers concernés** | `Porteur de projet` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.4/ |
+| **Type** | Architecture |
+| **Critère** | 3.4 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A pour les services numériques qui ne sont pas commercialisés avec un terminal associé |
+| **Métiers concernés** | Porteur de projet, Architecte Logiciel, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -59,13 +55,12 @@ Pour valider ce critère, indiquer la durée de maintenance du service dans la d
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Porteur de projet, Architecte Logiciel
 
 **1. Fixer la durée de vie prévue de l'équipement**, puis la durée de support qui en découle. Le [Cyber Resilience Act](#sources-cadre-reglementaire-europeen) (article 13, paragraphe 8) demande que la période de support reflète la durée pendant laquelle le produit devrait être utilisé, avec un minimum de cinq ans, sauf si le produit doit servir moins longtemps. Partir de la durée d'usage attendue chez les utilisateurs, pas de la date de sortie du modèle suivant.
 
@@ -98,13 +93,12 @@ Les deux s'arrêtent avant l'engagement. Il faut donc prévoir, et budgéter, au
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="Cadre réglementaire européen" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Ce critère rejoint, sans les citer, trois textes européens qui imposent une obligation légale là où le RGESN formule une recommandation :
 
@@ -119,7 +113,6 @@ Ces textes se complètent : le Cyber Resilience Act cible les mises à jour de *
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -135,7 +128,7 @@ Les enceintes SoundTouch de Bose, que cite aussi le [critère 1.10](../../strate
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 - le [critère 1.10](../../strategie/1-10_api-materiel/) (API ouvertes pour le matériel) : des API qui permettent à d'autres de prendre le relais après la fin du support ;
 - le [critère 3.5](../3-5_dissociation-mises-a-jour/) (dissociation des mises à jour) : des correctifs livrés sans les évolutions ;

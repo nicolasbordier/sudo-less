@@ -12,30 +12,26 @@ toc: true
 ---
 ## Le service numérique a-t-il défini ses cibles utilisatrices, les besoins métiers et les attentes réelles des utilisateurs-cibles ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.2` |
-| **Phase** | `Exploration` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Porteur de projet` `Chef de produit marketing` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.2/ |
+| **Type** | Stratégie |
+| **Critère** | 1.2 |
+| **Phase** | Exploration |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Faible |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Porteur de projet, Chef de produit marketing |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.2/ |
 {{< /table >}}
 
 ---
 
-### 
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -70,13 +66,12 @@ Pour valider ce critère, le **profil des cibles utilisatrices ainsi que l’ana
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Porteur de projet, Chef de produit marketing
 
 **1. Chercher d'abord un service existant**, comme le demande l'objectif du critère. Dans le secteur public, consulter le catalogue des [startups d'État](https://beta.gouv.fr/startups/) et les logiciels publiés sur [code.gouv.fr](https://code.gouv.fr/) ; ailleurs, l'étude concurrentielle et la cartographie applicative de l'organisation. Noter, pour chaque service trouvé, les besoins qu'il couvre et ce qui lui manque. Ce relevé sert aussi au [critère 1.1](../1-1_evaluation-utilite/).
 
@@ -101,13 +96,12 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Porteur de projet, Chef de produit marketing
 
 Le guide d'écoconception des Designers Éthiques consacre une étape entière à la définition du besoin, en amont de toute conception : [Définir le besoin et éliminer ce qui n'est pas essentiel](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/2-definir-le-besoin).
 
@@ -119,7 +113,7 @@ Pour l'illustrer, le guide oppose la page d'accueil épurée de Google (un logo,
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Porteur de projet, Chef de produit marketing
 
 Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) portent sur ce critère :
 
@@ -131,7 +125,7 @@ Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.f
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 Le critère 1.2 du RGESN reprend directement l'une des questions de la [recommandation n°1](https://gr491.isit-europe.org/?famille=strategie&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) : « Définir et valider les besoins et les enjeux du projet afin d'anticiper les impacts ».
 
@@ -146,7 +140,7 @@ Cette recommandation propose une grille de questionnement plus large que le seul
 
 {{% tab tabName="DesignGouv" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Porteur de projet, Chef de produit marketing
 
 [DesignGouv](https://design.numerique.gouv.fr/), le pôle interministériel dédié au design des services publics numériques, propose des formations gratuites pour outiller la définition des cibles utilisatrices :
 
@@ -159,7 +153,7 @@ Les équipes peuvent également solliciter gratuitement l'accompagnement d'exper
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Porteur de projet, Chef de produit marketing
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Understand user requirements or constraints »**](https://www.w3.org/TR/web-sustainability-guidelines/#understand-user-requirements-or-constraints), d'identifier « the primary and secondary users, and affected communities », puis de s'appuyer sur la recherche, les tests, la mesure d'audience et les avis pour comprendre leurs besoins. Elles ajoutent d'impliquer les utilisateurs tout au long du projet (« Involve users throughout the project »).
 
@@ -168,7 +162,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="3" id="plus-loin" >}}
@@ -184,7 +177,7 @@ Exemples de services numériques ayant documenté leurs cibles utilisatrices dan
 
 {{% tab tabName="Normes internationales" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) (février 2026) consacre sa première étape, « Requirements gathering, definition and prioritisation », à l'identification des utilisateurs et de leurs besoins : voir l'onglet [« Normes internationales »](../1-1_evaluation-utilite/#plus-loin-normes-internationales) du critère 1.1.
 
@@ -192,7 +185,7 @@ La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Porteur de projet, Chef de produit marketing
 
 - le [critère 1.1](../1-1_evaluation-utilite/) (évaluation de l'utilité) : les besoins des cibles fondent l'évaluation de l'utilité ;
 - le [critère 2.1](../../specifications/2-1_profils-materiels/) (profils de matériels) : les cibles déterminent les terminaux et les connexions à prendre en charge ;

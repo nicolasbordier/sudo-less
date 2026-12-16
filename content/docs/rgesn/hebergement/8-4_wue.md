@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un hébergement dont son WUE (Water Usage Effectiveness) est minimisé ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service n'utilise pas d'hébergement` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` `Responsable des achats` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.4/ |
+| **Type** | Hébergement |
+| **Critère** | 8.4 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service n'utilise pas d'hébergement |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable, Responsable des achats |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ La méthodologie de calcul et le type de WUE – réel ou by design – calculé
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 **1. Demander le WUE réel du site** qui héberge le service, avec sa méthode, sa période, son dénominateur (énergie informatique ou totale) et l'eau comptée, prélevée ou consommée (voir l'onglet [« Lire un WUE »](#complement-lire-un-wue)). Comme pour le PUE, un centre de données de 500 kW de puissance informatique ou plus en publie chaque année les données, au plus tard le 15 mai (voir l'onglet « Ce que la loi impose » du [critère 8.1](../8-1_demarche-hebergeur/#sources-ce-que-la-loi-impose)).
 
@@ -85,7 +80,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 {{% tab tabName="Lire un WUE" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 **Le dénominateur est l'énergie informatique.** Le RGESN décrit le WUE comme un ratio avec « l'énergie totale utilisée par le centre de données ». La norme ISO/IEC 30134-9 le définit avec l'énergie des **équipements informatiques**, comme le PUE : OVHcloud [publie d'ailleurs le sien](https://corporate.ovhcloud.com/en/newsroom/press-kit/sustainability/) en « L/kWh IT ». Pour un même site, le WUE est donc plus élevé avec la norme, dans le rapport du PUE.
 
@@ -114,13 +109,12 @@ Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable R
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) regarde l'eau sous plusieurs angles :
 
@@ -132,7 +126,7 @@ La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.or
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.4 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable). Elle compte le WUE parmi les indicateurs d'efficience du centre de données, avec le PUE et le CUE, mais ne lui fixe pas de seuil.
 
@@ -140,7 +134,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « Provider selection » de la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les hébergeurs qui publient leur WUE. Elles ne fixent pas de seuil.
 
@@ -149,7 +143,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -173,7 +166,7 @@ Pour ces trois services, la loi de 2025 apporte une source : si leurs centres de
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 - le [critère 8.3](../8-3_pue/) (PUE) : à lire avec le WUE, car le refroidissement les fait varier en sens inverse ;
 - le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : la consommation d'eau est l'un des quatre indicateurs que l'hébergeur doit suivre ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il une stratégie d'inférence optimisée en termes de consommation de ressources et des cibles utilisatrices ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Algorithmie` |
-| **Critère**  | `9.7` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique n'inclut pas de phase d'inférence` |
-| **Métiers concernés** | `Porteur de projet` `Data Scientist` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.7/ |
+| **Type** | Algorithmie |
+| **Critère** | 9.7 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique n'inclut pas de phase d'inférence |
+| **Métiers concernés** | Porteur de projet, Data Scientist, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.7/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Le critère est validé si le service numérique démontre dans sa déclaration 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
+Profil(s) métier concerné(s) : Développeur, Data Scientist
 
 **1. Choisir le plus petit modèle qui atteint le niveau de satisfaction** du [critère 9.1](../9-1_necessite-entrainement/), en comparant plusieurs tailles sur des questions réelles du service. Pour une tâche de classement ou d'extraction, essayer d'abord un modèle spécialisé ([critère 9.2](../9-2_methode-apprentissage/)). Pour une première sélection, l'[AI Energy Score](https://huggingface.github.io/AIEnergyScore/) de Hugging Face compare, tâche par tâche, l'énergie mesurée de nombreux modèles sur une même carte graphique, avec une note d'une à cinq étoiles ; il ne dit rien de la qualité des réponses.
 
@@ -104,7 +99,7 @@ Testé le 16 décembre 2026 avec EcoLogits 0.12.0, qui remplace l'ancienne fonct
 
 {{% tab tabName="Ordres de grandeur" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
+Profil(s) métier concerné(s) : Porteur de projet, Développeur
 
 Estimations de la méthode [EcoLogits](https://ecologits.ai/latest/) (version 0.12.0), utilisée par compar:IA, recalculées le 16 décembre 2026. Les hypothèses sont celles de la méthode : cartes graphiques de 80 Go, 64 requêtes traitées en parallèle, paramètres sur 16 bits. Le PUE retenu est de 1,2.
 
@@ -137,7 +132,7 @@ Un jeton lu coûte donc environ quatre fois moins qu'un jeton produit. Mais un s
 
 {{% tab tabName="Informer l'utilisateur" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
+Profil(s) métier concerné(s) : Porteur de projet, Développeur
 
 Le 9.7 porte aussi sur le nombre de requêtes, et l'utilisateur en décide une partie. Afficher un ordre de grandeur de l'énergie de chaque réponse, comme compar:IA, aide à choisir un modèle plus petit ou une question plus précise. Le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) demande d'informer l'utilisateur des fonctionnalités à fort impact ; une génération longue par un grand modèle en est une.
 
@@ -146,13 +141,12 @@ Le 9.7 porte aussi sur le nombre de requêtes, et l'utilisateur en décide une p
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RIA (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
+Profil(s) métier concerné(s) : Développeur, Porteur de projet
 
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, référentiel de bonnes pratiques pour l'utilisation de l'IA générative, couvre la plupart des étapes de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) :
 
@@ -179,7 +173,7 @@ Le RIA rattache certaines fiches à des critères web plutôt qu'à la famille 9
 
 {{% tab tabName="L'état de l'art" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
 L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
 
@@ -187,7 +181,7 @@ L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAcc
 
 {{% tab tabName="Mistral AI" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
 L'[analyse du cycle de vie](https://mistral.ai/fr/news/our-contribution-to-a-global-environmental-standard-for-ai) publiée par Mistral AI le 22 juillet 2025, présentée au [critère 9.3](../9-3_quantite-entrainement/#sources-afnor-spec-2314) pour l'ensemble du cycle de vie, donne aussi les impacts marginaux de l'inférence : pour une réponse de 400 jetons de son assistant Le Chat, 1,14 gCO2eq, 45 mL d'eau et 0,16 mg Sb eq. Ces chiffres comprennent la fabrication des serveurs, mais pas l'entraînement.
 
@@ -199,7 +193,7 @@ L'étude confirme aussi l'étape 1 de l'onglet [« Mise en œuvre »](#complemen
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
 
@@ -208,7 +202,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -245,7 +238,7 @@ La déclaration reconnaît aussi ses limites : le matériel et le centre de donn
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Data Scientist`
+Profil(s) métier concerné(s) : Développeur, Data Scientist
 
 - le [critère 9.1](../9-1_necessite-entrainement/) (nécessité) : la question du besoin vaut aussi pour l'inférence ;
 - le [critère 9.6](../9-6_compression-modeles/) (compression) : un modèle compressé occupe moins de cartes ;

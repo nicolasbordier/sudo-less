@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique optimise-t-il la sollicitation des environnements de développement, de préproduction ou de test en fonction de ses besoins ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Architecture` |
-| **Critère**  | `3.7` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur l'utilisation de serveur` |
-| **Métiers concernés** | `Architecte Système` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.7/ |
+| **Type** | Architecture |
+| **Critère** | 3.7 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur l'utilisation de serveur |
+| **Métiers concernés** | Architecte Système, Architecte Logiciel, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.7/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -60,13 +56,12 @@ Le critère est validé si le service s'appuie sur des environnements de dévelo
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Système, Architecte Logiciel
 
 **1. Relever les heures d'utilisation réelles** de chaque environnement hors production. Le journal d'accès suffit, au format par défaut de Nginx ou d'Apache :
 
@@ -94,7 +89,7 @@ Les heures sans requête, une fois retirées celles des sondes de supervision, s
 
 {{% tab tabName="Extinction planifiée : outillage cloud et virtualisation" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Système, Architecte Logiciel
 
 Pour la partie « désactivez ces environnements sur les plages horaires où ils sont inutilisés » et sa remise en service automatique, chaque plateforme propose un outillage prêt à l'emploi plutôt que de scripter un mécanisme sur mesure :
 
@@ -109,7 +104,7 @@ Pour la partie « désactivez ces environnements sur les plages horaires où ils
 
 {{% tab tabName="Mutualisation : environnements à la demande" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Le critère cite aussi la mutualisation comme alternative à l'extinction programmée. Une déclinaison moderne de cette mutualisation consiste à ne plus maintenir des environnements de préproduction permanents du tout, mais à en générer un **à la demande**, pour la durée exacte du besoin : les [Review Apps de GitLab](https://docs.gitlab.com/ci/review_apps/) déploient automatiquement un environnement éphémère pour chaque merge request, puis l'arrêtent dès que la branche est fusionnée ou supprimée — ou après un délai défini via `auto_stop_in` (par exemple une semaine), afin d'éviter l'accumulation d'environnements de revue oubliés. Le même principe existe chez la plupart des plateformes de déploiement continu (Vercel, Netlify, Heroku Review Apps…) sous le nom d'« environnements de prévisualisation » ou « preview deployments ».
 
@@ -121,7 +116,7 @@ Cette approche répond aux deux volets du critère à la fois : elle mutualise l
 
 {{% tab tabName="Infrastructure as Code : environnements sur mesure" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Système, Architecte Logiciel
 
 Les [Review Apps](#complement-mutualisation-environnements-a-la-demande) couvrent l'environnement de prévisualisation lié à une merge request, mais pas un environnement de forme libre (nombre de machines, topologie réseau) nécessaire ponctuellement : valider un correctif urgent en conditions proches de la production, ou mener un test d'endurance. Décrire l'infrastructure en code avec [**Terraform**](https://www.hashicorp.com/en/products/terraform), son fork sous licence libre [**OpenTofu**](https://opentofu.org/) (mêmes commandes : `tofu apply`, `tofu destroy`), ou [**Ansible**](https://docs.ansible.com/) la rend reproductible et jetable : `terraform apply` crée l'environnement requis, `terraform destroy` le supprime entièrement, sans laisser de machines éteintes mais toujours allouées (stockage, IP…), contrairement à une extinction planifiée.
 
@@ -135,13 +130,12 @@ Ces besoins ponctuels, sans horaire fixe, se prêtent mal à [l'extinction plani
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Système, Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 La [recommandation n°2](https://gr491.isit-europe.org/crit.php?id=2-architecture-en-dehors-de-la-production-qui-peut-51d36e) (famille Architecture) du [GR491](https://gr491.isit-europe.org/) de l'Institut du Numérique Responsable, classée **« recommandation incontournable »**, pose la même question : « Est-ce que les environnements autres que production (DEV, QA, ...) sont éteints ou décommissionnés en dehors des plages d'usage ? ». Sa justification rejoint celle du RGESN : « Lorsque les environnements ne sont pas utilisés, ils ne doivent pas être actifs afin de réduire les consommations énergétiques. »
 
@@ -151,7 +145,7 @@ Le GR491 cite à l'appui un taux de **30 % de serveurs « comateux »**. Le chif
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Système, Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« Avoid maintaining unnecessary virtualized environments or containers »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-maintaining-unnecessary-virtualized-environments-or-containers) : « Reduce the number of active environments by deactivating, offlining, or removing unused or redundant virtual and physical environments (e.g., containers and virtual machines) wherever this can be done without reducing required security, isolation, or compliance guarantees. Optimize active environments by tailoring resource allocations to actual workload demand, sharing common services, and eliminating duplicate tasks while maintaining necessary isolation. »
 
@@ -162,7 +156,6 @@ La première phrase correspond à l'extinction, « sharing common services » à
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -180,7 +173,7 @@ L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Système, Responsable RSE/Numérique soutenable
 
 - le [critère 3.2](../3-2_architecture-elastique/) (architecture élastique) : le même principe pour la **production**, dont les ressources suivent la charge, quand le 3.7 éteint selon un horaire ou à la demande ;
 - le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) (maintenance et décommissionnement) : la suppression des environnements qui ne servent plus.

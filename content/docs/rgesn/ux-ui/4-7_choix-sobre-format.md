@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique opte-t-il pour les choix les plus sobres entre le texte, l'image, l'audio ou la vidéo, selon les besoins utilisateurs ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.7` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Développeur` `Designer` `Responsable Qualité` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.7/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.7 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Développeur, Designer, Responsable Qualité |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.7/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -61,13 +57,12 @@ Le critère est validé si le service n'utilise pas de contenu vidéo, audio ou 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Designer, Développeur, Responsable Qualité
 
 Ce critère intervient une fois le média jugé utile au [critère 4.6](../4-6_contenu-porteur-information/#complement-mise-en-oeuvre).
 
@@ -107,13 +102,12 @@ Le texte et les captures pèsent ensemble 70 à 100 fois moins que la vidéo à 
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Le critère 4.7 rejoint la [recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/crit.php?id=3-contenus-les-informations-apportees-par-la-video-sont-e14597) du [GR491](https://gr491.isit-europe.org/) (INR) : « Est-ce que l'information portée par la vidéo peut être remplacée par une alternative (infographie…) ? ». Il ne traite que le passage de la vidéo à une alternative statique, là où le RGESN compare texte, image, audio et vidéo.
 
@@ -121,7 +115,7 @@ Le critère 4.7 rejoint la [recommandation n°3 de la famille Contenus](https://
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une correspondance directe et explicitement étiquetée « RGESN 4.7 » : la fiche [**RWEB 0030 — « Fournir une transcription textuelle aux contenus multimédias »**](https://rweb.greenit.fr/fr/fiches/RWEB_0030-fournir-une-alternative-textuelle-aux-contenus-multimedias), notée à **5/5** sur l'échelle d'impact environnemental. Elle chiffre l'écart entre les formats évoqué par le RGESN : une vidéo de 30 minutes pèse en moyenne **500 Mo**, un podcast équivalent **30 Mo**, et le texte correspondant **moins de 1 Mo** — un rapport de poids qui dépasse 500 entre la vidéo et le texte pour transmettre une information de nature comparable. La fiche ajoute un double bénéfice : accessibilité (les personnes sourdes accèdent au contenu, et les personnes malvoyantes aussi si la transcription décrit ce qui n'est que visible) et référencement (les moteurs de recherche indexent mieux le texte que l'audio ou la vidéo). Principe de validation : le nombre de fichiers multimédias sans transcription textuelle doit rester inférieur ou égal à 10 %.
 
@@ -129,7 +123,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une cor
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), distincte de leur guide d'écoconception : une sélection des critères du RGESN qui concernent les designers, classés par phase de projet. Le passage consacré au critère 4.7 reprend le RGESN et ajoute un cas qu'il ne cite pas, l'animation plutôt que la vidéo : « Privilégier le texte ou l'image au lieu de l'animation, la vidéo ou le son lorsque cela est possible. Choisir la solution au besoin utilisateur la plus sobre possible (texte plutôt qu'image, animation plutôt que vidéo par exemple). »
 
@@ -137,7 +131,7 @@ Les Designers Éthiques ont publié une ressource dédiée, [**« RGESN, ce que 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) n'ont pas de fiche dédiée au choix entre texte, image, audio et vidéo. La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que cite aussi le [critère 4.6](../4-6_contenu-porteur-information/), en couvre deux aspects :
 
@@ -151,7 +145,6 @@ La seconde phrase correspond à l'étape 3 de l'onglet [« Mise en œuvre »](#c
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -167,7 +160,7 @@ La seconde phrase correspond à l'étape 3 de l'onglet [« Mise en œuvre »](#c
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 - le [critère 4.6](../4-6_contenu-porteur-information/) (contenu porteur d'information) : le 4.6 demande si un média est utile, le 4.7 quel format le plus léger porte la même information ;
 - le [critère 4.12](../4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : annoncer le poids du format lourd proposé à la demande ;

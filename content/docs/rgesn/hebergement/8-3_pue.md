@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un hébergement dont le PUE (Power Usage Effectiveness) est minimisé ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service n'utilise pas d'hébergement` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` `Responsable des achats` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.3/ |
+| **Type** | Hébergement |
+| **Critère** | 8.3 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service n'utilise pas d'hébergement |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable, Responsable des achats |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Si possible, fournir un lien ou justificatif incluant le PUE de l'hébergement d
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 **1. Identifier le centre de données** qui héberge le service, au bout de la chaîne d'hébergement ([critère 8.1](../8-1_demarche-hebergeur/)). Une plateforme peut s'appuyer sur plusieurs sites, avec un PUE chacun.
 
@@ -89,7 +84,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 {{% tab tabName="Lire un PUE" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de données en consomme 0,5 de plus en refroidissement, onduleurs et éclairage. Avant de comparer deux valeurs, vérifier cinq points :
 
@@ -112,13 +107,12 @@ Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de d
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) demande le PUE en priorité **High**, avec un test plus exigeant que le RGESN : [« Le PUE est-il inférieur ou égal à 1,2 ? »](https://gr491.isit-europe.org/crit.php?id=1-hebergement-la-puissance-totale-consommee-par-le-datacenter-dc3f58) La note passe de 100 à 1,2 ou moins, à 0 au-delà de 1,8. Un hébergement à 1,4 valide le RGESN, qui demande moins de 1,5 en réel, mais n'obtient que 75 points sur 100 au GR491.
 
@@ -126,7 +120,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) demande le PUE en priorité **H
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.3 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable). Son principe de validation demande un PUE de l'hébergeur de 1,5 au plus, le seuil du RGESN pour un PUE réel. Elle ne prévoit pas le seuil de 1,3 que le RGESN fixe pour un PUE « by design ».
 
@@ -134,7 +128,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « Provider selection » de la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les fournisseurs qui publient leur PUE. Elles ne fixent pas de seuil.
 
@@ -143,7 +137,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -167,7 +160,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 - le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le PUE est l'un des indicateurs à publier ;
 - le [critère 8.4](../8-4_wue/) (WUE) : à lire avec le PUE, car l'un peut baisser aux dépens de l'autre ;

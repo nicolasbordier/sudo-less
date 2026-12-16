@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique propose-t-il des images dont le niveau de compression est adapté au contenu et au contexte de visualisation ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Contenus` |
-| **Critère**  | `5.2` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique n'utilise pas d'image matricielle (ou images bitmap)` |
-| **Métiers concernés** | `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.2/ |
+| **Type** | Contenus |
+| **Critère** | 5.2 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique n'utilise pas d'image matricielle (ou images bitmap) |
+| **Métiers concernés** | Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.2/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -74,13 +70,12 @@ Pour le mode de compression avec perte, documenter dans la déclaration d'écoco
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 **1. Redimensionner d'abord.** C'est le levier le plus important (voir l'onglet [Designers Éthiques](#sources-designers-ethiques)). Aucune image ne devrait être plus large que sa plus grande taille d'affichage, multipliée au besoin par la densité d'écran visée.
 
@@ -130,13 +125,12 @@ La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `siz
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le critère 5.2 prolonge le [critère incontournable du GR491](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) que cite aussi le [critère 5.1](../5-1_format-images/), dont le second test porte précisément sur la compression : « Chaque image utilise-t-elle un degré de compression adapté au rendu de l'image sur le service numérique ? »
 
@@ -149,7 +143,7 @@ Deux critères de la [recommandation n°9 de la famille Frontend](https://gr491.
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche image étiquetée « RGESN 5.2 », mais la fiche [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur), notée **4/5** en impact environnemental et **5/5** en priorité, couvre le second levier du critère : les résolutions multiples. Elle part d'un principe simple : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ».
 
@@ -161,7 +155,7 @@ Son principe de validation donne un seuil chiffré que le RGESN ne fixe pas : le
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.2 dans sa section [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images). Il décompose l'optimisation d'une photo de 2800 × 3823 pixels, étape par étape :
 
@@ -182,7 +176,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 {{% tab tabName="D'où viennent les valeurs de référence ?" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Les valeurs du tableau de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) (70 % en JPEG, 72 % en WebP, 56 % en AVIF) viennent d'un [article de Malte Ubl publié en février 2021](https://www.industrialempathy.com/posts/avif-webp-quality-settings/). Sa méthode explique à la fois leur intérêt et leurs limites :
 
@@ -198,7 +192,7 @@ Ces valeurs sont un bon **point de départ**, en particulier pour convertir une 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que citent aussi les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) et [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), couvre les deux volets du critère 5.2 :
 
@@ -212,7 +206,6 @@ Le second critère de succès fait écho à l'exigence documentaire du RGESN («
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -231,7 +224,7 @@ Sur le site de [Niji](https://www.niji.fr/fr/), que citent aussi les critères [
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 - le [critère 5.1](../5-1_format-images/) (format de fichier adapté) : le 5.1 choisit le **format**, le 5.2 règle la **taille** et la **qualité**. Les deux se cumulent : un bon format mal dimensionné reste lourd, une bonne compression dans un format ancien aussi ;
 - le [critère 2.5](../../specifications/2-5_terminaux-affichage/) (terminaux d'affichage) : les résolutions multiples en sont la traduction pour les images ;

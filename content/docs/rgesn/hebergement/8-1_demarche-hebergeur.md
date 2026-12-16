@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un hébergement ayant une démarche de réduction de son empreinte environnementale ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.1` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service ne repose pas sur l'activité d'un centre de données` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` `Responsable des achats` `Administrateur Système` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.1/ |
+| **Type** | Hébergement |
+| **Critère** | 8.1 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service ne repose pas sur l'activité d'un centre de données |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable, Responsable des achats, Administrateur Système |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -76,13 +72,12 @@ Documenter dans la déclaration d'écoconception du service l'empreinte environn
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 **1. Remonter la chaîne d'hébergement.** Un service sur une plateforme (PaaS) dépend souvent de trois acteurs : la plateforme, le fournisseur d'infrastructure (IaaS) et l'exploitant du bâtiment. Chez DiaLog : Scalingo, puis 3DS Outscale, puis les centres de données que loue Outscale. Les indicateurs du 8.1 viennent du dernier maillon, les engagements de chacun.
 
@@ -104,7 +99,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 {{% tab tabName="Empreinte complète" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Responsable de l'hébergement
 
 Le RGESN demande aussi l'eau et les ressources abiotiques : l'électricité consommée n'est qu'une partie de l'empreinte d'un centre de données.
 
@@ -129,13 +124,12 @@ Pour trouver ces données, la base ouverte [DCWatch](https://dcwatch.hubblo.org/
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 Dans la [famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR), deux critères en priorité **High** couvrent le 8.1 :
 
@@ -146,7 +140,7 @@ Dans la [famille Hébergement](https://gr491.isit-europe.org/?famille=hebergemen
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) ne rattache aucune fiche au 8.1. Sa fiche générale sur l'hébergement, [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), rattachée aux critères [8.2](../8-2_gestion-equipements/) à [8.4](../8-4_wue/), liste six points à examiner : déchets électroniques, PUE, CUE et WUE, achats, dimension sociale, électricité bas carbone et « compensation carbone ».
 
@@ -156,7 +150,7 @@ Ce dernier point va à l'encontre du RGESN, qui met en garde contre les communic
 
 {{% tab tabName="Ce que la loi impose" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable RSE/Numérique soutenable
 
 Depuis la directive européenne 2023/1791 sur l'efficacité énergétique, une partie des indicateurs du 8.1 est obligatoire. La France l'a transposée par la loi n° 2025-391 du 30 avril 2025 et le [décret n° 2025-1382 du 29 décembre 2025](https://aida.ineris.fr/reglementation/decret-ndeg-2025-1382-291225-relatif-a-transposition-directive-ue-ndeg-20231791) (articles L. 236-1 et suivants du Code de l'énergie), d'après le [cabinet CMS](https://cms.law/en/fra/publication/performances-energetiques-des-data-centers-de-nouvelles-obligations) et le [site du ministère chargé de l'écologie](https://www.ecologie.gouv.fr/politiques-publiques/efficacite-energetique-centres-donnees-datacenters) :
 
@@ -171,7 +165,7 @@ Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent l'hébergement dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting). Deux de ses critères de succès correspondent au 8.1 :
 
@@ -183,7 +177,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -207,7 +200,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
 - le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : la même démarche, appliquée à tous les fournisseurs ;
 - les critères [8.3](../8-3_pue/) (PUE), [8.4](../8-4_wue/) (WUE) et [8.5](../8-5_electricite-renouvelable/) (électricité) : les indicateurs à obtenir, un par un ;

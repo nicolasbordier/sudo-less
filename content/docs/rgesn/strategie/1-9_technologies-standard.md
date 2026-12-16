@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il été conçu avec des technologies standard interopérables plutôt que des technologies spécifiques et fermées ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.9` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Responsable IT` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.9/ |
+| **Type** | Stratégie |
+| **Critère** | 1.9 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Responsable IT, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.9/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Le critère est **validé** si le service s'appuie sur des **standards interopé
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 **1. Vérifier le statut Baseline d'une API avant de l'adopter.** Le W3C WebDX Community Group publie les statuts de toutes les fonctionnalités web dans le paquet [web-features](https://github.com/web-platform-dx/web-features), lisible sans Node.js :
 
@@ -126,7 +121,7 @@ Testé le 30 octobre 2026 dans Chromium 155 sous Linux, qui n'a pas `navigator.s
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Pour vérifier concrètement qu'une API ou une fonctionnalité web est « standard et bien supportée » avant de l'adopter :
 
@@ -146,13 +141,12 @@ Si une application réellement native reste nécessaire, éviter de fixer un `mi
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 Le critère 1.9 du RGESN correspond directement à la [recommandation n°4 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR) : « Réduire les effets d'obsolescence », dont le premier critère est classé **« Incontournable »**. Elle pousse le questionnement au-delà du simple choix web/natif :
 
@@ -166,7 +160,7 @@ La [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_rec
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions, et de maintenir cette compatibilité « for as long as reasonably possible ». Elles demandent aussi de tester le service sur des connexions lentes ou instables et sur des terminaux anciens ou peu puissants, comme les critères [2.2](../../specifications/2-2_anciens-terminaux/) et [2.3](../../specifications/2-3_connexion-bas-debit/).
 
@@ -175,7 +169,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -196,7 +189,7 @@ Plus radical encore, [Low-tech Magazine](https://solar.lowtechmagazine.com/fr/20
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 - le [critère 1.8](../1-8_efforts-open-source/) (open source) : des technologies ouvertes, que chacun peut maintenir ;
 - le [critère 1.10](../1-10_api-materiel/) (API ouvertes pour le matériel) : des interfaces documentées pour le matériel ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un hébergement dont l'origine de consommation d'électricité est documentée et majoritairement d'origine renouvelable ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.5` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service n'utilise pas d'hébergement` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` `Responsable des achats` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.5/ |
+| **Type** | Hébergement |
+| **Critère** | 8.5 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service n'utilise pas d'hébergement |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable, Responsable des achats |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.5/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -69,13 +65,12 @@ La provenance de l'électricité consommée par l'hébergement sera documentée 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 **1. Demander à l'hébergeur la quantité annuelle d'électricité contractée**, répartie entre les trois moyens de l'onglet [« Bas carbone n'est pas renouvelable »](#complement-bas-carbone-nest-pas-renouvelable), comme l'exige le moyen de test. Une mention « contrat énergie verte » ne suffit pas : c'est généralement un contrat adossé à des garanties d'origine.
 
@@ -89,7 +84,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 {{% tab tabName="Bas carbone n'est pas renouvelable" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Responsable de l'hébergement
 
 En France, la distinction décide du critère. D'après [Electricity Maps](https://www.electricitymaps.com/grid-in-review-2025/france), la part de l'électricité consommée en France était :
 
@@ -117,13 +112,12 @@ L'indicateur REF de la norme ISO/IEC 30134-3 donne la part renouvelable, mais pa
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable RSE/Numérique soutenable
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans sa [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) : « L'électricité provient-elle d'énergies renouvelables ? »
 
@@ -131,7 +125,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans sa [recom
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable RSE/Numérique soutenable
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.5 la fiche [**RWEB 0095 — « Privilégier un fournisseur d'électricité écoresponsable »**](https://rweb.greenit.fr/fr/fiches/RWEB_0095-privilegier-un-fournisseur-d-electricite-ecoresponsable). Elle reconnaît qu'« il n'existe pas de mécanisme solide » pour garantir l'origine de l'électricité consommée. Son principe de validation se contente pourtant de la preuve d'achat de garanties d'origine. Le RGESN va plus loin : il place les PPA avant les garanties d'origine, et demande, pour ces dernières, de prouver l'additionnalité.
 
@@ -139,7 +133,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="RCP de l'ADEME" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Responsable de l'hébergement
 
 Le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), la méthode d'ACV des services numériques, ne retient pas les mêmes moyens que le 8.5. Il calcule l'électricité avec le mix moyen du pays. Seule une production sur site réduit l'empreinte évaluée : autoconsommée, si aucun certificat n'en a été revendu, ou achetée par un PPA sur site. Les garanties d'origine ne comptent pas. Les PPA hors site non plus : le RCP envisage de les admettre quand un cadre normatif permettra de prouver qu'ils financent une nouvelle production.
 
@@ -149,7 +143,7 @@ Valider le 8.5 avec des garanties d'origine ou un PPA hors site ne réduit donc 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable
 
 Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), deux critères de succès encadrent le 8.5 :
 
@@ -163,7 +157,6 @@ Une garantie d'origine annuelle, achetée dans un autre pays, ne respecte pas ce
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -187,7 +180,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 - le [critère 8.6](../8-6_localisation/) (localisation) : l'intensité carbone du pays, à ne pas confondre avec la part renouvelable ;
 - le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : les émissions *market-based* tiennent compte des certificats, les *location-based* non ;

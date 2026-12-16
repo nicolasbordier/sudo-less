@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il mis en place des mécanismes visant à limiter la quantité d'entraînement nécessaire à son fonctionnement ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Algorithmie` |
-| **Critère**  | `9.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique n'inclut pas de phase d'entraînement` |
-| **Métiers concernés** | `Porteur de projet` `Data Scientist` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.3/ |
+| **Type** | Algorithmie |
+| **Critère** | 9.3 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique n'inclut pas de phase d'entraînement |
+| **Métiers concernés** | Porteur de projet, Data Scientist, Architecte Logiciel, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ Par ailleurs, pour valider le critère, le service devrait avoir mis en place le
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : Data Scientist
 
 **1. Estimer avant de lancer.** Le [document de cadrage d'EcoInfo](https://hal.science/hal-03853135) sur les projets d'IA (2022) en donne les éléments : ordre de grandeur du nombre de paramètres, nombre d'entraînements prévus sur toute la vie du service et nombre d'exécutions du modèle (une fourchette suffit), heures de calcul sur processeur et sur carte graphique, PUE et lieu du centre de données. Le calcul est simple : l'énergie est celle du processeur, de la carte graphique et de la mémoire, multipliée par le PUE ; les émissions sont cette énergie multipliée par le facteur d'émission de l'électricité, qui dépend du lieu et du moment. Le calculateur [Green Algorithms](https://calculator.green-algorithms.org/) fait ce calcul en ligne, et y ajoute une part de la fabrication du matériel, que CodeCarbon ne compte pas. Le document rappelle que la sobriété d'un service ne tient pas à l'efficacité d'un seul calcul, mais à cette efficacité multipliée par l'usage total : d'où l'intérêt de compter aussi les réentraînements ([critère 9.5](../9-5_frequence-reentrainement/)).
 
@@ -103,7 +98,7 @@ Testé le 16 décembre 2026 avec CodeCarbon 3.3.3 (voir le [critère 9.2](../9-2
 
 {{% tab tabName="Réutiliser plutôt qu'entraîner" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Data Scientist, Architecte Logiciel
 
 Du moins coûteux au plus coûteux :
 
@@ -123,13 +118,12 @@ Du moins coûteux au plus coûteux :
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="AFNOR SPEC 2314" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
 L'[AFNOR Spec 2314](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140) propose une méthode d'évaluation des impacts sur tout le cycle de vie du service d'IA, entraînement compris : c'est le cadre des indicateurs que le 9.3 demande de suivre.
 
@@ -139,7 +133,7 @@ Mistral AI l'a appliquée à son modèle Mistral Large 2, dans une [analyse du c
 
 {{% tab tabName="RIA (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Data Scientist, Architecte Logiciel
 
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT en fait sa fiche [0018 « Utiliser des modèles déjà entraînés »](https://ria.greenit.fr/fr/fiches/RIA_0018-utiliser-des-modeles-deja-entraines) : aucun modèle développé sans recherche préalable d'un modèle déjà entraîné qui réponde au besoin. Elle cite les catalogues de modèles de Kaggle, de Hugging Face et de TensorFlow.
 
@@ -149,7 +143,7 @@ Il rattache aussi au 9.3 sa fiche 0019, sur les critères qui justifient un rée
 
 {{% tab tabName="Ce que la loi impose" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Le [règlement européen sur l'intelligence artificielle](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689) (règlement (UE) 2024/1689) impose, depuis le 2 août 2025, aux fournisseurs de modèles d'IA à usage général une documentation technique qui comprend « les ressources informatiques utilisées pour entraîner le modèle » et « la consommation d'énergie connue ou estimée du modèle » (article 53 et annexe XI). Si elle est inconnue, la consommation « peut être estimée en s'appuyant sur des informations concernant les ressources informatiques utilisées ».
 
@@ -159,7 +153,7 @@ Cette documentation est fournie, sur demande, au Bureau de l'IA et aux autorité
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency » et de mesurer les impacts « throughout their lifecycle », y compris ceux des tiers, avec « credible estimates » à défaut de données directes.
 
@@ -168,7 +162,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -189,7 +182,7 @@ Les déclarations ont été relues le 16 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : Data Scientist
 
 - le [critère 9.2](../9-2_methode-apprentissage/) (méthode) : la méthode la plus simple d'abord ;
 - le [critère 9.4](../9-4_donnees-apprentissage/) (données) : moins de données, c'est aussi moins d'entraînement ;

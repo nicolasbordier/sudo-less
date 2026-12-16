@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique limite-t-il le recours aux notifications, tout en laissant la possibilité à l'utilisateur de les désactiver ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.13` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne comporte pas d'IHM` |
-| **Métiers concernés** | `Concepteur UX / UI` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.13/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.13 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne comporte pas d'IHM |
+| **Métiers concernés** | Concepteur UX / UI, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.13/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -72,13 +68,12 @@ Le critère est validé si le service numérique :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Une page de préférences par type de notification**, avec un seul canal activé par défaut pour ce qui est utile, et tout ce qui est optionnel désactivé :
 
@@ -135,7 +130,7 @@ HAVING COUNT(*) >= 5;
 
 {{% tab tabName="Permissions des plateformes" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Les systèmes d'exploitation et les navigateurs ont eux-mêmes durci l'accès aux notifications. Ils appliquent désormais par défaut une partie de ce que demande le critère :
 
@@ -149,13 +144,12 @@ Ces garde-fous ne couvrent qu'une partie du critère. Ils encadrent l'**autorisa
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le critère 4.13 a une correspondance directe dans la [recommandation n°4 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR), que cite aussi le [critère 4.10](../4-10_format-saisie/), via son [critère consacré aux notifications](https://gr491.isit-europe.org/crit.php?id=4-contenus-les-methodes-de-notifications-peuvent-employer-des-e6138f) : « Les notifications utilisateurs sont-elles nécessaires et désactivables par l'utilisateur ? »
 
@@ -170,7 +164,7 @@ Le flux RSS inverse la logique de la notification. Ce n'est plus le service qui 
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 4.13 », mais deux fiches portent sur les e-mails, l'un des canaux cités par le critère. Elles sont toutes deux marquées « NA » en correspondance RGESN :
 
@@ -183,7 +177,7 @@ Le principe de validation de la fiche 0103 est plus strict que le RGESN : il por
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.13 dans sa section [**7.8 Interactions**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-8-interactions), sous le titre « Repenser les notifications » : « Entre tenir informer et solliciter en continu, la frontière peut être ténue. Encore une fois, éco-conception et éthique se rejoignent. » Il propose plusieurs pistes :
 
@@ -200,7 +194,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« Avoid unwanted notifications »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-unwanted-notifications), avec deux critères de succès :
 
@@ -214,7 +208,6 @@ La dernière phrase est plus précise que le RGESN. Là où le RGESN demande « 
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -232,7 +225,7 @@ Le service limite pourtant déjà ses notifications : rien dans le navigateur, e
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 - le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique) et le [critère 4.2](../4-2_defilement-infini/) (défilement infini) : avec le 4.13, ils traitent les « stratégies de captation de l'attention » que vise l'article 25 de la loi du 15 novembre 2021 (loi REEN), à l'origine du RGESN. Les trois mécanismes prolongent ou relancent l'usage du service sans que l'utilisateur l'ait décidé ;
 - le [critère 4.14](../4-14_dark-patterns/) (procédés manipulatoires) : une notification conçue pour faire revenir l'utilisateur, par une fausse urgence ou un compteur de messages non lus gonflé, relève des deux critères.

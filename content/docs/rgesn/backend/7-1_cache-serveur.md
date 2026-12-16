@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il recours à un système de cache serveur pour les données les plus utilisées ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Backend` |
-| **Critère**  | `7.1` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service repose sur des requêtes ne pouvant être mises en cache ou s'il ne s'appuie pas sur la réponse d'un serveur` |
-| **Métiers concernés** | `Administrateur Système` `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.1/ |
+| **Type** | Backend |
+| **Critère** | 7.1 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service repose sur des requêtes ne pouvant être mises en cache ou s'il ne s'appuie pas sur la réponse d'un serveur |
+| **Métiers concernés** | Administrateur Système, Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Expliquer la stratégie de gestion de cache côté serveur dans la déclaration 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
+Profil(s) métier concerné(s) : Administrateur Système, Développeur
 
 **1. Repérer les réponses qui coûtent le plus.** Ajouter la durée de chaque requête au journal de Nginx :
 
@@ -163,7 +158,7 @@ Le premier nombre mesure l'ouverture de la connexion, comprise dans le second. L
 
 {{% tab tabName="Que mettre en cache ?" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 Le moyen de test demande des règles d'expiration adaptées à chaque fonctionnalité. Un exemple, à adapter :
 
@@ -184,13 +179,12 @@ Le moyen de test demande des règles d'expiration adaptées à chaque fonctionna
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 Dans la [recommandation n°2 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), le critère [« Les interactions entre les composants bénéficient-ils de systèmes de cache ? »](https://gr491.isit-europe.org/crit.php?id=2-backend-la-reduction-des-volumes-dechanges-des-operations-dfb3ce), en priorité **High**, demande un dossier technique qui identifie « les caches et la stratégie de cache utilisée pour chaque type de flux ». Il en précise l'arbitrage : « Plus le cache est proche du demandeur […], plus le volume de données en transit » est faible ; plus il est proche de la source, « plus il peut être mutualisé ».
 
@@ -200,7 +194,7 @@ Dans la [recommandation n°1](https://gr491.isit-europe.org/?famille=backend&num
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
+Profil(s) métier concerné(s) : Administrateur Système, Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache cinq fiches au critère 7.1 :
 
@@ -218,7 +212,7 @@ La déclinaison WordPress de RWEB, le [RWP](https://rwp.greenit.fr/), reprend le
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont un critère de succès « Server-side caching » dans la fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access). Il reprend le 7.1 (« Ensure cached content is invalidated and/or refreshed when the underlying content changes ») et ajoute deux réserves :
 
@@ -232,7 +226,6 @@ Dans la fiche [**« Reduce the number and complexity of database queries »**](h
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -271,7 +264,7 @@ Les tuiles de la carte sont recalculées à chaque appel. Leur en-tête `Cache-C
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 - le [critère 6.2](../../frontend/6-2_cache-navigateur/) (cache navigateur) : l'en-tête `Cache-Control` règle les deux caches à la fois, `max-age` pour le navigateur, `s-maxage` pour les caches partagés ;
 - le [critère 3.2](../../architecture/3-2_architecture-elastique/) (architecture élastique) : un cache absorbe les pics de visites sans ajouter de serveur ;

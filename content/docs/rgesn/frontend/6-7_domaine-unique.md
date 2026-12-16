@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique héberge-t-il toutes les ressources statiques transférées dont il est l'émetteur sur un même domaine ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Frontend` |
-| **Critère**  | `6.7` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique n'utilise pas le protocole HTTP` |
-| **Métiers concernés** | `Administrateur Système` `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.7/ |
+| **Type** | Frontend |
+| **Critère** | 6.7 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique n'utilise pas le protocole HTTP |
+| **Métiers concernés** | Administrateur Système, Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.7/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -62,13 +58,12 @@ Le critère est validé si (conditions cumulatives) :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
+Profil(s) métier concerné(s) : Administrateur Système, Développeur
 
 **1. Relever le protocole et les domaines de chaque type de page.** Dans l'onglet **Réseau** des outils de développement, afficher les colonnes **Protocole** (`h2`, `h3` ou `http/1.1`) et **Domaine** (Protocol et Domain en anglais). Ou coller ce script dans la console, après le chargement :
 
@@ -106,7 +101,7 @@ curl -sI --http2 -o /dev/null -w 'HTTP/%{http_version}\n' https://exemple.fr/
 
 {{% tab tabName="Pourquoi un seul domaine" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
+Profil(s) métier concerné(s) : Administrateur Système, Développeur
 
 **Chaque domaine coûte une connexion.** Avant le premier octet, le navigateur résout le nom (DNS), ouvre une connexion TCP et négocie le chiffrement TLS. Relevé le 30 octobre 2026 dans Chromium 155, sur une connexion fibre, sur les sites des retours d'expériences : de 17 à 84 ms pour la connexion et le chiffrement, plus jusqu'à 38 ms de DNS, pour chaque nouveau domaine. Sur un réseau mobile, chaque échange avec le serveur est plus long.
 
@@ -121,13 +116,12 @@ Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Dans la [recommandation n°6 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=6) du [GR491](https://gr491.isit-europe.org/) (INR), le critère [« Combien de domaines différents sont utilisés ? »](https://gr491.isit-europe.org/crit.php?id=6-frontend-les-mecanismes-de-cache-et-la-mise-2613c3), en priorité **Low**, demande : « Utilisez-vous plus de 5 domaines différents ? Est-ce vraiment justifié ? » Ses précisions : « L'utilisation de nombreux domaines est inefficace à la fois d'un point de vue performance et NR », alors que le cache et l'accès aux ressources sont facilités « lorsque le nombre de sources sont réduites ».
 
@@ -135,7 +129,7 @@ Dans la [recommandation n°6 de la famille Frontend](https://gr491.isit-europe.o
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Administrateur Système, Architecte Logiciel
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache trois fiches au critère 6.7 :
 
@@ -147,7 +141,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Administrateur Système, Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent les deux conditions du critère :
 
@@ -159,7 +153,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -189,7 +182,7 @@ Les pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155, au
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 - le [critère 3.3](../../architecture/3-3_evolution-protocoles/) (évolution des protocoles) : la configuration de HTTP/2 et HTTP/3 ;
 - le [critère 6.1](../6-1_poids-requetes-ecran/) (poids et requêtes) : HTTP/2 réduit le coût de chaque requête, pas leur nombre ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il des mécanismes de mise en cache pour la totalité des contenus transférés dont il a le contrôle ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Frontend` |
-| **Critère**  | `6.2` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur l'utilisation d'un serveur` |
-| **Métiers concernés** | `Administrateur Système` `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.2/ |
+| **Type** | Frontend |
+| **Critère** | 6.2 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur l'utilisation d'un serveur |
+| **Métiers concernés** | Administrateur Système, Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.2/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Expliciter dans la déclaration d'écoconception du service la stratégie de cac
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 **1. Versionner les fichiers statiques.** Les outils de build ajoutent une empreinte au nom des fichiers (Webpack, Vite, Hugo avec `fingerprint`, Symfony AssetMapper…). Le nom change quand le contenu change : le fichier peut alors être mis en cache pour un an, sans risque de version périmée.
 
@@ -124,7 +119,7 @@ Le stockage local (`localStorage`, IndexedDB) ne se justifie que pour des donné
 
 {{% tab tabName="Ce que disent les en-têtes HTTP" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 Le cache du navigateur obéit aux en-têtes envoyés par le serveur, définis par la norme [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) et documentés par [MDN](https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Caching). Quatre directives suffisent dans la plupart des cas :
 
@@ -144,13 +139,12 @@ Le cache du navigateur obéit aux en-têtes envoyés par le serveur, définis pa
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) traite le cache dans la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3), en priorité **High** : [« Utilisez vous les mécanismes de cache pour limiter les échanges ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-la-reduction-des-volumes-dechanges-des-operations-4f3639) Son test cite trois points de contrôle : « pas de directive no-cache, cache navigateur, cache API ». Il explique aussi où placer le cache : « Plus le cache est proche du demandeur qu'il doit servir, plus le volume de données en transit et la longueur du chemin emprunté par les données sont faibles. » Le cache du navigateur est le plus proche qui soit, c'est l'objet du 6.2.
 
@@ -162,7 +156,7 @@ Le critère [« Est-ce que le framework ou la technologie utilisée ne bloque pa
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache six fiches au critère 6.2. Les trois principales couvrent les trois niveaux du cache côté utilisateur.
 
@@ -176,7 +170,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 La fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) détaille le critère de succès « Client-side caching » plus précisément que le RGESN :
 
@@ -193,7 +187,6 @@ La fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https:
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -216,7 +209,7 @@ Quatre sites ont été analysés le 20 octobre 2026 dans Chromium 155 : une prem
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 - le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : le cache est le premier levier de ce budget ; à la deuxième visite, un cache bien réglé ramène le poids d'un écran de près de 1 Mo à quelques kilo-octets (voir les retours d'expériences) ;
 - le [critère 2.3](../../specifications/2-3_connexion-bas-debit/) (connexion bas débit ou hors connexion) : pour la question du mode hors ligne ;

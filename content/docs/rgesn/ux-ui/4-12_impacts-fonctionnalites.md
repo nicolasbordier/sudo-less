@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique indique-t-il à l'utilisateur que l'utilisation d'une fonctionnalité a des impacts environnementaux importants ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.12` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique ne comporte pas d'IHM` |
-| **Métiers concernés** | `Concepteur UX / UI` `Développeur` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.12/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.12 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique ne comporte pas d'IHM |
+| **Métiers concernés** | Concepteur UX / UI, Développeur, Architecte Logiciel, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.12/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Le critère est validé si le service ne comprend pas de fonctionnalités ayant 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Identifier les fonctionnalités concernées.** Le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) exige que cet examen soit « documenté et [puisse] être audité par un tiers ». Un simple tableau suffit, publié si possible dans la déclaration d'écoconception. Par exemple, pour un service fictif :
 
@@ -120,7 +115,7 @@ Le poids annoncé peut être calculé à partir du nombre de lignes à exporter,
 
 {{% tab tabName="Équivalences : sources et méthodologie" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Concepteur UX / UI
 
 Afficher une équivalence environnementale (« ce visionnage équivaut à X km en voiture ») est **facultatif** pour valider le critère. Si on le fait, le RGESN pose deux exigences : préciser **la source et la méthodologie**, et privilégier une **approche multicritère**, pas seulement l'équivalent CO2.
 
@@ -137,13 +132,12 @@ En pratique, le **poids** d'un fichier et la **durée** d'un traitement restent 
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Responsable RSE/Numérique soutenable
 
 Le critère 4.12 rejoint la [recommandation n°2 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), « Sensibiliser les parties prenantes internes et externes au Numérique Responsable ». Deux de ses critères, classés en « Conseil », portent sur l'information de l'utilisateur :
 
@@ -158,7 +152,7 @@ Le GR491 propose aussi des dispositifs plus ambitieux que le RGESN : un « compt
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), que citent aussi les critères [4.9](../4-9_requetes-saisie-utilisateur/) à [4.11](../4-11_poids-formats-fichiers/), donne trois exemples concrets de fonctionnalités concernées dans sa rubrique **Interactions** : « Indiquer à l'utilisateur lorsqu'une fonctionnalité à des impacts environnementaux importants (ex : visionnage d'une vidéo en haute définition, export d'un grand volume de données, recherche sur une grande base…). Si des équivalences en impacts environnementaux sont citées par exemple, citer les sources et la méthodologie de calcul. »
 
@@ -170,7 +164,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que citent aussi les critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
 
@@ -184,7 +178,6 @@ Ces deux phrases correspondent aux deux volets de la [« Mise en œuvre »](#rge
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -202,7 +195,7 @@ Ces deux phrases correspondent aux deux volets de la [« Mise en œuvre »](#rge
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - le [critère 4.11](../4-11_poids-formats-fichiers/) (poids et formats de fichier attendus) : le 4.11 demande le poids de tous les fichiers de plus de 10 Mo, le 4.12 une information avant toute **fonctionnalité** coûteuse, même sans fichier (vidéo, traitement long). Pour un gros fichier, une seule information, le poids, répond aux deux ;
 - le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) (objectifs environnementaux), dont l'analyse d'impact « peut permettre d'identifier les fonctionnalités avec un poids environnemental significatif » ;

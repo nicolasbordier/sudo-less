@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique collecte-t-il la donnée de façon responsable et raisonnée ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** |  `Data Scientist` `Responsable Juridique` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.6/ |
+| **Type** | Stratégie |
+| **Critère** | 1.6 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Data Scientist, Responsable Juridique |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -73,13 +69,12 @@ Ne pas collecter des métadonnées servant au profilage de l'utilisateur, sauf s
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable Juridique`
+Profil(s) métier concerné(s) : Data Scientist, Responsable Juridique
 
 **1. Tenir l'inventaire des données collectées**, versionné avec le code : une ligne par donnée, personnelle ou non, métadonnées comprises.
 
@@ -135,13 +130,12 @@ Testé le 30 octobre 2026 dans Chromium 155, avant tout choix dans les bandeaux 
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : Data Scientist
 
 Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) donnent des règles de validation concrètes et chiffrées pour ce critère :
 
@@ -153,7 +147,7 @@ Trois fiches du [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.f
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable Juridique`
+Profil(s) métier concerné(s) : Data Scientist, Responsable Juridique
 
 Le critère 1.6 du RGESN fait écho à la [recommandation n°1 de la famille Backend](https://gr491.isit-europe.org/?famille=backend&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) : « Réduire l'impact des données de leur stockage et accès ». Elle pousse le questionnement plus loin que le seul volume stocké, notamment :
 
@@ -167,7 +161,7 @@ Le critère 1.6 du RGESN fait écho à la [recommandation n°1 de la famille Bac
 
 {{% tab tabName="CNIL" %}}
 
-Profil(s) métier concerné(s) : `Responsable Juridique`
+Profil(s) métier concerné(s) : Responsable Juridique
 
 Le [Cahier IP n°9 « Données, empreinte et libertés »](https://linc.cnil.fr/cahier-ip9-donnees-empreinte-et-libertes) (LINC - CNIL, 2023), déjà cité dans la fiche RGESN de ce critère, documente en détail où convergent — et où **s'opposent** — protection des données et sobriété numérique :
 
@@ -180,7 +174,7 @@ Le guide pratique de la CNIL [Minimiser les données collectées](https://www.cn
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable Juridique`, `Data Scientist`
+Profil(s) métier concerné(s) : Responsable Juridique, Data Scientist
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : ne collecter et ne conserver une donnée personnelle que pour une finalité définie, et pas plus longtemps que nécessaire (« for a defined purpose and for no longer than necessary »). La recommandation demande aussi que la suppression et le retrait du consentement s'appliquent partout, sauvegardes et caches compris, et que les contenus et données périmés soient archivés ou supprimés selon un calendrier publié.
 
@@ -189,7 +183,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -207,7 +200,7 @@ L'anti-pattern de la fiche RWEB 0111, décrit dans l'onglet [« RWEB (GreenIT) �
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable Juridique`
+Profil(s) métier concerné(s) : Data Scientist, Responsable Juridique
 
 - le [critère 7.2](../../backend/7-2_durees-conservation/) (durées de conservation) : une donnée collectée doit aussi avoir une date de fin ;
 - le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage et suppression des contenus) : la même logique pour les contenus publiés ;

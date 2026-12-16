@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il recours à un niveau de chiffrement adapté à ses besoins ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.7` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service n'a pas recours à un mécanisme de chiffrement` |
-| **Métiers concernés** | `Expert en sécurité informatique` `Responsable de la protection des données` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.7/ |
+| **Type** | Stratégie |
+| **Critère** | 1.7 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service n'a pas recours à un mécanisme de chiffrement |
+| **Métiers concernés** | Expert en sécurité informatique, Responsable de la protection des données |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.7/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -72,13 +68,12 @@ Le critère est **non applicable** si le service n'a pas recours à un mécanism
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Expert en sécurité informatique`
+Profil(s) métier concerné(s) : Expert en sécurité informatique
 
 **1. Lister les mécanismes au-delà du HTTPS** : fichiers ou colonnes chiffrés en base, sauvegardes chiffrées, signatures, archives. S'il n'y en a aucun, le critère est non applicable (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)). La configuration de TLS relève du [critère 3.3](../../architecture/3-3_evolution-protocoles/).
 
@@ -131,7 +126,7 @@ L'empreinte de 64 caractères permet de vérifier plus tard qu'un document prés
 
 {{% tab tabName="Tableau comparatif" %}}
 
-Profil(s) métier concerné(s) : `Expert en sécurité informatique`
+Profil(s) métier concerné(s) : Expert en sécurité informatique
 
 Trois familles d'algorithmes se combinent dans un service numérique, chacune avec un compromis sécurité/performance/poids différent. Le tableau ci-dessous synthétise les tailles de clé conformes au référentiel ANSSI-PG-083 et leur cas d'usage type :
 
@@ -153,13 +148,12 @@ Trois familles d'algorithmes se combinent dans un service numérique, chacune av
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="ANSSI" %}}
 
-Profil(s) métier concerné(s) : `Expert en sécurité informatique`
+Profil(s) métier concerné(s) : Expert en sécurité informatique
 
 Pour dimensionner un chiffrement « adapté aux besoins » plutôt que systématiquement maximal, la référence française est le guide [« Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques » (ANSSI-PG-083)](https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf), publié par l'**ANSSI** (Agence nationale de la sécurité des systèmes d'information). Sa version en vigueur (3.00, 2026) intègre désormais la menace post-quantique.
 
@@ -170,7 +164,6 @@ Ce guide fixe, pour chaque famille de mécanisme (chiffrement symétrique, asym�
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -184,7 +177,7 @@ Ce critère prend tout son sens dès qu'un service va plus loin (chiffrement de 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Expert en sécurité informatique`, `Responsable de la protection de données`
+Profil(s) métier concerné(s) : Expert en sécurité informatique, Responsable de la protection de données
 
 - le [critère 1.6](../1-6_collecte-donnees/) (collecte de données) : ne pas collecter une donnée évite de devoir la chiffrer ;
 - le [critère 3.3](../../architecture/3-3_evolution-protocoles/) (évolution des protocoles) : les versions de TLS et les protocoles chiffrés à prendre en charge ;

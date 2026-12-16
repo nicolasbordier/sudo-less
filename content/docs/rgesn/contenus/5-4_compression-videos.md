@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique propose-t-il des vidéos dont le mode de compression est efficace et adapté au contenu et au contexte de visualisation ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Contenus` |
-| **Critère**  | `5.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne propose pas de vidéos` |
-| **Métiers concernés** | `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.4/ |
+| **Type** | Contenus |
+| **Critère** | 5.4 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne propose pas de vidéos |
+| **Métiers concernés** | Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -77,13 +73,12 @@ Le critère est validé si le service remplit les conditions suivantes :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 **1. Encoder une fois, avant la mise en ligne.** En reprenant la vidéo 720p du [critère 5.3](../5-3_definition-videos/), avec FFmpeg :
 
@@ -162,7 +157,7 @@ Le plafond contient la scène complexe, au prix de sa qualité. Ce n'est pas une
 
 {{% tab tabName="Codecs et décodage matériel" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repli. D'après [Can I use](https://caniuse.com/) (consulté le 13 décembre 2026), en part des navigateurs utilisés dans le monde, et la [documentation MDN sur les codecs vidéo](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs) :
 
@@ -180,13 +175,12 @@ Le RGESN cite trois codecs efficaces (AV1, VP9 et HEVC) et accepte H.264 en repl
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) n'a pas de critère sur les codecs vidéo. Son conseil sur l'audio, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4) ([recommandation n°3 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=3)), pose pourtant le compromis au cœur du 5.4 : la compression réduit les données échangées, mais demande « plus de ressources CPU pour décoder ».
 
@@ -196,7 +190,7 @@ Le RGESN le tranche par l'accélération matérielle : un codec très efficace, 
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a qu'une fiche étiquetée « RGESN 5.4 » : [**RWEB 0108 — « Compresser les documents »**](https://rweb.greenit.fr/fr/fiches/RWEB_0108-compresser-les-documents), qui recommande de compresser les fichiers téléchargeables, vidéos comprises. Pour une vidéo, ce levier ne joue presque pas : une compression ZIP ne fait gagner que 2,2 % sur la vidéo AV1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre). Tout se joue à l'encodage.
 
@@ -206,7 +200,7 @@ Plus utile, [**RWEB 0098 — « Optimiser et générer les médias avant importa
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.4 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Son exemple : HandBrake réduit « une vidéo HD de 1mn35 en 720p » de 38 %. Ce gain vient surtout du passage au 720p, c'est-à-dire de la **définition**, qui relève du [critère 5.3](../5-3_definition-videos/). Le 5.4 porte sur un autre levier, à définition égale : le **codec** et son **réglage**. Les deux se cumulent.
 
@@ -216,7 +210,7 @@ Le guide parle de « compression sans perte de qualité perceptible ». Tous les
 
 {{% tab tabName="The Shift Project" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le guide [**« Comment réduire en 5 minutes le poids d'une vidéo tout en gardant une bonne qualité »**](https://theshiftproject.org/app/uploads/2025/05/Guide-Reduire-le-poids-de-vos-videos-en-5-minutes_V6.pdf), de Gauthier Roussilhe et The Shift Project (2019), détaille un réglage du logiciel libre [HandBrake](https://handbrake.fr/) :
 
@@ -233,7 +227,7 @@ La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-A
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) rejoint le 5.4 :
 
@@ -247,7 +241,6 @@ Un lecteur qui décode lui-même la vidéo, en JavaScript ou en WebAssembly, se 
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -263,7 +256,7 @@ Netflix indique, dans un [billet de son blog technique](https://netflixtechblog.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 - le [critère 5.3](../5-3_definition-videos/) (définition vidéo) : le 5.3 porte sur la **définition**, le 5.4 sur le **codec**. Sous 720p, le moyen de test du 5.4 accepte H.264 seul, à condition d'un encodage en débit variable ;
 - le [critère 5.6](../5-6_compression-audio/) (compression audio) : le choix entre mono et stéréo ;

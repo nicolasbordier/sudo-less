@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique évite-t-il le recours à des procédés manipulatoires dans son interface utilisateur ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.14` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne comporte pas d'IHM` |
-| **Métiers concernés** | `Concepteur UX / UI` `Développeur` `Responsable Marketing` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.14/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.14 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne comporte pas d'IHM |
+| **Métiers concernés** | Concepteur UX / UI, Développeur, Responsable Marketing |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.14/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -68,13 +64,12 @@ Le critère est validé si l'interface utilisateur ne contient pas de dark patte
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Une grille d'audit** pour l'« évaluation régulière » demandée par le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), à partir des quatre exemples du RGESN :
 
@@ -124,13 +119,12 @@ Les deux boutons ont le même style et des libellés neutres. On évite un bouto
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le critère 4.14 a une correspondance directe dans la [recommandation n°10 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=10) du [GR491](https://gr491.isit-europe.org/) (INR), « Valeur : concevez un Service Numérique éthique, en ligne avec vos valeurs ». Son critère [« Le service évite-t-il les Dark Patterns ? »](https://gr491.isit-europe.org/crit.php?id=10-uxui-certains-services-sont-penses-pour-creer-une-6f419d) est classé **incontournable**, en priorité **High**. Ses tests nomment des pratiques précises, dont plusieurs absentes des exemples du RGESN :
 
@@ -146,7 +140,7 @@ Dans la même recommandation, le critère [« Dans quelle mesure l'attention de 
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Marketing`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Responsable Marketing
 
 Le RGESN renvoie lui-même au guide des Designers Éthiques [**« Concevoir sans dark patterns »**](https://designersethiques.org/fr/thematiques/design-persuasif/concevoir-sans-dark-patterns/1-introduction), publié sous licence CC-BY. Il définit un dark pattern comme un « élément de conception dont le but est de pousser l'utilisateur à faire des choses qu'il n'aurait pas forcément faites initialement ».
 
@@ -163,7 +157,7 @@ Pour l'évaluation régulière demandée par le moyen de test, le guide propose,
 
 {{% tab tabName="Cadre réglementaire : DSA" %}}
 
-Profil(s) métier concerné(s) : `Responsable Marketing`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Responsable Marketing, Concepteur UX / UI
 
 Le RGESN s'appuie sur l'[article 25 du Digital Services Act](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2065) (règlement 2022/2065), « Conception et organisation des interfaces en ligne », dont le premier paragraphe dispose : « Les fournisseurs de plateformes en ligne ne conçoivent, n'organisent ni n'exploitent leurs interfaces en ligne de façon à tromper ou à manipuler les destinataires de leur service ou de toute autre façon propre à altérer ou à entraver substantiellement la capacité des destinataires de leur service à prendre des décisions libres et éclairées. »
 
@@ -182,7 +176,7 @@ Deux limites de l'article 25 expliquent l'intérêt du critère RGESN :
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Marketing`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Responsable Marketing
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« Avoid being manipulative or deceptive »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-being-manipulative-or-deceptive). Son premier critère de succès, « Deceptive design patterns », demande : « Avoid deceptive design patterns that pressure or mislead users. This includes practices such as bait and switch, hidden fees, or fake scarcity. »
 
@@ -197,7 +191,6 @@ La fiche étend le sujet à trois domaines que le RGESN ne range pas dans ce cri
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -215,7 +208,7 @@ La fiche étend le sujet à trois domaines que le RGESN ne range pas dans ce cri
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le critère 4.14 est le plus général des critères du RGESN sur la captation de l'attention. Plusieurs autres critères en traitent des formes particulières :
 

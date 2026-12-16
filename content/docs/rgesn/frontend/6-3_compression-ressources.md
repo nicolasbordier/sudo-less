@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il mis en place des techniques de compression pour les ressources transférées dont il a le contrôle ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Frontend` |
-| **Critère**  | `6.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique n'utilise pas de connexion réseau internet` |
-| **Métiers concernés** | `Développeur` `Administrateur Système` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.3/ |
+| **Type** | Frontend |
+| **Critère** | 6.3 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique n'utilise pas de connexion réseau internet |
+| **Métiers concernés** | Développeur, Administrateur Système, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ Le critère est validé si les requêtes du service numérique utilisent un méc
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 **1. Lister ce qui doit être compressé** : tous les fichiers texte (HTML, CSS, JavaScript, **SVG**, JSON, XML, WebAssembly), pas les formats déjà compressés (JPEG, PNG, WebP, AVIF, MP4, WOFF2).
 
@@ -134,7 +129,7 @@ Lighthouse ne suffit plus : depuis sa version 13, il ne vérifie la compression 
 
 {{% tab tabName="Gzip, Brotli, Zstandard" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 Le RGESN met en garde contre la puissance de calcul nécessaire pour « décompresser ». Pour en juger, la feuille de style et le JavaScript minifiés du [Système de design de l'État](https://www.systeme-de-design.gouv.fr/) (DSFR 1.15.4) ont été compressés avec chaque algorithme :
 
@@ -171,7 +166,7 @@ En dessous d'une centaine d'octets, gzip **alourdit** le fichier et Brotli ne ga
 
 {{% tab tabName="Minifier et compresser" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le RGESN demande la compression **et** la minification. Mesures du 21 octobre 2026, sur les versions publiées par les projets eux-mêmes :
 
@@ -191,13 +186,12 @@ Le RGESN demande la compression **et** la minification. Mesures du 21 octobre 20
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR) demande, en priorité **High** : [« Les fichiers échangés sont-ils compressés ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-le-volume-de-donnees-transfere-augmente-lempreinte-c04347) Son test va plus loin que le RGESN : « La compression est-elle efficace ? » Un service peut compresser ses pages et oublier ses SVG (voir les retours d'expériences). Elle conseille aussi que les données soient « disponibles sous forme compressée » : compresser les fichiers statiques **une fois**, au déploiement, plutôt qu'à chaque requête.
 
@@ -207,7 +201,7 @@ La [recommandation n°6](https://gr491.isit-europe.org/?famille=frontend&num_rec
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache deux fiches au critère 6.3, avec le même principe de validation strict : **aucun** fichier non traité.
 
@@ -218,7 +212,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Administrateur Système`
+Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
 La fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande de compresser les réponses du serveur « while balancing processing costs ». Son exemple Apache est utile à lire de près :
 
@@ -233,7 +227,6 @@ La fiche [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sus
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -260,7 +253,7 @@ Quatre pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 - le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : la compression est le levier le moins coûteux de ce budget ; elle divise le poids des fichiers texte par cinq à sept sur les sites mesurés, sans toucher au code ;
 - le [critère 5.2](../../contenus/5-2_compression-images/) (compression des images), à ne pas confondre avec celui-ci : une image JPEG ou WebP ne gagne rien à être compressée en gzip ;

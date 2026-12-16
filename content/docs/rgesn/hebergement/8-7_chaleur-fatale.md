@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un hébergement qui traite efficacement la chaleur produite par les serveurs ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.7` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service n'utilise pas d'hébergement` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.7/ |
+| **Type** | Hébergement |
+| **Critère** | 8.7 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service n'utilise pas d'hébergement |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.7/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -61,13 +57,12 @@ De façon alternative, le critère peut être validé si le centre de données u
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 **1. Demander à l'hébergeur s'il récupère la chaleur**, et sous quelle forme : ERF, quantité annuelle de chaleur livrée, destination (réseau de chaleur, bâtiments voisins, serres) et date de mise en service.
 
@@ -84,13 +79,12 @@ Un exemple : Equinix avait annoncé en 2022 le raccordement de son centre de don
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 La [recommandation n°1 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR) pose la question : « Est-ce que de l'énergie indirecte produite (chaleur) est réutilisée ? » Le 30 octobre 2026, la page de ce conseil ne s'affichait pas ; son titre figure dans la liste de la recommandation.
 
@@ -102,7 +96,7 @@ Ni RWEB ni les Web Sustainability Guidelines du W3C ne traitent de la chaleur de
 
 {{% tab tabName="Ce que la loi impose" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 La récupération de chaleur est une obligation pour les grands centres de données. L'article L. 236-2 du Code de l'énergie, créé par la loi n° 2025-391 du 30 avril 2025, l'impose aux centres « dont la puissance installée est supérieure ou égale à un (1) mégawatt », d'après le [cabinet CMS](https://cms.law/en/fra/publication/performances-energetiques-des-data-centers-de-nouvelles-obligations). Le [décret n° 2025-1382 du 29 décembre 2025](https://aida.ineris.fr/reglementation/decret-ndeg-2025-1382-291225-relatif-a-transposition-directive-ue-ndeg-20231791), en vigueur depuis le 1er janvier 2026, en fixe les modalités (articles R. 237-4 à R. 237-6 du même code) :
 
@@ -117,7 +111,6 @@ L'ERF, défini par la norme ISO/IEC 30134-6, rapporte l'énergie réutilisée ho
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -141,7 +134,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 - le [critère 8.3](../8-3_pue/) (PUE) : la voie alternative du 8.7 en dépend ;
 - le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le RGESN y liste la récupération de la chaleur fatale parmi les engagements attendus ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique impose-t-il à ses fournisseurs de garantir une démarche de réduction de leurs impacts environnementaux ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.8` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur l'appel à des fournisseurs extérieurs` |
-| **Métiers concernés** | `Responsable Partenariats` `Responsable RSE/Numérique soutenable` `Porteur de projet` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.8/ |
+| **Type** | Spécifications |
+| **Critère** | 2.8 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur l'appel à des fournisseurs extérieurs |
+| **Métiers concernés** | Responsable Partenariats, Responsable RSE/Numérique soutenable, Porteur de projet |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.8/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -66,13 +62,12 @@ Les recommandations du Guide pratique pour des achats numériques responsables e
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable Partenariats`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable Partenariats, Porteur de projet
 
 **1. Lister les fournisseurs qui interviennent sur la conception du service**, puisque le critère porte sur la conception et non sur le fournisseur dans son ensemble : prestataires de développement et de design, tierce maintenance, hébergeur ([critère 8.1](../../hebergement/8-1_demarche-hebergeur/)), services tiers intégrés ([critère 2.10](../2-10_services-tiers/)), fournisseurs de matériel.
 
@@ -96,7 +91,7 @@ Profil(s) métier concerné(s) : `Responsable Partenariats`, `Porteur de projet`
 
 {{% tab tabName="Outils d'évaluation fournisseurs" %}}
 
-Profil(s) métier concerné(s) : `Responsable Partenariats`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable Partenariats, Responsable RSE/Numérique soutenable
 
 Pour objectiver la démarche environnementale d'un fournisseur plutôt que de se fier à une déclaration d'intention :
 
@@ -108,13 +103,12 @@ Pour objectiver la démarche environnementale d'un fournisseur plutôt que de se
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="Guide pratique / ISO 20400" %}}
 
-Profil(s) métier concerné(s) : `Responsable Partenariats`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable Partenariats, Porteur de projet
 
 Le texte du critère renvoie explicitement à deux ressources :
 
@@ -131,7 +125,7 @@ Pour le segment « Matériels bureautiques », le guide propose un levier plus d
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Partenariats`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable Partenariats
 
 Le critère 2.8 rejoint la [recommandation n°5 de la famille Spécifications](https://gr491.isit-europe.org/?famille=specifications&num_reco=5) du [GR491](https://gr491.isit-europe.org/) (INR), « Préparer le suivi du cycle de vie du projet et des indicateurs de performance / bénéfice NR », qui pose la question presque à l'identique : « Dans le processus d'achat (appel d'offre), des exigences d'engagement NR sont-elles demandées aux prestataires externes ? » — un critère classé « Incontournable » par le GR491.
 
@@ -139,7 +133,7 @@ Le critère 2.8 rejoint la [recommandation n°5 de la famille Spécifications](h
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable Partenariats`, `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable Partenariats, Responsable RSE/Numérique soutenable, Porteur de projet
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) consacrent une recommandation dédiée, [**« Work with suppliers to improve sustainability »**](https://www.w3.org/TR/web-sustainability-guidelines/#work-with-suppliers-to-improve-sustainability) : appliquer des principes de durabilité dans la sélection et la gouvernance des fournisseurs, avec des politiques claires de vérification et d'évaluation des partenaires potentiels, et rendre publics ces partenariats ainsi que leur impact collectif.
 
@@ -150,7 +144,6 @@ Une autre recommandation, [**« Use sustainable hosting »**](https://www.w3.org
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -166,7 +159,7 @@ Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/decla
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable Partenariats`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable Partenariats, Responsable RSE/Numérique soutenable
 
 - le [critère 2.10](../2-10_services-tiers/) (services tiers) : la même démarche pour les services intégrés au produit ;
 - le [critère 8.1](../../hebergement/8-1_demarche-hebergeur/) (démarche de l'hébergeur) : l'hébergeur est souvent le premier fournisseur à évaluer ;

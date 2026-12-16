@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il mis en place des efforts d'open source ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.8` |
-| **Phase** | `Toutes les phases` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Porteur de projet` `Responsable Développement` `Responsable Juridique` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.8/ |
+| **Type** | Stratégie |
+| **Critère** | 1.8 |
+| **Phase** | Toutes les phases |
+| **Priorité** | Recommandé |
+| **Difficulté** | Fort |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Porteur de projet, Responsable Développement, Responsable Juridique |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.8/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Le critère est **validé** si le code du service est publié en licence libre, 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable Développement`, `Responsable Juridique`
+Profil(s) métier concerné(s) : Responsable Développement, Responsable Juridique
 
 **1. Réutiliser avant de développer**, comme le demande aussi le critère : chercher une brique libre existante dans le [SILL](https://code.gouv.fr/sill/) ou sur [code.gouv.fr](https://code.gouv.fr/fr/) (onglet [« code.gouv.fr / DINUM »](#sources-codegouvfr-dinum)), puis dans les registres de paquets usuels, en vérifiant sa licence et sa maintenance (date du dernier commit, nombre de mainteneurs). Le choix des composants relève aussi du [critère 3.1](../../architecture/3-1_architecture-composants/).
 
@@ -130,13 +125,12 @@ reuse lint
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="code.gouv.fr / DINUM" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Juridique`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable Juridique
 
 Pour un acteur public français, l'ouverture du code source n'est pas qu'une bonne pratique d'écoconception : c'est une **obligation légale**. Depuis la loi pour une République numérique, le code source produit par une administration est un **document administratif communicable**, soumis aux mêmes obligations d'ouverture que les bases de données publiques. D'après la [documentation de code.gouv.fr](https://code.gouv.fr/documentation/), cette obligation porte sur les collectivités de plus de 3 500 habitants et les organismes publics de plus de 50 agents, pour un code « achevé » dont l'organisme détient la propriété intellectuelle.
 
@@ -150,7 +144,7 @@ Le [Pôle open source et communs numériques de la DINUM](https://code.gouv.fr/f
 
 {{% tab tabName="beta.gouv.fr" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 Le [Manifeste beta.gouv.fr](https://beta.gouv.fr/manifeste) fait de l'open source un principe fondateur plutôt qu'une option : « En contrepartie de cette autonomie, l'équipe assure une transparence la plus large possible sur son travail (**code source ouvert**, mesure de l'impact publique, budget ouvert, démonstrations fréquentes, documentation facilement accessible). » Les startups d'État publient ainsi leur code par défaut, sur l'organisation [github.com/betagouv](https://github.com/betagouv) (724 dépôts publics le 12 décembre 2026) ou sur celle de leur administration, comme DiaLog sur [github.com/MTES-MCT/dialog](https://github.com/MTES-MCT/dialog).
 
@@ -160,7 +154,7 @@ Cette politique de « open source par défaut » illustre concrètement l'esprit
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Développement`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable Développement
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C vont plus loin que l'usage de logiciels libres dans [**« Use and contribute to open source »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-and-contribute-to-open-source) : définir une politique open source (choix, validation et publication des composants) qui favorise la réutilisation et évite les doublons, et contribuer régulièrement aux projets communautaires « through code, time, or financial support ».
 
@@ -169,7 +163,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -198,7 +191,7 @@ Ces exemples illustrent, en creux, pourquoi ce critère va au-delà de la seule 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable Développement`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable Développement
 
 - le [critère 1.9](../1-9_technologies-standard/) (technologies standard) : code ouvert et formats standard se renforcent ;
 - le [critère 1.10](../1-10_api-materiel/) (API ouvertes pour le matériel) : la même ouverture, appliquée au matériel ;

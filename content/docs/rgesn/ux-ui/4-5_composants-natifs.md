@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d'exploitation, du navigateur ou du langage utilisé ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.5` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.5/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.5 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.5/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ De plus, dans l'éventualité du recours à des composants non natifs, il convie
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 **1. Inventorier les composants non natifs** : les dépendances d'interface du projet (`package.json`), puis, page par page, le code réellement exécuté. Le panneau **Coverage** de Chrome (menu ⋮ > More tools > Coverage) indique, pour chaque fichier JavaScript et CSS, la part chargée mais inutilisée. C'est le suivi de l'« utilisation effective » que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
@@ -105,13 +100,12 @@ bouton.addEventListener('click', async () => {
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le critère 4.5 rejoint la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les environnements et outils qui permettent de limiter les impacts », que cite aussi le [critère 2.9](../../specifications/2-9_composants-interface/). Sa question résume le critère : « Est-ce que la fonctionnalité attendue ne pourrait pas être mise en place avec les capacités natives du navigateur ? »
 
@@ -119,7 +113,7 @@ Le critère 4.5 rejoint la [recommandation n°3 de la famille Frontend](https://
 
 {{% tab tabName="Gauthier Roussilhe" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le sujet est traité de façon plus nuancée que le RGESN dans le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe](https://gauthierroussilhe.com/book/ademe/JS.html) pour le compte de l'[ADEME](https://www.ademe.fr/), dans le cadre de l'accompagnement de la startup d'État « Territoires en Transitions » (2020-2022). Sur le choix d'une librairie JavaScript, le guide relativise l'opposition tranchée entre natif et framework : « La manipulation du DOM est une opération coûteuse, que ce soit en Vanilla JavaScript (sans framework) ou à l'aide d'un framework » — le vanilla JS reste généralement plus performant, mais le choix d'un framework ne devrait pas se réduire à ce seul critère de performance brute.
 
@@ -129,7 +123,7 @@ Sa recommandation pratique rejoint le [« Moyen de test »](#rgesn-moyen-de-test
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
 
@@ -141,7 +135,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -159,7 +152,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 - le [critère 2.9](../../specifications/2-9_composants-interface/) (composants d'interface prêts à l'emploi) : le 2.9 compare les composants non natifs entre eux, le 4.5 demande d'abord si un composant natif suffit. Un design system peut être le plus sobre de sa catégorie et remplacer pourtant des éléments que le HTML natif couvre ;
 - le [critère 6.5](../../frontend/6-5_chargement-ressources/) (chargement des seules ressources utiles) : charger un composant non natif seulement quand il sert ;

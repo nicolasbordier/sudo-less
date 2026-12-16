@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique s’est-il fixé des objectifs en matière de réduction ou de limitation de ses propres impacts environnementaux ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.5` |
-| **Phase** | `Exploration` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** |  `Responsable RSE/Numérique soutenable` `Porteur de projet` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.5/ |
+| **Type** | Stratégie |
+| **Critère** | 1.5 |
+| **Phase** | Exploration |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Responsable RSE/Numérique soutenable, Porteur de projet |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.5/ |
 {{< /table >}}
 
 ---
 
-### 
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -78,13 +74,12 @@ Le **critère est validé** si l’empreinte environnementale du service a été
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 **1. Choisir l'unité et le périmètre.** Chaque indicateur se suit en valeur absolue (par an) et en valeur relative (par utilisateur ou par visite), comme le précise la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère. Le périmètre couvre la fabrication et l'usage de l'hébergement, du réseau et des terminaux.
 
@@ -121,13 +116,12 @@ Les budgets techniques du [critère 6.1](../../frontend/6-1_poids-requetes-ecran
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 Quand une ACV n'est pas envisagée en priorité, le guide des Designers Éthiques propose deux alternatives :
 
@@ -140,7 +134,7 @@ Pour un site web, l'outil [PerformanceBudget](https://www.performancebudget.io/)
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 Le critère 1.5 du RGESN fait écho à la [recommandation n°3](https://gr491.isit-europe.org/?famille=strategie&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR) : « Déterminer et planifier la capacité de suivre et capitaliser sur les composantes Numérique Responsable des projets ». Elle interroge, entre autres :
 
@@ -153,7 +147,7 @@ Le critère 1.5 du RGESN fait écho à la [recommandation n°3](https://gr491.is
 
 {{% tab tabName="SBTi & ITU-T L.1470" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable
 
 Pour aligner des objectifs de réduction sur une trajectoire climatique reconnue plutôt que sur un pourcentage arbitraire, deux référentiels complémentaires, déjà cités dans la fiche RGESN de ce critère, méritent d'être détaillés :
 
@@ -168,7 +162,7 @@ Ils ne portent en outre que sur le climat. Les autres indicateurs prioritaires m
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C répartissent ce critère sur trois recommandations :
 
@@ -181,7 +175,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -200,7 +193,7 @@ Ce contraste illustre une limite pratique du critère 1.5 : suivre un **budget t
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 - le [critère 1.1](../1-1_evaluation-utilite/) (évaluation de l'utilité) : la situation de départ des objectifs ;
 - le [critère 1.4](../1-4_revue-ecoconception/) (revue d'écoconception) : le suivi des objectifs dans le temps ;

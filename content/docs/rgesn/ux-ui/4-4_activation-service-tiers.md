@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique permet-il à l'utilisateur de décider de l'activation d'un service tiers ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service ne repose pas sur un service tiers` |
-| **Métiers concernés** | `Développeur` `Responsable Qualité` `Responsable de la protection des données` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.4/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.4 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service ne repose pas sur un service tiers |
+| **Métiers concernés** | Développeur, Responsable Qualité, Responsable de la protection des données |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -61,13 +57,12 @@ Le critère est validé si l'activation des services tiers intégrés au service
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
+Profil(s) métier concerné(s) : Développeur, Responsable de la protection des données
 
 **1. Inventorier les services tiers** chargés à l'ouverture de chaque modèle de page : dans l'onglet **Réseau** des outils de développement, cache désactivé, trier par la colonne **Domaine** et relever tout ce qui ne vient pas du service lui-même. Puis qualifier chaque service, par exemple pour un service fictif :
 
@@ -103,13 +98,12 @@ Un bandeau de consentement ne remplit pas cette exigence : il informe sur les do
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
+Profil(s) métier concerné(s) : Développeur, Responsable de la protection des données
 
 Le critère 4.4 rejoint la [recommandation n°6 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=6) du [GR491](https://gr491.isit-europe.org/) (INR), « Permettre aux utilisateurs de réduire leurs impacts », par son critère [« L'utilisateur peut-il controler l'activation de solutions tierces ? »](https://gr491.isit-europe.org/crit.php?id=6-uxui-les-connexions-externes-au-service-peuvent-apporter-cc68d9), en priorité **High**. Son test reprend mot pour mot la question du RGESN : « Le service numérique permet-il à l'utilisateur de décider de l'activation d'un service tiers ? »
 
@@ -119,7 +113,7 @@ Ses précisions donnent une raison qui ne relève pas de l'environnement : un se
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
+Profil(s) métier concerné(s) : Développeur, Responsable de la protection des données
 
 Le chapitre [« 7.5 Plugins et widgets (service tiers) »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-5-plugins-et-widgets) du guide des Designers Éthiques cite **explicitement le critère 4.4** : « Laisser l'utilisateur décider de l'activation d'un service tiers permet de valider le critère 4.4 » du RGESN. Le chapitre, que cite aussi le [critère 2.10](../../specifications/2-10_services-tiers/), pose deux questions à la suite : le service tiers est-il nécessaire ? Et s'il l'est, doit-il se charger pour tous les visiteurs, ou seulement pour ceux qui le demandent ?
 
@@ -127,7 +121,7 @@ Le chapitre [« 7.5 Plugins et widgets (service tiers) »](https://designersethi
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Développeur, Responsable Qualité
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère dans la fiche [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own), que cite aussi le [critère 2.10](../../specifications/2-10_services-tiers/). Au-delà du choix du service tiers, elle recommande de ne charger le contenu tiers **qu'au moment où l'utilisateur interagit avec lui**, et non au chargement de la page : c'est le mécanisme que demande le critère 4.4.
 
@@ -136,7 +130,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -154,7 +147,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable de la protection des données`
+Profil(s) métier concerné(s) : Développeur, Responsable de la protection des données
 
 - le [critère 2.10](../../specifications/2-10_services-tiers/) (impacts environnementaux des services tiers) : le 2.10 porte sur le **choix** du service tiers, le 4.4 sur le **moment** de son activation. Un service tiers peut être le plus sobre de sa catégorie et se charger pourtant pour tous les visiteurs ;
 - le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique) : un lecteur vidéo tiers chargé au clic ne peut pas démarrer seul ;

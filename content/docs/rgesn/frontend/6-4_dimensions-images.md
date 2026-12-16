@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique affiche-t-il majoritairement des images dont les dimensions d'origine correspondent aux dimensions du contexte d'affichage ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Frontend` |
-| **Critère**  | `6.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique n'inclut pas de graphiques et/ou médias` |
-| **Métiers concernés** | `Développeur` `Concepteur UX / UI` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.4/ |
+| **Type** | Frontend |
+| **Critère** | 6.4 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique n'inclut pas de graphiques et/ou médias |
+| **Métiers concernés** | Développeur, Concepteur UX / UI |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Si le service numérique permet à un contributeur d'ajouter des images, un redi
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Classer les images selon les trois catégories du moyen de test.**
 
@@ -142,7 +137,7 @@ Les images d'arrière-plan CSS, que ni ce script ni l'indicateur « Improve imag
 
 {{% tab tabName="Densité d'écran et srcset" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **Le contexte d'affichage se compte en pixels physiques.** Un écran de densité 2 affiche 2 × 2 pixels physiques par pixel CSS (`window.devicePixelRatio`). La largeur utile d'une image est donc sa largeur d'affichage multipliée par la densité :
 
@@ -169,7 +164,7 @@ Le RGESN n'interdit pas de rester en deçà de la définition de l'écran : plaf
 
 {{% tab tabName="Le coût pour le terminal" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le RGESN vise « également » la consommation d'énergie du terminal. Avant d'afficher une image, le navigateur doit la **décoder** pixel par pixel, puis la réduire. Testé le 21 octobre 2026 dans Chromium 155 (`createImageBitmap`, médiane de 40 décodages, processeur AMD Ryzen 7 7735HS) :
 
@@ -185,13 +180,12 @@ Ces durées sont courtes sur un ordinateur récent, mais se répètent à chaque
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 La [recommandation n°9 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) du [GR491](https://gr491.isit-europe.org/) (INR) demande : [« Les alternatives de formats d'images sont-elles mises à disposition via srcset ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-la-selection-des-differentes-tailles-dimages-disponibles-acd0d6) Elle ajoute une réserve : « Cette technique n'est pas toujours la plus efficace du point de vue NR », d'où son test : « Les gains ont-ils été mesurés avec l'utilisation de srcset ? »
 
@@ -203,7 +197,7 @@ Le critère [« Les redimensionnements d'images sont-ils traités en amont et en
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) n'a pas de fiche étiquetée « RGESN 6.4 ». La plus proche, que cite aussi le [critère 5.2](../../contenus/5-2_compression-images/), est [**RWEB 0048 — « Dimensionner correctement les images coté navigateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0048-ne-pas-redimensionner-les-images-cote-navigateur), notée **4/5** en impact environnemental et **5/5** en priorité : « la taille d'affichage d'une image dans le navigateur doit être la plus proche possible de celle du fichier image téléchargée ». Elle apporte :
 
@@ -217,7 +211,7 @@ Pour les images vectorielles, [**RWEB 0038 — « Eviter d'utiliser des images m
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite le critère 6.4 dans sa section [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images). Il demande au designer de fournir chaque image « en plusieurs résolutions au développeur », « à minima une pour Desktop et une pour Mobile ». Deux précisions :
 
@@ -230,7 +224,7 @@ Le guide renvoie aussi à [« La petite clinique des images responsives »](http
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
 
@@ -241,7 +235,6 @@ Les mots « user needs » vont plus loin que le RGESN : une personne qui agrandi
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -265,7 +258,7 @@ Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/) (contenu vidéo, audio et animé porteur d'information) et [4.7](../../ux-ui/4-7_choix-sobre-format/) (choix du format le plus sobre) : avant tout, ils demandent si l'image est utile ;
 - le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : les images sont souvent la plus grosse part du poids d'une page, le 6.4 est donc un levier majeur de ce budget, à mesurer sur plusieurs densités d'écran ;

@@ -12,30 +12,26 @@ toc: true
 ---
 ## Le service numérique a-t-il été évalué favorablement en termes d'utilité en tenant compte de ses impacts environnementaux ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.1` |
-| **Phase** | `Exploration` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Porteur de projet` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.1/ |
+| **Type** | Stratégie |
+| **Critère** | 1.1 |
+| **Phase** | Exploration |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Porteur de projet, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.1/ |
 {{< /table >}}
 
 --- 
 
-### 
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -87,13 +83,12 @@ Par ailleurs, cette étude devrait inclure une analyse qualitative des impacts e
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 **1. Décrire le scénario de référence** : comment le besoin est couvert aujourd'hui, sans le service (guichet, courrier, outil existant). Toutes les réponses suivantes se comparent à lui.
 
@@ -116,7 +111,7 @@ Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numériqu
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Deux outils gratuits donnent une première estimation des impacts :
 
@@ -133,13 +128,12 @@ Deux méthodes d'atelier :
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="9" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 Pour décider s'il faut numériser un service, les Designers Éthiques proposent un **arbre de décision** ([version Figma](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6) ou [version PDF, 364 Ko](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf)). Il conseille d'envisager l'écoconception du service si toutes ces conditions sont remplies, et de ne pas le développer sinon :
 
@@ -157,7 +151,7 @@ Si le besoin est limité dans le temps ou ne concerne qu'une cible réduite, l'a
 
 {{% tab tabName="Guide ADEME" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 L'ADEME propose un [Guide de questionnement pour le développement de services numériques (2021, 23 pages, téléchargement gratuit sur inscription)](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html), conçu avec Ouishare pour les équipes projet. Il aide à s'interroger, à chaque étape, sur le sens et l'utilité du recours au numérique, et à objectiver ses effets sociaux et environnementaux. Il est particulièrement adapté pour ouvrir le débat en amont d'un projet, avant même le cadrage technique.
 
@@ -165,7 +159,7 @@ L'ADEME propose un [Guide de questionnement pour le développement de services n
 
 {{% tab tabName="Empreinte Projet (ADEME)" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 Pour construire l'arbre de conséquences demandé par le moyen de test, l'ADEME met à disposition :
 
@@ -178,7 +172,7 @@ Le niveau 1, qualitatif, est le seul requis : il suffit à identifier les **risq
 
 {{% tab tabName="Effets indirects et rebond" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 L'arbre de conséquences doit aussi faire apparaître trois effets indirects que Gauthier Roussilhe distingue des effets rebond ([« Les effets environnementaux indirects de la numérisation »](https://gauthierroussilhe.com/articles/comprendre-et-estimer-les-effets-indirects-de-la-numerisation), 2022) : l'**efficacité** (le service optimise un processus existant), la **substitution** (il remplace un produit ou un service plus lourd) et l'**induction** (il entraîne d'autres consommations, comme une imprimante celle de papier et d'encre).
 
@@ -196,7 +190,7 @@ Les chiffres d'émissions évitées publiés par GeSI (SMARTer 2030) ou la GSMA 
 
 {{% tab tabName="AFNOR SPEC 2201" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 Le guide [AFNOR SPEC 2201 « Écoconception des services numériques »](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315) (avril 2022, consultation gratuite) rassemble 32 fiches pratiques. La norme internationale ISO/IEC TS 20125-1 en est issue (voir l'onglet [« Normes internationales »](#plus-loin-normes-internationales)).
 
@@ -204,7 +198,7 @@ Le guide [AFNOR SPEC 2201 « Écoconception des services numériques »](https:/
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 L'**Institut du Numérique Responsable (INR)**, auteur du [GR491](https://gr491.isit-europe.org/), a co-piloté les travaux de 2022 dont est issu le RGESN, avec la DINUM, le ministère de la Transition écologique et l'ADEME ([présentation du RGESN](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/)). La [famille « Stratégie »](https://gr491.isit-europe.org/?famille=strategie) va plus loin que ce critère :
 
@@ -218,7 +212,7 @@ Le GR491 couvre aussi les volets social et économique, au-delà de la seule dim
 
 {{% tab tabName="5R et 3U (INR)" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 L'INR propose une hiérarchie de décision en [5 étapes, dite des « 5R »](https://fr.wiki.isit-europe.org/nr/5R), à parcourir dans l'ordre avant tout investissement dans une nouvelle solution logicielle ou un nouvel équipement :
 
@@ -242,7 +236,7 @@ Une fonctionnalité qui ne satisfait pas ces trois critères est une piste de si
 
 {{% tab tabName="beta.gouv.fr" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Le programme [beta.gouv.fr](https://beta.gouv.fr/approche/) finance ses « startups d'État » par cycles de 6 mois au plus. À chaque fin de cycle, un [comité d'investissement](https://doc.incubateur.net/communaute/gerer-son-produit/gestion-au-quotidien/budget/preparer-un-comite-dinvestissement) confronte les **indicateurs d'impact** mesurés aux objectifs fixés.
 
@@ -252,7 +246,7 @@ Si le service ne prouve pas son utilité, le comité peut arrêter son financeme
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C posent la même question dans [**« Evaluate if a digital product or service is necessary »**](https://www.w3.org/TR/web-sustainability-guidelines/#evaluate-if-a-digital-product-or-service-is-necessary). Elles demandent d'identifier les ODD concernés et d'en publier les cibles, comme l'étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), puis de juger le besoin selon trois angles : « desirability, feasibility, and viability ». Elles y ajoutent la levée des obstacles d'accès au service : accessibilité, technique, géographie, équité.
 
@@ -261,7 +255,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="3" id="plus-loin" >}}
@@ -289,7 +282,7 @@ Listes de sites écoconçus : [Designers Éthiques](https://designersethiques.or
 
 {{% tab tabName="Normes internationales" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) « Technologies de l'information — Écoconception des services numériques — Partie 1 : Écopratiques pour les étapes du cycle de vie » (février 2026) est la première norme internationale dédiée à l'écoconception des services numériques. Sa première étape, « Requirements gathering, definition and prioritisation » (recueil, définition et priorisation des besoins), pose la même exigence fondatrice que le critère 1.1 du RGESN : questionner la pertinence du besoin avant de concevoir la solution.
 
@@ -297,7 +290,7 @@ La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 - le [critère 1.2](../1-2_cibles-utilisatrices/) (cibles utilisatrices) : l'utilité se mesure au regard des besoins de cibles identifiées ;
 - le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : l'évaluation fournit la situation de départ des objectifs à fixer ;

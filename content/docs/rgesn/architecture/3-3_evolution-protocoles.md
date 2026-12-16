@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique est-il en mesure de supporter l'évolution technique des protocoles ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Architecture` |
-| **Critère**  | `3.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique n'utilise pas de connexion réseau internet` |
-| **Métiers concernés** | `Architecte Système` `Développeur` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.3/ |
+| **Type** | Architecture |
+| **Critère** | 3.3 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique n'utilise pas de connexion réseau internet |
+| **Métiers concernés** | Architecte Système, Développeur, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -80,13 +76,12 @@ Le critère est validé si le choix des protocoles nécessaires au fonctionnemen
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 **1. Vérifier l'adressage IPv6 de chaque domaine**, y compris ceux des API et services tiers appelés, puisque le moyen de test exclut tout service tiers IPv4-only :
 
@@ -127,7 +122,7 @@ Le résultat attendu : TLS 1.3 et 1.2 acceptés, 1.1 et 1.0 refusés. L'option `
 
 {{% tab tabName="Protocoles d'échange de données" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 Le critère cite REST, SOAP, GraphQL et Protocol Buffers sans trancher : le choix dépend du contexte.
 
@@ -152,7 +147,7 @@ Un format compact réduit la taille de la réponse, mais une réponse servie dep
 
 {{% tab tabName="Activer HTTP/2 et HTTP/3" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 **Nginx** :
 
@@ -192,7 +187,7 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 {{% tab tabName="Outils de test" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 - Le test de site d'[internet.nl](https://internet.nl/) vérifie, pour un domaine public, l'adressage IPv6, la redirection vers HTTPS, les versions de TLS acceptées et l'en-tête HSTS. Il ne teste que le domaine saisi : les services tiers appelés se vérifient avec l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre).
 - [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) audite la configuration TLS d'un serveur public (versions supportées, suites de chiffrement, note de A à F) ; [testssl.sh](https://testssl.sh/) fait de même en ligne de commande, utile pour l'intégrer en CI/CD ou tester un serveur non accessible publiquement.
@@ -203,13 +198,12 @@ Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent directement ce critère dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing) : « Choose communication protocols that balance user needs, security, and sustainability... Prioritize secure options like HTTPS and SFTP/SSH, avoid insecure legacy protocols such as HTTP and FTP, and adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead. »
 
@@ -218,7 +212,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -240,7 +233,7 @@ Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/decla
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 - le [critère 6.7](../../frontend/6-7_domaine-unique/) (domaine unique) : HTTP/2 et HTTP/3 sur tous les domaines du service ;
 - le [critère 6.3](../../frontend/6-3_compression-ressources/) (compression des ressources) : HTTP/2 compresse les en-têtes, le 6.3 le contenu ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il au moins un référent identifié en écoconception numérique ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.3` |
-| **Phase** | `Toutes les phases` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Porteur de projet` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.3/ |
+| **Type** | Stratégie |
+| **Critère** | 1.3 |
+| **Phase** | Toutes les phases |
+| **Priorité** | Recommandé |
+| **Difficulté** | Faible |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Porteur de projet, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -74,13 +70,12 @@ Le critère est validé si un **contact** (nominal ou générique) est **précis
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 **1. Écrire le mandat du référent.** Sans mandat, le rôle reste symbolique, comme le montrent les [« Retours d'expériences »](#plus-loin-retours-dexperiences) des ministères. Une lettre de mission d'une page suffit :
 
@@ -126,25 +121,24 @@ La page d'accueil respecte le budget de poids du critère 6.1.
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
-Le guide des Designers Éthiques [« Comment initier une démarche d'écoconception en tant que designer ? »](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception) s'adresse aux designers, mais ses trois étapes peuvent guider un référent d'un autre métier (`dev`, `ops`, `archi`…) :
+Le guide des Designers Éthiques [« Comment initier une démarche d'écoconception en tant que designer ? »](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception) s'adresse aux designers, mais ses trois étapes peuvent guider un référent d'un autre métier (dev, ops, archi…) :
 
 - [1. Monter en compétences](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/monter-en-competences) ;
-- [2. Appliquer](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/appliquer), surtout pour un `designer` ou un `dev front`, mais qui peut inspirer un `dev back`, un `archi` ou un `ops` ;
+- [2. Appliquer](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/appliquer), surtout pour un designer ou un dev front, mais qui peut inspirer un dev back, un archi ou un ops ;
 - [3. Sensibiliser et embarquer](https://designersethiques.org/fr/thematiques/ecoconception/comment-initier-une-demarche-d-ecoconception/sensibiliser-et-embarquer).
 
 {{% /tab %}}
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Le critère 1.3 du RGESN fait écho à la [recommandation n°2](https://gr491.isit-europe.org/?famille=strategie&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR) : « Prévoir, préparer et valider les disponibilités des ressources humaines du Numérique Responsable ».
 
@@ -160,7 +154,7 @@ Cette recommandation va plus loin que la seule désignation d'un référent et i
 
 {{% tab tabName="MiNumEco / DINUM" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 À l'échelle de l'État, la [mission interministérielle numérique éco-responsable (MiNumEco)](https://ecoresponsable.numerique.gouv.fr/a-propos/), co-pilotée par la DINUM et le Ministère de la Transition écologique, anime un **réseau de référents numérique éco-responsable**, à raison d'un référent par ministère. Ce réseau assure le suivi des feuilles de route ministérielles et la remontée des indicateurs d'empreinte environnementale du numérique public.
 
@@ -172,7 +166,7 @@ Pour aller plus loin, MiNumEco a publié une série de vidéos où des référen
 
 {{% tab tabName="Référentiel de compétences" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Porteur de projet`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Porteur de projet
 
 Pour outiller la prise de poste d'un référent (ou objectiver les compétences déjà présentes dans l'équipe), la DINUM a publié un [référentiel de compétences numérique éco-responsable (beta, décembre 2024)](https://ecoresponsable.numerique.gouv.fr/actualites/referentiel-competences-beta/), sous forme de fichier Excel téléchargeable.
 
@@ -182,7 +176,7 @@ Il couvre **9 domaines** (usages quotidiens, green IT, écoconception applicativ
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C consacrent deux recommandations à ce rôle :
 
@@ -194,7 +188,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -219,7 +212,7 @@ La [déclaration d'écoconception des e-novateurs](https://les-enovateurs.com/ec
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
 - le [critère 1.4](../1-4_revue-ecoconception/) (revue d'écoconception) : le référent organise les revues et en garde la trace ;
 - le [critère 1.5](../1-5_objectifs-environnementaux/) (objectifs environnementaux) : le référent suit l'atteinte des objectifs ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique limite-il la quantité de données utilisées pour la phase d'apprentissage au strict nécessaire ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Algorithmie` |
-| **Critère**  | `9.4` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique n'inclut pas de phase d'entraînement` |
-| **Métiers concernés** | `Data Scientist` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` `Responsable de la protection des données` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.4/ |
+| **Type** | Algorithmie |
+| **Critère** | 9.4 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique n'inclut pas de phase d'entraînement |
+| **Métiers concernés** | Data Scientist, Architecte Logiciel, Responsable RSE/Numérique soutenable, Responsable de la protection des données, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.4/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -69,13 +65,12 @@ Le critère est validé si le service utilise, dès que cela est possible, des b
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Développeur`
+Profil(s) métier concerné(s) : Data Scientist, Développeur
 
 **1. Chercher des données existantes avant d'en collecter** : jeux ouverts de [data.gouv.fr](https://www.data.gouv.fr/), catalogues de jeux de données pour l'apprentissage (l'onglet [« RIA (GreenIT) »](#sources-ria-greenit) en cite plusieurs), données déjà détenues par le service.
 
@@ -93,7 +88,7 @@ Profil(s) métier concerné(s) : `Data Scientist`, `Développeur`
 
 {{% tab tabName="Combien de données suffisent ?" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : Data Scientist
 
 La précision n'augmente pas en proportion des données. Testé le 16 décembre 2026 sur le jeu **20 Newsgroups**, avec le modèle Naive Bayes et les réglages du [critère 9.2](../9-2_methode-apprentissage/). Le modèle est entraîné sur une part croissante des textes, les premiers du jeu, déjà mélangé, et la représentation TF-IDF est refaite sur ces seuls textes, comme si l'on ne disposait que d'eux :
 
@@ -114,13 +109,12 @@ Cette courbe d'apprentissage se trace avant toute nouvelle collecte, sur les don
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="RIA (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Data Scientist, Architecte Logiciel
 
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0020 « Minimiser la taille des jeux de données d'entraînement »](https://ria.greenit.fr/fr/fiches/RIA_0020-minimiser-la-taille-des-jeux-de-donnees-d-entrainement), ne veut aucun entraînement sans avoir qualifié la taille et la qualité du jeu de données. Elle cite des jeux ouverts à réutiliser avant de collecter : ceux de Kaggle, de Hugging Face et de TensorFlow, et le portail open data de l'ADEME.
 
@@ -128,7 +122,7 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0020 « M
 
 {{% tab tabName="CNIL" %}}
 
-Profil(s) métier concerné(s) : `Responsable de la protection des données`, `Data Scientist`
+Profil(s) métier concerné(s) : Responsable de la protection des données, Data Scientist
 
 Le rapport cité par le RGESN est le neuvième cahier Innovation et prospective de la CNIL, [**« Données, empreinte et libertés »**](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) (juin 2023). Il montre que plusieurs principes du RGPD réduisent aussi l'empreinte : la **minimisation** des données, la limitation des **durées de conservation** et la limitation des **finalités**. Le **responsable de la protection des données** et le data scientist poursuivent donc ici le même but.
 
@@ -136,7 +130,7 @@ Le rapport cité par le RGESN est le neuvième cahier Innovation et prospective 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), des jeux de données « no larger than necessary for the task ».
 
@@ -145,7 +139,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -166,7 +159,7 @@ Les déclarations ont été relues le 16 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Responsable de la protection des données`
+Profil(s) métier concerné(s) : Data Scientist, Responsable de la protection des données
 
 - le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte des données) : la même minimisation, pour tout le service ;
 - les critères [7.1](../../backend/7-1_cache-serveur/) (cache) et [7.2](../../backend/7-2_durees-conservation/) (durées de conservation), que le 9.4 demande d'appliquer aux données d'entraînement ;

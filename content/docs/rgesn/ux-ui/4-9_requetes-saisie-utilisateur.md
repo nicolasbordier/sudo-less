@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique limite-t-il les requêtes serveur lors de la saisie utilisateur ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.9` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique ne comporte pas d'IHM` |
-| **Métiers concernés** | `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.9/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.9 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique ne comporte pas d'IHM |
+| **Métiers concernés** | Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.9/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Vérifier que les requêtes externes effectuées en appelant le site (en vidant 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 **1. Décider, champ par champ, s'il faut des suggestions.** Par exemple, pour un service fictif :
 
@@ -150,13 +145,12 @@ champ.addEventListener('input', () => {
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le critère 4.9 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « "Barebone Iteration" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs », via son [critère consacré aux moteurs de recherche internes](https://gr491.isit-europe.org/crit.php?id=7-uxui-lutilisation-des-moteurs-de-recherches-internes-au-cfd836) : « Est-ce que les recherches les plus fréquentes ont été étudiées et adressées pour qu'elles soient ou mises en cache ou affichées à l'utilisateur sans envoi de requête ou clics inutiles ? »
 
@@ -166,7 +160,7 @@ Le GR491 aborde le sujet sous un angle complémentaire au RGESN : plutôt que d'
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une correspondance directe et explicitement étiquetée « RGESN 4.9 » : la fiche [**RWEB 0014 — « Préférer la saisie assistée à l'autocomplétion »**](https://rweb.greenit.fr/fr/fiches/RWEB_0014-preferer-la-saisie-assistee-a-l-autocompletion), notée **3/5** sur l'échelle d'impact environnemental. Elle part du même constat que le RGESN : « À chaque caractère saisi, une requête est envoyée au serveur pour récupérer les résultats appropriés. » Et propose une alternative : la **saisie assistée**, « qui consiste à guider l'utilisateur par un ensemble d'informations et d'indices gérés localement, ce qui réduit les échanges avec le serveur ».
 
@@ -193,7 +187,7 @@ La fiche [**RWEB 0047 — « Limiter le nombre de requêtes HTTP »**](https://r
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 La ressource des Designers Éthiques [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), que cite aussi le [critère 4.7](../4-7_choix-sobre-format/), consacre au critère 4.9 trois lignes de la rubrique **Formulaires**, dans la phase de **prototypage** :
 
@@ -207,7 +201,7 @@ Le RGESN cite comme métiers concernés le développeur et l'architecte logiciel
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ne mentionnent pas l'autocomplétion en tant que telle, mais la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) en pose le principe général, dans son critère de succès « API requests » :
 
@@ -221,7 +215,6 @@ La première phrase correspond au cœur du critère 4.9 (ne pas interroger le se
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -237,7 +230,7 @@ La première phrase correspond au cœur du critère 4.9 (ne pas interroger le se
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 - le [critère 4.4](../4-4_activation-service-tiers/) (activation des services tiers) : la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du 4.9 demande aussi de réduire les appels à des scripts tiers, dont le 4.4 règle le moment du chargement ;
 - le [critère 4.8](../4-8_polices-caracteres/) (polices de caractères) : il fixe des seuils pour les polices, l'un des appels tiers cités par le 4.9 ;

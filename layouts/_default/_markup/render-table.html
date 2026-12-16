@@ -1,7 +1,25 @@
 {{- /* sudo-less : chaque tableau est placé dans un cadre qui défile horizontalement, pour
        qu'un tableau large ne fasse pas déborder la page sur petit écran (critère RGESN 2.5).
        La balise <table> reste nue quand le tableau n'a pas d'attribut : le shortcode « table »
-       du thème la remplace telle quelle pour y ajouter ses classes. */ -}}
+       du thème la remplace telle quelle pour y ajouter ses classes.
+
+       En-têtes (critère RGAA 5.6) : la première colonne est déclarée comme en-têtes de ligne
+       (<th scope="row">) dans trois cas :
+       - la ligne d'en-tête est vide (tableau clé/valeur, comme le tableau du critère des fiches) :
+         elle n'est alors pas rendue ;
+       - seule sa première cellule est vide (tableau à double entrée) ;
+       - toutes les cellules de la première colonne commencent par du gras, sur au moins deux lignes. */ -}}
+{{- $headTexts := slice }}
+{{- range .THead }}{{ range . }}{{ $headTexts = $headTexts | append (trim .Text " ") }}{{ end }}{{ end }}
+{{- $emptyHead := true }}
+{{- range $headTexts }}{{ if . }}{{ $emptyHead = false }}{{ end }}{{ end }}
+{{- $cornerEmpty := and (not $emptyHead) (gt (len $headTexts) 0) (eq (index $headTexts 0) "") }}
+{{- $boldFirst := ge (len .TBody) 2 }}
+{{- range .TBody }}
+  {{- $first := index . 0 }}
+  {{- if not (hasPrefix (trim $first.Text " ") "<strong>") }}{{ $boldFirst = false }}{{ end }}
+{{- end }}
+{{- $rowHeaders := or $emptyHead $cornerEmpty $boldFirst }}
 <div style="overflow-x: auto">
 <table
   {{- range $k, $v := .Attributes }}
@@ -9,32 +27,39 @@
       {{- printf " %s=%q" $k $v | safeHTMLAttr }}
     {{- end }}
   {{- end }}>
+  {{- if not $emptyHead }}
   <thead>
     {{- range .THead }}
       <tr>
-        {{- range . }}
+        {{- range $i, $c := . }}
+          {{- if and (eq $i 0) $cornerEmpty }}
+          <td></td>
+          {{- else }}
           <th
-            {{- with .Alignment }}
+            {{- if $rowHeaders }} scope="col"{{ end }}
+            {{- with $c.Alignment }}
               {{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
             {{- end -}}
           >
-            {{- .Text -}}
+            {{- $c.Text -}}
           </th>
+          {{- end }}
         {{- end }}
       </tr>
     {{- end }}
   </thead>
+  {{- end }}
   <tbody>
     {{- range .TBody }}
       <tr>
-        {{- range . }}
-          <td
-            {{- with .Alignment }}
-              {{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
-            {{- end -}}
-          >
-            {{- .Text -}}
-          </td>
+        {{- range $i, $c := . }}
+          {{- $style := "" }}
+          {{- with $c.Alignment }}{{ $style = printf " style=%q" (printf "text-align: %s" .) }}{{ end }}
+          {{- if and $rowHeaders (eq $i 0) }}
+          <th scope="row"{{ $style | safeHTMLAttr }}>{{- $c.Text -}}</th>
+          {{- else }}
+          <td{{ $style | safeHTMLAttr }}>{{- $c.Text -}}</td>
+          {{- end }}
         {{- end }}
       </tr>
     {{- end }}

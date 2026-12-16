@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique restreint-il l'usage des capteurs des terminaux utilisateurs au besoin du service ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Frontend` |
-| **Critère**  | `6.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique fonctionne sans l'usage de capteurs des terminaux des utilisateurs` |
-| **Métiers concernés** | `Développeur` `Concepteur UX / UI` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.6/ |
+| **Type** | Frontend |
+| **Critère** | 6.6 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique fonctionne sans l'usage de capteurs des terminaux des utilisateurs |
+| **Métiers concernés** | Développeur, Concepteur UX / UI |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -61,13 +57,12 @@ Le critère est validé si un mécanisme d'alerte et de consentement s'enclenche
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Inventorier les capteurs** et, pour chacun, la fonctionnalité qui le justifie, la précision nécessaire et l'alternative sans capteur : géolocalisation, caméra, micro, mais aussi accéléromètre, gyroscope ou orientation.
 
@@ -126,7 +121,7 @@ Un service qui géolocalise ses utilisateurs remplace `geolocation=()` par `geol
 
 {{% tab tabName="Permissions du navigateur" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 **L'autorisation du navigateur ne suffit pas.** Géolocalisation, caméra et micro ne fonctionnent qu'après l'accord de l'utilisateur, donné dans une fenêtre du navigateur. Cette fenêtre ne dit pas pourquoi le service a besoin du capteur, et si l'accès est accordé durablement, le navigateur ne le redemande plus. L'information et le déclenchement au bon moment restent donc à la charge du service.
 
@@ -149,7 +144,7 @@ Les iframes d'autres origines sont donc protégées par défaut. L'en-tête verr
 
 {{% tab tabName="Applications natives" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Les mêmes règles valent pour une application Android ou iOS. Le référentiel [Best Practices Mobile](https://github.com/cnumr/best-practices-mobile) du CNUMR les décrit comme des défauts de code : capteur laissé actif quand l'application passe en arrière-plan (« Sensor Leak »), géolocalisation plus précise ou plus fréquente que nécessaire (« Thrifty Geolocation »), événements de capteur livrés un par un (« Sensor Coalesce »). Avec les API actuelles :
 
@@ -167,13 +162,12 @@ Les mêmes règles valent pour une application Android ou iOS. Le référentiel 
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « Limiter les utilisations de composants hardware ou capteurs sur les terminaux utilisateurs », ajoute un argument que le RGESN ne donne pas : la sollicitation des capteurs « peut entraîner une usure prématurée et en cas de panne pousser au renouvellement du périphérique ». Elle contient :
 
@@ -186,7 +180,7 @@ La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?f
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Concepteur UX / UI
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) des Designers Éthiques cite le critère 6.6 : « Éviter de recourir à des capteurs des terminaux utilisateurs. » Ses trois exemples sont autant d'alternatives à prévoir dès la conception :
 
@@ -200,7 +194,7 @@ C'est le « mode dégradé » du RGESN : l'usage essentiel reste possible sans c
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ne parlent pas des capteurs, mais deux critères de succès s'y appliquent :
 
@@ -214,7 +208,6 @@ Une position, une image ou un son sont des données personnelles : l'objectif du
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -235,7 +228,7 @@ Les pages ont été relevées le 30 octobre 2026 dans Chromium 155, en émulatio
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte de données) : une position, une image ou un son sont des données personnelles ;
 - le [critère 2.2](../../specifications/2-2_anciens-terminaux/) (anciens terminaux) : un service qui fonctionne sans capteur reste utilisable quand le capteur manque ou ne fonctionne plus ;

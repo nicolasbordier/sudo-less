@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique fonctionne-t-il sur une architecture pouvant adapter la quantité de ressources utilisées à la consommation du service ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Architecture` |
-| **Critère**  | `3.2` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service ne repose pas sur des ressources serveurs` |
-| **Métiers concernés** | `Architecte Système` `Développeur` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.2/ |
+| **Type** | Architecture |
+| **Critère** | 3.2 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service ne repose pas sur des ressources serveurs |
+| **Métiers concernés** | Architecte Système, Développeur, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.2/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ Démontrer dans la déclaration d'écoconception l'adaptation de la consommation
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 **1. Mesurer la courbe de charge réelle** avant de dimensionner, comme le demande la mise en œuvre. Le journal d'accès du serveur web suffit pour un premier relevé : avec le format par défaut de Nginx ou d'Apache, cette commande compte les requêtes par heure.
 
@@ -116,7 +111,7 @@ Le pourcentage se calcule sur les ressources demandées par chaque conteneur (`r
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 **Ajuster les ressources en temps réel selon la charge :**
 
@@ -143,13 +138,12 @@ Pour vérifier dans la durée que ces mécanismes fonctionnent, voir les outils 
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`
+Profil(s) métier concerné(s) : Architecte Système
 
 Le critère 3.2 rejoint la [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Adapter l'utilisation des équipements techniques aux besoins », que citent aussi le [critère 2.7](../../specifications/2-7_maintenance-decommissionnement/) et la page [Outils > Run](../../../outils/par-phase-projet/run/). Ses critères sont directement transposables en tests pour ce critère : « Le provisionning/déprovisionning est-il dynamique en fonction de la charge ? », « Le nombre de cœurs attribués est-il fonction de l'usage réel ? », « Les cœurs inutilisés sont-ils désactivés ? », « La taille du parc physique est-elle en adéquation avec le volume de machines virtuelles à exécuter ? »
 
@@ -157,7 +151,7 @@ Le critère 3.2 rejoint la [recommandation n°3 de la famille Hébergement](http
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`
+Profil(s) métier concerné(s) : Architecte Système
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache huit fiches au critère 3.2 ; trois en couvrent chacune une facette :
 
@@ -171,7 +165,7 @@ Les cinq autres portent sur les connexions aux bases de données ([RWEB 0024](ht
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une recommandation qui correspond au [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) du critère, dans le critère de succès « Automated scaling » de la fiche [**« Use automation wisely »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-automation-wisely) : « Regularly review infrastructure utilization and reduce allocated capacity when resources are consistently underused. […] Use autoscaling, buffering, throttling and other techniques to scale resource utilization to avoid overprovisioning. »
 
@@ -180,7 +174,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -202,7 +195,7 @@ L'[analyse de cycle de vie de la messagerie Treebal](https://gauthierroussilhe.c
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 - le [critère 3.7](../3-7_environnements-developpement-test/) (environnements de développement et de test) : la même adaptation, pour les environnements hors production ;
 - le [critère 7.1](../../backend/7-1_cache-serveur/) (cache serveur) : un cache absorbe les pics sans ajouter de serveur ;

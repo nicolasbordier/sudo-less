@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique optimise-t-il le parcours de navigation pour chaque fonctionnalité principale ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service ne repose pas sur un parcours de navigation` |
-| **Métiers concernés** | `Développeur` `Concepteur UX / UI` `Responsable Qualité` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.3/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.3 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service ne repose pas sur un parcours de navigation |
+| **Métiers concernés** | Développeur, Concepteur UX / UI, Responsable Qualité |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -77,13 +73,12 @@ Le critère est validé si (conditions cumulatives) :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 **1. Définir les unités fonctionnelles principales et leur point d'arrivée** : « réserver un billet » s'achève sur la confirmation de réservation, « contacter le support » sur l'envoi du message. Ce point d'arrivée sert d'objectif dans l'outil d'audience et de fin de parcours dans les mesures techniques.
 
@@ -106,7 +101,7 @@ Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
 
 {{% tab tabName="Outils d'analyse respectueux de la vie privée" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Développeur, Responsable Qualité
 
 Pour la partie « système d'analyse non intrusif et respectueux de la vie privée » explicitement demandée par la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère, deux alternatives à Google Analytics sont couramment citées :
 
@@ -119,7 +114,7 @@ Ces deux outils fournissent les statistiques de parcours demandées par le crit�
 
 {{% tab tabName="Détection technique d'un allongement de parcours" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Développeur, Responsable Qualité
 
 En complément des [outils d'analyse d'audience](#complement-outils-danalyse-respectueux-de-la-vie-privee), le critère demande aussi de mesurer des « indicateurs techniques des parcours identifiés » et de les suivre dans le temps. Trois outils permettent de répondre spécifiquement à ce volet, à des étapes différentes du cycle de vie :
 
@@ -134,13 +129,12 @@ Les deux premiers testent un parcours avant la mise en production, le troisième
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le critère 4.3 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « "Barebone Iteration" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs », dont quatre questions s'appliquent directement au parcours :
 
@@ -155,7 +149,7 @@ On y retrouve la démarche itérative (prototypage, observation des usages, amé
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce critère avec la fiche [**RWEB 0005 — « Optimiser le parcours utilisateur »**](https://rweb.greenit.fr/fr/fiches/RWEB_0005-optimiser-le-parcours-utilisateur), notée **5/5** en impact environnemental comme en degré de priorité. La fiche indique que le temps passé par l'utilisateur sur son terminal est le deuxième poste d'impact environnemental d'un service web.
 
@@ -167,7 +161,7 @@ Elle cite quatre exemples : faciliter les commandes répétées à partir de l'h
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Concepteur UX / UI
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement le critère 4.3** dans sa section [**4. Simplifier le parcours et fluidifier l'expérience**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/4-simplifier-le-parcours-et-fluidifier-l-experience) : « Optimiser le parcours de navigation pour chaque fonctionnalité principale permet de valider le critère 4.3 » du RGESN.
 
@@ -184,7 +178,7 @@ Le guide cite un exemple : le site du gouvernement britannique ([GOV.UK](https:/
 
 {{% tab tabName="Gauthier Roussilhe" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Dans une [interview donnée aux Designers Éthiques](https://livre-ethique-numerique.designersethiques.org/content/interviews/interview-gauthier_roussilhe.html) en 2019, [Gauthier Roussilhe](https://gauthierroussilhe.com/) raconte : « Quand je participe à des ateliers avec des UX Designers, j'aime leur demander de concevoir un site web pour 3 Watts heure pour 1000 visites. Ils ne savent pas faire. » Contraindre un parcours par un budget énergétique suppose des repères chiffrés qui ne font pas partie de la formation des designers. C'est l'esprit du critère 4.3, qui demande de suivre des « indicateurs techniques » (requêtes, poids) en plus des indicateurs UX.
 
@@ -192,7 +186,7 @@ Dans une [interview donnée aux Designers Éthiques](https://livre-ethique-numer
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
 
@@ -204,7 +198,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -222,7 +215,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 - le [critère 1.2](../../strategie/1-2_cibles-utilisatrices/) (cibles utilisatrices) : les parcours essentiels se déduisent des besoins des cibles ;
 - le [critère 4.2](../4-2_defilement-infini/) (défilement infini) : une pagination ou un bouton « voir plus » plutôt qu'une liste sans fin ;

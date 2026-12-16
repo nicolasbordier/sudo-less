@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique affiche-t-il uniquement des contenus sans défilement infini ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.2` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne comporte pas d'interaction homme-machine (IHM)` |
-| **Métiers concernés** | `Développeur` `Designer` `Concepteur UX / UI` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.2/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.2 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne comporte pas d'interaction homme-machine (IHM) |
+| **Métiers concernés** | Développeur, Designer, Concepteur UX / UI |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.2/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -61,13 +57,12 @@ Le critère est validé si le design du service numérique repose sur un chargem
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Repérer les listes chargées au défilement.** Ouvrir l'onglet **Réseau** des outils de développement, faire défiler chaque liste du service (articles, produits, résultats, fil d'actualité) sans rien cliquer : toute requête qui apparaît signale un défilement infini. Dans le code, les mots-clés `IntersectionObserver` ou `scroll` associés à un appel `fetch` mènent au même résultat. Par exemple, pour un service fictif :
 
@@ -108,7 +103,7 @@ lien.addEventListener('click', async (evenement) => {
 {{% /tab %}}
 {{% tab tabName="Accessibilité : au-delà de l'écoconception" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le défilement infini pose aussi un problème d'accessibilité. Le contenu ajouté en continu empêche d'atteindre le pied de page (`Ctrl+Fin` ne fonctionne plus comme attendu). Si seul le défilement à la souris déclenche le chargement suivant, un utilisateur qui navigue au clavier ne peut plus avancer, ce qui peut constituer un manquement au [critère WCAG 2.1.1 « Clavier »](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html). Aucun critère WCAG ne vise le défilement infini en tant que tel, et les audits d'accessibilité le négligent souvent.
 
@@ -119,13 +114,12 @@ La pagination et le bouton « Voir plus » reposent sur des liens et des boutons
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Concepteur UX / UI, Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce critère avec la fiche [**RWEB 0013 — « Préférer la pagination au défilement infini »**](https://rweb.greenit.fr/fr/fiches/RWEB_0013-preferer-la-pagination-au-defilement-infini) : plutôt que de charger indéfiniment une liste de produits ou d'articles au fil du défilement, mettre en place une pagination classique associée à un système de filtres efficace — ce qui améliore à la fois la performance, le référencement (SEO) et la conformité en accessibilité web. La fiche propose un exemple concret : afficher 10 éléments par défaut, tout en laissant l'utilisateur choisir d'en afficher 25, 50 ou 100 selon son besoin. Principe de validation retenu par RWEB : le nombre de listes sans pagination classique doit rester inférieur ou égal à 10 % de l'ensemble des listes du service.
 
@@ -133,7 +127,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Designer`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Designer
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.2 dans sa section [**7.8 Interactions**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-8-interactions) : « Bannir le défilement infini permet de valider le critère 4.2 du référentiel général de l'écoconception ». Le guide en détaille le mécanisme psychologique : « Scroller est tellement simple qu'il est difficile de se rendre compte ou de s'arrêter soi-même ». Le défilement infini supprime le clic vers la page suivante, qui offrait un point de décision. La solution recommandée rejoint celle du RGESN : « Remplacer autant que possible le scroll infini par une action, comme une pagination, ou un bouton "Voir plus" ».
 
@@ -143,7 +137,7 @@ Le guide cite aussi le défilement infini comme un exemple de *dark pattern*, au
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« Design to assist and not to distract »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) : « Avoid design patterns that engage users longer than necessary, such as infinite scroll or disabling standard browser controls and navigation features. » La même fiche recommande de ne montrer que l'information utile à la tâche en cours.
 
@@ -153,7 +147,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -169,7 +162,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - le [critère 4.3](../4-3_parcours-navigation/) (parcours de navigation) : un parcours court rend le défilement sans fin inutile ;
 - le [critère 6.5](../../frontend/6-5_chargement-ressources/) (chargement des seules ressources utiles) : le chargement à la demande, sans défilement infini ;

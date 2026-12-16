@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un format de fichier adapté au contenu et au contexte de visualisation de chaque image ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Contenus` |
-| **Critère**  | `5.1` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique n'utilise pas d'image matricielle (ou images bitmap)` |
-| **Métiers concernés** | `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.1/ |
+| **Type** | Contenus |
+| **Critère** | 5.1 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique n'utilise pas d'image matricielle (ou images bitmap) |
+| **Métiers concernés** | Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ Un service numérique qui propose chaque image dans deux formats (exemple : JPEG
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 **1. Choisir le format selon le type d'image**, en reprenant la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN :
 
@@ -134,7 +129,7 @@ La propriété `currentSrc` donne le fichier réellement choisi par le navigateu
 
 {{% tab tabName="Compatibilité des navigateurs" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Les trois formats cités par le RGESN ne sont pas pris en charge de la même façon. D'après les données de [Can I use](https://caniuse.com/) consultées le 13 décembre 2026, en part des navigateurs utilisés dans le monde :
 
@@ -153,13 +148,12 @@ Ce repli rejoint le [critère 2.4](../../specifications/2-4_anciennes-versions-o
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le critère 5.1 a une correspondance directe dans la [recommandation n°2 de la famille Contenus](https://gr491.isit-europe.org/?famille=contenus&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), « Réduire l'empreinte des contenus statiques ». Son critère [« Est-ce que les images ont été compressées en amont dans un format adapté pour sa visualisation ? »](https://gr491.isit-europe.org/crit.php?id=2-contenus-la-transmission-de-donnees-compressees-est-indispensable-dc507e) est classé **incontournable**, en priorité **High**. Son premier test recoupe la règle du double format du RGESN : « Chaque image utilise-t-elle un format standard du web et propose une alternative pour certains formats optimisés qui ne seraient pas disponibles sur tous les environnements ? »
 
@@ -171,7 +165,7 @@ Dans la famille Frontend, le critère [« Les différents formats d'images dispo
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a deux fiches explicitement étiquetées « RGESN 5.1 », toutes deux notées **4/5** en impact environnemental et **4/5** en priorité.
 
@@ -194,7 +188,7 @@ Une troisième fiche, [**RWEB 0100 — « Optimiser les images vectorielles »**
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.1 dans sa section [**7.1 Images**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-1-images). Il rappelle l'enjeu : d'après les données du HTTP Archive qu'il cite, les images représentaient en 2022 « en moyenne 44 % du poids d'une page web ».
 
@@ -209,7 +203,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que cite aussi le [critère 5.2](../5-2_compression-images/#sources-w3c-web-sustainability-guidelines), couvre le 5.1 dans son critère de succès **Optimized media** : « Use widely supported, efficient formats that enable native presentation or playback where possible. » Son exemple de code est un élément `<picture>` qui propose l'AVIF, puis le WebP, avec un JPEG en dernier recours : le schéma de l'étape 3 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
@@ -218,7 +212,6 @@ La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -236,7 +229,7 @@ Deux sites que cite aussi le [critère 4.15](../../ux-ui/4-15_controle-usages/) 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 - le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/) (choix du format le plus sobre) : il vient avant le 5.1 et demande si un texte suffirait à la place de l'image ;
 - le [critère 4.6](../../ux-ui/4-6_contenu-porteur-information/) (contenu vidéo, audio et animé porteur d'information) : pour une image animée, il demande d'abord si l'animation porte une information ;

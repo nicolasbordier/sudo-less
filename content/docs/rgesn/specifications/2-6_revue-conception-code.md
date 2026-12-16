@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il été conçu avec une revue de conception et une revue de code comprenant parmi ses objectifs la réduction des impacts environnementaux de chaque fonctionnalité ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Architecte Logiciel` `Développeur` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.6/ |
+| **Type** | Spécifications |
+| **Critère** | 2.6 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Architecte Logiciel, Développeur, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -68,13 +64,12 @@ Ces revues sont — le cas échéant — référencées dans la **déclaration d
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 **1. Placer la revue de conception avant le développement de chaque fonctionnalité**, par exemple lors de l'affinage du backlog, avec tous les métiers concernés : produit, design, développement, exploitation. Le moyen de test demande un arbre des conséquences par fonctionnalité, dont la méthode Empreinte Projet de l'ADEME donne la forme (onglet [« Empreinte Projet (ADEME) »](#sources-empreinte-projet-ademe)). Pour une fonctionnalité, quelques branches suffisent : effets directs (données, calcul, terminaux), effets indirects et risques d'effets rebond.
 
@@ -110,7 +105,7 @@ Les contrôles automatiques, comme le budget du critère 6.1 et les linters, pas
 
 {{% tab tabName="Outils" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 Cette revue en deux temps s'outille différemment selon la phase :
 
@@ -122,13 +117,12 @@ Cette revue en deux temps s'outille différemment selon la phase :
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="Empreinte Projet (ADEME)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Le moyen de test renvoie à cette méthode pour construire l'**arbre des conséquences** de chaque fonctionnalité. L'outil web Empreinte Projet de l'ADEME et son guide méthodologique sont présentés dans l'onglet [« Empreinte Projet (ADEME) »](../../strategie/1-1_evaluation-utilite/#sources-empreinte-projet-ademe) du critère 1.1. Seul le périmètre change : le 1.1 questionne l'utilité du service dans son ensemble, en amont du projet ; le 2.6 applique le même arbre à **chaque fonctionnalité**, lors de la revue de conception.
 
@@ -136,7 +130,7 @@ Le moyen de test renvoie à cette méthode pour construire l'**arbre des conséq
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 Le critère 2.6 rejoint la [recommandation n°1 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=1) du [GR491](https://gr491.isit-europe.org/) (INR), « Valider le périmètre et la couverture fonctionnelle du projet », qui pousse la question au-delà du seul arbre des conséquences : chaque fonction est-elle appréhendée en regard de son importance réelle ? Les fonctions secondaires ont-elles un impact moindre que les fonctions principales ? Les données d'analyse de cycle de vie sont-elles réutilisées en cas d'adaptation d'un service existant plutôt que recalculées à chaque fois ? Est-ce la fonctionnalité qui guide les choix techniques, plutôt que l'attrait d'une technologie à la mode ?
 
@@ -144,7 +138,7 @@ Le critère 2.6 rejoint la [recommandation n°1 de la famille Frontend](https://
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) placent cette revue dès l'idéation, dans [**« Integrate sustainability into every stage of the ideation process »**](https://www.w3.org/TR/web-sustainability-guidelines/#integrate-sustainability-into-every-stage-of-the-ideation-process). Le critère de succès « Wireframes and prototypes » demande de tester les idées tôt, avec des maquettes et des prototypes rapides, pour « avoid unnecessary development work and resource use ». « Environmental ideation » demande de prendre en compte les limites planétaires dès cette phase, par exemple avec des récits utilisateur propres au climat (« climate-specific user stories »).
 
@@ -153,7 +147,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -169,7 +162,7 @@ Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/decla
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 - le [critère 1.4](../../strategie/1-4_revue-ecoconception/) (revue d'écoconception) : la revue d'ensemble, à intervalles réguliers ;
 - le [critère 3.1](../../architecture/3-1_architecture-composants/) (composants écoconçus) : le choix des briques se discute en revue de conception ;

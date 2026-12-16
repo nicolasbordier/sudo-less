@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique s'astreint-il à un poids maximum et une limite de requête par écran ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Frontend` |
-| **Critère**  | `6.1` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur l'utilisation d'un écran` |
-| **Métiers concernés** | `Développeur` `Concepteur UX / UI` `Responsable Produit` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.1/ |
+| **Type** | Frontend |
+| **Critère** | 6.1 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur l'utilisation d'un écran |
+| **Métiers concernés** | Développeur, Concepteur UX / UI, Responsable Produit |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Afficher dans la déclaration d'écoconception :
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 **1. Mesurer un écran à la main.** Dans les outils de développement du navigateur, onglet **Réseau** :
 
@@ -117,7 +112,7 @@ Le poids s'exprime ici en **octets**. Le contrôle échoue dès qu'un écran dé
 
 {{% tab tabName="Calculer son budget" %}}
 
-Profil(s) métier concerné(s) : `Responsable Produit`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Responsable Produit, Concepteur UX / UI
 
 Le RGESN demande un poids maximum « proportionné ». Les Designers Éthiques proposent de partir du temps d'affichage visé (voir l'onglet [« Designers Éthiques »](#sources-designers-ethiques)) ; le calcul est simple : le poids qu'une connexion transfère en un temps donné vaut **débit × durée ÷ 8**. Sans compter la latence, qui ajoute un délai à chaque aller-retour :
 
@@ -138,13 +133,12 @@ Le calcul permet aussi de vérifier qu'un budget publié tient ses promesses. La
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question du poids dans la [recommandation n°10 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=10), en priorité **High** : [« Le volume des données présentes sur le poste utilisateurs est-il limité ? »](https://gr491.isit-europe.org/crit.php?id=10-frontend-lensemble-des-elements-transferes-sur-le-poste-d6474c) Son test est presque celui du RGESN : « Un volume maximum des composants transférés vers le device utilisateur est-il défini ? » Il rappelle que ces éléments pèsent deux fois : sur les transferts réseau et « sur les traitements nécessaires pour les manipuler sur le terminal utilisateur ».
 
@@ -154,7 +148,7 @@ Pour les requêtes, le conseil [« Est-ce qu'il y a un suivi du nombre de requê
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache cinq fiches au critère 6.1, mais aucune sur le poids des pages. Trois portent sur les requêtes :
 
@@ -168,7 +162,7 @@ Les deux autres portent sur les pages d'erreur statiques ([RWEB 0020](https://rw
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Responsable Produit`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Responsable Produit
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 6.1 dans sa section [**3. Évaluer et mesurer**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer), rubrique « Établir un budget environnemental ».
 
@@ -182,7 +176,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 La fiche [**« Set goals based on performance and energy impact »**](https://www.w3.org/TR/web-sustainability-guidelines/#set-goals-based-on-performance-and-energy-impact) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande, dans son critère de succès « Performance goals », de « Set clear performance and environmental goals for the project, including limits on requests, elements rendered, or other measurable resource use ».
 
@@ -193,7 +187,6 @@ Le W3C retient les mêmes limites que le RGESN (requêtes, ressources consommée
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -222,7 +215,7 @@ Un budget ne vaut que s'il est mesuré dans la durée : c'est l'intérêt du con
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable Produit`
+Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 - le [critère 1.5](../../strategie/1-5_objectifs-environnementaux/) (objectifs environnementaux) : les budgets techniques y sont présentés comme la forme la plus courante d'objectif chiffré, avec les budgets publiés par DiaLog, SPOTE, le Musée d'arts de Nantes et Alt Impact ;
 - le [critère 2.3](../../specifications/2-3_connexion-bas-debit/) (connexion bas débit) : il donne le débit de référence pour calculer le budget ;

@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il, pour chaque vidéo, une définition adaptée au contenu et au contexte de visualisation ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Contenus` |
-| **Critère**  | `5.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A pour la diffusion de vidéos par multicast/broadcast` |
-| **Métiers concernés** | `Développeur` `Architecte Logiciel` `Porteur de projet` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.3/ |
+| **Type** | Contenus |
+| **Critère** | 5.3 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A pour la diffusion de vidéos par multicast/broadcast |
+| **Métiers concernés** | Développeur, Architecte Logiciel, Porteur de projet |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/5.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -86,13 +82,12 @@ Pour valider ce critère, documenter dans la déclaration d'écoconception les d
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 **1. Encoder une seule définition par vidéo**, le cas le plus courant. Le RGESN demande alors 720p, ou 1080p si la vidéo contient du texte en petits caractères. Avec ffmpeg :
 
@@ -163,13 +158,12 @@ const v = document.querySelector('video');
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« Est-ce que la durée des vidéos ayant été validées comme nécessaires est optimisée ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-limpact-des-flux-video-est-lie-a-8fef04) (priorité **High**), que « l'impact des flux vidéo est lié à la durée de la vidéo, à la qualité des images et du son, au nombre de diffusion ». La définition n'est qu'un levier : raccourcir le montage réduit aussi le volume transféré.
 
@@ -177,7 +171,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle, dans le critère [« 
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
+Profil(s) métier concerné(s) : Développeur, Porteur de projet
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une fiche explicitement étiquetée « RGESN 5.3 » : [**RWEB 0107 — « Adapter les vidéos aux contextes de visualisation »**](https://rweb.greenit.fr/fr/fiches/RWEB_0107-adapter-les-videos-aux-contextes-de-visualisation). Elle recommande de « prévoir plusieurs formats (taille, frame rate, compression audio, etc.) selon le contexte de lecture des vidéos », optimisés « idéalement lors de la postproduction ». Son exemple, une aide utilisateur de 15 secondes tournée en 1 680 × 1 050 :
 
@@ -193,7 +187,7 @@ Son principe de validation : **aucune** vidéo en 1080p ou plus sur smartphone, 
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`
+Profil(s) métier concerné(s) : Porteur de projet
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 5.3 dans sa section [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons). Il ajoute un critère de choix, le **type de contenu** : « pour une conférence, une interview ou un MOOC, 480p est suffisant » ; pour un tutoriel, le guide préfère le 720p.
 
@@ -205,7 +199,7 @@ Sa ressource [« RGESN, ce que doivent faire les designers »](https://designers
 
 {{% tab tabName="Recommandation de l'Arcom" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
+Profil(s) métier concerné(s) : Porteur de projet, Développeur
 
 La [recommandation de l'Arcom du 26 juillet 2023](https://www.arcom.fr/se-documenter/espace-juridique/textes-juridiques/recommandation-de-larcom-sur-larticle-26-de-la-loi-visant-reduire-lempreinte-environnementale-du-numerique-loi-reen), détaillée au [critère 4.15](../../ux-ui/4-15_controle-usages/), demande aux services vidéo :
 
@@ -218,7 +212,7 @@ L'Arcom ne fixe pas de définition maximale : le RGESN la complète avec ses pla
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Porteur de projet`
+Profil(s) métier concerné(s) : Développeur, Porteur de projet
 
 La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande : « Ensure users can control playback and resolution » et « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives ». Le RGESN va plus loin : des plafonds chiffrés, un mode sobre **mémorisé** et une définition **par défaut** déjà plafonnée.
 
@@ -227,7 +221,6 @@ La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -252,7 +245,7 @@ Netflix **mémorise** le réglage par profil, mais l'option par défaut, « Auto
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Développeur`
+Profil(s) métier concerné(s) : Porteur de projet, Développeur
 
 - le [critère 4.12](../../ux-ui/4-12_impacts-fonctionnalites/) (fonctionnalités à fort impact) : informer l'utilisateur avant le mode « haute qualité » ;
 - le [critère 4.15](../../ux-ui/4-15_controle-usages/) (mode sobre) : le mode « sobriété énergétique » en est la déclinaison pour la vidéo ;

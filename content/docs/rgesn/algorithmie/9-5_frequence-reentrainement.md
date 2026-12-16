@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique optimise-t-il l'occurrence de mise à jour et de réentraînement des modèles en fonction de ses besoins et des cibles utilisatrices ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Algorithmie` |
-| **Critère**  | `9.5` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique n'inclut pas de phase d'entraînement` |
-| **Métiers concernés** | `Porteur de projet` `Data Scientist` `Chef de produit marketing` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.5/ |
+| **Type** | Algorithmie |
+| **Critère** | 9.5 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique n'inclut pas de phase d'entraînement |
+| **Métiers concernés** | Porteur de projet, Data Scientist, Chef de produit marketing |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.5/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -61,13 +57,12 @@ Le critère est validé s'il est démontré que la fréquence de réentraînemen
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Porteur de projet`
+Profil(s) métier concerné(s) : Data Scientist, Porteur de projet
 
 **1. Constituer un échantillon de contrôle** : quelques centaines d'entrées récentes, annotées, renouvelées régulièrement. C'est lui qui montre si le modèle se dégrade.
 
@@ -85,7 +80,7 @@ Profil(s) métier concerné(s) : `Data Scientist`, `Porteur de projet`
 
 {{% tab tabName="Déclencher sur un signal" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Data Scientist, Chef de produit marketing
 
 Un réentraînement « tous les mois » se déclenche même quand le modèle fonctionne encore. Le RGESN demande au contraire des **conditions de déclenchement**, fixées dès la conception. Un exemple, à adapter :
 
@@ -105,13 +100,12 @@ Une **évolution technologique**, comme un nouveau modèle publié, n'est un sig
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="RIA (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`, `Chef de produit marketing`
+Profil(s) métier concerné(s) : Data Scientist, Chef de produit marketing
 
 Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs proches dans sa fiche [0019 « Définir des critères stricts justifiant un réentrainement »](https://ria.greenit.fr/fr/fiches/RIA_0019-definir-des-criteres-stricts-justifiant-un-reentrainement) : données de bien meilleure qualité, retours des utilisateurs, nouveaux publics ou nouvelles fonctionnalités. Son principe de validation : aucun entraînement sans que son retour sur investissement ait été qualifié. Il rattache cette fiche au critère 9.3, mais elle relève du 9.5.
 
@@ -119,7 +113,7 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Porteur de projet`, `Data Scientist`
+Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
 
@@ -130,7 +124,6 @@ Dans la fiche [**« Establish responsible practices around AI and emerging or di
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -151,7 +144,7 @@ Aucun des services relevés n'entraîne ni ne réentraîne de modèle. **compar:
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Data Scientist`
+Profil(s) métier concerné(s) : Data Scientist
 
 - le [critère 9.3](../9-3_quantite-entrainement/) (quantité d'entraînement) : chaque réentraînement se mesure comme le premier ;
 - le [critère 9.4](../9-4_donnees-apprentissage/) (données) : un affinage n'a besoin que des données nouvelles ou corrigées, et d'un échantillon des anciennes ;

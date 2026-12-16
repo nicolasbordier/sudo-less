@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique comporte-t-il uniquement des animations, vidéos et sons dont la lecture automatique est désactivée ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.1` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Développeur` `Concepteur UX / UI` `Responsable Qualité` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.1/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.1 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Faible |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Développeur, Concepteur UX / UI, Responsable Qualité |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -71,13 +67,12 @@ Le critère est validé si le service ne repose pas sur une fonctionnalité de l
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Inventorier les médias et les animations**, modèle de page par modèle de page. Dans la console des outils de développement (`F12`), ce script liste les médias en lecture automatique et les animations en cours :
 
@@ -146,13 +141,12 @@ Le `scale` évite une erreur d'encodage sur les dimensions impaires, fréquentes
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le critère 4.1 rejoint la [recommandation n°9 de la famille Front-end](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) du [GR491](https://gr491.isit-europe.org/) (INR), « Implémenter des solutions techniques dont l'impact est le plus faible », qui pose deux critères directement transposables : « Est-ce bien une action utilisateur qui déclenche le "play" ? » et « Les vidéos ou animations hors de la zone active sont-elles automatiquement mises en pause / stoppées ? ». Cette seconde question va au-delà du texte du RGESN, qui traite du déclenchement initial mais pas explicitement du cas d'une vidéo qui continue de tourner hors du champ de vision de l'utilisateur (défilement de page, changement d'onglet).
 
@@ -160,7 +154,7 @@ Le critère 4.1 rejoint la [recommandation n°9 de la famille Front-end](https:/
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce critère avec deux fiches complémentaires :
 
@@ -175,7 +169,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) couvre ce
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.1 dans deux sections :
 
@@ -186,7 +180,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers trois recommandations complémentaires :
 
@@ -199,7 +193,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -215,7 +208,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - le [critère 4.6](../4-6_contenu-porteur-information/) (contenu porteur d'information) : un média qui ne porte pas d'information n'a pas à être lu ;
 - le [critère 6.5](../../frontend/6-5_chargement-ressources/) (chargement des seules ressources utiles) : ne pas précharger un média que personne ne lance ;

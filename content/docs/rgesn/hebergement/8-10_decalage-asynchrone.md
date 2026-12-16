@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique tient-il compte des contraintes externes pour minimiser l'impact environnemental des calculs et transferts de données asynchrones ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.10` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique n'inclut pas de calculs ou transferts de données asynchrones` |
-| **Métiers concernés** | `Responsable de la programmation` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.10/ |
+| **Type** | Hébergement |
+| **Critère** | 8.10 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique n'inclut pas de calculs ou transferts de données asynchrones |
+| **Métiers concernés** | Responsable de la programmation, Architecte Logiciel, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.10/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ Le service numérique justifie dans la déclaration d'écoconception de la mise 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable de la programmation`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable de la programmation, Architecte Logiciel
 
 **1. Lister les traitements décalables** : sauvegardes, imports, exports, réindexations, mises à jour, entraînements de modèles. Pour chacun, noter l'heure actuelle et le délai réellement acceptable.
 
@@ -129,7 +124,7 @@ WorkManager.getInstance(context).enqueue(envoi)
 
 {{% tab tabName="Quand l'électricité est-elle la moins carbonée ?" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Architecte Logiciel
 
 RTE publie chaque quart d'heure une estimation des émissions de la production française, en données ouvertes ([éCO2mix](https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/), champ `taux_co2`). Relevé du 24 au 30 octobre 2026, en heure de Paris :
 
@@ -152,7 +147,7 @@ Le pic du réseau internet, entre 19 h et 23 h selon le RGESN, et le pic de char
 
 {{% tab tabName="Ce qui ne se décale pas" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Logiciel
 
 Le critère vise les traitements **qui peuvent attendre**. Une notification d'urgence, un paiement ou la réponse à une action de l'utilisateur ne se décalent pas.
 
@@ -163,13 +158,12 @@ Le décalage ne réduit pas non plus la quantité de calcul. Il est complémenta
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable de la programmation
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.10 deux fiches, [RWEB 0017](https://rweb.greenit.fr/fr/fiches/RWEB_0017-eviter-le-transfert-d-une-grande-quantite-de-donnees-pour-realiser-un-traitement) (traiter les données dans la base plutôt que de les transférer) et [RWEB 0025](https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing) (regrouper les appels à un service tiers). Elles réduisent le volume des transferts, mais ne disent rien de leur moment, qui est le sujet du 8.10.
 
@@ -177,7 +171,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable de la programmation`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable de la programmation
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) en font un critère de succès, « Carbon shifting », dans la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing). Il s'agit de programmer ou regrouper les tâches « at a time when carbon intensity is lower », d'après des données en temps réel du réseau électrique.
 
@@ -186,7 +180,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -214,7 +207,7 @@ Si le besoin métier le permet, l'import pourrait passer en milieu de journée, 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`
+Profil(s) métier concerné(s) : Architecte Logiciel
 
 - le [critère 7.3](../../backend/7-3_traitement-arriere-plan/) (traitement en arrière-plan) : un traitement long passé en tâche de fond devient décalable ;
 - le [critère 8.6](../8-6_localisation/) (localisation) : le lieu du calcul fixe l'intensité carbone moyenne, le moment la fait varier ;

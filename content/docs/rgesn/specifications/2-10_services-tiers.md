@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il pris en compte les impacts environnementaux des services tiers utilisés lors de leur sélection ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.10` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur des services tiers` |
-| **Métiers concernés** | `Responsable Partenariats` `Architecte Logiciel` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.10/ |
+| **Type** | Spécifications |
+| **Critère** | 2.10 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur des services tiers |
+| **Métiers concernés** | Responsable Partenariats, Architecte Logiciel, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.10/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,13 +63,12 @@ Les services tiers utilisés sont à lister, en renseignant leur avancement au r
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Partenariats`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Partenariats
 
 **1. Lister les services tiers réellement chargés.** Dans l'onglet **Réseau** des outils de développement de Chrome, le filtre `-domain:exemple.fr -domain:*.exemple.fr` masque les requêtes du site : la barre d'état donne alors le nombre de requêtes et le poids transféré des seuls services tiers. Recommencer sur chaque modèle de page, puis après acceptation des cookies, car certains services ne se chargent qu'à ce moment-là. Request Map Generator (onglet [« Outils de mesure »](#complement-outils-de-mesure)) montre en plus les appels en cascade.
 
@@ -94,7 +89,7 @@ Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Partenariat
 
 {{% tab tabName="Alternatives légères" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Pour les familles de services tiers les plus courantes, des alternatives plus sobres et souvent plus respectueuses de la vie privée existent :
 
@@ -106,7 +101,7 @@ Pour les familles de services tiers les plus courantes, des alternatives plus so
 
 {{% tab tabName="Outils de mesure" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Pour objectiver le poids réel des services tiers déjà en place plutôt que de le découvrir a posteriori, [Request Map Generator](https://requestmap.webperf.tools/) (Simon Hearne, basé sur l'API WebPageTest) génère une carte interactive de toutes les requêtes déclenchées par une page, en distinguant les domaines internes des domaines tiers et les requêtes que ces derniers déclenchent à leur tour en cascade — utile pour visualiser concrètement l'ampleur des services tiers avant de statuer sur leur maintien au regard du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
@@ -117,13 +112,12 @@ Pour une application Android, les services tiers sont des bibliothèques embarqu
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Le critère 2.10 rejoint un des critères de la [recommandation n°5 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=5) du [GR491](https://gr491.isit-europe.org/) (INR), « "Less is More" : concentrez-vous sur les fonctionnalités essentielles et simplifiez votre interface » : « Est-ce que les services tiers (fils réseaux sociaux, social wall, carrousels, Google Maps etc.) ne sont pas utilisés par facilité pour pallier le manque de ressources de production de contenus ? »
 
@@ -131,7 +125,7 @@ Le critère 2.10 rejoint un des critères de la [recommandation n°5 de la famil
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une correspondance directe avec ce critère : la fiche [**RWEB 0059 — « Remplacer les boutons officiels de partage des réseaux sociaux »**](https://rweb.greenit.fr/fr/fiches/RWEB_0059-remplacer-les-boutons-officiels-de-partage-des-reseaux-sociaux) constate que les plug-ins officiels Facebook, X ou Pinterest sont des bibliothèques JavaScript lourdes à télécharger et génératrices de nombreuses requêtes, et recommande de les remplacer par un lien direct vers la page de partage. Le plus simple reste un lien HTML, sans JavaScript :
 
@@ -145,7 +139,7 @@ La fiche précise elle-même que cette bonne pratique « ne se limite pas aux r�
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Le chapitre [« 7.5 Plugins et widgets (service tiers) »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-5-plugins-et-widgets) du guide des Designers Éthiques cite explicitement les critères **2.10 et 4.4** du RGESN. Il recommande de limiter l'utilisation de widgets et plugins (icônes de réseaux sociaux, Google Maps, vidéos incrustées…) et donne un exemple chiffré parlant : le plugin Google Maps pèse à lui seul environ 1 Mo, à comparer avec la valeur réelle qu'il apporte à l'utilisateur.
 
@@ -155,7 +149,7 @@ Trois questions posées par le guide, directement transposables en checklist : E
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une recommandation qui recoupe le critère 2.10 presque point par point, [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : passer en revue les contenus et services tiers (plugins, widgets, feeds, cartes, carrousels, scripts de tracking) dès la conception, en utiliser le moins possible en préférant les options les plus légères, et exiger des fournisseurs tiers les mêmes standards de conformité, sécurité et rétention de données que pour le code interne.
 
@@ -166,7 +160,6 @@ La guideline ajoute deux points concrets qui recoupent les autres onglets de cet
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -184,7 +177,7 @@ Le critère n'est pourtant non applicable que si le service ne repose sur aucun 
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 - le [critère 4.4](../../ux-ui/4-4_activation-service-tiers/) (activation d'un service tiers) : ne charger un service tiers qu'à la demande de l'utilisateur ;
 - le [critère 2.8](../2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : la même exigence, posée dans les contrats ;

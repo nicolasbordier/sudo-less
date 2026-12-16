@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique est-il utilisable via une connexion bas débit ou hors connexion ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.3` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Responsable IT` `Responsable RSE/Numérique soutenable` `Développeur` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.3/ |
+| **Type** | Spécifications |
+| **Critère** | 2.3 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Responsable IT, Responsable RSE/Numérique soutenable, Développeur |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.3/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -65,13 +61,12 @@ Le critère est **validé** si le service numérique est utilisable **sans conne
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 **1. Fixer les deux profils de test** du moyen de test, 3G en mobilité et 512 kbit/s en fixe, en précisant le débit montant et la latence, que le critère ne donne pas. Par exemple :
 
@@ -102,7 +97,7 @@ docker run --cap-add=NET_ADMIN --rm sitespeedio/sitespeed.io \
 
 {{% tab tabName="Mode hors ligne" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Pour les **applications natives**, le mode hors ligne recommandé par le critère repose concrètement sur une architecture dite **offline-first**, articulée autour de trois briques :
 
@@ -116,7 +111,7 @@ La **gestion des conflits** (une même donnée modifiée hors ligne puis à nouv
 
 {{% tab tabName="Outils de test" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Pour tester ce critère, trois approches complémentaires :
 
@@ -129,13 +124,12 @@ Pour tester ce critère, trois approches complémentaires :
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Développeur, Responsable RSE/Numérique soutenable
 
 Le critère 2.3 rejoint la [recommandation n°6 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=6) du [GR491](https://gr491.isit-europe.org/) (INR), « S'assurer que l'utilisation du service permet le contrôle des impacts », qui porte directement sur les flux échangés — le levier concret pour rendre un service utilisable à bas débit : les flux échangés sont-ils limités ? Le nombre de requêtes fait-il l'objet d'un suivi ? Les volumétries d'échange sont-elles évaluées et réduites (compression, minification) ? Y a-t-il des fichiers en double ? Combien de domaines différents sont sollicités ?
 
@@ -143,7 +137,7 @@ Le critère 2.3 rejoint la [recommandation n°6 de la famille Frontend](https://
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/8-tester-evaluer-et-maintenir) du guide des Designers Éthiques cite explicitement ce critère 2.3, avec une recommandation directement actionnable : « vérifier que le service fonctionne bien sur des connexions dégradées, par exemple 3G ». L'objectif rappelé est le même que celui du RGESN : éviter que les utilisateurs se sentent contraints de renouveler leur matériel ou leur abonnement pour accéder au service.
 
@@ -151,7 +145,7 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent les deux volets du critère :
 
@@ -163,7 +157,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -177,7 +170,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 - le [critère 2.1](../2-1_profils-materiels/) (profils de matériels) : le profil de connexion à retenir ;
 - le [critère 6.1](../../frontend/6-1_poids-requetes-ecran/) (poids et requêtes par écran) : le poids fixe le temps de chargement en bas débit ;

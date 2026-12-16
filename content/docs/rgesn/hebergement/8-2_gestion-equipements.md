@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un hébergement qui fournit une politique de gestion durable des équipements ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.2` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service n'utilise pas d'hébergement` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` `Responsable des achats` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.2/ |
+| **Type** | Hébergement |
+| **Critère** | 8.2 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service n'utilise pas d'hébergement |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable, Responsable des achats |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.2/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -59,13 +55,12 @@ Vérifier la mise en place d'un plan de gestion durable des équipements informa
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 **1. Demander le plan de gestion des équipements**, que le moyen de test exige de référencer. Il doit répondre à cinq questions :
 
@@ -87,7 +82,7 @@ Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hé
 
 {{% tab tabName="Pourquoi huit ans" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable
 
 L'[API de Boavizta](https://api.boavizta.org/) (version 3.0.0, interrogée le 13 décembre 2026) estime, pour un serveur type Dell PowerEdge R740 :
 
@@ -110,13 +105,12 @@ Le calcul ne porte que sur le climat. La fabrication pèse plus encore sur l'ép
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
 La [recommandation n°4 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=4) du [GR491](https://gr491.isit-europe.org/) (INR) suit le cycle de vie du matériel :
 
@@ -129,7 +123,7 @@ Un troisième conseil semble aller dans l'autre sens : [« Est-ce que les serveu
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.2 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable), dont deux points relèvent des équipements : la gestion des déchets électroniques (DEEE) et la « politique d'achat responsable ». Elle ne mentionne pas la durée de vie, au cœur du 8.2.
 
@@ -137,7 +131,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable des achats`, `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) font de la durée de vie du matériel un critère de succès, « Equipment longevity », dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) : « Extend the lifespan of hardware », et acheter le matériel neuf auprès de fournisseurs qui s'engagent sur la durée de vie, les mises à jour et la réparation.
 
@@ -146,7 +140,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -170,7 +163,7 @@ Les déclarations ont été relues le 13 décembre 2026.
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable des achats`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
 - le [critère 8.1](../8-1_demarche-hebergeur/) (démarche de l'hébergeur) : le plan de gestion des équipements en est une pièce ;
 - le [critère 2.8](../../specifications/2-8_fournisseurs-impacts-environnementaux/) (fournisseurs) : les mêmes questions, posées à tous les fournisseurs ;

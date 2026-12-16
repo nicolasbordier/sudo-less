@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique repose-t-il sur des API documentées et ouvertes pour interagir avec le matériel ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Stratégie` |
-| **Critère**  | `1.10` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur un objet connecté ou un périphérique matériel` |
-| **Métiers concernés** | `Responsable IT` `Développeur` `Architecte Système` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.10/ |
+| **Type** | Stratégie |
+| **Critère** | 1.10 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur un objet connecté ou un périphérique matériel |
+| **Métiers concernés** | Responsable IT, Développeur, Architecte Système |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.10/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -62,13 +58,12 @@ Si le service numérique repose sur l'utilisation d'un terminal, équipement ou 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : Développeur, Architecte Système
 
 **1. Exposer une API locale**, sur le réseau de l'utilisateur, en plus du cloud du fabricant : l'objet reste utilisable si les serveurs ferment. Les enceintes SoundTouch de Bose en sont l'exemple : elles répondent à des commandes HTTP sur le port 8090, et l'application les pilote en local depuis la fin du cloud, le 6 mai 2026 ([Bose](https://www.bose.com/soundtouch-end-of-life)).
 
@@ -137,7 +132,7 @@ Avec une licence ouverte, cette description se reprend librement, par exemple po
 
 {{% tab tabName="Outils & cas concrets" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : Développeur, Architecte Système
 
 Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware libre** permet parfois de reprendre la main : [**Tasmota**](https://tasmota.github.io/docs/) (créé par Theo Arends) est un firmware open source qui remplace le firmware propriétaire de milliers de prises et interrupteurs connectés Wi-Fi (souvent basés sur des puces Tuya), pour les faire communiquer en **local**, sans dépendre du cloud du fabricant. [**Home Assistant**](https://www.home-assistant.io/), hub domotique open source, agrège ensuite ces appareils (via Tasmota, [ESPHome](https://esphome.io/) ou des intégrations tierces) dans une interface unique et pérenne.
 
@@ -148,13 +143,12 @@ Quand le fabricant ne propose pas d'API ouverte, l'écosystème du **firmware li
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="Data Act (UE)" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Système`
+Profil(s) métier concerné(s) : Responsable IT, Architecte Système
 
 Pour les objets connectés, ce critère rejoint en partie une **obligation légale européenne** : le Data Act porte sur l'accès aux données, pas sur l'ouverture des API de pilotage ni des pilotes. Le [règlement européen sur les données (Data Act)](https://digital-strategy.ec.europa.eu/en/policies/data-act), entré en application le **12 septembre 2025**, impose aux fabricants et fournisseurs de services connectés que les données générées par un objet connecté soient rendues **directement accessibles** à l'utilisateur et aux tiers, dans un **format structuré, couramment utilisé et lisible par machine** (JSON, XML ou CSV, par exemple), ce qui passe souvent par une **API documentée**.
 
@@ -165,7 +159,6 @@ Les objets connectés et les services associés mis sur le marché depuis le **1
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -188,7 +181,7 @@ Ce risque ne se limite pas à la domotique — deux exemples touchant d'autres c
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Développeur`
+Profil(s) métier concerné(s) : Responsable IT, Développeur
 
 - le [critère 1.9](../1-9_technologies-standard/) (technologies standard) : des interfaces standard, utilisables par d'autres logiciels ;
 - le [critère 3.4](../../architecture/3-4_mises-a-jour-correctives/) (mises à jour correctives des équipements) : un matériel documenté peut continuer d'être mis à jour ;

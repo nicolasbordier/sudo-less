@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique s'adapte-t-il à différents types de terminaux d'affichage ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.5` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne propose pas d'interface utilisateur sur écran` |
-| **Métiers concernés** | `Développeur` `Responsable IT` `Designer` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.5/ |
+| **Type** | Spécifications |
+| **Critère** | 2.5 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne propose pas d'interface utilisateur sur écran |
+| **Métiers concernés** | Développeur, Responsable IT, Designer |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.5/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -70,13 +66,12 @@ Le critère est **validé** si les conditions susmentionnées sont remplies. Les
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 **1. Lister les tailles à tester**, d'après le moyen de test et les terminaux du [critère 2.1](../2-1_profils-materiels/#complement-mise-en-oeuvre) :
 
@@ -115,7 +110,7 @@ La condition a été vérifiée le 12 décembre 2026 dans Chromium 158 sur trois
 
 {{% tab tabName="Patterns UX" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Des patterns de navigation éprouvés permettent de concevoir « mobile first » sans dupliquer l'interface par terminal :
 
@@ -127,7 +122,7 @@ Des patterns de navigation éprouvés permettent de concevoir « mobile first »
 
 {{% tab tabName="Techniques Front" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Côté implémentation, quatre techniques permettent de construire un site réellement adaptatif plutôt que d'empiler des correctifs par terminal :
 
@@ -142,7 +137,7 @@ Les **[container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guide
 
 {{% tab tabName="Outils de test" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Responsable IT`
+Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Pour vérifier concrètement les seuils chiffrés du critère (1 200 px de large, 720 px de haut) :
 
@@ -155,13 +150,12 @@ Pour vérifier concrètement les seuils chiffrés du critère (1 200 px de large
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Le chapitre [« Concevoir en mobile first »](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/5-concevoir-en-mobile-first) du guide des Designers Éthiques cite explicitement ce critère : « Concevoir un service **responsive**, autrement dit s'adaptant à différents types de terminaux d'affichage, permet de valider le critère 2.5 ».
 
@@ -171,7 +165,7 @@ Concevoir d'abord pour mobile plutôt que pour desktop contraint l'équipe à se
 
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Responsable IT`
+Profil(s) métier concerné(s) : Designer, Responsable IT
 
 Le critère 2.5 recoupe partiellement la [recommandation n°3 de la famille UX-UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Rendre disponible et accessible le service numérique au plus grand nombre d'utilisateurs » : une stratégie de compatibilité avec les terminaux est-elle définie ? Les versions cibles (appareils, OS, navigateurs) sont-elles précisées dans les personas ?
 
@@ -181,7 +175,7 @@ Cette recommandation élargit la question au-delà du seul responsive design, en
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère dans [**« Ensure layouts work for different devices and requirements »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-layouts-work-for-different-devices-and-requirements). Le critère de succès « Device-adaptable » demande un affichage qui fonctionne « across devices and screen sizes such as phones, tablets, laptops, desktops, TVs, and emerging platforms ». « Progressive enhancement » demande de partir d'une base en HTML, sans dépendre du style ni de l'interaction pour les fonctions essentielles, ce qui rejoint le [critère 2.4](../2-4_anciennes-versions-os/).
 
@@ -190,7 +184,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -206,7 +199,7 @@ FACE marque elle-même ce critère « Non validé », précisément sur le seuil
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 - le [critère 2.2](../2-2_anciens-terminaux/) (anciens terminaux) : les petits écrans sont souvent ceux des terminaux anciens ;
 - le [critère 6.4](../../frontend/6-4_dimensions-images/) (dimensions des images) : des images à la taille de chaque écran ;

@@ -1,0 +1,84 @@
+//
+// _a11y.scss
+// sudo-less : corrections d'accessibilité (RGAA 4.1.2), importées à la fin des feuilles de la
+// documentation (assets/docs/scss/style.scss) et de l'accueil (assets/scss/style.scss)
+//
+
+// Lien d'évitement (critère 12.7) : masqué par .visually-hidden-focusable, affiché à la prise
+// de focus au-dessus de l'en-tête et du menu latéral, qui sont fixes
+.skip-link:focus,
+.skip-link:focus-within {
+    position: fixed !important;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    background: #fff;
+    color: #1d2c6b;
+    transition: none;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+// Prise de focus visible (critère 10.7) : le thème la supprime (outline: none) sur les boutons
+// et les liens du menu latéral. Contraste du contour : 6,1:1 sur fond clair, 6,6:1 sur fond
+// sombre, 21:1 en blanc sur le fond noir du haut de l'accueil
+:focus-visible {
+    outline: 2px solid #3056d5 !important;
+    outline-offset: 2px;
+}
+
+[data-dark-mode] :focus-visible {
+    outline-color: #6aa0f6 !important;
+}
+
+#hero :focus-visible {
+    outline-color: #fff !important;
+}
+
+// Menu latéral replié et table des matières masquée : hors de la tabulation (critère 12.8).
+// Le menu est affiché avec la classe toggled au-delà de 1 024 px, sans elle en dessous
+@media (min-width: 1025px) {
+    .page-wrapper:not(.toggled) .sidebar-wrapper {
+        visibility: hidden;
+    }
+}
+
+@media (max-width: 1024px) {
+    .page-wrapper.toggled .sidebar-wrapper {
+        visibility: hidden;
+    }
+}
+
+// La table des matières de côté ne s'affiche qu'en grand écran ; en dessous, le bouton
+// « Sommaire de la page » la remplace
+@media (max-width: 1199.98px) {
+    .docs-toc {
+        display: none;
+    }
+}
+
+// Icônes du menu latéral insérées en CSS : texte alternatif vide, pour que leur caractère
+// ne s'ajoute pas au nom des boutons et des liens. Les navigateurs sans cette syntaxe
+// gardent la règle du thème
+@supports (content: "x" / "") {
+    .page-wrapper .sidebar-wrapper .sidebar-menu .sidebar-dropdown .sidebar-submenu ul li a:before {
+        content: var(--sidebar-file-icon) / "";
+    }
+
+    .page-wrapper .sidebar-wrapper .sidebar-menu .sidebar-dropdown.nested button:before {
+        content: var(--sidebar-directory-icon) / "";
+    }
+
+    .page-wrapper .sidebar-wrapper .sidebar-menu .sidebar-dropdown > button:after {
+        content: "\e5cc" / "" !important;
+    }
+}
+
+// Espace avant les titres de section des fiches, qui suivent tous un séparateur : il était créé
+// par des titres vides, retirés car ils sont annoncés par les lecteurs d'écran (critère 9.1).
+// Avec la marge du séparateur, l'écart reste de 63 px, comme avant
+.docs-content hr + h3 {
+    margin-top: 3.9375rem;
+}

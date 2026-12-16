@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique limite-t-il le nombre des polices de caractères téléchargées ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Expérience et Interface utilisateur (UX / UI)` |
-| **Critère**  | `4.8` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Faible` |
-| **Applicabilité** | `N/A si le service numérique ne comporte pas de texte` |
-| **Métiers concernés** | `Développeur` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.8/ |
+| **Type** | Expérience et Interface utilisateur (UX / UI) |
+| **Critère** | 4.8 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Faible |
+| **Applicabilité** | N/A si le service numérique ne comporte pas de texte |
+| **Métiers concernés** | Développeur, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.8/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -64,13 +60,12 @@ Le nombre et le poids des polices de caractères utilisées sont à évaluer. Le
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="1" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 **1. Relever les polices téléchargées** sur chaque modèle de page : onglet **Réseau** des outils de développement, cache désactivé, filtre **Font**. Compter les familles, les variantes (graisse, italique) et le poids total, et les comparer aux seuils du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) : deux polices, quatre variantes, ou 400 Ko. Par exemple, pour un service fictif :
 
@@ -119,13 +114,12 @@ Ces plages couvrent l'ASCII, les lettres accentuées et les guillemets français
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="5" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le critère 4.8 rejoint la même [recommandation n°8 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=8) du [GR491](https://gr491.isit-europe.org/) (INR), « Ingénierie média », que cite aussi le [critère 4.6](../4-6_contenu-porteur-information/), par l'un de ses critères : « Le nombre de polices de caractères (fonts) et les variantes de polices appelées (graisse, caractères utilisés dans le projet) sont-ils limités ? »
 
@@ -133,7 +127,7 @@ Le critère 4.8 rejoint la même [recommandation n°8 de la famille UX/UI](https
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) a une correspondance directe : la fiche [**RWEB 0032 — « Favoriser les polices standards »**](https://rweb.greenit.fr/fr/fiches/RWEB_0032-favoriser-les-polices-standards) recommande de préférer les polices déjà présentes sur le terminal de l'utilisateur (listées sur [systemfontstack.com](https://www.systemfontstack.com/)) pour éviter tout téléchargement. Si une police personnalisée reste nécessaire, la fiche recommande de l'auto-héberger, de privilégier les polices variables, et propose un exemple concret de chargement conditionnel via une media query CSS :
 
@@ -154,7 +148,7 @@ Sous WordPress, la déclinaison [RWP](https://rwp.greenit.fr/) traite le cas des
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.8 dans sa section [**7.4 Polices**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-4-polices), avec deux des seuils du RGESN : « Limiter le nombre de polices téléchargées à 2 et à 400 Ko maximum permet de valider le critère 4.8 du référentiel général de l'écoconception des services numériques. » Il ne reprend pas le maximum de quatre variantes.
 
@@ -164,7 +158,7 @@ Le guide recommande de se limiter à 1 ou 2 polices (par exemple une pour les ti
 
 {{% tab tabName="Gauthier Roussilhe" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Le [guide d'écoconception rédigé par Gauthier Roussilhe et son équipe pour l'ADEME](https://gauthierroussilhe.com/book/ademe/FONT.html) (accompagnement de la startup d'État « Territoires en Transitions », 2020-2022) recommande, dans sa fiche dédiée aux polices, un trio suffisant dans la plupart des cas : « un trio regular + italique + gras, combiné à une gamme restreinte de corps typographiques et de couleurs, suffisent amplement ».
 
@@ -174,7 +168,7 @@ Le guide met en avant la stratégie du **System Font Stack** (utiliser en priori
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« Use optimized web typography »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-optimized-web-typography), que cite aussi le [critère 2.9](../../specifications/2-9_composants-interface/) : « Limit the number and complexity of downloaded fonts. When using variable fonts, restrict supported axes and ranges to only those required by the project to reduce file size. »
 
@@ -187,7 +181,6 @@ Quand les caractères ne sont pas connus à l'avance (contenu saisi par les util
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -205,7 +198,7 @@ Quand les caractères ne sont pas connus à l'avance (contenu saisi par les util
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 - le [critère 2.9](../../specifications/2-9_composants-interface/) (composants d'interface) : les polices qu'apporte un système de design ;
 - le [critère 6.7](../../frontend/6-7_domaine-unique/) (domaine unique) : des polices hébergées sur le domaine du service ;

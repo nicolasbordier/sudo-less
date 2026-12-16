@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il prévu une stratégie de maintenance et de décommissionnement ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.7` |
-| **Phase** | `Fin de vie` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `Applicable à tous les services` |
-| **Métiers concernés** | `Responsable IT` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.7/ |
+| **Type** | Spécifications |
+| **Critère** | 2.7 |
+| **Phase** | Fin de vie |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Moyen |
+| **Applicabilité** | Applicable à tous les services |
+| **Métiers concernés** | Responsable IT, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.7/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -76,13 +72,12 @@ Les résultats doivent être documentés dans la **déclaration d'écoconception
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="4" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable IT, Architecte Logiciel
 
 **1. Dresser l'inventaire** que demande le moyen de test : fonctionnalités, composants et environnements actifs, avec leur état d'utilisation. Par exemple, pour un service fictif :
 
@@ -106,7 +101,7 @@ L'état d'utilisation se mesure plutôt qu'il ne se déclare : mesure d'audience
 
 {{% tab tabName="Fin de vie du code, des données et du matériel" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable IT`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable IT
 
 Le texte du critère recommande, en cas de fin de vie d'un service propriétaire, une **publication en open source** du code source, comme le [critère 1.8](../../strategie/1-8_efforts-open-source/) et le [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) de la DINUM. Publier le code **avant** l'arrêt du service est la seule mesure qui donne à une communauté une chance réelle de le reprendre (voir les [« Retours d'expériences »](../../strategie/1-8_efforts-open-source/#plus-loin-retours-dexperiences) du critère 1.8).
 
@@ -131,7 +126,7 @@ Pour l'arrêt lui-même, la plaquette [« Je code : les bonnes pratiques en éco
 
 {{% tab tabName="FinOps / GreenOps" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable IT, Architecte Logiciel
 
 Côté suivi des environnements eux-mêmes, les outils de supervision continue de la page [Outils > Run](../../../outils/par-phase-projet/run/) (Kepler, Cloud Carbon Footprint, tableaux de bord natifs des fournisseurs cloud) permettent d'identifier concrètement les environnements à faible taux d'utilisation, candidats à un décommissionnement — une logique **GreenOps**, centrée sur le suivi continu de l'empreinte carbone plutôt que sur le coût.
 
@@ -143,7 +138,7 @@ FinOps (signal coût) et GreenOps (signal carbone) convergent souvent sur les m�
 
 {{% tab tabName="Cartographie des dépendances" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable IT`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable IT
 
 Pour identifier un service candidat à la fin de vie — et surtout décommissionner sans casser un autre service qui en dépend encore — la question clé est de savoir **qui appelle quoi**. Trois approches, de la plus simple à la plus fiable :
 
@@ -160,13 +155,12 @@ Ce signal de dépendance se combine avec le suivi [« FinOps / GreenOps »](#com
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable IT, Architecte Logiciel
 
 Le critère 2.7 rejoint la [recommandation n°3 de la famille Hébergement](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Adapter l'utilisation des équipements techniques aux besoins », que cite aussi la page [Outils > Run](../../../outils/par-phase-projet/run/) : les serveurs et routeurs sont-ils éteints quand ils sont inutilisés ? Le provisionnement et le déprovisionnement sont-ils dynamiques en fonction de la charge ? La taille du parc physique reste-t-elle en adéquation avec le volume de machines virtuelles réellement utilisées ?
 
@@ -174,7 +168,7 @@ Le critère 2.7 rejoint la [recommandation n°3 de la famille Hébergement](http
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable IT, Architecte Logiciel
 
 Depuis sa 5e édition (2025), le [référentiel RWEB du Collectif GreenIT](https://rweb.greenit.fr/) publie une correspondance officielle avec les critères RGESN. La fiche [**RWEB 0115 — « Mettre en place un plan de fin de vie du site »**](https://rweb.greenit.fr/fr/fiches/RWEB_0115-mettre-en-place-un-plan-de-fin-de-vie-du-site) y est explicitement rattachée au critère **2.7** (et au [5.8](../../contenus/5-8_archivage-suppression/)).
 
@@ -186,7 +180,7 @@ Elle illustre aussi la démarche par un exemple concret (fin de vie d'un site vi
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable IT, Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent les deux volets du critère :
 
@@ -198,7 +192,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -214,7 +207,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable IT`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Responsable IT, Architecte Logiciel
 
 - le [critère 1.1](../../strategie/1-1_evaluation-utilite/) (évaluation de l'utilité) : la décision de décommissionner part d'une utilité qui n'est plus démontrée ;
 - le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage et suppression des contenus) : les contenus à archiver ou supprimer à la fin du service ;

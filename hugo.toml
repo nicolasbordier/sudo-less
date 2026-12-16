@@ -1,6 +1,12 @@
 baseURL = 'https://example.org/'
 locale = 'fr-FR'
+defaultContentLanguage = 'fr'
 title = 'Sudo Less'
+
+# Attributs de bloc Markdown, comme {.text-end .small} sous un paragraphe : alignent la date de version
+# des fiches sans tableau de mise en forme (critère RGAA 5.8)
+[markup.goldmark.parser.attribute]
+    block = true
 
 [module]
     [[module.imports]]

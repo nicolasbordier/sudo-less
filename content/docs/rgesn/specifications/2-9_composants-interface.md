@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique a-t-il pris en compte les impacts environnementaux des composants d'interface prêts à l'emploi utilisés ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Spécifications` |
-| **Critère**  | `2.9` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur des composants d'interface prêts à l'emploi` |
-| **Métiers concernés** | `Designer` `Développeur` `Responsable IT` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.9/ |
+| **Type** | Spécifications |
+| **Critère** | 2.9 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur des composants d'interface prêts à l'emploi |
+| **Métiers concernés** | Designer, Développeur, Responsable IT |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.9/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Le critère est validé si la majorité des composants d'interfaces utilisés pa
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 **1. Mesurer la part de chaque composant réellement utilisée.** Le panneau **Coverage** des outils de développement de Chrome indique, pour chaque fichier CSS et JavaScript, la part qui sert à la page. Mesures du 12 décembre 2026, au chargement de trois pages publiques construites avec le Système de design de l'État (DSFR), à 1 366 × 768 px. Les fichiers de code.gouv.fr et de service-public.gouv.fr sont ceux de la version 1.14 du DSFR :
 
@@ -104,7 +99,7 @@ Ces systèmes ne rendent pas les mêmes services : le DSFR, obligatoire pour les
 
 {{% tab tabName="Outils de mesure" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 Pour comparer objectivement le poids de composants d'interface avant de les intégrer, plutôt que de le découvrir une fois le service en production :
 
@@ -118,13 +113,12 @@ Ces deux outils ne mesurent que les paquets npm. Ils répondent à la question q
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Designer`
+Profil(s) métier concerné(s) : Développeur, Designer
 
 Le critère 2.9 rejoint la [recommandation n°3 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les environnements et outils qui permettent de limiter les impacts », qui pose des questions directement transposables aux design systems et bibliothèques de composants : « Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? », « Les dépendances non utilisées sont-elles identifiées et retirées ? », « Est-ce que la fonctionnalité attendue ne pourrait pas être mise en place avec les capacités natives du navigateur ? ».
 
@@ -134,7 +128,7 @@ Cette dernière question est celle du [critère 4.5](../../ux-ui/4-5_composants-
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) consacrent une recommandation dédiée aux design systems, [**« Use a design system for interface consistency »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-a-design-system-for-interface-consistency) : utiliser un design system pour les projets importants ou à contributeurs multiples, en s'appuyant sur des composants réutilisables basés sur les standards du web, en ne chargeant que les composants effectivement nécessaires à chaque page ou fonctionnalité, et en maintenant le système via une gouvernance claire (propriété, versionnage, documentation à jour).
 
@@ -144,7 +138,7 @@ Une seconde recommandation, [**« Use optimized web typography »**](https://www
 
 {{% tab tabName="RWP (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 Sous WordPress, le composant prêt à l'emploi le plus lourd est souvent le **constructeur de pages**. Le [RWP](https://rwp.greenit.fr/), déclinaison WordPress du référentiel RWEB par le Collectif GreenIT, lui consacre deux fiches :
 
@@ -158,7 +152,6 @@ Pour appliquer le moyen de test, mesurer une page type construite avec le constr
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -178,7 +171,7 @@ L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Designer`, `Développeur`
+Profil(s) métier concerné(s) : Designer, Développeur
 
 - le [critère 4.5](../../ux-ui/4-5_composants-natifs/) (composants natifs) : avant un composant prêt à l'emploi, vérifier ce que le navigateur propose déjà ;
 - le [critère 3.1](../../architecture/3-1_architecture-composants/) (composants écoconçus) : la même évaluation, pour les briques d'architecture ;

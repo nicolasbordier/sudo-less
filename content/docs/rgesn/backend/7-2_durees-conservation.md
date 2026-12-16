@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique met-il en place des durées de conservation sur les données et documents en vue de leur suppression ou archivage passé ce délai ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Backend` |
-| **Critère**  | `7.2` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne repose pas sur l'utilisation d'un serveur` |
-| **Métiers concernés** | `Administrateur Système` `Développeur` `Responsable Produit` `Architecte Logiciel` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.2/ |
+| **Type** | Backend |
+| **Critère** | 7.2 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne repose pas sur l'utilisation d'un serveur |
+| **Métiers concernés** | Administrateur Système, Développeur, Responsable Produit, Architecte Logiciel |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/7.2/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -67,7 +63,6 @@ Pour valider ce critère, définir des dates d'expiration pour les informations 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 Le [critère 5.8](../../contenus/5-8_archivage-suppression/) traite des **contenus** publiés : il détaille l'inventaire des durées, le cadre du RGPD et des archives publiques, la purge en SQL, les partitions, la rotation des journaux et la mesure de la taille des bases. Le 7.2 étend la démarche à **toutes les données** du serveur, et ajoute trois exigences : l'archivage sur un support froid, une interface de récupération et des indicateurs pour l'utilisateur.
@@ -75,7 +70,7 @@ Le [critère 5.8](../../contenus/5-8_archivage-suppression/) traite des **conten
 {{< tabs tabTotal="2" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Développeur`
+Profil(s) métier concerné(s) : Administrateur Système, Développeur
 
 **1. Compléter l'inventaire des durées** du [critère 5.8](../../contenus/5-8_archivage-suppression/) avec les données que le service produit sans les publier : comptes, fichiers déposés, files de tâches, fichiers temporaires, caches, exports générés, journaux et sauvegardes. Chacune reçoit une durée et une action à l'échéance : archiver ou supprimer.
 
@@ -139,7 +134,7 @@ Une courbe qui cesse de monter montre que la purge fonctionne. PostgreSQL ne ren
 
 {{% tab tabName="Côté utilisateur" %}}
 
-Profil(s) métier concerné(s) : `Responsable Produit`, `Développeur`
+Profil(s) métier concerné(s) : Responsable Produit, Développeur
 
 Le 7.2 demande aussi des fonctionnalités : les utilisateurs savent mieux que le serveur ce qui ne leur sert plus. Les Designers Éthiques, dans [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), rattachent ces choix aux critères [5.8](../../contenus/5-8_archivage-suppression/) et 7.2 et demandent de les faire dès la conception : « combien de temps garde-t-on ces données ? »
 
@@ -156,13 +151,12 @@ La durée annoncée doit être celle qui s'applique vraiment. Par défaut, Nextc
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="3" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
+Profil(s) métier concerné(s) : Architecte Logiciel, Administrateur Système
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) rappelle les données que personne ne voit. Le critère [« Les données ont-elles une date d'expiration à laquelle elles sont supprimées ? »](https://gr491.isit-europe.org/crit.php?id=1-backend-les-specifications-font-apparaitre-des-collections-de-811aa4), en priorité **High**, vise les données des « procédures asynchrones ou des tâches périodiques ». Elles sont « le plus souvent invisibles », donc : « Chacun de ces éléments doit porter sa propre information de fin de vie. »
 
@@ -175,7 +169,7 @@ Deux critères de la [recommandation n°2 de la famille Backend](https://gr491.i
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Administrateur Système`, `Architecte Logiciel`
+Profil(s) métier concerné(s) : Administrateur Système, Architecte Logiciel
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache deux fiches au critère 7.2.
 
@@ -189,7 +183,7 @@ Son exemple, présenté comme « une base Oracle en Java », utilise en fait Ber
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Administrateur Système`
+Profil(s) métier concerné(s) : Architecte Logiciel, Administrateur Système
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le 7.2 dans deux fiches :
 
@@ -201,7 +195,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -226,7 +219,7 @@ Les déclarations ont été relues et le code source de DiaLog consulté le 30 o
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Produit`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Produit
 
 - le [critère 5.8](../../contenus/5-8_archivage-suppression/) (archivage et suppression des contenus) : le même travail pour les contenus publiés ;
 - le [critère 1.6](../../strategie/1-6_collecte-donnees/) (collecte des données) : la donnée la plus simple à supprimer est celle qu'on n'a pas collectée ;

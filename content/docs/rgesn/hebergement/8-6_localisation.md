@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique utilise-t-il un hébergement dont la localisation géographique est cohérente avec ses activités et qui minimise son empreinte environnementale ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Hébergement` |
-| **Critère**  | `8.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service n'utilise pas d'hébergement` |
-| **Métiers concernés** | `Responsable de l'hébergement` `Responsable RSE/Numérique soutenable` `Responsable Logistique` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.6/ |
+| **Type** | Hébergement |
+| **Critère** | 8.6 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service n'utilise pas d'hébergement |
+| **Métiers concernés** | Responsable de l'hébergement, Responsable RSE/Numérique soutenable, Responsable Logistique |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Documenter dans la déclaration d'écoconception, la localisation (pays, ville) 
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 **1. Situer les utilisateurs**, avec la mesure d'audience du service : pays et, si besoin, région.
 
@@ -94,7 +89,7 @@ Pour situer le centre de données lui-même, la [carte DCWatch](https://datacent
 
 {{% tab tabName="Quelle intensité carbone ?" %}}
 
-Profil(s) métier concerné(s) : `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable
 
 Le seuil de 100 gCO2eq/kWh s'applique à la moyenne annuelle du pays. Pour la France, les sources donnent des valeurs différentes, selon ce qu'elles comptent :
 
@@ -114,7 +109,7 @@ Le lien du RGESN vers le guide du SBTi, à l'origine de ces seuils, commence par
 
 {{% tab tabName="Proche des utilisateurs" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 La proximité est secondaire pour la validation, mais elle reste utile. Pour un public français, un hébergement en France réduit la distance parcourue par les données et le temps de réponse. Il évite aussi un CDN mondial, qui multiplie les copies des ressources sans bénéfice pour un public local.
 
@@ -125,13 +120,12 @@ La proximité ne doit pas l'emporter sur l'intensité carbone. Un centre de donn
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="2" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`, `Responsable Logistique`
+Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable Logistique
 
 Le [GR491](https://gr491.isit-europe.org/) (INR) ajoute un argument propre au **responsable logistique** : [« Le datacenter est-il situé à proximité de l'activité principale ? »](https://gr491.isit-europe.org/crit.php?id=2-hebergement-les-deplacements-physiques-sur-les-datacenters-sont-d74b7a). Les équipes techniques doivent parfois se rendre sur place, et la distance « doit être minimisée pour réduire les impacts de ces déplacements ». Un conseil voisin demande si les trajets sont possibles « en transport en commun ou mobilité douce ».
 
@@ -139,7 +133,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) ajoute un argument propre au **
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de mesurer l'intensité carbone avec les données du réseau local (« Low-carbon electricity »). La fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) conseille aussi, dans son critère de succès « Global CDNs », de préférer un hébergement géographiquement proche à un CDN pour un public exclusivement local (voir le [critère 6.7](../../frontend/6-7_domaine-unique/)).
 
@@ -148,7 +142,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -174,7 +167,7 @@ Les déclarations ont été relues et les adresses des sites vérifiées le 13 d
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Responsable de l'hébergement`
+Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 - le [critère 8.5](../8-5_electricite-renouvelable/) (électricité renouvelable) : une électricité bas carbone n'est pas forcément renouvelable ;
 - le [critère 8.4](../8-4_wue/) (WUE) : le stress hydrique dépend aussi du lieu ;

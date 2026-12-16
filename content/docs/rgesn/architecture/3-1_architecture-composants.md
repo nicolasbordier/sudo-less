@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique repose-t-il sur une architecture, des ressources ou des composants conçus pour réduire leurs propres impacts environnementaux ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Architecture` |
-| **Critère**  | `3.1` |
-| **Phase** | `Conception` |
-| **Priorité** | `Prioritaire` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service ne repose pas sur des composants` |
-| **Métiers concernés** | `Architecte Système` `Développeur` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.1/ |
+| **Type** | Architecture |
+| **Critère** | 3.1 |
+| **Phase** | Conception |
+| **Priorité** | Prioritaire |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service ne repose pas sur des composants |
+| **Métiers concernés** | Architecte Système, Développeur, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.1/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -70,13 +66,12 @@ Le critère est validé si le choix de frameworks et composants de l'architectur
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 **1. Inventorier les briques de l'architecture**, avec leur version : frameworks front et back, environnement d'exécution, base de données, intergiciels, composants d'interface ([critère 2.9](../../specifications/2-9_composants-interface/#complement-mise-en-oeuvre)) et services tiers ([critère 2.10](../../specifications/2-10_services-tiers/#complement-mise-en-oeuvre)). Signaler d'emblée celles que vise le moyen de test : apprentissage automatique ([famille Algorithmie](../../algorithmie/)), minage et mécanismes de consensus ([critère 7.4](../../backend/7-4_mecanisme-consensus/)), réalité virtuelle ou augmentée. Leur présence impose la solution la plus sobre par défaut et une justification écrite.
 
@@ -98,7 +93,7 @@ Ajouter à la comparaison la durée de maintenance de chaque option : une versio
 
 {{% tab tabName="Outils de mesure" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : Développeur, Architecte Système
 
 Pour mesurer la consommation d'un composant ou d'un algorithme plutôt que de se fier à un classement générique :
 
@@ -109,7 +104,7 @@ Pour mesurer la consommation d'un composant ou d'un algorithme plutôt que de se
 
 {{% tab tabName="Benchmarks frameworks API" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : Développeur, Architecte Système
 
 Une fois le langage choisi, l'écart entre deux frameworks du **même** écosystème peut lui aussi être significatif. [TechEmpower Framework Benchmarks](https://github.com/TechEmpower/FrameworkBenchmarks) reste la référence la plus large pour comparer des frameworks API entre eux (plaintext, sérialisation JSON, requêtes base de données) : elle couvre notamment [Actix](https://actix.rs/), [Axum](https://github.com/tokio-rs/axum) et [Rocket](https://rocket.rs/) côté Rust, Quarkus côté Java, [FastAPI](https://fastapi.tiangolo.com/) côté Python, ainsi que plusieurs frameworks Go. À noter : le projet a été **archivé en mars 2026** — les derniers résultats publiés restent utilisables pour comparer l'ordre de grandeur entre frameworks d'un même écosystème, mais ne sont plus mis à jour.
 
@@ -122,13 +117,12 @@ Un débit de requêtes plus élevé n'est pas strictement équivalent à une con
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : Développeur, Architecte Système
 
 Le critère 3.1 rejoint la [recommandation n°2 de la famille Back-end](https://gr491.isit-europe.org/?famille=backend&num_reco=2) du [GR491](https://gr491.isit-europe.org/) (INR), « Utiliser les composants techniques qui améliorent les aspects NR, sécurité et performance », qui décline la question « évaluation des frameworks » en critères directement actionnables : « Existe-t-il un framework/library plus léger répondant au besoin fonctionnel ? », « Est-ce qu'une solution Open Source est disponible pour le besoin fonctionnel ? », « Peut-on réduire les dépendances avec un composant alternatif ? », « A-t-on évalué l'arbre de dépendance des composants intégrés ? »
 
@@ -136,7 +130,7 @@ Le critère 3.1 rejoint la [recommandation n°2 de la famille Back-end](https://
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : Développeur, Architecte Système
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) est la source la plus riche en correspondances sur ce critère (13 fiches au total). En voici trois particulièrement représentatives du critère 3.1 :
 
@@ -148,7 +142,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) est la so
 
 {{% tab tabName="Étude énergie par langage" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Architecte Système`
+Profil(s) métier concerné(s) : Développeur, Architecte Système
 
 Pour objectiver le choix d'un langage ou d'un framework backend, l'étude de référence [« Ranking Programming Languages by Energy Efficiency »](https://haslab.github.io/SAFER/scp21.pdf) (Pereira et al., Science of Computer Programming, Elsevier, 2021) mesure la consommation énergétique de 27 langages sur des benchmarks identiques. Résultats normalisés par rapport au langage le plus efficace (C = 1,00) : Rust 1,03, Java 1,98, JavaScript 4,45, Python 75,88, et Perl 79,58, qui ferme le classement.
 
@@ -158,7 +152,7 @@ Ce classement est discuté. L'étude [« It's Not Easy Being Green: On the Energ
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Développeur`
+Profil(s) métier concerné(s) : Architecte Système, Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont trois recommandations qui recoupent directement le critère 3.1 :
 
@@ -171,7 +165,6 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -189,7 +182,7 @@ Le cabinet [Davidson](https://www.davidson.fr/blog/on-a-reussi-a-mesurer-une-pra
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Système`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Système, Responsable RSE/Numérique soutenable
 
 - le [critère 2.9](../../specifications/2-9_composants-interface/) (composants d'interface) : les composants prêts à l'emploi de l'interface, dont le moyen de test demande l'état ;
 - le [critère 2.10](../../specifications/2-10_services-tiers/) (services tiers) : les services externes intégrés, également cités par le moyen de test ;

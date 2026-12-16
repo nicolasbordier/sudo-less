@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique propose-t-il les mises à jour incrémentielles, afin de ne pas remplacer tout le code à chaque mise à jour ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Architecture` |
-| **Critère**  | `3.6` |
-| **Phase** | `Conception` |
-| **Priorité** | `Modéré` |
-| **Difficulté** | `Moyen` |
-| **Applicabilité** | `N/A si le service numérique ne propose pas de mise à jour` |
-| **Métiers concernés** | `Architecte Logiciel` `Porteur de projet` `Responsable Qualité` `Responsable RSE/Numérique soutenable` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.6/ |
+| **Type** | Architecture |
+| **Critère** | 3.6 |
+| **Phase** | Conception |
+| **Priorité** | Modéré |
+| **Difficulté** | Moyen |
+| **Applicabilité** | N/A si le service numérique ne propose pas de mise à jour |
+| **Métiers concernés** | Architecte Logiciel, Porteur de projet, Responsable Qualité, Responsable RSE/Numérique soutenable |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.6/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -59,13 +55,12 @@ Il faut utiliser, lorsque cela est possible, un mécanisme de mise à jour qui n
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
 **1. Mesurer ce qu'une mise à jour fait retélécharger.** Pour un service web, un visiteur qui revient ne retélécharge que les fichiers dont l'adresse a changé, si leur nom contient une empreinte de leur contenu (`app.33cc.js`) et s'ils sont mis en cache longtemps ([critère 6.2](../../frontend/6-2_cache-navigateur/)). Comparer les fichiers produits par deux versions successives donne la taille du différentiel :
 
@@ -99,7 +94,7 @@ Une modification du code ne reconstruit et ne transfère que la dernière couche
 
 {{% tab tabName="Mises à jour applicatives (mobile)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Porteur de projet`
+Profil(s) métier concerné(s) : Architecte Logiciel, Porteur de projet
 
 Les deux principaux magasins d'applications mobiles ont chacun développé un mécanisme de découpage du binaire qui illustre concrètement la « séparation du code binaire en petites entités » demandée par le critère :
 
@@ -112,7 +107,7 @@ Dans les deux cas, le principe est le même que celui demandé par le critère :
 
 {{% tab tabName="Mises à jour logicielles (navigateurs, desktop)" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Pour les logiciels installés sur poste de travail, le cas le plus documenté est celui du **différentiel binaire** (binary diffing) : un patch qui ne contient que les octets modifiés entre deux versions d'un exécutable, au lieu du binaire complet.
 
@@ -125,13 +120,12 @@ Ce mécanisme correspond directement à la première option citée dans la [« M
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="1" id="sources" >}}
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable RSE/Numérique soutenable`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) n'ont pas de fiche dédiée aux mécanismes de mise à jour, mais la recommandation [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) recoupe le principe de fond du critère : « Split large or bandwidth-heavy components into smaller modules that load only when needed. Avoid excessive splitting, as it can increase overhead, reduce caching efficiency, and make code harder to maintain. »
 
@@ -142,7 +136,6 @@ Le W3C vise le chargement initial, le critère 3.6 les mises à jour, mais le d�
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -160,7 +153,7 @@ Trois autres services web montrent que la déclaration et le fonctionnement rée
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Architecte Logiciel`, `Responsable Qualité`
+Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
 - le [critère 3.5](../3-5_dissociation-mises-a-jour/) (dissociation des mises à jour) : la **nature** de la mise à jour, corrective ou évolutive, quand le 3.6 porte sur le **volume** transféré ;
 - le [critère 6.2](../../frontend/6-2_cache-navigateur/) (cache navigateur) : des fichiers mis en cache et nommés d'après leur contenu, pour qu'un déploiement ne fasse retélécharger que ceux qui changent ;

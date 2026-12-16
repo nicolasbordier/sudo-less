@@ -13,30 +13,26 @@ toc: true
 
 ## Le service numérique évite-t-il de déclencher le chargement de ressources et de contenus inutilisés pour chaque fonctionnalité ?
 
-{{< table "table-borderless" >}}
-|  |
-| ---: |
-| Version 2. Dernière mise à jour le 24 septembre 2024 |
-{{< /table >}}
+Version 2. Dernière mise à jour le 24 septembre 2024
+{.text-end .small}
 
 ---
 
 {{< table "table-responsive table-xs table-borderless"  >}}
 |        |       |
 |---------|--------|
-| **Type**  | `Frontend` |
-| **Critère**  | `6.5` |
-| **Phase** | `Conception` |
-| **Priorité** | `Recommandé` |
-| **Difficulté** | `Fort` |
-| **Applicabilité** | `N/A si le service numérique n'utilise pas d'interface graphique` |
-| **Métiers concernés** | `Développeur` `Concepteur UX / UI` |
-| **Permalink** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.5/ |
+| **Type** | Frontend |
+| **Critère** | 6.5 |
+| **Phase** | Conception |
+| **Priorité** | Recommandé |
+| **Difficulté** | Fort |
+| **Applicabilité** | N/A si le service numérique n'utilise pas d'interface graphique |
+| **Métiers concernés** | Développeur, Concepteur UX / UI |
+| **Lien permanent** | https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.5/ |
 {{< /table >}}
 
 ---
 
-###
 ### Fiche RGESN
 
 {{< tabs tabTotal="3" id="rgesn" >}}
@@ -63,13 +59,12 @@ Vérifier le contenu des ressources chargées et leur utilisation effective en s
 
 ---
 
-###
 ### Complément pour appliquer concrètement cette recommandation
 
 {{< tabs tabTotal="3" id="complement" >}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **1. Faire l'inventaire.** Pour chaque type de page (accueil, liste, fiche, carte…), ouvrir l'onglet **Réseau**, cache désactivé, sans faire défiler ni cliquer : chaque ressource doit correspondre à un élément visible ou à une fonctionnalité de la page.
 
@@ -140,7 +135,7 @@ console.log(`${lignes.length} image(s) téléchargée(s) sans élément visible`
 
 {{% tab tabName="Le chargement différé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **Le navigateur charge d'avance.** Une image en `loading="lazy"` est téléchargée quand elle approche de l'écran. Testé le 30 octobre 2026, Chromium 155 charge tout ce qui se trouve à moins de cette distance sous l'écran, comme le prévoit son [code source](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/core/frame/settings.json5) :
 
@@ -162,7 +157,7 @@ Firefox 158 s'en tient à environ 600 pixels. Sur une page de deux ou trois écr
 
 {{% tab tabName="Téléchargé sans être affiché" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Une variante de logo pour le mode sombre ou le contenu d'une fenêtre fermée peuvent être téléchargés sans jamais s'afficher. Testé le 30 octobre 2026, avec le même résultat dans Chromium 155 et Firefox 158 :
 
@@ -188,13 +183,12 @@ Exemple : la fenêtre « Paramètres d'affichage » du DSFR, fermée, appelle se
 
 ---
 
-###
 ### Ce qu'en disent d'autres sources
 
 {{< tabs tabTotal="4" id="sources" >}}
 {{% tab tabName="INR - GR491" %}}
 
-Profil(s) métier concerné(s) : `Développeur`
+Profil(s) métier concerné(s) : Développeur
 
 Dans la famille Frontend du [GR491](https://gr491.isit-europe.org/) (INR) :
 
@@ -205,7 +199,7 @@ Dans la famille Frontend du [GR491](https://gr491.isit-europe.org/) (INR) :
 
 {{% tab tabName="RWEB (GreenIT)" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache six fiches au critère 6.5 :
 
@@ -219,7 +213,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 {{% tab tabName="Designers Éthiques" %}}
 
-Profil(s) métier concerné(s) : `Concepteur UX / UI`, `Développeur`
+Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques en traite dans trois rubriques :
 
@@ -231,7 +225,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 {{% tab tabName="W3C - Web Sustainability Guidelines" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) :
 
@@ -246,7 +240,6 @@ Attention à l'exemple de [**« Defer the loading of non-critical resources »**
 
 ---
 
-###
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
@@ -275,7 +268,7 @@ Ces proportions sont courantes (voir l'étape 6 de l'onglet [« Mise en œuvre �
 
 {{% tab tabName="Critère associé" %}}
 
-Profil(s) métier concerné(s) : `Développeur`, `Concepteur UX / UI`
+Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 - le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : le 6.5 complète les leviers de ce budget ; le cache ([6.2](../6-2_cache-navigateur/)), la compression ([6.3](../6-3_compression-ressources/)) et le redimensionnement ([6.4](../6-4_dimensions-images/)) allègent une ressource, le 6.5 la retire ;
 - le [critère 4.1](../../ux-ui/4-1_lecture-automatique/) (désactivation de la lecture automatique) : `preload="none"` pour les vidéos et les sons ;
