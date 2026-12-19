@@ -4,7 +4,7 @@ title: "Dev Mobile"
 description: "Le rôle et les actions concrètes d'un développeur mobile dans une démarche d'écoconception numérique."
 icon: "smartphone"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ toc: true
 
 Le développeur mobile est directement responsable de la durée de vie utile des smartphones et tablettes visés par le service : compatibilité avec les anciennes versions d'OS, gestion de la batterie, et mode hors ligne pour ne pas rendre l'application inutilisable en cas de connexion dégradée.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 
@@ -26,7 +26,8 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 | Critère | Priorité | Ce qu'il y a à faire |
 |---|---|---|
-| [2.2](../../../rgesn/specifications/2-2_anciens-terminaux/) — Anciens modèles de terminaux | Prioritaire | Tester les fonctionnalités critiques sur un smartphone réel mis sur le marché il y a 7 ans ou plus. |
+| [2.1](../../../rgesn/specifications/2-1_profils-materiels/) — Profils de matériels | Prioritaire | Définir avec l'équipe les profils de smartphones et de tablettes pris en charge, aussi anciens que possible, et développer pour eux. |
+| [2.2](../../../rgesn/specifications/2-2_anciens-terminaux/) — Anciens modèles de terminaux | Prioritaire | Tester les fonctionnalités critiques d'une application native sur un équipement réel mis sur le marché il y a 7 ans ou plus, dans la dernière version d'OS qu'il reçoit. |
 | [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/) — Connexion bas débit ou hors connexion | Recommandé | Prévoir un mode hors ligne (stockage local, file d'attente de synchronisation) sur les fonctionnalités qui le permettent. |
 | [2.4](../../../rgesn/specifications/2-4_anciennes-versions-os/) — Anciennes versions d'OS et de navigateurs | Prioritaire | Maintenir la compatibilité avec des versions d'OS mobile vieilles de 5 ans. |
 | [2.6](../../../rgesn/specifications/2-6_revue-conception-code/) — Revue de conception et de code | Recommandé | Ajouter l'impact environnemental aux critères de revue de code : taille de l'application, requêtes, batterie. |

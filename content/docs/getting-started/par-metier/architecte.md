@@ -4,7 +4,7 @@ title: "Architecte"
 description: "Le rôle et les actions concrètes d'un architecte logiciel dans une démarche d'écoconception numérique."
 icon: "account_tree"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ toc: true
 
 L'architecte pose les fondations techniques (choix des composants, dimensionnement, ouverture des interfaces) qui conditionnent tous les choix ultérieurs de l'équipe de développement — les corriger après coup revient bien plus cher que de les cadrer correctement dès le départ.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 
@@ -47,11 +47,19 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 | Critère | Priorité | Ce qu'il y a à faire |
 |---|---|---|
 | [4.5](../../../rgesn/ux-ui/4-5_composants-natifs/) — Composants fonctionnels natifs | Modéré | Préférer les composants natifs du navigateur, du système ou du langage aux bibliothèques ajoutées. |
+| [4.8](../../../rgesn/ux-ui/4-8_polices-caracteres/) — Limitation des polices de caractères téléchargées | Modéré | Limiter les polices téléchargées à deux familles et quatre variantes au plus, ou s'en tenir aux polices du système. |
+| [4.9](../../../rgesn/ux-ui/4-9_requetes-saisie-utilisateur/) — Limitation des requêtes serveur lors de la saisie utilisateur | Modéré | Concevoir la saisie pour limiter les requêtes au serveur : autocomplétion restreinte, contrôles dans le navigateur quand c'est possible. |
+| [4.11](../../../rgesn/ux-ui/4-11_poids-formats-fichiers/) — Information sur les poids et formats de fichier attendus | Modéré | Prévoir la vérification du poids et du format des fichiers dans le navigateur, avant le transfert, en plus de la limite côté serveur. |
+| [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/) — Information sur les fonctionnalités à fort impact environnemental | Recommandé | Identifier les fonctionnalités à fort impact (export, vidéo en haute qualité, traitement long) et prévoir l'information de l'utilisateur avant usage. |
 
 ## 5. Contenus
 
 | Critère | Priorité | Ce qu'il y a à faire |
 |---|---|---|
+| [5.1](../../../rgesn/contenus/5-1_format-images/) — Format de fichier adapté à chaque image | Recommandé | Prévoir une chaîne de publication qui convertit chaque image dans le format adapté (SVG, AVIF ou WebP). |
+| [5.2](../../../rgesn/contenus/5-2_compression-images/) — Niveau de compression adapté à chaque image | Recommandé | Prévoir dans la chaîne de publication une compression de chaque image adaptée à son contenu. |
+| [5.3](../../../rgesn/contenus/5-3_definition-videos/) — Définition vidéo adaptée au contenu et au terminal | Prioritaire | Prévoir plusieurs définitions pour chaque vidéo, une définition par défaut en qualité standard et un mode sobre. |
+| [5.4](../../../rgesn/contenus/5-4_compression-videos/) — Mode de compression des vidéos efficace et adapté | Prioritaire | Choisir une chaîne d'encodage vidéo en débit variable avec un codec efficace (AV1, VP9 ou HEVC), H.264 en secours. |
 | [5.8](../../../rgesn/contenus/5-8_archivage-suppression/) — Archivage et suppression des contenus obsolètes | Recommandé | Définir une stratégie d'archivage et de suppression des contenus obsolètes, automatique ou manuelle. |
 
 ## 6. Frontend
@@ -59,6 +67,7 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 | Critère | Priorité | Ce qu'il y a à faire |
 |---|---|---|
 | [6.2](../../../rgesn/frontend/6-2_cache-navigateur/) — Mise en cache côté utilisateur | Recommandé | Concevoir la stratégie de cache (navigateur, CDN) de toutes les ressources dont le service a le contrôle. |
+| [6.3](../../../rgesn/frontend/6-3_compression-ressources/) — Compression des ressources transférées | Modéré | Prévoir la compression des ressources texte (gzip, Brotli) et la minification des scripts dans la chaîne de livraison. |
 | [6.7](../../../rgesn/frontend/6-7_domaine-unique/) — Ressources statiques sur un même domaine | Modéré | Servir les ressources statiques depuis le domaine du service plutôt que depuis plusieurs domaines tiers. |
 
 ## 7. Backend
@@ -83,6 +92,7 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 |---|---|---|
 | [9.2](../../../rgesn/algorithmie/9-2_methode-apprentissage/) — Méthode d'apprentissage la plus sobre | Prioritaire | Choisir la méthode d'apprentissage la moins complexe qui suffit à l'usage réel. |
 | [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) — Limiter la quantité d'entraînement | Prioritaire | Limiter la quantité d'entraînement, en partant si possible d'un modèle pré-entraîné. |
+| [9.4](../../../rgesn/algorithmie/9-4_donnees-apprentissage/) — Données d'apprentissage limitées au nécessaire | Prioritaire | Réutiliser les données existantes avant toute nouvelle collecte, et dimensionner le stockage des données d'entraînement au strict nécessaire. |
 | [9.6](../../../rgesn/algorithmie/9-6_compression-modeles/) — Compression des modèles | Recommandé | Compresser les modèles : quantification, élagage, distillation. |
 
 ---

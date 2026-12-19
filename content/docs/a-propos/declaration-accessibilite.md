@@ -81,8 +81,8 @@ L'échantillon compte 18 pages. Les fiches 1.3 et 4.3 ont été tirées au hasar
 
 1. Page d’accueil
 2. [Sommaire de la documentation](../../../docs/), avec le moteur de recherche
-3. [Getting Started](../../getting-started/)
-4. [Getting Started, profil Dev Front](../../getting-started/par-metier/dev-front/)
+3. [Bien débuter](../../getting-started/)
+4. [Bien débuter, profil Dev Front](../../getting-started/par-metier/dev-front/)
 5. [RGESN](../../rgesn/)
 6. [Sommaire de la thématique Algorithmie](../../rgesn/algorithmie/)
 7. [Fiche 9.7, Stratégie d'inférence sobre](../../rgesn/algorithmie/9-7_strategie-inference/)

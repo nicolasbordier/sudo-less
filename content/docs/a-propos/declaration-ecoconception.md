@@ -79,14 +79,14 @@ Les équipes qui débutent en écoconception ne savent pas par où commencer. Le
 
 **Publics visés :**
 
-- **primaires** : les équipes qui débutent en écoconception, soit les porteurs de projet, designers UX, développeurs front, back et mobile, ops et architectes. Ce sont l'essentiel des participants aux formations. La page [Getting Started](../../getting-started/) les oriente par métier ;
+- **primaires** : les équipes qui débutent en écoconception, soit les porteurs de projet, designers UX, développeurs front, back et mobile, ops et architectes. Ce sont l'essentiel des participants aux formations. La rubrique [Bien débuter](../../getting-started/) les oriente par métier ;
 - **secondaires** : les responsables RSE ou numérique soutenable, qui pilotent la démarche, et les formateurs et accompagnateurs, qui peuvent réutiliser le contenu sous licence CC BY-SA.
 
 **Besoins exprimés et choix du site :**
 
 | Question récurrente en formation | Réponse du site |
 |---|---|
-| Où trouver les bonnes pratiques les plus pertinentes, alors que de nombreux référentiels se recoupent ? | Le RGESN sert de fil conducteur : chaque fiche réunit ce que disent les autres référentiels du même critère, et la page [Autres référentiels](../../autres-referentiels/) les présente par domaine. Getting Started indique par où commencer, par métier et par phase de projet. |
+| Où trouver les bonnes pratiques les plus pertinentes, alors que de nombreux référentiels se recoupent ? | Le RGESN sert de fil conducteur : chaque fiche réunit ce que disent les autres référentiels du même critère, et la page [Autres référentiels](../../autres-referentiels/) les présente par domaine. La rubrique Bien débuter indique par où commencer, par métier et par phase de projet. |
 | Comment les mettre en œuvre ? Les référentiels décrivent le résultat attendu, par exemple des requêtes en HTTP/2 au minimum, rarement la configuration qui l'obtient. | Des onglets de mise en œuvre technique, à copier et à adapter : par exemple « Activer HTTP/2 et HTTP/3 » pour Nginx et Apache, dans la fiche [3.3](../../rgesn/architecture/3-3_evolution-protocoles/). Les [retours d'expérience](../../retours-experience/) montrent ce que des services réels ont fait. |
 | Comment automatiser la mesure de l'empreinte et bloquer une version qui dépasse un seuil ? | Les fiches [1.4](../../rgesn/strategie/1-4_revue-ecoconception/) et [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) automatisent les audits et bloquent une version hors budget, avec Lighthouse CI dans GitHub Actions. La fiche [1.5](../../rgesn/strategie/1-5_objectifs-environnementaux/) évalue l'empreinte, et la page [Outils](../../outils/) recense les outils par métier et par phase. |
 

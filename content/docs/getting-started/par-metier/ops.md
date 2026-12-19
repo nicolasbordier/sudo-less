@@ -4,7 +4,7 @@ title: "OPS"
 description: "Le rôle et les actions concrètes d'un OPS dans une démarche d'écoconception numérique."
 icon: "monitoring"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ toc: true
 
 L'OPS surveille le service une fois en production — c'est la seule phase où l'on observe la consommation réelle plutôt qu'une estimation, et où un dimensionnement excessif ou obsolète peut être corrigé sans attendre la prochaine version.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 
@@ -49,6 +49,7 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 |---|---|---|
 | [7.1](../../../rgesn/backend/7-1_cache-serveur/) — Cache serveur pour les données les plus utilisées | Recommandé | Mettre en place le cache serveur (proxy inverse, cache applicatif) des données les plus demandées. |
 | [7.2](../../../rgesn/backend/7-2_durees-conservation/) — Durées de conservation des données | Recommandé | Appliquer les durées de conservation, y compris aux journaux et aux sauvegardes. |
+| [7.4](../../../rgesn/backend/7-4_mecanisme-consensus/) — Mécanisme de consensus sobre | Prioritaire | Pour une chaîne de blocs, exploiter des nœuds sur un mécanisme de consensus sobre (preuve d'enjeu ou d'autorité), pas sur la preuve de travail. |
 
 ## 8. Hébergement
 

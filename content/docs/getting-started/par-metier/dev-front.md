@@ -4,7 +4,7 @@ title: "Dev Front"
 description: "Le rôle et les actions concrètes d'un développeur front-end dans une démarche d'écoconception numérique."
 icon: "code"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ toc: true
 
 Le développeur front-end traduit en code les choix de conception — c'est à ce niveau que se jouent la plupart des critères de compatibilité (anciens terminaux, anciennes versions de navigateurs, connexions dégradées) et le poids réel envoyé au terminal de l'utilisateur.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 
@@ -26,7 +26,8 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 | Critère | Priorité | Ce qu'il y a à faire |
 |---|---|---|
-| [2.2](../../../rgesn/specifications/2-2_anciens-terminaux/) — Anciens modèles de terminaux | Prioritaire | Tester les fonctionnalités critiques sur un ordinateur équipé d'un processeur mis sur le marché il y a 10 ans ou plus. |
+| [2.1](../../../rgesn/specifications/2-1_profils-materiels/) — Profils de matériels | Prioritaire | Développer pour les profils de matériels définis pour le service, aussi anciens que possible, sans exiger les ressources de la dernière génération. |
+| [2.2](../../../rgesn/specifications/2-2_anciens-terminaux/) — Anciens modèles de terminaux | Prioritaire | Tester les fonctionnalités critiques sur un terminal équipé d'un processeur mis sur le marché il y a 10 ans ou plus. |
 | [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/) — Connexion bas débit ou hors connexion | Recommandé | Réduire le poids transféré et le nombre de requêtes ; tester avec un débit limité à 512 kbit/s et en 3G. |
 | [2.4](../../../rgesn/specifications/2-4_anciennes-versions-os/) — Anciennes versions d'OS et de navigateurs | Prioritaire | Déclarer une plage de compatibilité explicite (Browserslist) et la faire respecter en CI. |
 | [2.5](../../../rgesn/specifications/2-5_terminaux-affichage/) — Terminaux d'affichage | Prioritaire | Implémenter un responsive design mobile first plutôt que de dupliquer l'interface par terminal. |
@@ -39,14 +40,18 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 |---|---|---|
 | [4.1](../../../rgesn/ux-ui/4-1_lecture-automatique/) — Désactivation de la lecture automatique | Prioritaire | Désactiver la lecture automatique des vidéos, sons et animations. |
 | [4.2](../../../rgesn/ux-ui/4-2_defilement-infini/) — Absence de défilement infini | Prioritaire | Remplacer le défilement infini par une pagination ou un bouton « voir plus ». |
+| [4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/) — Optimisation du parcours de navigation | Recommandé | Implémenter des parcours courts pour les fonctionnalités principales, et retirer le code des fonctionnalités que les statistiques montrent inutilisées. |
 | [4.4](../../../rgesn/ux-ui/4-4_activation-service-tiers/) — Décision de l'utilisateur sur l'activation d'un service tiers | Recommandé | Remplacer les intégrations tierces (vidéo, carte, réseau social) par une façade, chargée au clic. |
 | [4.5](../../../rgesn/ux-ui/4-5_composants-natifs/) — Composants fonctionnels natifs | Modéré | Préférer les composants natifs du navigateur, du système ou du langage aux bibliothèques ajoutées. |
+| [4.6](../../../rgesn/ux-ui/4-6_contenu-porteur-information/) — Contenu vidéo, audio et animé porteur d'information | Recommandé | Ne pas intégrer de vidéo, de son ou d'animation purement décoratifs. |
+| [4.7](../../../rgesn/ux-ui/4-7_choix-sobre-format/) — Choix du format le plus sobre | Modéré | Proposer le format le plus léger qui répond au besoin : texte plutôt qu'image, image plutôt que vidéo. |
 | [4.8](../../../rgesn/ux-ui/4-8_polices-caracteres/) — Limitation des polices de caractères téléchargées | Modéré | Limiter le nombre de polices téléchargées, ou utiliser les polices du système. |
 | [4.9](../../../rgesn/ux-ui/4-9_requetes-saisie-utilisateur/) — Limitation des requêtes serveur lors de la saisie utilisateur | Modéré | Retarder les requêtes d'autocomplétion (délai, nombre minimal de caractères) et mettre leurs réponses en cache. |
 | [4.10](../../../rgesn/ux-ui/4-10_format-saisie/) — Information sur le format de saisie attendu | Modéré | Indiquer le format attendu et valider le formulaire dans le navigateur (attributs HTML) avant l'envoi. |
 | [4.11](../../../rgesn/ux-ui/4-11_poids-formats-fichiers/) — Information sur les poids et formats de fichier attendus | Modéré | Afficher le poids et les formats acceptés, et vérifier le fichier dans le navigateur avant le transfert. |
 | [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/) — Information sur les fonctionnalités à fort impact environnemental | Recommandé | Signaler à l'utilisateur, avant usage, les fonctionnalités à fort impact environnemental. |
 | [4.13](../../../rgesn/ux-ui/4-13_notifications/) — Limitation des notifications | Prioritaire | Limiter les notifications au nécessaire, et laisser l'utilisateur les désactiver. |
+| [4.14](../../../rgesn/ux-ui/4-14_dark-patterns/) — Absence de procédés manipulatoires (dark patterns) | Recommandé | Ne pas implémenter de procédés manipulatoires (lecture enchaînée, faux comptes à rebours, désinscription cachée), et signaler ceux qui sont demandés. |
 | [4.15](../../../rgesn/ux-ui/4-15_controle-usages/) — Moyen de contrôle des usages et mode sobre | Recommandé | Donner à l'utilisateur un moyen de suivre et de réduire ses usages, par exemple un mode sobre. |
 
 ## 5. Contenus

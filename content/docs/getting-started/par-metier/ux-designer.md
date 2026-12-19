@@ -4,16 +4,16 @@ title: "UX Designer"
 description: "Le rôle et les actions concrètes d'un UX designer dans une démarche d'écoconception numérique."
 icon: "palette"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
 
 ---
 
-La majorité des impacts environnementaux d'un service numérique sont déterminés avant la moindre ligne de code — au moment où l'UX designer questionne le besoin, cadre le périmètre fonctionnel et fait les premiers choix d'interface. C'est l'étape où une simplification coûte le moins cher à mettre en œuvre.
+Une grande partie des impacts environnementaux d'un service numérique se décide avant la moindre ligne de code : au moment où l'UX designer questionne le besoin, cadre le périmètre fonctionnel et fait les premiers choix d'interface. C'est l'étape où une simplification coûte le moins cher à mettre en œuvre.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 

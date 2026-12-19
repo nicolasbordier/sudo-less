@@ -51,7 +51,7 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
   - (−) Pour une seule recherche, l'index pèse plus de quatre fois le poids d'une page.
 - **Décision** : garder, avec la bibliothèque et l'index chargés seulement à la première saisie, et leur poids annoncé dès l'ouverture de la recherche, ce qui est fait depuis le 31 octobre 2026.
 
-### 3. Pages de synthèse : Getting Started, Outils, Retours d'expérience, Autres référentiels
+### 3. Pages de synthèse : Bien débuter, Outils, Retours d'expérience, Autres référentiels
 
 - **Conséquences directes**
   - Environ 100 Ko par page, comme une fiche.
@@ -139,7 +139,7 @@ Le site ne mesure pas son audience, par choix (critère [1.6](../../rgesn/strate
 
 | Tâche | Besoin testé | Parcours attendu |
 |---|---|---|
-| 1. « Vous êtes développeur front et débutez en écoconception : par où commencer ? » | Savoir par où commencer | [Getting Started](../../getting-started/), par métier |
+| 1. « Vous êtes développeur front et débutez en écoconception : par où commencer ? » | Savoir par où commencer | [Bien débuter](../../getting-started/), par métier |
 | 2. « Trouvez comment activer HTTP/2 sur un serveur Nginx. » | Savoir mettre en œuvre | Fiche [3.3](../../rgesn/architecture/3-3_evolution-protocoles/), onglet « Activer HTTP/2 et HTTP/3 », par la recherche ou le menu |
 | 3. « Trouvez comment bloquer, dans l'intégration continue, une version dont les pages dépassent un poids donné. » | Automatiser la mesure | Fiche [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/#complement-mise-en-oeuvre) ou [1.4](../../rgesn/strategie/1-4_revue-ecoconception/#complement-mise-en-oeuvre), onglet « Mise en œuvre » |
 | 4. « Pour évaluer l'utilité d'un service, trouvez ce que le GR491 ajoute au RGESN. » | Vue d'ensemble des référentiels | Fiche [1.1](../../rgesn/strategie/1-1_evaluation-utilite/), onglet « INR - GR491 » |

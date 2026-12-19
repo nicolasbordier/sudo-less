@@ -4,16 +4,16 @@ title: "Data Scientist"
 description: "Le rôle et les actions concrètes d'un data scientist dans une démarche d'écoconception numérique."
 icon: "model_training"
 date: "2026-11-01T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
 
 ---
 
-Le data scientist décide s'il faut entraîner un modèle, sur quelles données, avec quelle méthode et à quelle fréquence. Ce sont les choix les plus coûteux en énergie d'un service qui utilise l'IA : la famille Algorithmie du RGESN demande de les justifier, mesures à l'appui.
+Le data scientist décide s'il faut entraîner un modèle, sur quelles données, avec quelle méthode et à quelle fréquence, puis quel modèle répond aux utilisateurs. L'entraînement a longtemps été vu comme l'étape la plus consommatrice ; avec l'IA générative, la part de l'inférence augmente, car chaque requête d'utilisateur la sollicite, comme le rappelle le [critère 9.7](../../../rgesn/algorithmie/9-7_strategie-inference/). La famille Algorithmie du RGESN demande de justifier ces choix, mesures à l'appui.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 

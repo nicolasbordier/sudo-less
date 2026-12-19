@@ -4,7 +4,7 @@ title: "Porteur de projet"
 description: "Le rôle et les actions concrètes d'un porteur de projet dans une démarche d'écoconception numérique."
 icon: "flag"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ toc: true
 
 Le porteur de projet arbitre les décisions qui engagent tout le reste de la démarche : l'utilité même du service, les objectifs environnementaux visés, et les moyens humains dédiés à l'écoconception. Sans son engagement en amont, les efforts techniques ultérieurs restent isolés et fragiles.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 
@@ -62,6 +62,7 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 | Critère | Priorité | Ce qu'il y a à faire |
 |---|---|---|
 | [7.2](../../../rgesn/backend/7-2_durees-conservation/) — Durées de conservation des données | Recommandé | Décider des durées de conservation de chaque type de données. |
+| [7.3](../../../rgesn/backend/7-3_traitement-arriere-plan/) — Information sur un traitement en cours | Modéré | Exiger que l'utilisateur soit informé d'un traitement en cours, avec sa durée estimée, pour qu'il ne relance pas sa demande. |
 
 ## 9. Algorithmie
 

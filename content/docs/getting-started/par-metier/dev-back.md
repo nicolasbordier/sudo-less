@@ -4,7 +4,7 @@ title: "Dev Back"
 description: "Le rôle et les actions concrètes d'un développeur back-end dans une démarche d'écoconception numérique."
 icon: "dns"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-11-01T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ toc: true
 
 Le développeur back-end arbitre les choix qui déterminent le volume de données échangées et stockées, le dimensionnement des ressources serveur et le niveau de chiffrement appliqué — des choix coûteux à revenir une fois le service en production.
 
-Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/).
+Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
 ## 1. Stratégie
 
@@ -43,7 +43,7 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 | Critère | Priorité | Ce qu'il y a à faire |
 |---|---|---|
-| [5.4](../../../rgesn/contenus/5-4_compression-videos/) — Mode de compression des vidéos efficace et adapté | Prioritaire | Encoder les vidéos avec un codec efficace (AV1, VP9 ou HEVC) et plusieurs débits adaptés au contenu. |
+| [5.4](../../../rgesn/contenus/5-4_compression-videos/) — Mode de compression des vidéos efficace et adapté | Prioritaire | Encoder les vidéos en débit variable avec un codec efficace (AV1, VP9 ou HEVC), H.264 en secours. |
 | [5.6](../../../rgesn/contenus/5-6_compression-audio/) — Compression des contenus audio adaptée | Modéré | Encoder les contenus audio avec un codec et un débit adaptés : parole ou musique. |
 | [5.7](../../../rgesn/contenus/5-7_format-documents/) — Format de fichier adapté à chaque document | Modéré | Générer les documents dans un format adapté et compressé, sans perdre leur accessibilité. |
 | [5.8](../../../rgesn/contenus/5-8_archivage-suppression/) — Archivage et suppression des contenus obsolètes | Recommandé | Automatiser l'archivage et la suppression des contenus obsolètes. |
