@@ -175,7 +175,7 @@ Le RIA rattache certaines fiches à des critères web plutôt qu'à la famille 9
 
 Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
-L'étude [« Power Hungry Processing »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
+L'étude [« {{< lang en >}}Power Hungry Processing{{< /lang >}} »](https://arxiv.org/abs/2311.16863) (FAccT 2024), citée au [critère 9.2](../9-2_methode-apprentissage/), mesure justement le coût de l'inférence, pour 1 000 requêtes. Un modèle génératif polyvalent y coûte des ordres de grandeur plus cher qu'un modèle spécialisé pour la même tâche.
 
 {{% /tab %}}
 
@@ -195,7 +195,7 @@ L'étude confirme aussi l'étape 1 de l'onglet [« Mise en œuvre »](#complemen
 
 Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency ». Pour les modèles fournis par des tiers, ils acceptent des « credible estimates » quand les données directes manquent.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« {{< lang en >}}Establish responsible practices around AI and emerging or disruptive technologies{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« {{< lang en >}}Optimize models and deployment processes for efficiency{{< /lang >}} ». Pour les modèles fournis par des tiers, ils acceptent des « {{< lang en >}}credible estimates{{< /lang >}} » quand les données directes manquent.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -230,7 +230,7 @@ DiaLog, le Musée d'arts de Nantes et FACE n'utilisent pas de modèle.
 
 Le plafond de 16 384 jetons est élevé, mais il correspond à l'usage : comparer les réponses complètes des modèles. Un service qui répond à une question précise peut viser beaucoup moins.
 
-Sur le cache, le code s'écarte de la déclaration, qui le dit « temporaire » et prévoit d'en mesurer l'efficacité « sans prolongation indéfinie ». Chaque demande relance les 48 heures, et c'est voulu : « popular prompts stay cached as long as they're asked », précise un commentaire du code. Une question posée souvent peut donc rester en cache indéfiniment. Une durée maximale comptée depuis la première mise en cache, que les demandes ne relancent pas, tiendrait l'engagement.
+Sur le cache, le code s'écarte de la déclaration, qui le dit « temporaire » et prévoit d'en mesurer l'efficacité « sans prolongation indéfinie ». Chaque demande relance les 48 heures, et c'est voulu : « {{< lang en >}}popular prompts stay cached as long as they're asked{{< /lang >}} », précise un commentaire du code. Une question posée souvent peut donc rester en cache indéfiniment. Une durée maximale comptée depuis la première mise en cache, que les demandes ne relancent pas, tiendrait l'engagement.
 
 La déclaration reconnaît aussi ses limites : le matériel et le centre de données de chaque fournisseur ne sont pas connus, et le routage via des prestataires brouille l'estimation. Son plan d'amélioration prévoit « le suivi de la longueur des questions et réponses » et « la documentation des fournisseurs, régions et modèles réellement utilisés ».
 

@@ -56,7 +56,7 @@ Tableau pour faire une conversion approximative de la qualité de compression (e
 
 Les formats de compression sans perte de la qualité de l'image (PNG, WebP en mode « compression sans perte », JPEG XL en mode « compression sans perte ») ne disposent pas de paramétrage de qualité, la compression ne dégradant pas la qualité de l'image. Il est toutefois possible de réduire significativement la taille en réduisant la palette de couleurs de l'image avant compression.
 
-Des résolutions multiples peuvent être pertinentes, via les attributs « srcset » et « sizes », afin de s'adapter automatiquement à la résolution du terminal depuis lequel est consulté le site. Il faut toutefois faire attention que cela n'empêche pas le service d'adopter un « Responsive design ».
+Des résolutions multiples peuvent être pertinentes, via les attributs « srcset » et « sizes », afin de s'adapter automatiquement à la résolution du terminal depuis lequel est consulté le site. Il faut toutefois faire attention que cela n'empêche pas le service d'adopter un « {{< lang en >}}Responsive design{{< /lang >}} ».
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
@@ -86,7 +86,7 @@ Profil(s) métier concerné(s) : Développeur
 3. Baisser la qualité progressivement en observant les zones les plus sensibles : **visages, texte, dégradés de ciel, contours nets**. C'est là que les défauts apparaissent en premier (aplats qui se forment, bavures autour des contours).
 4. Dès qu'un défaut devient visible, remonter d'un ou deux crans, et noter la valeur et le poids obtenus.
 
-Pour une illustration en aplats ou une capture d'écran compressée sans perte, l'option **« Reduce palette »** de Squoosh applique la réduction de palette recommandée par le RGESN pour les formats sans perte.
+Pour une illustration en aplats ou une capture d'écran compressée sans perte, l'option **« {{< lang en >}}Reduce palette{{< /lang >}} »** de Squoosh applique la réduction de palette recommandée par le RGESN pour les formats sans perte.
 
 **3. Calibrer, puis automatiser.** Régler chaque image à la main reste réservé aux visuels importants (bannière, page d'accueil). Pour le reste, on calibre une fois par **catégorie d'images** :
 
@@ -184,7 +184,7 @@ Les valeurs du tableau de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) (70 %
 - pour chaque qualité JPEG, il a retenu la qualité AVIF et WebP qui produit **la même différence visuelle**. Le tableau établit donc une **équivalence** entre formats, pas une qualité idéale ;
 - les données proviennent de **4 images seulement** (un paysage, une personne, des fleurs, une architecture), encodées avec la bibliothèque sharp.
 
-L'auteur le dit lui-même : « Results with different encoders may vary », et ses images d'exemple « may not be representative for the images on your website and you may require different encoding settings ».
+L'auteur le dit lui-même : « {{< lang en >}}Results with different encoders may vary{{< /lang >}} », et ses images d'exemple « {{< lang en >}}may not be representative for the images on your website and you may require different encoding settings{{< /lang >}} ».
 
 Ces valeurs sont un bon **point de départ**, en particulier pour convertir une qualité JPEG connue vers WebP ou AVIF. Elles ne remplacent pas un réglage sur les images du service lui-même, d'autant que le GR491 rappelle qu'une illustration et une photo de produit n'ont pas les mêmes besoins. C'est la démarche proposée dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 
@@ -194,10 +194,10 @@ Ces valeurs sont un bon **point de départ**, en particulier pour convertir une 
 
 Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que citent aussi les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) et [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), couvre les deux volets du critère 5.2 :
+La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que citent aussi les critères [4.6](../../ux-ui/4-6_contenu-porteur-information/), [4.7](../../ux-ui/4-7_choix-sobre-format/) et [4.12](../../ux-ui/4-12_impacts-fonctionnalites/), couvre les deux volets du critère 5.2 :
 
-- **Optimized media** : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
-- **Media management and use** : « Create a media management and usage policy. Include guidance on compression, rendering performance, file formats, data retention, storage, review, and deletion. »
+- **{{< lang en >}}Optimized media{{< /lang >}}** : « {{< lang en >}}Resize, optimize, and compress media for different screen sizes, devices, and user needs.{{< /lang >}} »
+- **{{< lang en >}}Media management and use{{< /lang >}}** : « {{< lang en >}}Create a media management and usage policy. Include guidance on compression, rendering performance, file formats, data retention, storage, review, and deletion.{{< /lang >}} »
 
 Le second critère de succès fait écho à l'exigence documentaire du RGESN (« documenter dans la déclaration d'écoconception la politique de paramétrage de la qualité »), mais sur un périmètre plus large. Le W3C demande une politique écrite pour **tous** les médias, qui couvre aussi la durée de conservation et la suppression. Ce dernier point rejoint le [critère 5.8](../5-8_archivage-suppression/) du RGESN (archivage et suppression des contenus obsolètes).
 

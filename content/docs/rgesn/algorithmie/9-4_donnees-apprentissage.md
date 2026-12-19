@@ -132,7 +132,7 @@ Le rapport cité par le RGESN est le neuvième cahier Innovation et prospective 
 
 Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « AI and data collection » de la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), des jeux de données « no larger than necessary for the task ».
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « {{< lang en >}}AI and data collection{{< /lang >}} » de la fiche [**« {{< lang en >}}Establish responsible practices around AI and emerging or disruptive technologies{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), des jeux de données « {{< lang en >}}no larger than necessary for the task{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}

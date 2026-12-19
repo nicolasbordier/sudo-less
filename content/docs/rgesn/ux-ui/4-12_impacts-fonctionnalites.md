@@ -166,12 +166,12 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le cas le plus courant, celui des médias, dans la fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que citent aussi les critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « User-controlled media » demande :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le cas le plus courant, celui des médias, dans la fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que citent aussi les critères [4.6](../4-6_contenu-porteur-information/) et [4.7](../4-7_choix-sobre-format/). Son critère de succès « {{< lang en >}}User-controlled media{{< /lang >}} » demande :
 
-- « Inform users about media length, format, and expected data use. »
-- « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives. »
+- « {{< lang en >}}Inform users about media length, format, and expected data use.{{< /lang >}} »
+- « {{< lang en >}}Provide the option to disable data-intensive media or offer lower-bandwidth alternatives.{{< /lang >}} »
 
-Ces deux phrases correspondent aux deux volets de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN : informer avant l'usage (durée, format, volume de données), puis proposer une alternative plus sobre. Le W3C parle de volume de données (« expected data use ») plutôt que d'impact environnemental. C'est l'information la plus simple à calculer et à vérifier, et c'est aussi celle que le RGESN cite en premier (« une information relative au poids du fichier »).
+Ces deux phrases correspondent aux deux volets de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN : informer avant l'usage (durée, format, volume de données), puis proposer une alternative plus sobre. Le W3C parle de volume de données (« {{< lang en >}}expected data use{{< /lang >}} ») plutôt que d'impact environnemental. C'est l'information la plus simple à calculer et à vérifier, et c'est aussi celle que le RGESN cite en premier (« une information relative au poids du fichier »).
 
 {{% /tab %}}
 {{< /tabs >}}

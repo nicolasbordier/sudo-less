@@ -2,7 +2,8 @@
 
 Usage : python3 scripts/purge-css.py public
 
-À lancer après `hugo build` et avant subset-icons.py (qui relève les icônes dans le CSS
+À lancer après `hugo build` et mark-quotes.py (qui ajoute les <q> dont la règle CSS doit
+rester), et avant subset-icons.py (qui relève les icônes dans le CSS
 purgé). Le thème compile Bootstrap en entier ; le script relève dans le site généré :
 - les balises, classes et identifiants présents dans le HTML ;
 - les mots des scripts (fichiers .js et scripts en ligne), pour garder les classes

@@ -4,7 +4,7 @@ title: "Rédiger ma déclaration"
 description: "Comment rédiger une déclaration d'écoconception RGESN et calculer son score d'avancement : contenu obligatoire, modèles officiels, formule de calcul et exemples réels."
 icon: "fact_check"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-07-05T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -78,7 +78,7 @@ Ces déclarations publiques permettent de voir à quoi ressemble un score d'avan
 - [DiaLog](https://dialog.beta.gouv.fr/ecoconception) (beta.gouv.fr) : déclaration publique avec justification du besoin métier et prise en compte explicite des contraintes d'accessibilité et de connectivité dégradée.
 - [Territoires en Transitions](https://beta.gouv.fr/startups/territoires-en-transitions.html) (beta.gouv.fr, porté par l'ADEME) : revue d'écoconception intégrée au rythme des sprints plutôt qu'un audit ponctuel isolé.
 
-Pour situer un service avant même de rédiger une déclaration complète, [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco/DINUM, extension navigateur gratuite) permet une auto-évaluation rapide sur les 79 critères et génère un badge HTML ainsi qu'un export CSV réutilisable comme point de départ.
+Pour situer un service avant même de rédiger une déclaration complète, [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco/DINUM, extension navigateur gratuite) permet une auto-évaluation rapide sur les 79 critères (version 2022) et génère un badge HTML ainsi qu'un export CSV réutilisable comme point de départ.
 
 {{% /tab %}}
 

@@ -1,0 +1,9 @@
+{{- /* sudo-less : plan du site, tiré de l'arborescence des pages (critère RGAA 12.1). Chaque rubrique
+       liste ses pages et ses sous-rubriques dans l'ordre du menu latéral (poids). */ -}}
+{{- $docs := site.GetPage "/docs" -}}
+<ul class="plan-du-site">
+    <li><a href="{{ site.Home.RelPermalink }}">Accueil</a></li>
+    <li><a href="{{ $docs.RelPermalink }}">Documentation</a>
+        {{- partial "plan-du-site.html" $docs }}
+    </li>
+</ul>

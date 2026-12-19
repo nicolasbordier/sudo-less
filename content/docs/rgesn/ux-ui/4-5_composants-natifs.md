@@ -66,7 +66,7 @@ De plus, dans l'éventualité du recours à des composants non natifs, il convie
 
 Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
-**1. Inventorier les composants non natifs** : les dépendances d'interface du projet (`package.json`), puis, page par page, le code réellement exécuté. Le panneau **Coverage** de Chrome (menu ⋮ > More tools > Coverage) indique, pour chaque fichier JavaScript et CSS, la part chargée mais inutilisée. C'est le suivi de l'« utilisation effective » que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
+**1. Inventorier les composants non natifs** : les dépendances d'interface du projet (`package.json`), puis, page par page, le code réellement exécuté. Le panneau **Coverage** de Chrome (menu ⋮ > {{< lang en >}}More tools > Coverage{{< /lang >}}) indique, pour chaque fichier JavaScript et CSS, la part chargée mais inutilisée. C'est le suivi de l'« utilisation effective » que demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle).
 
 **2. Remplacer ce qui a un équivalent natif.** La colonne Baseline indique si l'élément fonctionne dans tous les navigateurs courants (« largement disponible ») ou seulement dans les plus récents (« nouvellement disponible ») :
 
@@ -127,8 +127,8 @@ Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère à travers deux recommandations complémentaires :
 
-- [**« Use the most efficient solution for your service »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : « Favor native components and file systems over WYSIWYG editors, visual page builders, or heavy frameworks. Be mindful of the performance, maintenance, security, and environmental impact of third-party solutions. » La même fiche recommande de livrer du contenu statique plutôt que dynamique quand c'est possible.
-- [**« Use dependencies sparingly and maintain them »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : « Limit the use of external libraries and frameworks to what is necessary, as this reduces the amount of code that must be downloaded and parsed by the browser. […] Prioritize plain code where possible. »
+- [**« {{< lang en >}}Use the most efficient solution for your service{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-the-most-efficient-solution-for-your-service) : « {{< lang en >}}Favor native components and file systems over WYSIWYG editors, visual page builders, or heavy frameworks. Be mindful of the performance, maintenance, security, and environmental impact of third-party solutions.{{< /lang >}} » La même fiche recommande de livrer du contenu statique plutôt que dynamique quand c'est possible.
+- [**« {{< lang en >}}Use dependencies sparingly and maintain them{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-dependencies-sparingly-and-maintain-them) : « {{< lang en >}}Limit the use of external libraries and frameworks to what is necessary, as this reduces the amount of code that must be downloaded and parsed by the browser. […] Prioritize plain code where possible.{{< /lang >}} »
 
 {{% /tab %}}
 {{< /tabs >}}

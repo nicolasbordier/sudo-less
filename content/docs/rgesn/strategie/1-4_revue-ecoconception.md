@@ -226,8 +226,8 @@ Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable, Responsa
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C rejoignent ce critère dans deux recommandations :
 
-- [**« Implement continuous improvement procedures »**](https://www.w3.org/TR/web-sustainability-guidelines/#implement-continuous-improvement-procedures) : dire, à chaque évolution, ce qui change, pourquoi, et si l'impact environnemental s'améliore ; revoir régulièrement toutes les fonctionnalités pour décider de les garder, de les modifier ou de les retirer selon leur impact ;
-- [**« Ensure transparent sustainability reporting »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-transparent-sustainability-reporting) : publier au moins une fois par an un rapport d'impact qui compare les résultats aux précédents et aux objectifs, sans double comptage ni sélection des données. Pour un service, la déclaration d'écoconception tient ce rôle.
+- [**« {{< lang en >}}Implement continuous improvement procedures{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#implement-continuous-improvement-procedures) : dire, à chaque évolution, ce qui change, pourquoi, et si l'impact environnemental s'améliore ; revoir régulièrement toutes les fonctionnalités pour décider de les garder, de les modifier ou de les retirer selon leur impact ;
+- [**« {{< lang en >}}Ensure transparent sustainability reporting{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-transparent-sustainability-reporting) : publier au moins une fois par an un rapport d'impact qui compare les résultats aux précédents et aux objectifs, sans double comptage ni sélection des données. Pour un service, la déclaration d'écoconception tient ce rôle.
 
 {{% /tab %}}
 {{< /tabs >}}

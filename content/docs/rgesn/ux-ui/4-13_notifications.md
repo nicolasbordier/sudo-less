@@ -196,10 +196,10 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« Avoid unwanted notifications »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-unwanted-notifications), avec deux critères de succès :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« {{< lang en >}}Avoid unwanted notifications{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-unwanted-notifications), avec deux critères de succès :
 
-- **Need for notification** : « Only send notifications that match user preferences or that the user has explicitly requested. Avoid unnecessary emails, (SMS) messages, and push notifications. Give users clear control over each notification type. »
-- **Notification settings** : « Let users manage their notification and messaging settings easily. Make unsubscribe, logout, and account closure options visible and accessible. Turn off optional notifications by default and enable them only after user opt-in. »
+- **{{< lang en >}}Need for notification{{< /lang >}}** : « {{< lang en >}}Only send notifications that match user preferences or that the user has explicitly requested. Avoid unnecessary emails, (SMS) messages, and push notifications. Give users clear control over each notification type.{{< /lang >}} »
+- **{{< lang en >}}Notification settings{{< /lang >}}** : « {{< lang en >}}Let users manage their notification and messaging settings easily. Make unsubscribe, logout, and account closure options visible and accessible. Turn off optional notifications by default and enable them only after user opt-in.{{< /lang >}} »
 
 La dernière phrase est plus précise que le RGESN. Là où le RGESN demande « une configuration par défaut limitant les notifications », le W3C fixe la règle : toute notification **optionnelle** est désactivée par défaut, et ne s'active qu'après un consentement explicite de l'utilisateur (opt-in). Le W3C demande aussi un contrôle **par type de notification**, pas seulement un interrupteur global.
 

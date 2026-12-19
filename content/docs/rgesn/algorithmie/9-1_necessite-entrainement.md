@@ -146,7 +146,7 @@ Le [document de cadrage « Évaluation environnementale de projets impliquant de
 
 Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) en font un critère de succès, « Environmental responsibilities », dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use. »
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) en font un critère de succès, « {{< lang en >}}Environmental responsibilities{{< /lang >}} », dans la fiche [**« {{< lang en >}}Establish responsible practices around AI and emerging or disruptive technologies{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) : « {{< lang en >}}Evaluate the need for AI and emerging or disruptive technologies before implementation to avoid unnecessary resource use.{{< /lang >}} »
 
 {{% /tab %}}
 {{< /tabs >}}

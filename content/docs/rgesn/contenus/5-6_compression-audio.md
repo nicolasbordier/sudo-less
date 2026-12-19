@@ -163,8 +163,8 @@ L'affirmation du RGESN (« L'ensemble des navigateurs web supportent » Opus en 
 
 Deux autres critères entrent dans le choix :
 
-- **Les licences.** D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs), AAC est un format soumis à brevets (« patent-encumbered »), tandis que les brevets du MP3 ont expiré. Opus est libre.
-- **Les podcasts.** Un flux RSS ne propose en pratique qu'un fichier par épisode (une seule balise `enclosure`), sans repli possible. Or, d'après ses [exigences audio](https://podcasters.apple.com/support/893-audio-requirements), Apple Podcasts n'accepte dans les flux RSS que « MP3 or AAC formats », et recommande « strongly » AAC. Pour le mono, Apple indique 40 à 80 kbit/s à 22,05 ou 24 kHz, sans distinguer la parole de la musique. Un podcast diffusé par RSS sera donc en **AAC**, avec Opus en version principale sur le site si on le souhaite.
+- **Les licences.** D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs), AAC est un format soumis à brevets (« {{< lang en >}}patent-encumbered{{< /lang >}} »), tandis que les brevets du MP3 ont expiré. Opus est libre.
+- **Les podcasts.** Un flux RSS ne propose en pratique qu'un fichier par épisode (une seule balise `enclosure`), sans repli possible. Or, d'après ses [exigences audio](https://podcasters.apple.com/support/893-audio-requirements), Apple Podcasts n'accepte dans les flux RSS que « {{< lang en >}}MP3 or AAC formats{{< /lang >}} », et recommande « strongly » AAC. Pour le mono, Apple indique 40 à 80 kbit/s à 22,05 ou 24 kHz, sans distinguer la parole de la musique. Un podcast diffusé par RSS sera donc en **AAC**, avec Opus en version principale sur le site si on le souhaite.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -182,7 +182,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) consacre deux conseils au son. 
 
 Le second, [« Est-ce que les CODECS des sons sont compressés au maximum ? »](https://gr491.isit-europe.org/crit.php?id=3-contenus-le-volume-de-donnees-utilise-par-la-a013d4), que cite aussi le [critère 5.4](../5-4_compression-videos/), demande de vérifier que la qualité réduite reste « compréhensive ».
 
-Les deux conseils mettent en garde contre le coût du décodage : certains codecs très compressés demanderaient « beaucoup de ressources de traitements, ce qui atténue fortement le bénéfice global ». Pour la vidéo, c'est un vrai sujet (voir le [critère 5.4](../5-4_compression-videos/#complement-codecs-et-decodage-materiel)). Pour l'audio, il pèse peu : d'après [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaCapabilities/decodingInfo), l'API Media Capabilities des navigateurs considère tous les codecs audio pris en charge comme économes en énergie (« All supported audio codecs report `powerEfficient` as true »).
+Les deux conseils mettent en garde contre le coût du décodage : certains codecs très compressés demanderaient « beaucoup de ressources de traitements, ce qui atténue fortement le bénéfice global ». Pour la vidéo, c'est un vrai sujet (voir le [critère 5.4](../5-4_compression-videos/#complement-codecs-et-decodage-materiel)). Pour l'audio, il pèse peu : d'après [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaCapabilities/decodingInfo), l'API Media Capabilities des navigateurs considère tous les codecs audio pris en charge comme économes en énergie (« {{< lang en >}}All supported audio codecs report `powerEfficient` as true{{< /lang >}} »).
 
 {{% /tab %}}
 
@@ -216,7 +216,7 @@ Il ajoute que « dans le secteur musical ou cinématographique, il sera préfér
 
 Profil(s) métier concerné(s) : Développeur
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le 5.6 dans deux fiches. [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que cite aussi le [critère 5.4](../5-4_compression-videos/#sources-w3c-web-sustainability-guidelines), demande d'utiliser des formats « widely supported, efficient ». [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) ajoute, dans son critère de succès **Media compression** : « Compress media files such as images, video, and audio before uploading anywhere to reduce storage and transfer requirements. » C'est l'étape 1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) : encoder avant la mise en ligne.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le 5.6 dans deux fiches. [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use), que cite aussi le [critère 5.4](../5-4_compression-videos/#sources-w3c-web-sustainability-guidelines), demande d'utiliser des formats « {{< lang en >}}widely supported, efficient{{< /lang >}} ». [**« {{< lang en >}}Reduce data transfer with compression{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) ajoute, dans son critère de succès **{{< lang en >}}Media compression{{< /lang >}}** : « {{< lang en >}}Compress media files such as images, video, and audio before uploading anywhere to reduce storage and transfer requirements.{{< /lang >}} » C'est l'étape 1 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre) : encoder avant la mise en ligne.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -243,7 +243,7 @@ Trois fichiers audio publics, issus de deux services, analysés avec `ffprobe` l
 Tous ces fichiers utilisent un codec efficace au sens du RGESN : la condition de codec du moyen de test est remplie. Mais il s'agit de parole, encodée en stéréo à un débit pensé pour la musique :
 
 - **Radio France** dépasse le seuil de 1 Mo par minute. Le flux RSS annonce pourtant 2 896 000 octets pour cet épisode, ce qui correspondrait à 128 kbit/s ; le fichier servi en pèse 4 405 209. En AAC mono à 48 kbit/s, dans la fourchette d'Apple pour le mono, la chronique pèserait quatre fois moins.
-- **PeerTube** conserve le débit audio du fichier envoyé (dans la limite de 384 kbit/s) et force la stéréo quand il réencode le son, comme l'indique un commentaire de son [code source](https://github.com/Chocobozzz/PeerTube/blob/develop/packages/ffmpeg/src/ffmpeg-default-transcoding-profile.ts) (« Force stereo as it causes some issues with HLS playback in Chrome »). Le réglage audio se fait donc **avant** l'envoi, comme le recommande la fiche [RWEB 0104](#sources-rweb-greenit). En Opus mono à 24 kbit/s, cet entretien de 56 minutes pèserait environ 10 Mo, contre 47 et 55 Mo.
+- **PeerTube** conserve le débit audio du fichier envoyé (dans la limite de 384 kbit/s) et force la stéréo quand il réencode le son, comme l'indique un commentaire de son [code source](https://github.com/Chocobozzz/PeerTube/blob/develop/packages/ffmpeg/src/ffmpeg-default-transcoding-profile.ts) (« {{< lang en >}}Force stereo as it causes some issues with HLS playback in Chrome{{< /lang >}} »). Le réglage audio se fait donc **avant** l'envoi, comme le recommande la fiche [RWEB 0104](#sources-rweb-greenit). En Opus mono à 24 kbit/s, cet entretien de 56 minutes pèserait environ 10 Mo, contre 47 et 55 Mo.
 
 {{% /tab %}}
 

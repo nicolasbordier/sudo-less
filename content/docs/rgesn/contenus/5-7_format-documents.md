@@ -136,7 +136,7 @@ Trois constats :
 
 La leçon : la compression des images se règle **à la source**, au moment de l'export depuis le traitement de texte, qui produit un PDF balisé. Un outil qui réécrit tout le PDF ne s'emploie que sur un document dont l'accessibilité a été vérifiée après coup.
 
-**Linéarisé** désigne un PDF organisé pour l'affichage en ligne (« Fast Web View », « Optimisé pour le Web ») : la première page peut s'afficher avant la fin du téléchargement. C'est le sens du « format de fichier optimisé pour une visualisation en ligne » du RGESN, quand le document reste un PDF.
+**Linéarisé** désigne un PDF organisé pour l'affichage en ligne (« {{< lang en >}}Fast Web View{{< /lang >}} », « Optimisé pour le Web ») : la première page peut s'afficher avant la fin du téléchargement. C'est le sens du « format de fichier optimisé pour une visualisation en ligne » du RGESN, quand le document reste un PDF.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -195,11 +195,11 @@ Sur le format, le guide reprend l'analyse de [Praticable](https://praticable.fr/
 
 Profil(s) métier concerné(s) : Développeur
 
-La fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que cite aussi le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
+La fiche [**« {{< lang en >}}Reduce the impact of downloadable and physical documents{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), que cite aussi le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/) pour l'affichage du poids, couvre aussi l'essentiel du critère 5.7 :
 
-- **Optimized documents** : « Optimize and compress downloadable documents, provide them in accessible formats that suit different user needs, and choose open, widely supported formats (such as HTML) over proprietary file formats. »
-- **Optimized delivery** : « When a document is reused, generate and store it once on the server so it can be reused efficiently ».
-- **Labels and choice** : « Avoid embedding documents directly in pages; instead provide download or browser-view links. »
+- **{{< lang en >}}Optimized documents{{< /lang >}}** : « {{< lang en >}}Optimize and compress downloadable documents, provide them in accessible formats that suit different user needs, and choose open, widely supported formats (such as HTML) over proprietary file formats.{{< /lang >}} »
+- **{{< lang en >}}Optimized delivery{{< /lang >}}** : « {{< lang en >}}When a document is reused, generate and store it once on the server so it can be reused efficiently{{< /lang >}} ».
+- **{{< lang en >}}Labels and choice{{< /lang >}}** : « {{< lang en >}}Avoid embedding documents directly in pages; instead provide download or browser-view links.{{< /lang >}} »
 
 Le premier point associe, comme le GR491, compression et **accessibilité**, et cite HTML comme format de référence : c'est le « format de fichier optimisé pour une visualisation en ligne » du RGESN. Le deuxième vise les documents générés à la demande (attestations, exports) : les produire une fois et les conserver, plutôt que de les régénérer à chaque téléchargement. Le troisième correspond à l'étape 5 de l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre).
 

@@ -248,7 +248,7 @@ Si le service ne prouve pas son utilité, le comité peut arrêter son financeme
 
 Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C posent la même question dans [**« Evaluate if a digital product or service is necessary »**](https://www.w3.org/TR/web-sustainability-guidelines/#evaluate-if-a-digital-product-or-service-is-necessary). Elles demandent d'identifier les ODD concernés et d'en publier les cibles, comme l'étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), puis de juger le besoin selon trois angles : « desirability, feasibility, and viability ». Elles y ajoutent la levée des obstacles d'accès au service : accessibilité, technique, géographie, équité.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C posent la même question dans [**« {{< lang en >}}Evaluate if a digital product or service is necessary{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#evaluate-if-a-digital-product-or-service-is-necessary). Elles demandent d'identifier les ODD concernés et d'en publier les cibles, comme l'étape 3 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), puis de juger le besoin selon trois angles : « {{< lang en >}}desirability, feasibility, and viability{{< /lang >}} ». Elles y ajoutent la levée des obstacles d'accès au service : accessibilité, technique, géographie, équité.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -284,7 +284,7 @@ Listes de sites écoconçus : [Designers Éthiques](https://designersethiques.or
 
 Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
-La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) « Technologies de l'information — Écoconception des services numériques — Partie 1 : Écopratiques pour les étapes du cycle de vie » (février 2026) est la première norme internationale dédiée à l'écoconception des services numériques. Sa première étape, « Requirements gathering, definition and prioritisation » (recueil, définition et priorisation des besoins), pose la même exigence fondatrice que le critère 1.1 du RGESN : questionner la pertinence du besoin avant de concevoir la solution.
+La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) « Technologies de l'information — Écoconception des services numériques — Partie 1 : Écopratiques pour les étapes du cycle de vie » (février 2026) est la première norme internationale dédiée à l'écoconception des services numériques. Sa première étape, « {{< lang en >}}Requirements gathering, definition and prioritisation{{< /lang >}} » (recueil, définition et priorisation des besoins), pose la même exigence fondatrice que le critère 1.1 du RGESN : questionner la pertinence du besoin avant de concevoir la solution.
 
 {{% /tab %}}
 

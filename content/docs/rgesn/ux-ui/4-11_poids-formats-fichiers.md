@@ -224,14 +224,14 @@ Seuls les PDF ont été compressés : les autres formats (XLSX, DOCX, PPTX, JPEG
 
 Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le volet téléchargement dans la fiche [**« Reduce the impact of downloadable and physical documents »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « Labels and choice » :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le volet téléchargement dans la fiche [**« {{< lang en >}}Reduce the impact of downloadable and physical documents{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-impact-of-downloadable-and-physical-documents), critère de succès « {{< lang en >}}Labels and choice{{< /lang >}} » :
 
-- « Show users the document name, format, size, and a short summary before download. »
-- « Let users choose the most suitable format and language. »
+- « {{< lang en >}}Show users the document name, format, size, and a short summary before download.{{< /lang >}} »
+- « {{< lang en >}}Let users choose the most suitable format and language.{{< /lang >}} »
 
 Le W3C ajoute le **nom** du document et un **court résumé**, qui permet souvent de savoir si l'on a besoin du document avant de le télécharger. Il recommande aussi de proposer plusieurs formats, par exemple une version HTML à côté du PDF.
 
-Pour le téléversement, la fiche [**« Reduce data transfer with compression »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) demande de « Compress media files such as images, video, and audio before uploading anywhere », dans le même sens que le troisième critère cité dans l'onglet [GR491](#sources-inr-gr491).
+Pour le téléversement, la fiche [**« {{< lang en >}}Reduce data transfer with compression{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-data-transfer-with-compression) demande de « {{< lang en >}}Compress media files such as images, video, and audio before uploading anywhere{{< /lang >}} », dans le même sens que le troisième critère cité dans l'onglet [GR491](#sources-inr-gr491).
 
 {{% /tab %}}
 {{< /tabs >}}

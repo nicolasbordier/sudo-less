@@ -45,7 +45,7 @@ L'objectif de ce critère est de promouvoir la transparence sur l'origine de la 
 
 Demander à l'hébergeur sa politique en termes d'achat d'électricité. Les PPA (Power Purchase Agreements) des contrats d'énergie renouvelable de long terme sont considérés comme de meilleure qualité que les certificats d'origine de l'électricité.
 
-Voir à ce sujet le rapport [Development of the EU Green Public Procurement (GPP) criteria for data centres, server rooms and cloud services](https://publications.jrc.ec.europa.eu/repository/handle/JRC118558). Ainsi, la quantité annuelle d'énergie contractualisée devra être renseignée, en précisant les modalités de fourniture d'énergie renouvelable : via PPA sur le réseau français mais hors site, via autoconsommation donc sur site (potentiellement par PPA ou support complet des coûts de capital et autres) et via des garanties d'origine. Pour les garanties d'origine renouvelable, l'additionnalité doit être prouvée.
+Voir à ce sujet le rapport [{{< lang en >}}Development of the EU Green Public Procurement (GPP) criteria for data centres, server rooms and cloud services{{< /lang >}}](https://publications.jrc.ec.europa.eu/repository/handle/JRC118558). Ainsi, la quantité annuelle d'énergie contractualisée devra être renseignée, en précisant les modalités de fourniture d'énergie renouvelable : via PPA sur le réseau français mais hors site, via autoconsommation donc sur site (potentiellement par PPA ou support complet des coûts de capital et autres) et via des garanties d'origine. Pour les garanties d'origine renouvelable, l'additionnalité doit être prouvée.
 
 Secondairement, un indicateur de performance normé peut être suivi : le REF, Renewable Energy Factor. La part en électricité bas carbone est également une donnée pertinente pour appréhender l'empreinte environnementale du mix énergétique de l'hébergement.
 
@@ -145,10 +145,10 @@ Valider le 8.5 avec des garanties d'origine ou un PPA hors site ne réduit donc 
 
 Profil(s) métier concerné(s) : Responsable RSE/Numérique soutenable
 
-Dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), deux critères de succès encadrent le 8.5 :
+Dans la fiche [**« {{< lang en >}}Use sustainable hosting{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), deux critères de succès encadrent le 8.5 :
 
-- « Low-carbon electricity » demande de mesurer l'intensité carbone avec les données du réseau local (*location-based*), avant tout achat de certificats ;
-- « Remaining emissions » accepte les certificats pour les émissions restantes, à condition qu'ils correspondent « the time and location of the electricity used », et qu'ils ne soient pas comptés deux fois.
+- « {{< lang en >}}Low-carbon electricity{{< /lang >}} » demande de mesurer l'intensité carbone avec les données du réseau local (*location-based*), avant tout achat de certificats ;
+- « {{< lang en >}}Remaining emissions{{< /lang >}} » accepte les certificats pour les émissions restantes, à condition qu'ils correspondent « {{< lang en >}}the time and location of the electricity used{{< /lang >}} », et qu'ils ne soient pas comptés deux fois.
 
 Une garantie d'origine annuelle, achetée dans un autre pays, ne respecte pas cette correspondance de lieu et de moment.
 

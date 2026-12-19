@@ -70,7 +70,7 @@ Profil(s) métier concerné(s) : Responsable de l'hébergement
 
 Un exemple : Equinix avait annoncé en 2022 le raccordement de son centre de données PA10, à Saint-Denis, au réseau de chaleur urbain pour chauffer la piscine municipale ([Next, 19 janvier 2022](https://next.ink/brief-article/pa10-equinix-ouvre-un-dixieme-datacenter-a-saint-denis-avec-recuperation-de-la-chaleur/)). En 2024, cette chaleur contribuait à chauffer le bassin du Centre aquatique olympique ([Fox Business, 8 août 2024](https://www.foxbusiness.com/technology/olympic-swimming-pool-heated-ai-data-center)).
 
-**3. À défaut, vérifier le PUE réel** du site : moins de 1,3, ou 1,2 au plus « by design » pour un site de moins de deux ans (voir le [critère 8.3](../8-3_pue/)). Le RGESN reconnaît qu'un PUE très bas peut rendre la récupération « impossible ou compliquée ».
+**3. À défaut, vérifier le PUE réel** du site : moins de 1,3, ou 1,2 au plus « {{< lang en >}}by design{{< /lang >}} » pour un site de moins de deux ans (voir le [critère 8.3](../8-3_pue/)). Le RGESN reconnaît qu'un PUE très bas peut rendre la récupération « impossible ou compliquée ».
 
 **4. Documenter** dans la déclaration d'écoconception : l'existence de la récupération, sa destination et son ERF, ou, à défaut, le PUE réel avec sa période.
 

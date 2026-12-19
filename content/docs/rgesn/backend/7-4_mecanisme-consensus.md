@@ -78,7 +78,7 @@ Profil(s) métier concerné(s) : Architecte Logiciel, Administrateur Système, D
 
 **2. Sur une blockchain publique, écarter la preuve de travail**, et y écrire le moins possible. Pour prouver l'existence de documents, regrouper leurs empreintes (`SHA-256`) dans un arbre de Merkle et n'inscrire que sa racine, une fois par jour par exemple : une transaction au lieu d'une par document. Aucune donnée personnelle ne va dans la chaîne.
 
-**3. Sur un réseau privé ou de consortium, choisir la preuve d'autorité.** Besu (anciennement Hyperledger Besu), un client Ethereum qui sert aussi aux réseaux privés, recommande QBFT, « the recommended enterprise-grade consensus protocol for private networks ». Il ne prend plus en charge Ethash, sa preuve de travail ([documentation](https://docs.besu-eth.org/private-networks/how-to/configure/consensus)).
+**3. Sur un réseau privé ou de consortium, choisir la preuve d'autorité.** Besu (anciennement Hyperledger Besu), un client Ethereum qui sert aussi aux réseaux privés, recommande QBFT, « {{< lang en >}}the recommended enterprise-grade consensus protocol for private networks{{< /lang >}} ». Il ne prend plus en charge Ethash, sa preuve de travail ([documentation](https://docs.besu-eth.org/private-networks/how-to/configure/consensus)).
 
 **4. Régler la fréquence des blocs**, comme le demande le RGESN. Par défaut, QBFT produit un bloc chaque seconde, même vide, soit 86 400 blocs par jour. Dans le fichier `genesis.json` :
 
@@ -141,7 +141,7 @@ Profil(s) métier concerné(s) : Architecte Logiciel
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Administrateur Système
 
-**Ethereum** est passé de la preuve de travail à la preuve d'enjeu le 15 septembre 2022, lors de la « [Merge](https://ethereum.org/roadmap/merge/) ». D'après l'étude du Crypto Carbon Ratings Institute (CCRI) citée par [ethereum.org](https://ethereum.org/energy-consumption/), ce changement a réduit la consommation électrique annuelle du réseau de « more than 99.988% ».
+**Ethereum** est passé de la preuve de travail à la preuve d'enjeu le 15 septembre 2022, lors de la « [Merge](https://ethereum.org/roadmap/merge/) ». D'après l'étude du Crypto Carbon Ratings Institute (CCRI) citée par [ethereum.org](https://ethereum.org/energy-consumption/), ce changement a réduit la consommation électrique annuelle du réseau de « {{< lang en >}}more than 99.988%{{< /lang >}} ».
 
 La même page compare des consommations annuelles, dont les périmètres diffèrent :
 

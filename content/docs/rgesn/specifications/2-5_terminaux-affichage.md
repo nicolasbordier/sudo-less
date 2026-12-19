@@ -43,7 +43,7 @@ Le service numérique devrait participer à **limiter l'achat de nouveaux termin
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Uniquement lorsque cela est applicable, rendre l'interface du service numérique **adaptable à la taille de l'écran sans perte d'utilisabilité** (« responsive design »).
+Uniquement lorsque cela est applicable, rendre l'interface du service numérique **adaptable à la taille de l'écran sans perte d'utilisabilité** (« {{< lang en >}}responsive design{{< /lang >}} »).
 
 Dans l'objectif d'éviter la multiplication des terminaux pour accéder à différents services, il est recommandé que les services numériques soient **adaptatifs** et capables de s'afficher parfaitement sur le petit écran d'un mobile comme sur le grand écran d'un PC. Il vaut mieux éviter de **dupliquer le service numérique** avec une version spécifique pour chaque terminal. Il est également préférable que les menus soient **utilisables en mode tactile tout autant que via un clavier**.
 
@@ -54,7 +54,7 @@ Lorsque c'est pertinent, le développement du design de la version mobile en pre
 
 Tester les fonctionnalités critiques du service numérique sur différentes tailles d'affichage (ordinateur de bureau, tablette et mobile) :
 
-- Le service doit adapter son mode d'affichage de manière dynamique selon la taille de l'écran (« responsive web design »).
+- Le service doit adapter son mode d'affichage de manière dynamique selon la taille de l'écran (« {{< lang en >}}responsive web design{{< /lang >}} »).
 - Vérifier que les différents composants de type menus soient accessibles via tout type d'interface, y compris tactile ou non, avec ou sans souris.
 - S'assurer de l'affichage complet du service dans une zone de visualisation de **1 200 pixels de large** (ce qui correspond à la définition des écrans d'ordinateurs standard de 17 pouces au format 5/4 avec 80 pixels utilisés par une barre de lancement).
 - Pour les interfaces qui ne permettent pas de faire défiler de haut en bas l'affichage, vérifier l'affichage complet du service dans une zone de visualisation de **720 pixels de hauteur** (écrans d'ordinateur de 800 pixels de haut, avec 80 pixels utilisés par une barre de lancement).
@@ -112,7 +112,7 @@ La condition a été vérifiée le 12 décembre 2026 dans Chromium 158 sur trois
 
 Profil(s) métier concerné(s) : Designer, Développeur
 
-Des patterns de navigation éprouvés permettent de concevoir « mobile first » sans dupliquer l'interface par terminal :
+Des patterns de navigation éprouvés permettent de concevoir « {{< lang en >}}mobile first{{< /lang >}} » sans dupliquer l'interface par terminal :
 
 - **[Priority+](https://bradfrost.com/blog/post/revisiting-the-priority-pattern/)** (Brad Frost) : n'afficher que les liens de navigation prioritaires, et regrouper le reste derrière un bouton « Plus » — le nombre de liens visibles augmente automatiquement avec l'espace disponible, sans jamais dupliquer le menu par taille d'écran. Exemple réel : la navigation par rubriques du site du Guardian.
 - **Tab bar / navigation hub** plutôt que **menu hamburger** dès que possible : selon une [étude du Nielsen Norman Group](https://www.nngroup.com/articles/hamburger-menus/) (2016), masquer la navigation derrière une icône réduit sa découvrabilité de plus de 20 % par rapport à une navigation visible ou partiellement visible — un coût à mettre en balance avec le gain d'espace à l'écran, en particulier sur les petits terminaux visés par ce critère.
@@ -177,7 +177,7 @@ Cette recommandation élargit la question au-delà du seul responsive design, en
 
 Profil(s) métier concerné(s) : Designer, Développeur
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère dans [**« Ensure layouts work for different devices and requirements »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-layouts-work-for-different-devices-and-requirements). Le critère de succès « Device-adaptable » demande un affichage qui fonctionne « across devices and screen sizes such as phones, tablets, laptops, desktops, TVs, and emerging platforms ». « Progressive enhancement » demande de partir d'une base en HTML, sans dépendre du style ni de l'interaction pour les fonctions essentielles, ce qui rejoint le [critère 2.4](../2-4_anciennes-versions-os/).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère dans [**« {{< lang en >}}Ensure layouts work for different devices and requirements{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#ensure-layouts-work-for-different-devices-and-requirements). Le critère de succès « Device-adaptable » demande un affichage qui fonctionne « {{< lang en >}}across devices and screen sizes such as phones, tablets, laptops, desktops, TVs, and emerging platforms{{< /lang >}} ». « {{< lang en >}}Progressive enhancement{{< /lang >}} » demande de partir d'une base en HTML, sans dépendre du style ni de l'interaction pour les fonctions essentielles, ce qui rejoint le [critère 2.4](../2-4_anciennes-versions-os/).
 
 {{% /tab %}}
 {{< /tabs >}}

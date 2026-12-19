@@ -178,9 +178,9 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 
 Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
-La fiche [**« Set goals based on performance and energy impact »**](https://www.w3.org/TR/web-sustainability-guidelines/#set-goals-based-on-performance-and-energy-impact) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande, dans son critère de succès « Performance goals », de « Set clear performance and environmental goals for the project, including limits on requests, elements rendered, or other measurable resource use ».
+La fiche [**« {{< lang en >}}Set goals based on performance and energy impact{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#set-goals-based-on-performance-and-energy-impact) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande, dans son critère de succès « Performance goals », de « {{< lang en >}}Set clear performance and environmental goals for the project, including limits on requests, elements rendered, or other measurable resource use{{< /lang >}} ».
 
-Le W3C retient les mêmes limites que le RGESN (requêtes, ressources consommées) et en ajoute une : le nombre d'**éléments affichés**. Une page peut rester légère à transférer et coûter cher au terminal si elle comporte des milliers d'éléments à mettre en page. Le second critère de la fiche, « Energy intensity », va dans le même sens : les rendus complexes, riches en scripts et en médias, « increase the computational complexity of rendering ».
+Le W3C retient les mêmes limites que le RGESN (requêtes, ressources consommées) et en ajoute une : le nombre d'**éléments affichés**. Une page peut rester légère à transférer et coûter cher au terminal si elle comporte des milliers d'éléments à mettre en page. Le second critère de la fiche, « {{< lang en >}}Energy intensity{{< /lang >}} », va dans le même sens : les rendus complexes, riches en scripts et en médias, « {{< lang en >}}increase the computational complexity of rendering{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}

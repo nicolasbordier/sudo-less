@@ -115,9 +115,9 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT propose des déclencheurs
 
 Profil(s) métier concerné(s) : Porteur de projet, Data Scientist
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) posent une règle proche pour les données, dans la fiche [**« Define the frequency of data refreshes »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « based on user needs, accuracy requirements, and resource efficiency ». Le 9.5 applique la même logique aux modèles.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) posent une règle proche pour les données, dans la fiche [**« {{< lang en >}}Define the frequency of data refreshes{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#define-the-frequency-of-data-refreshes) : fixer le rythme de mise à jour « {{< lang en >}}based on user needs, accuracy requirements, and resource efficiency{{< /lang >}} ». Le 9.5 applique la même logique aux modèles.
 
-Dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), le critère « Environmental responsibilities » demande de mesurer les impacts « throughout their lifecycle » : chaque réentraînement en fait partie.
+Dans la fiche [**« {{< lang en >}}Establish responsible practices around AI and emerging or disruptive technologies{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), le critère « {{< lang en >}}Environmental responsibilities{{< /lang >}} » demande de mesurer les impacts « {{< lang en >}}throughout their lifecycle{{< /lang >}} » : chaque réentraînement en fait partie.
 
 {{% /tab %}}
 {{< /tabs >}}

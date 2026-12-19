@@ -85,7 +85,7 @@ structured-clone : high 2024-09-14
 share : false
 ```
 
-`high`, `low` et `false` correspondent aux statuts « Widely available » (depuis la date indiquée), « Newly available » et « Limited », définis dans l'onglet [« Outils »](#complement-outils). Testé le 30 octobre 2026 avec web-features 3.44.0. Pour vérifier tout le code d'un coup, eslint-plugin-compat, présenté au [critère 2.4](../../specifications/2-4_anciennes-versions-os/), compare les API utilisées à la liste de navigateurs visée.
+`high`, `low` et `false` correspondent aux statuts « {{< lang en >}}Widely available{{< /lang >}} » (depuis la date indiquée), « {{< lang en >}}Newly available{{< /lang >}} » et « Limited », définis dans l'onglet [« Outils »](#complement-outils). Testé le 30 octobre 2026 avec web-features 3.44.0. Pour vérifier tout le code d'un coup, eslint-plugin-compat, présenté au [critère 2.4](../../specifications/2-4_anciennes-versions-os/), compare les API utilisées à la liste de navigateurs visée.
 
 **2. Remplacer une bibliothèque par une API standard**, dans l'esprit de la recommandation n°3 du GR491 (onglet [« INR - GR491 »](#sources-inr-gr491)) :
 
@@ -115,7 +115,7 @@ Testé le 30 octobre 2026 dans Chromium 155 sous Linux, qui n'a pas `navigator.s
 
 **4. Pour une application native**, justifier ce choix dans la déclaration (contrainte technique, matériel cible maîtrisé), comme le demande le moyen de test, avec les versions minimales d'Android et d'iOS (voir l'onglet [« Outils »](#complement-outils)).
 
-**5. Documenter** dans la déclaration d'écoconception : les standards retenus (HTML, CSS, API JavaScript « Widely available »), les exceptions et leur solution de repli.
+**5. Documenter** dans la déclaration d'écoconception : les standards retenus (HTML, CSS, API JavaScript « {{< lang en >}}Widely available{{< /lang >}} »), les exceptions et leur solution de repli.
 
 {{% /tab %}}
 
@@ -130,7 +130,7 @@ Pour vérifier concrètement qu'une API ou une fonctionnalité web est « standa
 
 Côté mobile, trois repères complémentaires :
 
-- [**Can I Use**](https://caniuse.com/) et **Baseline** couvrent aussi les navigateurs mobiles (Chrome Android, Safari iOS, Samsung Internet) : une fonctionnalité « Widely available » l'est aussi sur mobile, pas seulement sur desktop.
+- [**Can I Use**](https://caniuse.com/) et **Baseline** couvrent aussi les navigateurs mobiles (Chrome Android, Safari iOS, Samsung Internet) : une fonctionnalité « {{< lang en >}}Widely available{{< /lang >}} » l'est aussi sur mobile, pas seulement sur desktop.
 - **Android System WebView**, le moteur de rendu utilisé par les applications embarquant du contenu web, est mis à jour **via le Play Store indépendamment de la version d'Android** depuis Android 5 (2014) — un argument concret en faveur du web embarqué : un téléphone bloqué sur une ancienne version d'Android garde un moteur de rendu à jour, contrairement aux API natives figées par la version du système, mais seulement tant que Google prend cette version en charge. Depuis sa version 139 (août 2025), le code de Chromium, sur lequel reposent Chrome et WebView, demande au moins Android 10 ([Chromium](https://groups.google.com/a/chromium.org/g/chromium-dev/c/vEZz0721rUY)).
 - [**PWABuilder**](https://www.pwabuilder.com/) (Microsoft, open source) empaquette une Progressive Web App existante en application installable pour le Play Store, via [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap), et pour l'App Store — utile lorsqu'une présence en magasin d'applications est requise, sans pour autant renoncer à une base de code web unique et interopérable.
 
@@ -162,7 +162,7 @@ La [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_rec
 
 Profil(s) métier concerné(s) : Développeur
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions, et de maintenir cette compatibilité « for as long as reasonably possible ». Elles demandent aussi de tester le service sur des connexions lentes ou instables et sur des terminaux anciens ou peu puissants, comme les critères [2.2](../../specifications/2-2_anciens-terminaux/) et [2.3](../../specifications/2-3_connexion-bas-debit/).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« {{< lang en >}}Provide cross-platform compatibility support{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de documenter les terminaux, systèmes et navigateurs pris en charge, avec leurs plages de versions, et de maintenir cette compatibilité « {{< lang en >}}for as long as reasonably possible{{< /lang >}} ». Elles demandent aussi de tester le service sur des connexions lentes ou instables et sur des terminaux anciens ou peu puissants, comme les critères [2.2](../../specifications/2-2_anciens-terminaux/) et [2.3](../../specifications/2-3_connexion-bas-debit/).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -181,7 +181,7 @@ Ce cas illustre bien la logique du critère : contrairement à d'autres critère
 Deux retours d'expérience chiffrés, documentés par leurs propres équipes d'ingénierie, confirment le gain de légèreté et de compatibilité d'une Web App :
 
 - [**Twitter Lite**](https://web.dev/case-studies/twitter) (2017) : la PWA ne pesait que **600 Ko** contre **23,5 Mo** pour l'application Android native équivalente — 1 à 3 % de sa taille — avec un temps de chargement moyen réduit de 30 % pour les utilisateurs connectés, et jusqu'à 70 % de données en moins grâce à l'optimisation des images.
-- [**Uber (m.uber.com)**](https://www.uber.com/GB/en/blog/m-uber/) (2017) : conçue pour ne peser que **50 Ko** afin de rester utilisable sur des réseaux 2G, l'équipe d'ingénierie la décrit comme « compatible with all modern browsers », avec une expérience proche de l'application sur les terminaux d'entrée de gamme, « including those not supported by our native client ». C'est l'illustration la plus directe du gain de rétrocompatibilité visé par ce critère.
+- [**Uber (m.uber.com)**](https://www.uber.com/GB/en/blog/m-uber/) (2017) : conçue pour ne peser que **50 Ko** afin de rester utilisable sur des réseaux 2G, l'équipe d'ingénierie la décrit comme « {{< lang en >}}compatible with all modern browsers{{< /lang >}} », avec une expérience proche de l'application sur les terminaux d'entrée de gamme, « {{< lang en >}}including those not supported by our native client{{< /lang >}} ». C'est l'illustration la plus directe du gain de rétrocompatibilité visé par ce critère.
 
 Plus radical encore, [Low-tech Magazine](https://solar.lowtechmagazine.com/fr/2018/09/how-to-build-a-low-tech-website/) pousse la même logique de sobriété technologique à l'extrême, tout en restant sur des standards ouverts : site **statique** (pas de génération à chaque visite), pas de framework JavaScript, poids d'images réduit au minimum, aucun logo, aucune vidéo, aucun cookie ni publicité. Le site va jusqu'à être hébergé sur un **serveur alimenté à 100 % à l'énergie solaire** — ce qui implique une disponibilité dépendante de l'ensoleillement, revendiquée comme telle plutôt que masquée (source : [ADEME, État des lieux et perspectives des démarches low-tech — fiche Numérique](https://librairie.ademe.fr/economie-circulaire-et-dechets/5421-demarches-low-tech.html), 2021).
 

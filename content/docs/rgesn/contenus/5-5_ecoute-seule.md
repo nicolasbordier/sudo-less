@@ -44,7 +44,7 @@ Une partie significative du trafic vidéo sur internet est constitué de vidéos
 - Podcasts filmés écoutés et non visionnés ;
 - Émissions écoutées pendant une autre activité.
 
-Le premier objectif est de réduire le trafic en permettant à l'utilisateur de couper son flux vidéo via une option « écoute seule », « audio only », ou « zéro pixel » afin de réduire le trafic généré par la vidéo qui n'est pas regardée.
+Le premier objectif est de réduire le trafic en permettant à l'utilisateur de couper son flux vidéo via une option « écoute seule », « {{< lang en >}}audio only{{< /lang >}} », ou « zéro pixel » afin de réduire le trafic généré par la vidéo qui n'est pas regardée.
 
 Le second objectif est de réduire la consommation d'énergie des terminaux en leur permettant d'activer l'écoute de la piste audio d'une vidéo lorsque l'écran est éteint.
 
@@ -211,11 +211,11 @@ Il rappelle aussi l'inverse : « 85% des vidéos Facebook sont regardées sans l
 
 Profil(s) métier concerné(s) : Responsable IT
 
-L'étude citée dans l'objectif du critère (le RGESN écrit « Priest ») est l'article de Chris Preist, Paul Shabajee et Daniel Schien, [**« Evaluating Sustainable Interaction Design of Digital Services: The Case of YouTube »**](https://research-information.bris.ac.uk/en/publications/evaluating-sustainable-interaction-design-of-digital-services-the/) (CHI 2019). Selon son résumé et le [communiqué de l'université de Bristol](https://www.sciencedaily.com/releases/2019/05/190506080833.htm) :
+L'étude citée dans l'objectif du critère (le RGESN écrit « Priest ») est l'article de Chris Preist, Paul Shabajee et Daniel Schien, [**« {{< lang en >}}Evaluating Sustainable Interaction Design of Digital Services: The Case of YouTube{{< /lang >}} »**](https://research-information.bris.ac.uk/en/publications/evaluating-sustainable-interaction-design-of-digital-services-the/) (CHI 2019). Selon son résumé et le [communiqué de l'université de Bristol](https://www.sciencedaily.com/releases/2019/05/190506080833.htm) :
 
-- la diffusion de YouTube représentait environ **10 MtCO2e** en 2016, « approximately that of a city the size of Glasgow » ;
+- la diffusion de YouTube représentait environ **10 MtCO2e** en 2016, « {{< lang en >}}approximately that of a city the size of Glasgow{{< /lang >}} » ;
 - ne plus envoyer d'images à ceux qui ne font qu'écouter économiserait **100 à 500 ktCO2e** par an, soit **1 à 5 %** de ce total ;
-- « most of the energy is used in the network, particularly the mobile network ».
+- « {{< lang en >}}most of the energy is used in the network, particularly the mobile network{{< /lang >}} ».
 
 C'est une **estimation**, fondée sur des données publiques, pas la mesure d'un bouton existant. Elle chiffre le trafic évité ; l'écran éteint, second objectif du critère, s'y ajoute côté terminal.
 
@@ -225,9 +225,9 @@ C'est une **estimation**, fondée sur des données publiques, pas la mesure d'un
 
 Profil(s) métier concerné(s) : Développeur
 
-La fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recommande l'API Page Visibility, celle qui détecte qu'une vidéo n'est plus affichée. Mais son exemple **met en pause** le média quand la page est masquée. Le RGESN demande autre chose : **continuer le son et arrêter l'image**. Pour une vidéo écoutée pendant une autre activité, la pause supprimerait l'usage au lieu de l'alléger.
+La fiche [**« {{< lang en >}}Use sustainable JavaScript and APIs{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recommande l'API Page Visibility, celle qui détecte qu'une vidéo n'est plus affichée. Mais son exemple **met en pause** le média quand la page est masquée. Le RGESN demande autre chose : **continuer le son et arrêter l'image**. Pour une vidéo écoutée pendant une autre activité, la pause supprimerait l'usage au lieu de l'alléger.
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) demande d'« offer lower-bandwidth alternatives » : la version audio d'une vidéo en est une.
+La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) demande d'« {{< lang en >}}offer lower-bandwidth alternatives{{< /lang >}} » : la version audio d'une vidéo en est une.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -245,9 +245,9 @@ La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR
 
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Non validé »** (évaluation du 28 mai 2024) : « Nos interviews vidéos sont aussi disponible au format podcast mais nous n'avons pas intégré visuellement cette possibilité sur le média. » Si ces interviews sont des vidéos YouTube intégrées, un lecteur de l'épisode sous chaque vidéo, sans préchargement de la vidéo, suffirait au moyen de test.
 
-[PeerTube](https://joinpeertube.org/), le logiciel libre de diffusion vidéo de Framasoft, intègre le mode « écoute seule » depuis sa version 6.3.0. D'après son [journal des modifications](https://github.com/Chocobozzz/PeerTube/blob/develop/CHANGELOG.md), quand l'administrateur sépare les flux audio et vidéo, « an "Audio only" resolution is available in the HLS player ». L'option est désactivée par défaut (`split_audio_and_video: false` dans le [fichier de configuration](https://github.com/Chocobozzz/PeerTube/blob/develop/config/production.yaml.example)). D'après l'API publique de quatre instances en version 8.3.1, constaté le 20 octobre 2026 :
+[PeerTube](https://joinpeertube.org/), le logiciel libre de diffusion vidéo de Framasoft, intègre le mode « écoute seule » depuis sa version 6.3.0. D'après son [journal des modifications](https://github.com/Chocobozzz/PeerTube/blob/develop/CHANGELOG.md), quand l'administrateur sépare les flux audio et vidéo, « {{< lang en >}}an "Audio only" resolution is available in the HLS player{{< /lang >}} ». L'option est désactivée par défaut (`split_audio_and_video: false` dans le [fichier de configuration](https://github.com/Chocobozzz/PeerTube/blob/develop/config/production.yaml.example)). D'après l'API publique de quatre instances en version 8.3.1, constaté le 20 octobre 2026 :
 
-| Instance | Flux audio séparé (« Audio only » dans le lecteur) | Résolution audio seule « 0p » | Exemple |
+| Instance | Flux audio séparé (« {{< lang en >}}Audio only{{< /lang >}} » dans le lecteur) | Résolution audio seule « 0p » | Exemple |
 |---|---|---|---|
 | [peertube.fr](https://peertube.fr/) | Oui | Non | Vidéo de 6 min : 50,7 Mo d'image en 720p, 5,9 Mo de son |
 | [Framatube](https://framatube.org/) | Non | Oui | Entretien de 56 min : 595 Mo en 720p, 55 Mo en audio seul |

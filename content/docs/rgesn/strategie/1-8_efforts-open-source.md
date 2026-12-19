@@ -156,7 +156,7 @@ Cette politique de « open source par défaut » illustre concrètement l'esprit
 
 Profil(s) métier concerné(s) : Porteur de projet, Responsable Développement
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C vont plus loin que l'usage de logiciels libres dans [**« Use and contribute to open source »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-and-contribute-to-open-source) : définir une politique open source (choix, validation et publication des composants) qui favorise la réutilisation et évite les doublons, et contribuer régulièrement aux projets communautaires « through code, time, or financial support ».
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C vont plus loin que l'usage de logiciels libres dans [**« {{< lang en >}}Use and contribute to open source{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-and-contribute-to-open-source) : définir une politique open source (choix, validation et publication des composants) qui favorise la réutilisation et évite les doublons, et contribuer régulièrement aux projets communautaires « {{< lang en >}}through code, time, or financial support{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -178,7 +178,7 @@ Ce contraste rappelle que ce critère, noté « Fort » en difficulté, se trait
 
 Le rapport [« Apports du logiciel libre à la durabilité des équipements »](https://code.gouv.fr/docs/2023_01_RapportIndiceDurabilite.pdf) (Pierre-Yves Gibello/OW2 pour la DINUM, janvier 2023) documente, avec des témoignages d'entreprises et d'associations, le lien direct entre ce critère et l'**allongement de la durée de vie du matériel** évoqué dans l'objectif de la fiche RGESN :
 
-- **Fairphone** a mis à jour son Fairphone 2, sorti en 2015, vers Android 9, en compilant lui-même le système « without any support from chip-maker Qualcomm », ce que permet le code ouvert d'Android. Des systèmes libres comme /e/OS, vendus avec support par [Murena](https://murena.com/), prolongent de même la vie des smartphones.
+- **Fairphone** a mis à jour son Fairphone 2, sorti en 2015, vers Android 9, en compilant lui-même le système « {{< lang en >}}without any support from chip-maker Qualcomm{{< /lang >}} », ce que permet le code ouvert d'Android. Des systèmes libres comme /e/OS, vendus avec support par [Murena](https://murena.com/), prolongent de même la vie des smartphones.
 - **ATF** (entreprise de l'économie sociale et solidaire, 350 000 ordinateurs reconditionnés par an) : son ex-directeur du développement témoigne — « sur un vieux Core 2 Duo, Windows ne passe plus, et ça fonctionne très bien sous Linux » — imputant le problème à une stratégie conjointe d'obsolescence programmée entre constructeurs et éditeurs d'OS propriétaires.
 - **Fréco / Electrocycle** estime que 100 % des ordinateurs populaires de 2004 à 2015 restent exploitables et à jour avec un système libre, contre 0 % avec Windows.
 - Le réseau **Ordi3.0** (302 structures labellisées en 2025, 300 000 ordinateurs reconditionnés/an) cite un de ses labellisés faisant durer des postes jusqu'à **18 ans** grâce à un système d'exploitation et une suite logicielle open source.

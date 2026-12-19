@@ -82,6 +82,9 @@ jobs:
         run: |
           python3 -m venv "${{ runner.temp }}/venv"
           "${{ runner.temp }}/venv/bin/pip" install --quiet fonttools==4.66.1 brotli==1.2.0 tinycss2==1.5.1 websocket-client==1.9.2
+      - name: Mark quotations
+        run: |
+          python3 scripts/mark-quotes.py public
       - name: Purge unused CSS
         run: |
           "${{ runner.temp }}/venv/bin/python" scripts/purge-css.py public

@@ -86,7 +86,7 @@ document.querySelector('#me-localiser').addEventListener('click', () => {
 });
 ```
 
-D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition), `enableHighAccuracy: true` peut entraîner « increased power consumption (with a GPS chip on a mobile device for example) » ; `false`, la valeur par défaut, laisse l'appareil économiser ses ressources. C'est le « mode dégradé » du RGESN. Pour un suivi continu (`watchPosition`), appeler `clearWatch()` dès qu'il ne sert plus.
+D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition), `enableHighAccuracy: true` peut entraîner « {{< lang en >}}increased power consumption (with a GPS chip on a mobile device for example){{< /lang >}} » ; `false`, la valeur par défaut, laisse l'appareil économiser ses ressources. C'est le « mode dégradé » du RGESN. Pour un suivi continu (`watchPosition`), appeler `clearWatch()` dès qu'il ne sert plus.
 
 **3. Arrêter le capteur dès qu'il ne sert plus.** Retirer la vidéo de la page ne coupe pas la caméra. Testé dans Chromium 155 : deux secondes après le retrait de l'élément `<video>`, la piste est toujours active (`live`) ; seul `stop()` la passe à `ended`.
 
@@ -130,13 +130,13 @@ Profil(s) métier concerné(s) : Développeur
 | Configuration | Résultat |
 |---|---|
 | Sans en-tête | Position obtenue |
-| `Permissions-Policy: geolocation=()` | Refus immédiat, sans fenêtre : « Geolocation has been disabled in this document by permissions policy » |
+| `Permissions-Policy: geolocation=()` | Refus immédiat, sans fenêtre : « {{< lang en >}}Geolocation has been disabled in this document by permissions policy{{< /lang >}} » |
 | `Permissions-Policy: geolocation=(self)` | Position obtenue |
 | iframe d'une autre origine, sans attribut `allow` | Refus immédiat |
 | iframe d'une autre origine, avec `allow="geolocation"` | Position obtenue |
 | Même iframe, page en `geolocation=(self)` | Refus immédiat |
 
-Les iframes d'autres origines sont donc protégées par défaut. L'en-tête verrouille surtout les scripts tiers chargés dans la page elle-même, et documente les capteurs que le service utilise. D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy), une liste vide `()` désactive la fonctionnalité « in top-level and nested browsing contexts ».
+Les iframes d'autres origines sont donc protégées par défaut. L'en-tête verrouille surtout les scripts tiers chargés dans la page elle-même, et documente les capteurs que le service utilise. D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy), une liste vide `()` désactive la fonctionnalité « {{< lang en >}}in top-level and nested browsing contexts{{< /lang >}} ».
 
 **Le code d'un capteur n'est pas son usage.** Chercher `geolocation` dans le JavaScript d'un service ne suffit pas : celui de DiaLog contient tout le code de géolocalisation de MapLibre, sans jamais l'appeler (voir les retours d'expériences). Le contrôle porte sur les appels réels.
 
@@ -146,7 +146,7 @@ Les iframes d'autres origines sont donc protégées par défaut. L'en-tête verr
 
 Profil(s) métier concerné(s) : Développeur
 
-Les mêmes règles valent pour une application Android ou iOS. Le référentiel [Best Practices Mobile](https://github.com/cnumr/best-practices-mobile) du CNUMR les décrit comme des défauts de code : capteur laissé actif quand l'application passe en arrière-plan (« Sensor Leak »), géolocalisation plus précise ou plus fréquente que nécessaire (« Thrifty Geolocation »), événements de capteur livrés un par un (« Sensor Coalesce »). Avec les API actuelles :
+Les mêmes règles valent pour une application Android ou iOS. Le référentiel [Best Practices Mobile](https://github.com/cnumr/best-practices-mobile) du CNUMR les décrit comme des défauts de code : capteur laissé actif quand l'application passe en arrière-plan (« {{< lang en >}}Sensor Leak{{< /lang >}} »), géolocalisation plus précise ou plus fréquente que nécessaire (« {{< lang en >}}Thrifty Geolocation{{< /lang >}} »), événements de capteur livrés un par un (« {{< lang en >}}Sensor Coalesce{{< /lang >}} »). Avec les API actuelles :
 
 | Règle | Android | iOS |
 |---|---|---|
@@ -198,8 +198,8 @@ Profil(s) métier concerné(s) : Développeur
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ne parlent pas des capteurs, mais deux critères de succès s'y appliquent :
 
-- « API requests », dans la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) : « Only call client-side or server-side APIs when needed » ;
-- « Data ownership », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : « Only collect and retain personal data for a defined purpose and for no longer than necessary ».
+- « {{< lang en >}}API requests{{< /lang >}} », dans la fiche [**« {{< lang en >}}Use sustainable JavaScript and APIs{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) : « {{< lang en >}}Only call client-side or server-side APIs when needed{{< /lang >}} » ;
+- « {{< lang en >}}Data ownership{{< /lang >}} », dans la fiche [**« {{< lang en >}}Promote responsible data practices{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : « {{< lang en >}}Only collect and retain personal data for a defined purpose and for no longer than necessary{{< /lang >}} ».
 
 Une position, une image ou un son sont des données personnelles : l'objectif du 6.6 rejoint ici le RGPD et le [critère 1.6](../../strategie/1-6_collecte-donnees/).
 

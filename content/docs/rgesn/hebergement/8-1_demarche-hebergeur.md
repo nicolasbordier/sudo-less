@@ -52,7 +52,7 @@ Sélectionner un hébergeur transparent sur son empreinte environnementale et ay
 - Type de refroidissement minimisant la consommation de l'environnement technique en fluides frigorigènes, en eau et en énergie ;
 - Mécanisme de récupération de la chaleur fatale ;
 - Mise en place d'efforts d'amélioration de la performance énergétique de l'hébergement via une certification ISO 50001 ;
-- Analyse d'impact environnemental du « move to cloud » pour les acteurs ayant leurs serveurs on premise voire calculettes proposées par les fournisseurs en amont de la migration ;
+- Analyse d'impact environnemental du « {{< lang en >}}move to cloud{{< /lang >}} » pour les acteurs ayant leurs serveurs on premise voire calculettes proposées par les fournisseurs en amont de la migration ;
 - Politique de construction du centre de données et minimisation de l'artificialisation des sols ;
 - Charte, politique RSE certifiée etc.
 
@@ -167,10 +167,10 @@ Pour un centre de données de cette taille, l'hébergeur n'a donc plus de raison
 
 Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'hébergement
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent l'hébergement dans la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting). Deux de ses critères de succès correspondent au 8.1 :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent l'hébergement dans la fiche [**« {{< lang en >}}Use sustainable hosting{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting). Deux de ses critères de succès correspondent au 8.1 :
 
-- « Provider selection » demande de privilégier les fournisseurs qui publient « their environmental policies and related performance indicators » : PUE, WUE, CUE, part d'électricité renouvelable, engagements de réduction et pratiques de maintenance du matériel ;
-- « Efficient operation » demande de suivre ces indicateurs dans la durée, que l'hébergement soit externe ou interne.
+- « {{< lang en >}}Provider selection{{< /lang >}} » demande de privilégier les fournisseurs qui publient « {{< lang en >}}their environmental policies and related performance indicators{{< /lang >}} » : PUE, WUE, CUE, part d'électricité renouvelable, engagements de réduction et pratiques de maintenance du matériel ;
+- « {{< lang en >}}Efficient operation{{< /lang >}} » demande de suivre ces indicateurs dans la durée, que l'hébergement soit externe ou interne.
 
 {{% /tab %}}
 {{< /tabs >}}

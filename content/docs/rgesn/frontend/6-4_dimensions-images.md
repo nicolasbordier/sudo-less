@@ -129,7 +129,7 @@ console.table(lignes.sort((a, b) => b.rapport - a.rapport));
 console.log(`${lignes.filter((l) => l.rapport <= 1.5).length} / ${lignes.length} images matricielles à moins de 1,5 fois leur taille utile (densité ${dpr})`);
 ```
 
-Les images d'arrière-plan CSS, que ni ce script ni l'indicateur « Improve image delivery » de [Lighthouse 13](https://developer.chrome.com/blog/moving-lighthouse-to-insights) ne contrôlent, se vérifient dans l'onglet **Réseau**. [RespImageLint](https://ausi.github.io/respimagelint/) signale en plus les `sizes` qui ne correspondent pas à la mise en page.
+Les images d'arrière-plan CSS, que ni ce script ni l'indicateur « {{< lang en >}}Improve image delivery{{< /lang >}} » de [Lighthouse 13](https://developer.chrome.com/blog/moving-lighthouse-to-insights) ne contrôlent, se vérifient dans l'onglet **Réseau**. [RespImageLint](https://ausi.github.io/respimagelint/) signale en plus les `sizes` qui ne correspondent pas à la mise en page.
 
 **7. Documenter** dans la déclaration d'écoconception. Par exemple : « Logos et pictogrammes en SVG. Photos en quatre largeurs avec `srcset` et `sizes`, densité plafonnée à 2. Images des contributeurs réduites à 1 920 pixels à l'enregistrement. Contrôle à chaque mise en production sur trois contextes d'affichage : aucune image matricielle à plus de 1,5 fois sa largeur utile. »
 
@@ -151,7 +151,7 @@ Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 **`sizes="auto"` lit la vraie largeur**, mais seulement avec `loading="lazy"`, quand l'image est chargée après la mise en page. Pour les navigateurs qui ne le prennent pas en charge ([MDN](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/img#sizes)), on garde une liste après `auto` : `sizes="auto, (min-width: 62em) 600px, 100vw"`. WordPress l'ajoute de lui-même depuis sa [version 6.7](https://make.wordpress.org/core/2024/10/18/auto-sizes-for-lazy-loaded-images-in-wordpress-6-7/).
 
-**La densité 3, un surcoût que l'œil ne voit pas.** En 2019, Twitter a plafonné ses images à la densité 2 : d'après son [blog d'ingénierie](https://blog.x.com/engineering/en_us/topics/infrastructure/2019/capping-image-fidelity-on-ultra-high-resolution-devices), elles se chargeaient alors « roughly 33% faster while using 1/3rd less data, and with no visible quality change ». Mesurée le 21 octobre 2026 sur un smartphone de 390 × 844 pixels, la page d'accueil du Musée d'arts de Nantes donne :
+**La densité 3, un surcoût que l'œil ne voit pas.** En 2019, Twitter a plafonné ses images à la densité 2 : d'après son [blog d'ingénierie](https://blog.x.com/engineering/en_us/topics/infrastructure/2019/capping-image-fidelity-on-ultra-high-resolution-devices), elles se chargeaient alors « {{< lang en >}}roughly 33% faster while using 1/3rd less data, and with no visible quality change{{< /lang >}} ». Mesurée le 21 octobre 2026 sur un smartphone de 390 × 844 pixels, la page d'accueil du Musée d'arts de Nantes donne :
 
 | Densité de l'écran | Poids des 11 photos | Poids de la page |
 |---|---:|---:|
@@ -226,9 +226,9 @@ Le guide renvoie aussi à [« La petite clinique des images responsives »](http
 
 Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande : « Resize, optimize, and compress media for different screen sizes, devices, and user needs. »
+La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande : « {{< lang en >}}Resize, optimize, and compress media for different screen sizes, devices, and user needs.{{< /lang >}} »
 
-Les mots « user needs » vont plus loin que le RGESN : une personne qui agrandit la page pour la lire a besoin d'images plus nettes. Plafonner la résolution des images (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)) est donc un choix à faire en connaissance de cause.
+Les mots « {{< lang en >}}user needs{{< /lang >}} » vont plus loin que le RGESN : une personne qui agrandit la page pour la lire a besoin d'images plus nettes. Plafonner la résolution des images (voir l'onglet [« Densité d'écran et srcset »](#complement-densite-decran-et-srcset)) est donc un choix à faire en connaissance de cause.
 
 {{% /tab %}}
 {{< /tabs >}}

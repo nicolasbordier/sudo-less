@@ -8,6 +8,28 @@ title = 'Sudo Less'
 [markup.goldmark.parser.attribute]
     block = true
 
+# HTML conservé dans le Markdown : sans lui, Goldmark retire la balise <span lang="en"> que le shortcode
+# lang insère dans les onglets ({{% tab %}}, rendus en Markdown) (critère RGAA 8.7). Vérifié le
+# 19 décembre 2026 : le site généré était identique, octet pour octet, avec et sans ce réglage
+[markup.goldmark.renderer]
+    unsafe = true
+
+# Menu de l'en-tête de l'accueil et de la page 404, qui n'ont ni menu latéral ni recherche :
+# avec le plan du site, deux systèmes de navigation sur chaque page (critère RGAA 12.1)
+[menus]
+    [[menus.primary]]
+        name = "Documentation"
+        url = "docs/"
+        weight = 10
+    [[menus.primary]]
+        name = "Critères RGESN"
+        url = "docs/rgesn/"
+        weight = 20
+    [[menus.primary]]
+        name = "Plan du site"
+        url = "docs/a-propos/plan-du-site/"
+        weight = 30
+
 [module]
     [[module.imports]]
         path = "github.com/colinwilson/lotusdocs"

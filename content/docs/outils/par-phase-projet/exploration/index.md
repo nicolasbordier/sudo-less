@@ -4,7 +4,7 @@ title: "Exploration"
 description: "Tableau récapitulatif des outils spécifiques à la phase d'exploration : questionner l'utilité, définir les cibles utilisatrices et fixer des objectifs, avant tout développement."
 icon: "explore"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-06T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -30,7 +30,7 @@ Les **outils prioritaires** sont à mettre en place en premier : gratuits, utile
 | Outil | Critère RGESN | Rôle typique | Ce qu'il apporte | Gratuit ? |
 |---|---|---|---|---|
 | [Guide de questionnement](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html) (ADEME/Ouishare) | 1.1 | Porteur de projet | Ouvre un espace de discussion en équipe sur le sens et l'utilité du recours au numérique | Oui (sur inscription) |
-| [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco/DINUM) | 1.1 (transverse) | Porteur de projet / RSE | Auto-évaluation sur les 79 critères RGESN, badge et export pour la déclaration | Oui |
+| [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco/DINUM) | 1.1 (transverse) | Porteur de projet / RSE | Auto-évaluation sur les 79 critères RGESN (version 2022), badge et export pour la déclaration | Oui |
 | [Impact Poker](https://www.suricats-consulting.com/impact-poker-agile-engage/) (Suricats Consulting) | 1.1 | Équipe projet | Planning poker appliqué à l'impact environnemental et social de chaque user story, lors des rituels agiles | Oui (CC BY-SA) |
 | [Tarot Cards of Tech](https://tarotcardsoftech.artefactgroup.com/) (Artefact) | 1.1 | Équipe projet / UX Designer | Jeu de cartes qui révèle, dès le cadrage, les conséquences involontaires d'un produit | Oui |
 | [monACVnumérique.fr](https://globalecoconcept.com/outil/) | 1.1 | Porteur de projet | ACV simplifiée en une dizaine de questions, pour un premier ordre de grandeur des impacts du service | Non précisé par l'éditeur |

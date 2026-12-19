@@ -155,7 +155,7 @@ Les équipes peuvent également solliciter gratuitement l'accompagnement d'exper
 
 Profil(s) métier concerné(s) : Porteur de projet, Chef de produit marketing
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« Understand user requirements or constraints »**](https://www.w3.org/TR/web-sustainability-guidelines/#understand-user-requirements-or-constraints), d'identifier « the primary and secondary users, and affected communities », puis de s'appuyer sur la recherche, les tests, la mesure d'audience et les avis pour comprendre leurs besoins. Elles ajoutent d'impliquer les utilisateurs tout au long du projet (« Involve users throughout the project »).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C demandent, dans [**« {{< lang en >}}Understand user requirements or constraints{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#understand-user-requirements-or-constraints), d'identifier « {{< lang en >}}the primary and secondary users, and affected communities{{< /lang >}} », puis de s'appuyer sur la recherche, les tests, la mesure d'audience et les avis pour comprendre leurs besoins. Elles ajoutent d'impliquer les utilisateurs tout au long du projet (« {{< lang en >}}Involve users throughout the project{{< /lang >}} »).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -179,7 +179,7 @@ Exemples de services numériques ayant documenté leurs cibles utilisatrices dan
 
 Profil(s) métier concerné(s) : Porteur de projet
 
-La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) (février 2026) consacre sa première étape, « Requirements gathering, definition and prioritisation », à l'identification des utilisateurs et de leurs besoins : voir l'onglet [« Normes internationales »](../1-1_evaluation-utilite/#plus-loin-normes-internationales) du critère 1.1.
+La spécification technique [ISO/IEC TS 20125-1](https://www.iso.org/fr/standard/86105.html) (février 2026) consacre sa première étape, « {{< lang en >}}Requirements gathering, definition and prioritisation{{< /lang >}} », à l'identification des utilisateurs et de leurs besoins : voir l'onglet [« Normes internationales »](../1-1_evaluation-utilite/#plus-loin-normes-internationales) du critère 1.1.
 
 {{% /tab %}}
 

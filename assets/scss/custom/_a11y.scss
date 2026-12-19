@@ -82,3 +82,77 @@
 .docs-content hr + h3 {
     margin-top: 3.9375rem;
 }
+
+// Couleurs des blocs de code (critère 3.2). Hugo colore le code en ligne avec le style Monokai
+// de Chroma, sur le fond bleu nuit du thème (#212d63, #212529 en mode sombre). Trois couleurs
+// n'atteignaient pas 4,5:1 : les mots-clés roses (3,4:1), les commentaires (2,6:1) et les
+// erreurs d'analyse (1,5:1). Elles sont éclaircies dans la même teinte : 4,9:1 et 5,2:1 au
+// moins. Les attributs style sont écrits par Hugo, sans guillemets une fois minifiés
+pre span[style*="color:#f92672"],
+pre span[style*="color:#960050"] {
+    color: #ff6f9a !important;
+    background-color: transparent !important;
+}
+
+pre span[style*="color:#75715e"] {
+    color: #a8a48c !important;
+}
+
+// Bouton « Contribuer » du haut de l'accueil, sur fond noir (critère 3.2) : bleu éclairci,
+// 5,5:1 au lieu de 4,3:1. Au survol, le texte blanc sur fond bleu du thème reste à 4,8:1
+#hero .btn-outline-primary:not(:hover):not(:active) {
+    color: #2e7dff;
+    border-color: #2e7dff;
+}
+
+// Titres des cartes des pages de sommaire, passés de <p> à <h2> (critère 9.1) : même couleur
+// et même interligne qu'avant, au lieu de ceux des titres du contenu
+.docs-content .main-content h2.card-title {
+    color: var(--card-title-color);
+    line-height: 1.6;
+}
+
+// Citations (critère 9.4) : à la publication, scripts/mark-quotes.py balise en <q> le texte
+// entre guillemets et retire les guillemets du HTML, comme le demande la norme HTML. Le
+// navigateur les affiche à nouveau : guillemets français avec espace insécable, y compris pour
+// une citation dans une citation et pour une citation en anglais dans le texte français
+q {
+    quotes: "«\00a0" "\00a0»" "«\00a0" "\00a0»";
+}
+
+// Menu de l'en-tête de l'accueil, sur le fond noir du haut de page tant que la page n'a pas
+// défilé (au-delà de 991 px ; en dessous, l'en-tête est blanc) : contour de focus blanc
+@media (min-width: 992px) {
+    #topnav:not(.nav-sticky) .nav-light :focus-visible {
+        outline-color: #fff !important;
+    }
+}
+
+// Cartes des pages de sommaire, balisées en liste (critère 9.3) : sans la puce, le retrait et
+// l'interligne que le thème donne aux listes du contenu, pour garder leur apparence d'avant
+.docs-content .main-content ul.liste-cartes {
+    line-height: var(--bs-body-line-height);
+
+    > li {
+        padding-left: calc(var(--bs-gutter-x) * 0.5);
+        color: inherit;
+
+        &::before {
+            content: none;
+        }
+    }
+}
+
+// Bouton du menu mobile de l'accueil : ses barres sont dans un <span class="lines"> et non un
+// <div> comme dans le thème, car un bouton ne peut contenir que du texte (critère 8.2). La règle
+// du thème qui colore les span du bouton ne doit pas remplir ce conteneur
+#topnav .navbar-toggle .lines {
+    background-color: transparent;
+    margin-bottom: 0;
+}
+
+// Élément qui reçoit le focus au clavier : le navigateur le fait défiler au-dessus du bouton
+// « Revenir en haut de la page », fixé en bas à droite, et non dessous (critère 10.7)
+html {
+    scroll-padding-bottom: 4.5rem;
+}

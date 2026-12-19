@@ -33,7 +33,9 @@
                     {{ with .badge }}
                     <span class="badge {{ if eq .pill true }}rounded-pill{{ end }} bg-{{ if eq .soft true }}soft-{{ else }}hard-{{ end }}{{ .color }} mb-1">{{ .text }}</span>
                     {{ end }}
-                    <h4 class="heading mt-0 mb-3">
+                    {{- /* sudo-less : titre principal de l'accueil en <h1> (critère RGAA 9.1) ; la taille
+                           reste celle du thème, fixée par la classe heading */}}
+                    <h1 class="heading mt-0 mb-3">
                         {{ with .titleLogo }}
                             {{ $path := .path | default "images" }}
                             {{ $filename := .filename }}
@@ -44,7 +46,8 @@
                                 <span>
                                     {{ with $image := resources.Get $path }}
                                         {{ if eq .MediaType.SubType "svg" }}
-                                            {{ .Content | safeHTML }}
+                                            {{- /* sudo-less : logo décoratif, le titre est écrit juste après (critère RGAA 1.2) */}}
+                                            {{ replace .Content "<svg" "<svg aria-hidden=\"true\" focusable=\"false\"" 1 | safeHTML }}
                                         {{ else }}
                                             {{ with .Resize (printf "%dx%d webp q85 drawing Lanczos" .Width .Height) }}
                                                 <img src="{{ .RelPermalink }}" alt="{{ $alt }}" height="{{ $height }}">
@@ -55,7 +58,7 @@
                             {{ end }}
                         {{ end }}
                         {{ with .title }}{{ . }}{{ end }}
-                    </h4>
+                    </h1>
                     {{ with .subtitle }}
                     <p class="para-desc text-muted mb-0">{{ . | markdownify }}</p>
                     {{ end }}
@@ -64,7 +67,7 @@
                         {{ with .ctaButton }}
                             <a href="{{ relLangURL .url }}" class="btn btn-lg btn-primary me-2 mt-2">
                                 {{ with .icon }}
-                                    <span class="material-icons align-middle">{{ . }}</span>
+                                    <span class="material-icons align-middle" aria-hidden="true">{{ . }}</span>
                                 {{ end }}
                                 {{ with .btnText }}
                                     {{ . }}
@@ -74,7 +77,7 @@
                         {{ with .cta2Button }}
                         <a href="{{ relLangURL .url }}" class="btn btn-lg btn-outline-primary mt-2">
                             {{ with .icon }}
-                                <span class="material-icons align-middle">{{ . }}</span>
+                                <span class="material-icons align-middle" aria-hidden="true">{{ . }}</span>
                             {{ end }}
                             {{ with .btnText }}
                                 {{ . }}

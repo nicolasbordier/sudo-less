@@ -214,7 +214,7 @@ L'Arcom ne fixe pas de définition maximale : le RGESN la complète avec ses pla
 
 Profil(s) métier concerné(s) : Développeur, Porteur de projet
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande : « Ensure users can control playback and resolution » et « Provide the option to disable data-intensive media or offer lower-bandwidth alternatives ». Le RGESN va plus loin : des plafonds chiffrés, un mode sobre **mémorisé** et une définition **par défaut** déjà plafonnée.
+La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demande : « {{< lang en >}}Ensure users can control playback and resolution{{< /lang >}} » et « {{< lang en >}}Provide the option to disable data-intensive media or offer lower-bandwidth alternatives{{< /lang >}} ». Le RGESN va plus loin : des plafonds chiffrés, un mode sobre **mémorisé** et une définition **par défaut** déjà plafonnée.
 
 {{% /tab %}}
 {{< /tabs >}}

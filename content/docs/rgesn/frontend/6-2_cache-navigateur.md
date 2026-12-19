@@ -91,7 +91,7 @@ location /compte/ {
 }
 ```
 
-Attention à une règle de Nginx : d'après sa [documentation](https://nginx.org/en/docs/http/ngx_http_headers_module.html), les directives `add_header` d'un niveau supérieur ne s'appliquent que « if and only if there are no add_header directives defined on the current level ». Un `add_header` dans un bloc `location` fait donc disparaître les en-têtes de sécurité définis au niveau `server`, sauf à les répéter (ou à utiliser `add_header_inherit`, depuis Nginx 1.29.3).
+Attention à une règle de Nginx : d'après sa [documentation](https://nginx.org/en/docs/http/ngx_http_headers_module.html), les directives `add_header` d'un niveau supérieur ne s'appliquent que « {{< lang en >}}if and only if there are no add_header directives defined on the current level{{< /lang >}} ». Un `add_header` dans un bloc `location` fait donc disparaître les en-têtes de sécurité définis au niveau `server`, sauf à les répéter (ou à utiliser `add_header_inherit`, depuis Nginx 1.29.3).
 
 **3. Mettre en cache les réponses d'API stables** (fiches RWEB 0072 et 0021). Le plus simple est d'envoyer un `Cache-Control` depuis l'API elle-même : `fetch()` utilise le cache HTTP du navigateur, sans code supplémentaire.
 
@@ -110,7 +110,7 @@ Le stockage local (`localStorage`, IndexedDB) ne se justifie que pour des donné
 **5. Tester au-delà de la visite immédiate.** Le test du RGESN, revenir sur le service et vérifier que les contenus viennent du cache, est réussi par presque tous les sites quand on revient dans la minute : même un fichier sans `Cache-Control` est réutilisé, pour une durée que le navigateur déduit de sa date de modification (voir l'onglet [« Ce que disent les en-têtes HTTP »](#complement-ce-que-disent-les-en-tetes-http)). Pour juger une stratégie :
 
 - dans les outils de développement, onglet **Réseau**, ajouter la colonne `Cache-Control` (clic droit sur les en-têtes de colonnes, « En-têtes de réponse ») et vérifier la valeur de chaque type de ressource ;
-- revenir sur le service le lendemain, ou après une mise en production : la colonne « Taille » signale un fichier réutilisé depuis le cache par la mention « cache du disque » (« disk cache » en anglais), et le statut 304 une revalidation ;
+- revenir sur le service le lendemain, ou après une mise en production : la colonne « Taille » signale un fichier réutilisé depuis le cache par la mention « cache du disque » (« {{< lang en >}}disk cache{{< /lang >}} » en anglais), et le statut 304 une revalidation ;
 - en ligne de commande, `curl -sI https://exemple.fr/build/app.css | grep -i cache-control`.
 
 **6. Documenter** la stratégie dans la déclaration d'écoconception. Par exemple : « Fichiers statiques versionnés (CSS, JavaScript, polices, images d'interface) : un an (`immutable`). Pages HTML : revalidation à chaque visite (`no-cache`). Espace connecté : aucun cache (`no-store`). Liste des communes : un jour. Pas de mode hors ligne, le service étant consulté ponctuellement. »
@@ -130,7 +130,7 @@ Le cache du navigateur obéit aux en-têtes envoyés par le serveur, définis pa
 | `Cache-Control: no-cache` + `ETag` | Conservé, mais revalidé à chaque usage : 304 sans contenu s'il n'a pas changé | Pages HTML |
 | `Cache-Control: private, no-store` | Jamais stocké | Pages et données personnelles |
 
-**Sans en-tête, le navigateur devine.** En l'absence de durée explicite, la RFC 9111 autorise une durée « heuristique », calculée sur l'ancienneté du fichier (`Last-Modified`) : « A typical setting of this fraction might be 10% ». Le [code source de Chromium](https://chromium.googlesource.com/chromium/src/+/main/net/http/http_response_headers.cc) applique exactement cette règle. Un fichier modifié il y a 30 jours est gardé 3 jours ; un fichier sans `Last-Modified` n'est jamais réutilisé sans repasser par le serveur. Le cache fonctionne donc souvent sans en-tête, mais au hasard des dates de modification, ce qui n'est pas une stratégie.
+**Sans en-tête, le navigateur devine.** En l'absence de durée explicite, la RFC 9111 autorise une durée « heuristique », calculée sur l'ancienneté du fichier (`Last-Modified`) : « {{< lang en >}}A typical setting of this fraction might be 10%{{< /lang >}} ». Le [code source de Chromium](https://chromium.googlesource.com/chromium/src/+/main/net/http/http_response_headers.cc) applique exactement cette règle. Un fichier modifié il y a 30 jours est gardé 3 jours ; un fichier sans `Last-Modified` n'est jamais réutilisé sans repasser par le serveur. Le cache fonctionne donc souvent sans en-tête, mais au hasard des dates de modification, ce qui n'est pas une stratégie.
 
 **La revalidation coûte une requête, pas un téléchargement.** Grâce à l'`ETag` ou au `Last-Modified`, le navigateur demande « ce fichier a-t-il changé ? » et reçoit une réponse 304 de quelques centaines d'octets. C'est économe en volume, mais chaque revalidation reste un aller-retour, qui compte dans le budget de requêtes du [critère 6.1](../6-1_poids-requetes-ecran/).
 
@@ -172,15 +172,15 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
-La fiche [**« Optimize caching and support offline access »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) détaille le critère de succès « Client-side caching » plus précisément que le RGESN :
+La fiche [**« {{< lang en >}}Optimize caching and support offline access{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-caching-and-support-offline-access) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) détaille le critère de succès « {{< lang en >}}Client-side caching{{< /lang >}} » plus précisément que le RGESN :
 
-- « use cache-friendly approaches such as versioned filenames for resources that change over time » : des noms de fichiers **versionnés**, la condition d'un cache long sans risque ;
-- « Verify caching behavior using both initial and repeat visits to ensure that resources are reused where intended without causing stale or inconsistent content or broken functionality » : le test du RGESN, complété du risque inverse, un contenu périmé ;
-- « Ensure any content with authorization-based access restrictions does not remain accessible after logout » : une exigence de **sécurité** que le RGESN ne formule pas.
+- « {{< lang en >}}use cache-friendly approaches such as versioned filenames for resources that change over time{{< /lang >}} » : des noms de fichiers **versionnés**, la condition d'un cache long sans risque ;
+- « {{< lang en >}}Verify caching behavior using both initial and repeat visits to ensure that resources are reused where intended without causing stale or inconsistent content or broken functionality{{< /lang >}} » : le test du RGESN, complété du risque inverse, un contenu périmé ;
+- « {{< lang en >}}Ensure any content with authorization-based access restrictions does not remain accessible after logout{{< /lang >}} » : une exigence de **sécurité** que le RGESN ne formule pas.
 
-Son critère « Offline access » (« Keep essential content and functionality available during network interruptions ») rejoint la phrase du RGESN sur le mode déconnecté, « parfois très pertinente, parfois non ». Le mot important est **essential** : un mode hors ligne qui précharge tout le site au premier passage fait télécharger des pages que l'utilisateur ne visitera peut-être jamais.
+Son critère « {{< lang en >}}Offline access{{< /lang >}} » (« {{< lang en >}}Keep essential content and functionality available during network interruptions{{< /lang >}} ») rejoint la phrase du RGESN sur le mode déconnecté, « parfois très pertinente, parfois non ». Le mot important est **essential** : un mode hors ligne qui précharge tout le site au premier passage fait télécharger des pages que l'utilisateur ne visitera peut-être jamais.
 
-La fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) rappelle une limite moins connue : le cache des navigateurs est désormais **cloisonné** par site (« cache partitioning »). Une bibliothèque chargée depuis un CDN public n'est plus partagée entre les sites qui l'utilisent ; elle est téléchargée une fois par site.
+La fiche [**« {{< lang en >}}Use Content Delivery Networks (CDNs) when beneficial{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) rappelle une limite moins connue : le cache des navigateurs est désormais **cloisonné** par site (« {{< lang en >}}cache partitioning{{< /lang >}} »). Une bibliothèque chargée depuis un CDN public n'est plus partagée entre les sites qui l'utilisent ; elle est téléchargée une fois par site.
 
 {{% /tab %}}
 {{< /tabs >}}

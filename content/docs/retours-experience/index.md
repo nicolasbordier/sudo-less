@@ -44,7 +44,7 @@ La dernière colonne renvoie aux fiches qui citent chaque cas. « 2.1 à 2.10 »
 | Insteon | Fermeture de serveurs cloud sans préavis, malgré des investissements matériels de plusieurs centaines à milliers de dollars par foyer | [1.10](../rgesn/strategie/1-10_api-materiel/) |
 | Wink | Bascule vers un abonnement mensuel payant pour conserver l'accès à des fonctionnalités (dont l'API) auparavant gratuites | [1.10](../rgesn/strategie/1-10_api-materiel/) |
 | HP Reverb G2 (casque VR) | Portail Windows Mixed Reality retiré par Microsoft (Windows 11 24H2), rendant le casque inopérant sauf pilote non officiel (Oasis, GPU Nvidia uniquement) | [1.10](../rgesn/strategie/1-10_api-materiel/) |
-| Sonos « Recycle Mode » | Tentative (retirée après tollé public et excuses du PDG) de rendre des enceintes fonctionnelles inutilisables pour inciter au rachat | [1.10](../rgesn/strategie/1-10_api-materiel/) |
+| Sonos « {{< lang en >}}Recycle Mode{{< /lang >}} » | Tentative (retirée après tollé public et excuses du PDG) de rendre des enceintes fonctionnelles inutilisables pour inciter au rachat | [1.10](../rgesn/strategie/1-10_api-materiel/) |
 
 {{% /tab %}}
 

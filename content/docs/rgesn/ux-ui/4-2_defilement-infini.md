@@ -139,7 +139,7 @@ Le guide cite aussi le défilement infini comme un exemple de *dark pattern*, au
 
 Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« Design to assist and not to distract »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) : « Avoid design patterns that engage users longer than necessary, such as infinite scroll or disabling standard browser controls and navigation features. » La même fiche recommande de ne montrer que l'information utile à la tâche en cours.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« {{< lang en >}}Design to assist and not to distract{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#design-to-assist-and-not-to-distract) : « {{< lang en >}}Avoid design patterns that engage users longer than necessary, such as infinite scroll or disabling standard browser controls and navigation features.{{< /lang >}} » La même fiche recommande de ne montrer que l'information utile à la tâche en cours.
 
 {{% /tab %}}
 

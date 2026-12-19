@@ -47,7 +47,7 @@ Il est souvent plus simple pour l'équipe de développement de charger tous les 
 
 Ressources et composants ne doivent être chargés que lorsqu'ils sont effectivement utilisés.
 
-Prévoir des mécanismes de chargement progressif pour les éléments graphiques et les médias qui nécessitent un téléchargement. Par exemple : streaming pour la vidéo, chargement uniquement des images ou ressources affichées à l'écran (« lazy loading ») lorsque l'utilisateur les atteint en faisant défiler la page (Illustration : [Documentation MDN sur le chargement progressif](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Tutorials/js13kGames/Loading)).
+Prévoir des mécanismes de chargement progressif pour les éléments graphiques et les médias qui nécessitent un téléchargement. Par exemple : streaming pour la vidéo, chargement uniquement des images ou ressources affichées à l'écran (« {{< lang en >}}lazy loading{{< /lang >}} ») lorsque l'utilisateur les atteint en faisant défiler la page (Illustration : [Documentation MDN sur le chargement progressif](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Tutorials/js13kGames/Loading)).
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
@@ -193,7 +193,7 @@ Profil(s) métier concerné(s) : Développeur
 Dans la famille Frontend du [GR491](https://gr491.isit-europe.org/) (INR) :
 
 - la [recommandation n°9](https://gr491.isit-europe.org/?famille=frontend&num_reco=9) demande : [« Est-ce que le lazy load apporte un gain (poids de la page, ressource CPU) ? »](https://gr491.isit-europe.org/crit.php?id=9-frontend-lors-du-chargement-du-service-sur-le-29fe88) Elle estime qu'il agit « sans vraiment réduire le volume de chargement ». Il le réduit pourtant pour chaque visiteur qui ne fait pas défiler toute la page : 528 Ko au Musée d'arts de Nantes ;
-- la [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) contient deux critères en priorité **High** : [« Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-bien-souvent-les-composants-issus-de-bibliotheques-83dc17) et [« Les dépendances non utilisées sont-elles identifiées et retirées ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-les-arbres-de-dependance-donnent-la-cartographie-d4ea50), à contrôler avec « CHROME : console / coverage ».
+- la [recommandation n°3](https://gr491.isit-europe.org/?famille=frontend&num_reco=3) contient deux critères en priorité **High** : [« Les bibliothèques utilisées permettent-elles de ne prendre que les composants effectivement utiles ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-bien-souvent-les-composants-issus-de-bibliotheques-83dc17) et [« Les dépendances non utilisées sont-elles identifiées et retirées ? »](https://gr491.isit-europe.org/crit.php?id=3-frontend-les-arbres-de-dependance-donnent-la-cartographie-d4ea50), à contrôler avec « {{< lang en >}}CHROME : console / coverage{{< /lang >}} ».
 
 {{% /tab %}}
 
@@ -229,11 +229,11 @@ Profil(s) métier concerné(s) : Développeur, Concepteur UX / UI
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) :
 
-- [**« Modularize bandwidth-heavy components »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) : des modules « that load only when needed », sans découpage excessif, qui « can increase overhead, reduce caching efficiency » ;
-- [**« Minify and remove unused code »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) : « Identify and remove unused or dead code » ;
-- [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) et [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : une façade pour les médias lourds et les contenus tiers.
+- [**« {{< lang en >}}Modularize bandwidth-heavy components{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#modularize-bandwidth-heavy-components) : des modules « {{< lang en >}}that load only when needed{{< /lang >}} », sans découpage excessif, qui « {{< lang en >}}can increase overhead, reduce caching efficiency{{< /lang >}} » ;
+- [**« {{< lang en >}}Minify and remove unused code{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#minify-and-remove-unused-code) : « {{< lang en >}}Identify and remove unused or dead code{{< /lang >}} » ;
+- [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) et [**« {{< lang en >}}Address unsustainable practices in your supply chain as if they were your own{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : une façade pour les médias lourds et les contenus tiers.
 
-Attention à l'exemple de [**« Defer the loading of non-critical resources »**](https://www.w3.org/TR/web-sustainability-guidelines/#defer-the-loading-of-non-critical-resources) : son `<link rel="prefetch">` fait télécharger une page à chaque visiteur, qu'il l'ouvre ou non. Le niveau `conservative` des Speculation Rules, utilisé par [WordPress 6.8](https://make.wordpress.org/core/2025/03/06/speculative-loading-in-6-8/), ne précharge qu'au début du clic.
+Attention à l'exemple de [**« {{< lang en >}}Defer the loading of non-critical resources{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#defer-the-loading-of-non-critical-resources) : son `<link rel="prefetch">` fait télécharger une page à chaque visiteur, qu'il l'ouvre ou non. Le niveau `conservative` des Speculation Rules, utilisé par [WordPress 6.8](https://make.wordpress.org/core/2025/03/06/speculative-loading-in-6-8/), ne précharge qu'au début du clic.
 
 {{% /tab %}}
 {{< /tabs >}}

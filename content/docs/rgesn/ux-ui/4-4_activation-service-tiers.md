@@ -123,7 +123,7 @@ Le chapitre [« 7.5 Plugins et widgets (service tiers) »](https://designersethi
 
 Profil(s) métier concerné(s) : Développeur, Responsable Qualité
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère dans la fiche [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own), que cite aussi le [critère 2.10](../../specifications/2-10_services-tiers/). Au-delà du choix du service tiers, elle recommande de ne charger le contenu tiers **qu'au moment où l'utilisateur interagit avec lui**, et non au chargement de la page : c'est le mécanisme que demande le critère 4.4.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent ce critère dans la fiche [**« {{< lang en >}}Address unsustainable practices in your supply chain as if they were your own{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own), que cite aussi le [critère 2.10](../../specifications/2-10_services-tiers/). Au-delà du choix du service tiers, elle recommande de ne charger le contenu tiers **qu'au moment où l'utilisateur interagit avec lui**, et non au chargement de la page : c'est le mécanisme que demande le critère 4.4.
 
 {{% /tab %}}
 {{< /tabs >}}

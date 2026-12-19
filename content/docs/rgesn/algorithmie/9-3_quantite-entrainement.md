@@ -111,7 +111,7 @@ Du moins coûteux au plus coûteux :
 
 **L'état de l'art se consulte avant de concevoir**, comme le demande le moyen de test : catalogues de modèles par tâche (le Hub de Hugging Face, par exemple), articles et modèles publiés par la communauté. D'autres catalogues sont cités dans l'onglet [« RIA (GreenIT) »](#sources-ria-greenit).
 
-**L'affinage partiel change l'ordre de grandeur.** Pour GPT-3, les auteurs de [LoRA](https://arxiv.org/abs/2106.09685) indiquent que la méthode « can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times », par rapport à un affinage complet.
+**L'affinage partiel change l'ordre de grandeur.** Pour GPT-3, les auteurs de [LoRA](https://arxiv.org/abs/2106.09685) indiquent que la méthode « {{< lang en >}}can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times{{< /lang >}} », par rapport à un affinage complet.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -155,7 +155,7 @@ Cette documentation est fournie, sur demande, au Bureau de l'IA et aux autorité
 
 Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« Optimize models and deployment processes for efficiency » et de mesurer les impacts « throughout their lifecycle », y compris ceux des tiers, avec « credible estimates » à défaut de données directes.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« {{< lang en >}}Establish responsible practices around AI and emerging or disruptive technologies{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent d'« {{< lang en >}}Optimize models and deployment processes for efficiency{{< /lang >}} » et de mesurer les impacts « {{< lang en >}}throughout their lifecycle{{< /lang >}} », y compris ceux des tiers, avec « {{< lang en >}}credible estimates{{< /lang >}} » à défaut de données directes.
 
 {{% /tab %}}
 {{< /tabs >}}

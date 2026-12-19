@@ -4,7 +4,7 @@ title: "Porteur de projet"
 description: "Tableau récapitulatif des outils et méthodologies pour questionner l'utilité d'un service numérique et fixer des objectifs avant tout développement."
 icon: "flag"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-10-23T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -27,7 +27,7 @@ Les **outils prioritaires** sont à mettre en place en premier : gratuits, utile
 | Outil / Méthode | Catégorie | Ce qu'il apporte | Gratuit ? | Format |
 |---|---|---|---|---|
 | [Guide de questionnement](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html) (ADEME / Ouishare) | Guide d'atelier | Ouvre un espace de discussion en équipe projet, avant même le cadrage technique, sur le sens et l'utilité du recours au numérique | Oui (sur inscription) | PDF, 23 pages |
-| [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco / DINUM) | Extension navigateur | Auto-évaluation sur les 79 critères du RGESN, génère un badge HTML et un export CSV pour la déclaration d'écoconception | Oui | Extension navigateur |
+| [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco / DINUM) | Extension navigateur | Auto-évaluation sur les 79 critères du RGESN (version 2022), génère un badge HTML et un export CSV pour la déclaration d'écoconception | Oui | Extension navigateur |
 | [Impact Poker](https://www.suricats-consulting.com/impact-poker-agile-engage/) (Suricats Consulting) | Atelier agile | Adapte le planning poker à l'évaluation d'impact : lors d'un rituel agile (refinement, planning), chaque membre de l'équipe évalue l'impact environnemental et/ou social d'une user story avant une discussion collective — l'utilité est ainsi questionnée au fil de l'eau, fonctionnalité par fonctionnalité. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) | Oui (CC BY-SA) | Atelier |
 | [Tarot Cards of Tech](https://tarotcardsoftech.artefactgroup.com/) (Artefact) | Jeu de cartes | Révèle les conséquences involontaires d'un produit avant sa mise en œuvre, sur trois dimensions (changement d'échelle, usages, équité d'accès), pour anticiper les effets rebond dès le cadrage. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) | Oui (licence libre) | Cartes en PDF |
 | [monACVnumérique.fr](https://globalecoconcept.com/outil/) | Outil en ligne | ACV simplifiée (screening) d'un service numérique en quelques minutes, à partir d'une dizaine de questions : un premier ordre de grandeur des impacts, pour argumenter l'utilité du service face à ces impacts. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) | Non précisé par l'éditeur | Outil web |

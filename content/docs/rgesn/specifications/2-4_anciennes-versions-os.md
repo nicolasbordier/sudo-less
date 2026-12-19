@@ -92,7 +92,7 @@ Le 12 décembre 2026, elle donne Chrome et Edge 131, Firefox 133 et Safari 18.2 
 
 **2. Inscrire ces versions dans la configuration du projet**, pour que les outils de construction et de vérification les appliquent (voir [« Outils de test »](#complement-outils-de-test)) :
 
-- **web** : un fichier `.browserslistrc`. La requête `baseline widely available` de Browserslist retient les versions qui gèrent toutes les fonctionnalités Baseline « Widely available », interopérables depuis au moins 30 mois dans les navigateurs principaux. Vérifier que les versions retenues remontent au moins jusqu'à celles de l'étape 1 ;
+- **web** : un fichier `.browserslistrc`. La requête `baseline widely available` de Browserslist retient les versions qui gèrent toutes les fonctionnalités Baseline « {{< lang en >}}Widely available{{< /lang >}} », interopérables depuis au moins 30 mois dans les navigateurs principaux. Vérifier que les versions retenues remontent au moins jusqu'à celles de l'étape 1 ;
 - **Android** : `minSdk = 31` (Android 12) dans `build.gradle.kts`. Google Play impose chaque année un `targetSdk` récent, mais c'est `minSdk` qui fixe la plus ancienne version installable ;
 - **iOS** : la cible de déploiement, `IPHONEOS_DEPLOYMENT_TARGET = 15.0`.
 
@@ -142,7 +142,7 @@ Le chapitre [« Tester, évaluer et maintenir »](https://designersethiques.org/
 
 Profil(s) métier concerné(s) : Développeur, Responsable IT
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de maintenir la compatibilité « for as long as reasonably possible », tant que les composants encore utilisés respectent les exigences de sécurité et d'exploitation. Elles demandent aussi d'indiquer si une mise à jour est majeure, au risque de dégrader les performances, ou si elle corrige seulement des défauts ou des failles (« smaller updates that fix issues or improve security »).
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans [**« {{< lang en >}}Provide cross-platform compatibility support{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), de maintenir la compatibilité « {{< lang en >}}for as long as reasonably possible{{< /lang >}} », tant que les composants encore utilisés respectent les exigences de sécurité et d'exploitation. Elles demandent aussi d'indiquer si une mise à jour est majeure, au risque de dégrader les performances, ou si elle corrige seulement des défauts ou des failles (« {{< lang en >}}smaller updates that fix issues or improve security{{< /lang >}} »).
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -43,7 +43,7 @@ Connaître le WUE* de son hébergement, indicateur souvent peu pris en compte, e
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Sélectionner un hébergeur qui indique son WUE et la méthodologie utilisée pour le mesurer, basée sur des standards internationalement reconnus (par exemple ISO/IEC 30134). Cet indicateur est un ratio entre la quantité d'eau consommée et l'énergie totale utilisée par le centre de données. Il est mesuré en L/kWh. Pour les hébergements en activité depuis plus de deux ans, le WUE devra être mesuré – si possible – sur leur valeur dite « réelle » et non « by design » sur la base d'une méthodologie se référant à des normes et standards internationalement reconnus (par exemple normes ISO).
+Sélectionner un hébergeur qui indique son WUE et la méthodologie utilisée pour le mesurer, basée sur des standards internationalement reconnus (par exemple ISO/IEC 30134). Cet indicateur est un ratio entre la quantité d'eau consommée et l'énergie totale utilisée par le centre de données. Il est mesuré en L/kWh. Pour les hébergements en activité depuis plus de deux ans, le WUE devra être mesuré – si possible – sur leur valeur dite « réelle » et non « {{< lang en >}}by design{{< /lang >}} » sur la base d'une méthodologie se référant à des normes et standards internationalement reconnus (par exemple normes ISO).
 
 NB : Actuellement, il y a peu ou pas de données ouvertes sur le sujet du stress hydrique local. Comme pour le PUE, améliorer cet indicateur peut dégrader d'autres indicateurs, sans que cela ne réduise ni l'impact global, ni la consommation d'énergie, d'où l'intérêt de suivre plusieurs indicateurs (consommation d'énergie, consommation d'eau, politique de gestion du matériel, etc.).
 
@@ -74,7 +74,7 @@ Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'héber
 
 **3. Comparer à l'objectif de 0,4 L/kWh** et à la moyenne française de 0,25 L/kWh IT, en tenant compte du PUE du même site ([critère 8.3](../8-3_pue/)) et du stress hydrique local.
 
-**4. Documenter** dans la déclaration d'écoconception : la valeur, réelle ou « by design », la méthode, la période et le lien vers la publication de l'hébergeur. Si le WUE n'est pas suivi, l'écrire, avec la date à laquelle l'hébergeur prévoit de le publier.
+**4. Documenter** dans la déclaration d'écoconception : la valeur, réelle ou « {{< lang en >}}by design{{< /lang >}} », la méthode, la période et le lien vers la publication de l'hébergeur. Si le WUE n'est pas suivi, l'écrire, avec la date à laquelle l'hébergeur prévoit de le publier.
 
 {{% /tab %}}
 
@@ -136,7 +136,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable RSE/Numérique soutenable
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « Provider selection » de la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les hébergeurs qui publient leur WUE. Elles ne fixent pas de seuil.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « {{< lang en >}}Provider selection{{< /lang >}} » de la fiche [**« {{< lang en >}}Use sustainable hosting{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les hébergeurs qui publient leur WUE. Elles ne fixent pas de seuil.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -38,7 +38,7 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Prévenir l'utilisation de dark patterns ou procédés manipulatoires dans l'interface utilisateur afin d'assurer le contrôle des utilisateurs de leurs usages numériques. Les dark patterns sont des éléments de conception volontairement mis en place pour tromper ou manipuler les utilisateurs et pour en influencer le comportement. Depuis l'entrée en vigueur du paquet législatif sur les services numériques (le DSA ou « Digital Services Act », [règlement 2022/2065](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2065)) en 2022, la conception ou l'exploitation d'interfaces en ligne trompeuses ou destinées à manipuler le destinataire du service par les fournisseurs de plateformes en ligne est proscrite. Dans la continuité de ces obligations légales, l'objectif de ce critère est d'éviter le recours à des éléments manipulatoires dans l'interface utilisateur susceptibles d'engendrer des surcroîts d'usages en ligne, responsables de coûts environnementaux additionnels.
+Prévenir l'utilisation de dark patterns ou procédés manipulatoires dans l'interface utilisateur afin d'assurer le contrôle des utilisateurs de leurs usages numériques. Les dark patterns sont des éléments de conception volontairement mis en place pour tromper ou manipuler les utilisateurs et pour en influencer le comportement. Depuis l'entrée en vigueur du paquet législatif sur les services numériques (le DSA ou « {{< lang en >}}Digital Services Act{{< /lang >}} », [règlement 2022/2065](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2065)) en 2022, la conception ou l'exploitation d'interfaces en ligne trompeuses ou destinées à manipuler le destinataire du service par les fournisseurs de plateformes en ligne est proscrite. Dans la continuité de ces obligations légales, l'objectif de ce critère est d'éviter le recours à des éléments manipulatoires dans l'interface utilisateur susceptibles d'engendrer des surcroîts d'usages en ligne, responsables de coûts environnementaux additionnels.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -178,13 +178,13 @@ Deux limites de l'article 25 expliquent l'intérêt du critère RGESN :
 
 Profil(s) métier concerné(s) : Concepteur UX / UI, Responsable Marketing
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« Avoid being manipulative or deceptive »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-being-manipulative-or-deceptive). Son premier critère de succès, « Deceptive design patterns », demande : « Avoid deceptive design patterns that pressure or mislead users. This includes practices such as bait and switch, hidden fees, or fake scarcity. »
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une fiche dédiée, [**« {{< lang en >}}Avoid being manipulative or deceptive{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#avoid-being-manipulative-or-deceptive). Son premier critère de succès, « {{< lang en >}}Deceptive design patterns{{< /lang >}} », demande : « {{< lang en >}}Avoid deceptive design patterns that pressure or mislead users. This includes practices such as bait and switch, hidden fees, or fake scarcity.{{< /lang >}} »
 
 La fiche étend le sujet à trois domaines que le RGESN ne range pas dans ce critère :
 
-- **Advertisements** : « Clearly label advertisements and sponsored content. Deliver advertising in a lightweight and minimally disruptive way ». Cela rejoint l'exemple de la « publicité déguisée » du RGESN, avec une exigence de légèreté en plus.
-- **Analytics and tracking** : « Remove unnecessary analytics and tracking, and respect user consent over tracking analytics. »
-- **Search Engine Optimization** : ne pas créer de contenu de faible qualité ou dupliqué « only to influence search rankings ».
+- **{{< lang en >}}Advertisements{{< /lang >}}** : « {{< lang en >}}Clearly label advertisements and sponsored content. Deliver advertising in a lightweight and minimally disruptive way{{< /lang >}} ». Cela rejoint l'exemple de la « publicité déguisée » du RGESN, avec une exigence de légèreté en plus.
+- **{{< lang en >}}Analytics and tracking{{< /lang >}}** : « {{< lang en >}}Remove unnecessary analytics and tracking, and respect user consent over tracking analytics.{{< /lang >}} »
+- **Search Engine Optimization** : ne pas créer de contenu de faible qualité ou dupliqué « {{< lang en >}}only to influence search rankings{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -212,7 +212,7 @@ Profil(s) métier concerné(s) : Concepteur UX / UI, Développeur
 
 Le critère 4.14 est le plus général des critères du RGESN sur la captation de l'attention. Plusieurs autres critères en traitent des formes particulières :
 
-- le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique), que le GR491 range explicitement parmi les dark patterns (« Binge watching ») ;
+- le [critère 4.1](../4-1_lecture-automatique/) (lecture automatique), que le GR491 range explicitement parmi les dark patterns (« {{< lang en >}}Binge watching{{< /lang >}} ») ;
 - le [critère 4.2](../4-2_defilement-infini/) (défilement infini) ;
 - le [critère 4.3](../4-3_parcours-navigation/) (parcours de navigation). Un parcours optimisé y est l'objectif, quand le parcours « labyrinthe » du 4.14 en est le détournement délibéré ;
 - le [critère 4.4](../4-4_activation-service-tiers/) (activation des services tiers), dont le principe de consentement préalable est l'inverse exact de la case pré-cochée ;

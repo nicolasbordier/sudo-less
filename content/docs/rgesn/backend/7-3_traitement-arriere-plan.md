@@ -178,9 +178,9 @@ Profil(s) métier concerné(s) : Développeur, Responsable Produit
 
 **Le message d'attente doit être annoncé.** Le critère 7.5 du [RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/), qui correspond au critère 4.1.3 des WCAG (niveau AA), porte sur les messages de statut. Un message de résultat utilise `role="status"` (test 7.5.1). Un message qui indique la progression d'un processus utilise `role="log"`, `role="progressbar"` ou `role="status"` (test 7.5.3). Sans ce rôle, un lecteur d'écran n'annonce pas forcément le message.
 
-**Un bouton désactivé pose aussi problème.** Le [GOV.UK Design System](https://design-system.service.gov.uk/components/button/) l'écrit : « Disabled buttons have poor contrast and can confuse some users, so avoid them if possible. » L'attribut `disabled` retire en plus le bouton de la navigation au clavier. Avec `aria-disabled="true"`, le bouton reste lisible et atteignable, mais c'est au script d'ignorer les clics.
+**Un bouton désactivé pose aussi problème.** Le [GOV.UK Design System](https://design-system.service.gov.uk/components/button/) l'écrit : « {{< lang en >}}Disabled buttons have poor contrast and can confuse some users, so avoid them if possible.{{< /lang >}} » L'attribut `disabled` retire en plus le bouton de la navigation au clavier. Avec `aria-disabled="true"`, le bouton reste lisible et atteignable, mais c'est au script d'ignorer les clics.
 
-Le GOV.UK propose `data-prevent-double-click="true"`, qui ignore un second clic. Il rappelle que cela ne fonctionne qu'avec JavaScript : il faut aussi « think about the issue server-side ».
+Le GOV.UK propose `data-prevent-double-click="true"`, qui ignore un second clic. Il rappelle que cela ne fonctionne qu'avec JavaScript : il faut aussi « {{< lang en >}}think about the issue server-side{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -1,7 +1,8 @@
 {{- $.Scratch.Set "pathName" "docs" -}}
 <head>
     <meta charset="utf-8" />
-    <title>{{- .Site.Title }}</title>
+    {{- /* sudo-less : titre propre à la page d'erreur (critère RGAA 8.6) */}}
+    <title>{{ if eq .Kind "404" }}Page introuvable · sudo-less{{ else }}{{ .Site.Title }}{{ end }}</title>
     {{- if not hugo.IsProduction }}
     <meta name="robots" content="noindex">
     {{- end }}

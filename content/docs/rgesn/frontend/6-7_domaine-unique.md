@@ -107,7 +107,7 @@ Profil(s) métier concerné(s) : Administrateur Système, Développeur
 
 **HTTP/1.1 multiplie les connexions.** En HTTP/1.1, une connexion ne transporte qu'une requête à la fois : le navigateur en ouvre plusieurs par domaine, six dans le relevé du Musée d'arts de Nantes. En HTTP/2, une seule connexion transporte toutes les requêtes en parallèle (le multiplexage) et compresse les en-têtes.
 
-**Le « domain sharding » est devenu nuisible.** Répartir les ressources sur plusieurs domaines contournait la limite de HTTP/1.1. D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x), en HTTP/2, « domain sharding is no longer useful » et « is even detrimental to performance ».
+**Le « {{< lang en >}}domain sharding{{< /lang >}} » est devenu nuisible.** Répartir les ressources sur plusieurs domaines contournait la limite de HTTP/1.1. D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x), en HTTP/2, « {{< lang en >}}domain sharding is no longer useful{{< /lang >}} » et « {{< lang en >}}is even detrimental to performance{{< /lang >}} ».
 
 **HTTP/3 n'est pas obligatoire.** Le RGESN accepte HTTP/2 ou HTTP/3. Le navigateur n'utilise HTTP/3 qu'une fois annoncé, le plus souvent par l'en-tête `Alt-Svc` d'une première réponse en HTTP/2. D'après le [Web Almanac 2024](https://almanac.httparchive.org/en/2024/http), 21 à 22 % des pages d'accueil sont encore servies en HTTP/1.1, et jusqu'à 29 % des requêtes qui ne passent pas par un CDN.
 
@@ -145,8 +145,8 @@ Profil(s) métier concerné(s) : Administrateur Système, Architecte Logiciel
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent les deux conditions du critère :
 
-- le critère de succès « Protocol efficiency » de la fiche [**« Assess the impact and requirements of data processing »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing), que cite aussi le [critère 3.3](../../architecture/3-3_evolution-protocoles/), demande d'« adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead » ;
-- la fiche [**« Use Content Delivery Networks (CDNs) when beneficial »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) touche la seconde, car un CDN sert souvent les ressources statiques depuis un domaine à part. Le W3C ne le recommande « only where it provides clear benefits », et pour un public uniquement local, conseille de « prefer geographically close hosting instead ».
+- le critère de succès « {{< lang en >}}Protocol efficiency{{< /lang >}} » de la fiche [**« {{< lang en >}}Assess the impact and requirements of data processing{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#assess-the-impact-and-requirements-of-data-processing), que cite aussi le [critère 3.3](../../architecture/3-3_evolution-protocoles/), demande d'« {{< lang en >}}adopt modern standards like HTTP/2 or HTTP/3 for better performance and lower network overhead{{< /lang >}} » ;
+- la fiche [**« {{< lang en >}}Use Content Delivery Networks (CDNs) when beneficial{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-content-delivery-networks-cdns-when-beneficial) touche la seconde, car un CDN sert souvent les ressources statiques depuis un domaine à part. Le W3C ne le recommande « {{< lang en >}}only where it provides clear benefits{{< /lang >}} », et pour un public uniquement local, conseille de « {{< lang en >}}prefer geographically close hosting instead{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}

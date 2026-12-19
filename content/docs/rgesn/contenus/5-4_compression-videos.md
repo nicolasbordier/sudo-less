@@ -217,7 +217,7 @@ Le guide [**« Comment réduire en 5 minutes le poids d'une vidéo tout en garda
 | Réglage du guide | Valeur | Au regard du critère 5.4 |
 |---|---|---|
 | Encodeur vidéo | « H264 (x264) » | À partir de 720p, H.264 n'est plus accepté qu'en repli d'un codec plus efficace |
-| Qualité | « Constant Quality », valeur 22 (19 à 23 en 720p, 20 à 24 en 1080p) | Débit variable : conforme |
+| Qualité | « {{< lang en >}}Constant Quality{{< /lang >}} », valeur 22 (19 à 23 en 720p, 20 à 24 en 1080p) | Débit variable : conforme |
 | Dimensions | 1280 × 720 | Définition qui relève du [critère 5.3](../5-3_definition-videos/) |
 | Audio | Stéréo, débit d'origine conservé | À adapter : le RGESN demande le mono pour les dialogues |
 
@@ -229,10 +229,10 @@ La méthode reste valable en changeant d'encodeur : HandBrake propose AV1 (SVT-A
 
 Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
-La fiche [**« Optimize media to reduce resource use »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) rejoint le 5.4 :
+La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#optimize-media-to-reduce-resource-use) des [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) rejoint le 5.4 :
 
-- « Use widely supported, efficient formats that enable native presentation or playback where possible. »
-- « Use hardware-accelerated playback when available and compatible with security requirements. »
+- « {{< lang en >}}Use widely supported, efficient formats that enable native presentation or playback where possible.{{< /lang >}} »
+- « {{< lang en >}}Use hardware-accelerated playback when available and compatible with security requirements.{{< /lang >}} »
 
 Un lecteur qui décode lui-même la vidéo, en JavaScript ou en WebAssembly, se prive du décodeur matériel du terminal.
 

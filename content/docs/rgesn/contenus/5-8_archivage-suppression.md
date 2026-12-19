@@ -107,7 +107,7 @@ CREATE TABLE journal_acces_2026_10 PARTITION OF journal_acces
 DROP TABLE journal_acces_2025_10;
 ```
 
-Supprimer une partition « is far faster than a bulk operation » ([PostgreSQL](https://www.postgresql.org/docs/current/ddl-partitioning.html)) et évite le `VACUUM` d'un `DELETE` massif. Pour les journaux en fichiers, `logrotate` fait le même travail :
+Supprimer une partition « {{< lang en >}}is far faster than a bulk operation{{< /lang >}} » ([PostgreSQL](https://www.postgresql.org/docs/current/ddl-partitioning.html)) et évite le `VACUUM` d'un `DELETE` massif. Pour les journaux en fichiers, `logrotate` fait le même travail :
 
 ```text
 /var/log/mon-service/*.log {
@@ -142,7 +142,7 @@ ORDER BY pg_total_relation_size(relid) DESC
 LIMIT 10;
 ```
 
-Après un `DELETE`, PostgreSQL ne rend pas l'espace au système : le `VACUUM` standard « will not return the space to the operating system » ([documentation](https://www.postgresql.org/docs/current/routine-vacuuming.html)). Une purge réussie se voit donc d'abord par une taille qui **cesse de croître**. Pour les fichiers déposés, `du -sh` relevé chaque mois joue le même rôle.
+Après un `DELETE`, PostgreSQL ne rend pas l'espace au système : le `VACUUM` standard « {{< lang en >}}will not return the space to the operating system{{< /lang >}} » ([documentation](https://www.postgresql.org/docs/current/routine-vacuuming.html)). Une purge réussie se voit donc d'abord par une taille qui **cesse de croître**. Pour les fichiers déposés, `du -sh` relevé chaque mois joue le même rôle.
 
 **7. Ne pas oublier les sauvegardes.** Une donnée supprimée subsiste dans les sauvegardes jusqu'à leur expiration : leur durée fixe le délai réel de disparition.
 
@@ -226,11 +226,11 @@ C'est le schéma du critère 5.8. L'anonymisation peut remplacer l'effacement.
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Responsable de la sécurité informatique
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « Outdated content », dans la fiche [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont un critère de succès qui correspond presque mot pour mot au 5.8, « {{< lang en >}}Outdated content{{< /lang >}} », dans la fiche [**« {{< lang en >}}Promote responsible data practices{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) :
 
-> « Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits. »
+> « {{< lang en >}}Archive and delete outdated or otherwise expired product content and data via automated expiration dates and scheduled product audits.{{< /lang >}} »
 
-La fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
+La fiche [**« {{< lang en >}}Store data according to the needs of users{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users) ajoute la suppression des données inutilisées (« dark data »), des règles de cycle de vie par type de donnée, et la rotation des **journaux** (logs), une catégorie souvent oubliée qui grossit sans fin si personne ne fixe sa durée.
 
 {{% /tab %}}
 {{< /tabs >}}

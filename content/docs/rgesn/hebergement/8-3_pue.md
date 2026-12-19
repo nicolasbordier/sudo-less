@@ -43,7 +43,7 @@ Il s'agit de connaître le PUE de son hébergement et favoriser la réduction de
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Il est recommandé de prendre en compte le PUE du centre de données dans le choix de la solution d'hébergement. Pour les hébergements en activité depuis plus de deux ans, le PUE devra être mesuré sur leur valeur dite « réelle » et non « by design » sur la base d'une méthodologie se référant à des normes et standards internationalement reconnus (par exemple normes ISO).
+Il est recommandé de prendre en compte le PUE du centre de données dans le choix de la solution d'hébergement. Pour les hébergements en activité depuis plus de deux ans, le PUE devra être mesuré sur leur valeur dite « réelle » et non « {{< lang en >}}by design{{< /lang >}} » sur la base d'une méthodologie se référant à des normes et standards internationalement reconnus (par exemple normes ISO).
 
 Sélectionner un hébergeur qui indique son PUE et la stratégie mise en œuvre pour le réduire. La communication de cet indicateur s'accompagne de la communication de la méthodologie utilisée pour le mesurer, basée sur des standards internationalement reconnus (par exemple ISO/IEC 30134) et notamment sur le type de PUE qui est mesuré (type 1, 2 ou 3).
 
@@ -74,7 +74,7 @@ Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'héber
 
 **2. Demander le PUE réel de ce site**, avec les cinq points de l'onglet [« Lire un PUE »](#complement-lire-un-pue). Un centre de données de 500 kW de puissance informatique ou plus publie chaque année, au plus tard le 15 mai, les données de son PUE (voir l'onglet « Ce que la loi impose » du [critère 8.1](../8-1_demarche-hebergeur/#sources-ce-que-la-loi-impose)).
 
-**3. Comparer au seuil** : moins de 1,5 en réel. Pour un site récent, 1,3 au plus « by design », avec une date de réévaluation deux ans après la mise en service.
+**3. Comparer au seuil** : moins de 1,5 en réel. Pour un site récent, 1,3 au plus « {{< lang en >}}by design{{< /lang >}} », avec une date de réévaluation deux ans après la mise en service.
 
 **4. Choisir l'offre ou la région.** Quand un hébergeur publie un PUE par site, la région du service peut se choisir en conséquence.
 
@@ -90,7 +90,7 @@ Un PUE de 1,5 signifie que pour 1 kWh consommé par les serveurs, le centre de d
 
 | Point | Pourquoi |
 |---|---|
-| **Réel ou « by design »** | La valeur de conception est un objectif. Le RGESN n'accepte qu'un PUE réel au-delà de deux ans d'activité |
+| **Réel ou « {{< lang en >}}by design{{< /lang >}} »** | La valeur de conception est un objectif. Le RGESN n'accepte qu'un PUE réel au-delà de deux ans d'activité |
 | **Période** | Le PUE se calcule sur l'énergie d'une année entière : une valeur instantanée, mesurée un jour froid, est meilleure qu'elle ne sera en été |
 | **Catégorie** | La norme ISO/IEC 30134-2 distingue trois catégories, selon l'endroit où l'énergie informatique est mesurée : en sortie d'onduleur (1), en sortie de distribution électrique (2) ou à l'entrée des équipements (3). Plus la catégorie est élevée, plus la mesure est précise |
 | **Périmètre** | Une moyenne de groupe ou « pondérée » mélange des sites différents. Il faut le PUE du site qui héberge le service |
@@ -122,7 +122,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) demande le PUE en priorité **H
 
 Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
-Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.3 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable). Son principe de validation demande un PUE de l'hébergeur de 1,5 au plus, le seuil du RGESN pour un PUE réel. Elle ne prévoit pas le seuil de 1,3 que le RGESN fixe pour un PUE « by design ».
+Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache au 8.3 la fiche [**RWEB 0096 — « Choisir un hébergeur "éco-responsable" »**](https://rweb.greenit.fr/fr/fiches/RWEB_0096-choisir-un-hebergeur-eco-responsable). Son principe de validation demande un PUE de l'hébergeur de 1,5 au plus, le seuil du RGESN pour un PUE réel. Elle ne prévoit pas le seuil de 1,3 que le RGESN fixe pour un PUE « {{< lang en >}}by design{{< /lang >}} ».
 
 {{% /tab %}}
 
@@ -130,7 +130,7 @@ Le référentiel [RWEB du Collectif GreenIT](https://rweb.greenit.fr/) rattache 
 
 Profil(s) métier concerné(s) : Responsable de l'hébergement, Responsable des achats
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « Provider selection » de la fiche [**« Use sustainable hosting »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les fournisseurs qui publient leur PUE. Elles ne fixent pas de seuil.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans le critère de succès « {{< lang en >}}Provider selection{{< /lang >}} » de la fiche [**« {{< lang en >}}Use sustainable hosting{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-hosting), de privilégier les fournisseurs qui publient leur PUE. Elles ne fixent pas de seuil.
 
 {{% /tab %}}
 {{< /tabs >}}

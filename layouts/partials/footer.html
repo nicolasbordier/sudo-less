@@ -10,9 +10,12 @@
                             {{ replace $.Site.Params.footer.copyright $yearToken (string (now.Format "2006")) | markdownify }}
                             ·
                             {{- /* sudo-less : mention obligatoire du RGAA, à mettre à jour avec l'état de conformité de la déclaration */}}
-                            <a href="{{ "docs/a-propos/declaration-accessibilite/" | relURL }}" style="white-space: nowrap;">Accessibilité : partiellement conforme</a>
+                            <a href="{{ "docs/a-propos/declaration-accessibilite/" | relURL }}" style="white-space: nowrap;">Accessibilité : totalement conforme</a>
                             ·
                             <a href="{{ "docs/a-propos/declaration-ecoconception/" | relURL }}" style="white-space: nowrap;">Déclaration d'écoconception</a>
+                            ·
+                            {{- /* sudo-less : plan du site, second système de navigation de chaque page (critère RGAA 12.1) */}}
+                            <a href="{{ "docs/a-propos/plan-du-site/" | relURL }}" style="white-space: nowrap;">Plan du site</a>
                             {{- if .IsHome }}
                             ·
                             <a href="https://www.ecoindex.fr/resultat/?id=928a1631-6d11-40ec-8e35-3f4b17769dbb" style="white-space: nowrap;">EcoIndex A (88/100, novembre 2026)</a>

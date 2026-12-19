@@ -42,7 +42,7 @@ Depuis l'ordonnance n° 2021-1247 en date du 29 septembre 2021 relative à la ga
 
 Dans la continuité de ces dispositions, l'objectif de ce critère est donc de limiter la contribution à l'obsolescence des équipements en permettant à l'utilisateur d'opter uniquement pour les mises à jour nécessaires au bon fonctionnement, à la sécurité et à la conformité du service ou de l'appareil. Cette dissociation peut aussi éviter l'ajout de fonctionnalités « de confort » pouvant être inutilisables sur son appareil ou exiger des ressources matérielles ou informatiques supplémentaires susceptibles de favoriser une obsolescence rapide des terminaux.
 
-Ce critère vise également à promouvoir les politiques de support à long terme (« long-term support ») et le fonctionnement du service numérique sur des systèmes d'exploitation d'ancienne génération. Il s'agira également d'accroître la transparence de l'information sur le type de mises à jour installées et de prévenir les risques d'**obésiciel** (ce terme désigne la surallocation de ressources systèmes ou matérielles pour un service, en particulier avec l'inclusion de nouvelles versions ou de fonctionnalités qui ne sont pas indispensables).
+Ce critère vise également à promouvoir les politiques de support à long terme (« {{< lang en >}}long-term support{{< /lang >}} ») et le fonctionnement du service numérique sur des systèmes d'exploitation d'ancienne génération. Il s'agira également d'accroître la transparence de l'information sur le type de mises à jour installées et de prévenir les risques d'**obésiciel** (ce terme désigne la surallocation de ressources systèmes ou matérielles pour un service, en particulier avec l'inclusion de nouvelles versions ou de fonctionnalités qui ne sont pas indispensables).
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -53,7 +53,7 @@ Il est possible d'installer de façon dissociée les mises à jour correctives, 
 
 Par ailleurs, la fréquence des mises à jour évolutives non nécessaires doit être suivie. Si la nature du service le permet, il convient de laisser la possibilité d'installer les mises à jour correctives indépendamment des mises à jour évolutives, sur demande de l'utilisateur.
 
-De façon générale, les mises à jour évolutives ne doivent pas empêcher le service numérique de fonctionner sur toute la durée de maintenance des systèmes d'exploitation supportés (sous réserve d'absence de contraintes techniques ou de sécurité). La transparence des changements effectués doit être garantie avec la mise à disposition d'un journal de modifications (ou changelog). De plus, une stratégie de gestion de versions optimale devrait être encouragée, avec par exemple la proposition de versions « long-term support ».
+De façon générale, les mises à jour évolutives ne doivent pas empêcher le service numérique de fonctionner sur toute la durée de maintenance des systèmes d'exploitation supportés (sous réserve d'absence de contraintes techniques ou de sécurité). La transparence des changements effectués doit être garantie avec la mise à disposition d'un journal de modifications (ou changelog). De plus, une stratégie de gestion de versions optimale devrait être encouragée, avec par exemple la proposition de versions « {{< lang en >}}long-term support{{< /lang >}} ».
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
@@ -63,7 +63,7 @@ Pour valider ce critère :
 - Indiquer, dans la description des mises à jour d'une application (changelog ou journal des modifications), s'il s'agit d'une mise à jour de sécurité/maintenance (« corrective ») ou s'il s'agit d'une mise à jour évolutive ajoutant des fonctionnalités.
 - S'assurer que les mises à jour évolutives non essentielles à la conformité du service n'empêchent pas le service de fonctionner pendant toute la durée de maintenance des systèmes d'exploitation supportés.
 - Garantir, lorsque cela est possible, la possibilité d'installer de façon dissociée les mises à jour essentielles à la conformité et à la sécurité du service numérique ou du terminal de l'utilisateur aux mises à jour évolutives non nécessaires à la conformité du bien.
-- Si possible, vérifier la présence d'une stratégie de gestion des versions du service visant à l'optimisation des mises à jour à effectuer, avec par exemple la fourniture de versions du service « Long-term support ».
+- Si possible, vérifier la présence d'une stratégie de gestion des versions du service visant à l'optimisation des mises à jour à effectuer, avec par exemple la fourniture de versions du service « {{< lang en >}}Long-term support{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -77,7 +77,7 @@ Pour valider ce critère :
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
-**1. Classer chaque modification dès le commit.** La convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) préfixe chaque message : `fix:` pour une correction, `feat:` pour une fonctionnalité, `BREAKING CHANGE` pour une rupture de compatibilité. Ces préfixes correspondent aux niveaux du [« Semantic Versioning »](#complement-semantic-versioning) : `fix` donne une version PATCH, `feat` une version MINOR. Des outils comme [release-please](https://github.com/googleapis/release-please) ou [semantic-release](https://github.com/semantic-release/semantic-release) en déduisent le numéro de version et génèrent le [« Changelog »](#complement-changelog), corrections et nouveautés séparées : le premier point du moyen de test est rempli sans saisie manuelle.
+**1. Classer chaque modification dès le commit.** La convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) préfixe chaque message : `fix:` pour une correction, `feat:` pour une fonctionnalité, `BREAKING CHANGE` pour une rupture de compatibilité. Ces préfixes correspondent aux niveaux du [« {{< lang en >}}Semantic Versioning{{< /lang >}} »](#complement-semantic-versioning) : `fix` donne une version PATCH, `feat` une version MINOR. Des outils comme [release-please](https://github.com/googleapis/release-please) ou [semantic-release](https://github.com/semantic-release/semantic-release) en déduisent le numéro de version et génèrent le [« Changelog »](#complement-changelog), corrections et nouveautés séparées : le premier point du moyen de test est rempli sans saisie manuelle.
 
 **2. Publier les correctifs sans les évolutions.** Garder une branche de maintenance pour la dernière version mineure et y reporter chaque correction :
 
@@ -145,7 +145,7 @@ L'utilisateur voit ainsi, pour chaque version, si elle ne contient que des corre
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
-Le critère encourage les versions « long-term support », une politique qui varie beaucoup d'un langage à l'autre :
+Le critère encourage les versions « {{< lang en >}}long-term support{{< /lang >}} », une politique qui varie beaucoup d'un langage à l'autre :
 
 | Langage / Runtime | Politique de support | Détail |
 |---|---|---|
@@ -179,10 +179,10 @@ Une politique « LTS » n'a rien d'universel : la vérifier pour le langage, le 
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Qualité
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« Provide cross-platform compatibility support »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), critère de succès « Maintaining compatibility » :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) recoupent ce critère dans la fiche [**« {{< lang en >}}Provide cross-platform compatibility support{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#provide-cross-platform-compatibility-support), critère de succès « {{< lang en >}}Maintaining compatibility{{< /lang >}} » :
 
-- « Clearly explain whether updates are major changes that may affect performance or smaller updates that fix issues or improve security » : c'est le premier point du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), le journal des modifications qui sépare corrections et évolutions ;
-- « Maintain compatibility for as long as reasonably possible » : c'est le deuxième point, des évolutions qui n'empêchent pas le service de fonctionner pendant la durée de maintenance des systèmes supportés.
+- « {{< lang en >}}Clearly explain whether updates are major changes that may affect performance or smaller updates that fix issues or improve security{{< /lang >}} » : c'est le premier point du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle), le journal des modifications qui sépare corrections et évolutions ;
+- « {{< lang en >}}Maintain compatibility for as long as reasonably possible{{< /lang >}} » : c'est le deuxième point, des évolutions qui n'empêchent pas le service de fonctionner pendant la durée de maintenance des systèmes supportés.
 
 Les WSG ne demandent ni l'installation dissociée des correctifs ni de versions à support long.
 

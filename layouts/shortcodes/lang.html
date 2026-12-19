@@ -1,0 +1,6 @@
+{{- /* sudo-less : passage dans une autre langue que le français (critère RGAA 8.7). Exemple :
+       « {{< lang en >}}Use sustainable hosting{{< /lang >}} » donne
+       « <span lang="en">Use sustainable hosting</span> ». Le Markdown du passage est rendu
+       (liens, italique, code). */ -}}
+<span lang="{{ .Get 0 }}">{{ .Inner | strings.TrimSpace | .Page.RenderString }}</span>
+{{- /* pas de retour à la ligne après la balise : il deviendrait une espace */ -}}

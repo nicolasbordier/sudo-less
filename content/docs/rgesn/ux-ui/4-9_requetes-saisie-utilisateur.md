@@ -126,7 +126,7 @@ champ.addEventListener('input', () => {
 });
 ```
 
-- **Case à cocher `#suggestions-actives`** : l'autocomplétion est désactivée par défaut et activée au choix de l'utilisateur, l'« opt in » de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN. Elle répond aussi au moyen de test : « L'interface utilisateur permet de désactiver l'autocomplétion. »
+- **Case à cocher `#suggestions-actives`** : l'autocomplétion est désactivée par défaut et activée au choix de l'utilisateur, l'« {{< lang en >}}opt in{{< /lang >}} » de la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du RGESN. Elle répond aussi au moyen de test : « L'interface utilisateur permet de désactiver l'autocomplétion. »
 - **`MIN_CARACTERES = 3`** : aucune requête tant que la saisie compte moins de trois caractères.
 - **`clearTimeout` + `setTimeout(…, DELAI_MS)`** : la technique dite du *debounce*. Chaque frappe annule la minuterie précédente, donc la requête ne part que **500 ms après la dernière frappe**, le « 500 ms après chaque saisie » du RGESN. Un utilisateur qui tape « montpellier » d'un trait ne déclenche qu'une seule requête, au lieu de neuf avec le seul seuil de trois caractères (une par frappe à partir de la troisième).
 - **`cache`** : une saisie déjà interrogée (par exemple après un retour arrière) est servie depuis la mémoire, ce qui répond au moyen de test « examiner périodiquement l'absence de requêtes identiques et redondantes ».
@@ -152,7 +152,7 @@ champ.addEventListener('input', () => {
 
 Profil(s) métier concerné(s) : Développeur
 
-Le critère 4.9 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « "Barebone Iteration" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs », via son [critère consacré aux moteurs de recherche internes](https://gr491.isit-europe.org/crit.php?id=7-uxui-lutilisation-des-moteurs-de-recherches-internes-au-cfd836) : « Est-ce que les recherches les plus fréquentes ont été étudiées et adressées pour qu'elles soient ou mises en cache ou affichées à l'utilisateur sans envoi de requête ou clics inutiles ? »
+Le critère 4.9 rejoint la [recommandation n°7 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR), « "{{< lang en >}}Barebone Iteration{{< /lang >}}" : Itérer votre solution jusqu'au minimalisme "acceptable" par vos utilisateurs », via son [critère consacré aux moteurs de recherche internes](https://gr491.isit-europe.org/crit.php?id=7-uxui-lutilisation-des-moteurs-de-recherches-internes-au-cfd836) : « Est-ce que les recherches les plus fréquentes ont été étudiées et adressées pour qu'elles soient ou mises en cache ou affichées à l'utilisateur sans envoi de requête ou clics inutiles ? »
 
 Le GR491 aborde le sujet sous un angle complémentaire au RGESN : plutôt que d'encadrer *le moment* où la requête part (seuil de caractères, délai), il propose d'**éviter la requête elle-même** en analysant au préalable les recherches les plus fréquentes, pour les servir depuis un cache. Ses tests demandent notamment si « une liste des requêtes les plus formulées est-elle constituée ? » et s'il existe « des solutions d'accompagnement de l'utilisateur dans la qualification de sa recherche afin de limiter le nombre de requêtes envoyées au serveur ». Les précisions du critère résument l'enjeu : un moteur de recherche interne est un atout de sobriété (il raccourcit la navigation), à condition de « réduire les échanges entre votre service et les serveurs distants pour ne pas annuler le bénéfice acquis ».
 
@@ -203,10 +203,10 @@ Le RGESN cite comme métiers concernés le développeur et l'architecte logiciel
 
 Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ne mentionnent pas l'autocomplétion en tant que telle, mais la fiche [**« Use sustainable JavaScript and APIs »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) en pose le principe général, dans son critère de succès « API requests » :
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ne mentionnent pas l'autocomplétion en tant que telle, mais la fiche [**« {{< lang en >}}Use sustainable JavaScript and APIs{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#use-sustainable-javascript-and-apis) en pose le principe général, dans son critère de succès « {{< lang en >}}API requests{{< /lang >}} » :
 
-- « Only call client-side or server-side APIs when needed. »
-- « Ensure only data required for the task is included in requests and responses. »
+- « {{< lang en >}}Only call client-side or server-side APIs when needed.{{< /lang >}} »
+- « {{< lang en >}}Ensure only data required for the task is included in requests and responses.{{< /lang >}} »
 
 La première phrase correspond au cœur du critère 4.9 (ne pas interroger le serveur à chaque frappe). La seconde ajoute une dimension que le RGESN ne détaille pas : réduire aussi le **contenu** de chaque réponse — pour une autocomplétion, ne renvoyer que les quelques champs affichés dans la liste de suggestions (un libellé, un identifiant) plutôt que l'objet complet de chaque résultat, et seulement les premiers résultats.
 

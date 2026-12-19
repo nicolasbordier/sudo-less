@@ -35,9 +35,10 @@ If so, collect and consolidate the items config from each enabled instance
         <div>
             {{- partial "header.html" . -}}
         </div>
-        <div class="mb-4" id="content">
+        {{- /* sudo-less : zone de contenu principal (critère RGAA 9.2), cible du lien d'évitement */}}
+        <main class="mb-4" id="content">
             {{- block "main" . }}{{- end }}
-        </div>
+        </main>
             {{- partial "footer.html" . -}}
 
         <!-- Lotus Docs JS -->

@@ -72,7 +72,7 @@ Profil(s) métier concerné(s) : Architecte Logiciel, Responsable Partenariats
 
 **1. Lister les services tiers réellement chargés.** Dans l'onglet **Réseau** des outils de développement de Chrome, le filtre `-domain:exemple.fr -domain:*.exemple.fr` masque les requêtes du site : la barre d'état donne alors le nombre de requêtes et le poids transféré des seuls services tiers. Recommencer sur chaque modèle de page, puis après acceptation des cookies, car certains services ne se chargent qu'à ce moment-là. Request Map Generator (onglet [« Outils de mesure »](#complement-outils-de-mesure)) montre en plus les appels en cascade.
 
-**2. Mesurer chaque service avec et sans lui**, la comparaison que suggère la mise en œuvre. Dans Chrome, le panneau **Request conditions** (« Network request blocking » avant Chrome 144) des outils de développement bloque un domaine sans toucher au code ; dans un test Playwright, `page.route(/youtube\.com/, route => route.abort())` fait de même. L'écart de poids, de requêtes et de temps processeur entre les deux mesures donne le coût du service.
+**2. Mesurer chaque service avec et sans lui**, la comparaison que suggère la mise en œuvre. Dans Chrome, le panneau **Request conditions** (« {{< lang en >}}Network request blocking{{< /lang >}} » avant Chrome 144) des outils de développement bloque un domaine sans toucher au code ; dans un test Playwright, `page.route(/youtube\.com/, route => route.abort())` fait de même. L'écart de poids, de requêtes et de temps processeur entre les deux mesures donne le coût du service.
 
 **3. Vérifier les critères que liste le moyen de test**, selon le type de service, et noter l'état de chacun. La plupart des fournisseurs ne publient aucune déclaration d'écoconception : l'écrire tel quel, et fonder la décision sur le coût mesuré. Par exemple, pour un service fictif :
 
@@ -119,7 +119,7 @@ Pour une application Android, les services tiers sont des bibliothèques embarqu
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
-Le critère 2.10 rejoint un des critères de la [recommandation n°5 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=5) du [GR491](https://gr491.isit-europe.org/) (INR), « "Less is More" : concentrez-vous sur les fonctionnalités essentielles et simplifiez votre interface » : « Est-ce que les services tiers (fils réseaux sociaux, social wall, carrousels, Google Maps etc.) ne sont pas utilisés par facilité pour pallier le manque de ressources de production de contenus ? »
+Le critère 2.10 rejoint un des critères de la [recommandation n°5 de la famille UX/UI](https://gr491.isit-europe.org/?famille=uxui&num_reco=5) du [GR491](https://gr491.isit-europe.org/) (INR), « "{{< lang en >}}Less is More{{< /lang >}}" : concentrez-vous sur les fonctionnalités essentielles et simplifiez votre interface » : « Est-ce que les services tiers (fils réseaux sociaux, social wall, carrousels, Google Maps etc.) ne sont pas utilisés par facilité pour pallier le manque de ressources de production de contenus ? »
 
 {{% /tab %}}
 
@@ -151,7 +151,7 @@ Trois questions posées par le guide, directement transposables en checklist : E
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Responsable RSE/Numérique soutenable
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une recommandation qui recoupe le critère 2.10 presque point par point, [**« Address unsustainable practices in your supply chain as if they were your own »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : passer en revue les contenus et services tiers (plugins, widgets, feeds, cartes, carrousels, scripts de tracking) dès la conception, en utiliser le moins possible en préférant les options les plus légères, et exiger des fournisseurs tiers les mêmes standards de conformité, sécurité et rétention de données que pour le code interne.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ont une recommandation qui recoupe le critère 2.10 presque point par point, [**« {{< lang en >}}Address unsustainable practices in your supply chain as if they were your own{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#address-unsustainable-practices-in-your-supply-chain-as-if-they-were-your-own) : passer en revue les contenus et services tiers (plugins, widgets, feeds, cartes, carrousels, scripts de tracking) dès la conception, en utiliser le moins possible en préférant les options les plus légères, et exiger des fournisseurs tiers les mêmes standards de conformité, sécurité et rétention de données que pour le code interne.
 
 La guideline ajoute deux points concrets qui recoupent les autres onglets de cette fiche : ne charger le contenu tiers qu'au moment où l'utilisateur interagit avec lui (plutôt qu'au chargement de la page), et privilégier des alternatives simples comme un lien vers un formulaire plutôt que d'embarquer un widget complet.
 

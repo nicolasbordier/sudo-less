@@ -101,7 +101,7 @@ Les principales méthodes citées par le RGESN :
 
 Le RGESN cite aussi le *local scaling*, qui sert à limiter la perte de précision due à la quantification. Le RIA du Collectif GreenIT retient trois des méthodes du tableau (onglet [« RIA (GreenIT) »](#sources-ria-greenit)).
 
-**Un exemple publié : la distillation.** Les auteurs de [DistilBERT](https://arxiv.org/abs/1910.01108) ont réduit la taille de BERT « by 40% », en conservant « 97% of its language understanding capabilities » et en étant « 60% faster ».
+**Un exemple publié : la distillation.** Les auteurs de [DistilBERT](https://arxiv.org/abs/1910.01108) ont réduit la taille de BERT « by 40% », en conservant « {{< lang en >}}97% of its language understanding capabilities{{< /lang >}} » et en étant « 60% faster ».
 
 {{% /tab %}}
 
@@ -151,7 +151,7 @@ Le [RIA](https://ria.greenit.fr/) du Collectif GreenIT, dans sa fiche [0021 « C
 
 Profil(s) métier concerné(s) : Data Scientist, Responsable RSE/Numérique soutenable
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ouvrent la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) sur l'usage de données et de modèles « suitably sized », de taille adaptée. Son critère de succès « Environmental responsibilities » demande d'« Optimize models and deployment processes for efficiency » : la compression en est un moyen direct.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) ouvrent la fiche [**« {{< lang en >}}Establish responsible practices around AI and emerging or disruptive technologies{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies) sur l'usage de données et de modèles « {{< lang en >}}suitably sized{{< /lang >}} », de taille adaptée. Son critère de succès « {{< lang en >}}Environmental responsibilities{{< /lang >}} » demande d'« {{< lang en >}}Optimize models and deployment processes for efficiency{{< /lang >}} » : la compression en est un moyen direct.
 
 {{% /tab %}}
 {{< /tabs >}}

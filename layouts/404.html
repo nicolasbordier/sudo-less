@@ -1,0 +1,17 @@
+{{- /* sudo-less : copie de layouts/404.html du thème Lotus Docs v0.3.0 (licence MIT), en français
+       (critère RGAA 8.7), sans émoticône (critère 13.5) et avec des liens texte vers l'accueil, la
+       documentation et le plan du site (critères 1.2, 6.1 et 12.1). Le titre de la page est dans
+       partials/head.html (critère 8.6). */ -}}
+{{ define "main"}}
+      <div class="d-flex flex-column justify-content-center align-items-center four-oh-four">
+        <div class="px-1">
+            <h1 class="text-center">Page introuvable</h1>
+            <p class="text-center h4">La page demandée n'existe pas ou a été déplacée.</p>
+        </div>
+        <ul class="list-inline text-center px-1 mt-3">
+            <li class="list-inline-item"><a href="{{ "" | relURL }}">Accueil</a></li>
+            <li class="list-inline-item"><a href="{{ "docs/" | relURL }}">Documentation</a></li>
+            <li class="list-inline-item"><a href="{{ "docs/a-propos/plan-du-site/" | relURL }}">Plan du site</a></li>
+        </ul>
+      </div>
+{{ end }}

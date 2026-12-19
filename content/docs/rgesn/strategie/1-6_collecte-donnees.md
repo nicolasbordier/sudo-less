@@ -176,7 +176,7 @@ Le guide pratique de la CNIL [Minimiser les données collectées](https://www.cn
 
 Profil(s) métier concerné(s) : Responsable Juridique, Data Scientist
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans [**« Promote responsible data practices »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : ne collecter et ne conserver une donnée personnelle que pour une finalité définie, et pas plus longtemps que nécessaire (« for a defined purpose and for no longer than necessary »). La recommandation demande aussi que la suppression et le retrait du consentement s'appliquent partout, sauvegardes et caches compris, et que les contenus et données périmés soient archivés ou supprimés selon un calendrier publié.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C couvrent ce critère dans [**« {{< lang en >}}Promote responsible data practices{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#promote-responsible-data-practices) : ne collecter et ne conserver une donnée personnelle que pour une finalité définie, et pas plus longtemps que nécessaire (« {{< lang en >}}for a defined purpose and for no longer than necessary{{< /lang >}} »). La recommandation demande aussi que la suppression et le retrait du consentement s'appliquent partout, sauvegardes et caches compris, et que les contenus et données périmés soient archivés ou supprimés selon un calendrier publié.
 
 {{% /tab %}}
 {{< /tabs >}}

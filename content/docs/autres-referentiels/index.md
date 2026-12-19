@@ -47,7 +47,7 @@ La dernière colonne renvoie aux fiches qui s'appuient sur chaque référentiel.
 
 | Référentiel | Type | Ce qu'il apporte | Fiches RGESN |
 |---|---|---|---|
-| [Best Practices Mobile](https://github.com/cnumr/best-practices-mobile) (CNUMR) | Référentiel de code smells | Catalogue de 60+ « code smells » environnementaux et sociaux spécifiques au développement natif Android/iOS (fuites de capteurs, wake locks, notifications intempestives...), détectables par analyse statique (plugins SonarQube [creedengo](https://github.com/green-code-initiative/creedengo-android-java), CodeQL) — publié par le même collectif que [GreenIT-Analysis](https://github.com/cnumr/GreenIT-Analysis), déjà cité en page [Dev Mobile](../outils/par-metier/dev-mobile/) | [1.4](../rgesn/strategie/1-4_revue-ecoconception/), [6.6](../rgesn/frontend/6-6_capteurs-terminaux/) |
+| [Best Practices Mobile](https://github.com/cnumr/best-practices-mobile) (CNUMR) | Référentiel de code smells | Catalogue de 60+ « {{< lang en >}}code smells{{< /lang >}} » environnementaux et sociaux spécifiques au développement natif Android/iOS (fuites de capteurs, wake locks, notifications intempestives...), détectables par analyse statique (plugins SonarQube [creedengo](https://github.com/green-code-initiative/creedengo-android-java), CodeQL) — publié par le même collectif que [GreenIT-Analysis](https://github.com/cnumr/GreenIT-Analysis), déjà cité en page [Dev Mobile](../outils/par-metier/dev-mobile/) | [1.4](../rgesn/strategie/1-4_revue-ecoconception/), [6.6](../rgesn/frontend/6-6_capteurs-terminaux/) |
 
 {{% /tab %}}
 

@@ -1,5 +1,5 @@
 <!-- sidebar-wrapper -->
-<nav id="sidebar" class="sidebar-wrapper">
+<nav id="sidebar" class="sidebar-wrapper" aria-label="Menu de la documentation">
     <div class="sidebar-brand">
         <a href='{{ with .Site.Params.docs.logoLinkURL }}{{ . }}{{ else }}{{ relLangURL "" }}{{ end }}' aria-label="sudo-less, accueil">
             {{ with resources.Get "images/logos/logo.svg" }}

@@ -1,0 +1,26 @@
+{{- /* sudo-less : copie de layouts/docs/list.html du thème Lotus Docs v0.3.0 (licence MIT).
+       - cartes balisées en liste (critère RGAA 9.3), sans l'identifiant list-item que le thème
+         répétait sur chaque carte (critère 8.2) ;
+       - titre de chaque carte en <h2>, avec l'apparence du thème (critère 9.1) ;
+       - icônes décoratives masquées aux aides techniques (critère 1.2). */ -}}
+{{ define "main" }}
+    <ul class="row flex-xl-wrap list-unstyled mb-0 liste-cartes">
+        {{ range .Pages.ByWeight }}
+        <li class="col-md-4 col-12 mt-4 pt-2">
+            <a class="text-decoration-none text-reset" href="{{ .Permalink }}">
+                <div class="card h-100 features feature-full-bg rounded p-4 position-relative overflow-hidden border-1">
+                    <span class="icon-color d-flex my-3" aria-hidden="true">
+                        <i class="material-icons align-middle">{{- .Params.icon | default "article" }}</i>
+                        {{ if .Draft }}<span class="badge bg-default ms-2 fs-6 align-middle">DRAFT</span>{{ end }}
+                        {{ if .IsSection }}<i class="material-icons icon-faint align-middle ms-auto">folder</i>{{ end }}
+                    </span>
+                    <div class="card-body p-0 content">
+                        <h2 class="fs-5 fw-semibold card-title mb-1">{{ .Title }}</h2>
+                        <p class="para card-text mb-0">{{ .Description | truncate (.Site.Params.docs.listDescTrunc | default 100) | markdownify }}</p>
+                    </div>
+                </div>
+            </a>
+        </li>
+        {{ end }}
+    </ul>
+{{ end }}

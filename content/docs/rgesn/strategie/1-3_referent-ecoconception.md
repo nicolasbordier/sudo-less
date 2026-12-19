@@ -180,8 +180,8 @@ Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique s
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C consacrent deux recommandations à ce rôle :
 
-- [**« Assign a sustainability advocate »**](https://www.w3.org/TR/web-sustainability-guidelines/#assign-a-sustainability-advocate) : nommer un responsable de la sobriété numérique, doté d'une expertise numérique, et lui donner « the resources, budget, tools, and time » nécessaires à ses objectifs, au besoin avec un groupe de travail. C'est le mandat de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) ;
-- [**« Inform, raise awareness, and train for sustainability »**](https://www.w3.org/TR/web-sustainability-guidelines/#inform-raise-awareness-and-train-for-sustainability) : former à leur arrivée, puis régulièrement, toutes les personnes liées au projet, décideurs compris, aux enjeux climatiques du numérique et aux règles internes de l'organisation.
+- [**« {{< lang en >}}Assign a sustainability advocate{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#assign-a-sustainability-advocate) : nommer un responsable de la sobriété numérique, doté d'une expertise numérique, et lui donner « {{< lang en >}}the resources, budget, tools, and time{{< /lang >}} » nécessaires à ses objectifs, au besoin avec un groupe de travail. C'est le mandat de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) ;
+- [**« {{< lang en >}}Inform, raise awareness, and train for sustainability{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#inform-raise-awareness-and-train-for-sustainability) : former à leur arrivée, puis régulièrement, toutes les personnes liées au projet, décideurs compris, aux enjeux climatiques du numérique et aux règles internes de l'organisation.
 
 {{% /tab %}}
 {{< /tabs >}}

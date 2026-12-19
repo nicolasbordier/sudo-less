@@ -4,7 +4,7 @@ title: "Contribuer"
 description: "Comment contribuer à sudo-less.dev : signaler une erreur, proposer un retour d'expérience ou un outil, améliorer une fiche."
 icon: "handshake"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -23,6 +23,7 @@ Chaque contribution est relue par le mainteneur du projet avant d'être intégr�
 
 - **le contenu** : les sources sont citées et datées ; chaque mesure indique sa date, son outil et ses conditions ; les exemples mesurés portent sur des services externes, pas sur ce site ; une fiche se lit en 10 minutes au plus ;
 - **le code** : pas de nouveau service tiers, de nouvelle police ni de nouvelle bibliothèque sans justification ; le poids et le nombre de requêtes des pages concernées sont comparés avant et après la modification ; une ressource ne se charge que si elle sert.
+- **l'accessibilité** : les citations sont écrites entre guillemets français, que la publication balise en citations HTML ; les passages en anglais, citations comprises, sont entourés du shortcode `{{</* lang en */>}}…{{</* /lang */>}}`, pour qu'un lecteur d'écran les prononce en anglais ; les noms propres, comme ceux des outils, n'en ont pas besoin.
 
 Une nouvelle fonctionnalité passe aussi par la [revue de conception](../revue-conception/), qui en décrit les conséquences environnementales avant son développement.
 

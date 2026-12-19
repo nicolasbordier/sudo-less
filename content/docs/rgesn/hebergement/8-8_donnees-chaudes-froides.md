@@ -128,7 +128,7 @@ Le [GR491](https://gr491.isit-europe.org/) (INR) pose la question dans la famill
 
 Profil(s) métier concerné(s) : Architecte de bases de données, Responsable de l'hébergement
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans la fiche [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « to energy-efficient storage ».
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) demandent, dans la fiche [**« {{< lang en >}}Store data according to the needs of users{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), d'adapter le stockage à la fréquence d'accès, en déplaçant les données peu consultées « {{< lang en >}}to energy-efficient storage{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}

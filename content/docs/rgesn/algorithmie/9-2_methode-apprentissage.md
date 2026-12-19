@@ -155,7 +155,7 @@ Profil(s) métier concerné(s) : Data Scientist
 
 Le moyen de test demande de justifier toute méthode complexe par « un état de l'art ». Une étude répond à la question pour les grands modèles.
 
-Dans [**« Power Hungry Processing: Watts Driving the Cost of AI Deployment? »**](https://arxiv.org/abs/2311.16863) (FAccT 2024), Alexandra Sasha Luccioni, Yacine Jernite et Emma Strubell ont mesuré l'énergie de 1 000 inférences sur de nombreuses tâches. Leur conclusion : les architectures génératives polyvalentes sont « orders of magnitude more expensive than task-specific systems », « even when controlling for the number of model parameters ».
+Dans [**« {{< lang en >}}Power Hungry Processing: Watts Driving the Cost of AI Deployment?{{< /lang >}} »**](https://arxiv.org/abs/2311.16863) (FAccT 2024), Alexandra Sasha Luccioni, Yacine Jernite et Emma Strubell ont mesuré l'énergie de 1 000 inférences sur de nombreuses tâches. Leur conclusion : les architectures génératives polyvalentes sont « {{< lang en >}}orders of magnitude more expensive than task-specific systems{{< /lang >}} », « {{< lang en >}}even when controlling for the number of model parameters{{< /lang >}} ».
 
 Pour classer des textes, extraire des informations ou détecter un sujet, un modèle spécialisé est donc la référence de départ. Un grand modèle génératif, entraîné ou affiné pour une tâche simple, doit prouver ce qu'il apporte de plus.
 
@@ -165,7 +165,7 @@ Pour classer des textes, extraire des informations ou détecter un sujet, un mod
 
 Profil(s) métier concerné(s) : Data Scientist, Architecte Logiciel
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« Establish responsible practices around AI and emerging or disruptive technologies »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent de « Prioritize approaches that minimize negative environmental impacts ».
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026), dans la fiche [**« {{< lang en >}}Establish responsible practices around AI and emerging or disruptive technologies{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#establish-responsible-practices-around-ai-and-emerging-or-disruptive-technologies), demandent de « {{< lang en >}}Prioritize approaches that minimize negative environmental impacts{{< /lang >}} ».
 
 {{% /tab %}}
 {{< /tabs >}}

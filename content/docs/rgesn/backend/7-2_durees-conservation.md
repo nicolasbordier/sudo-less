@@ -144,7 +144,7 @@ Trois éléments d'interface répondent au critère :
 - **une archive récupérable** : un dossier clos passe en archive, hors de la vue courante, avec un bouton « Restaurer ». Le délai avant la suppression est affiché sur la page, par exemple « Archive supprimée le 30 octobre 2027 » ;
 - **une corbeille à durée annoncée**, par exemple « Les éléments supprimés depuis plus de 30 jours sont effacés définitivement ».
 
-La durée annoncée doit être celle qui s'applique vraiment. Par défaut, Nextcloud garde les fichiers de la corbeille « for at least 30 days », puis ne les efface que « if space is needed » ([documentation](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/config_sample_php_parameters.html)). Sans quota, la limite est l'espace libre du disque : la corbeille peut grossir pendant des années. Le réglage `'trashbin_retention_obligation' => '30, 30'` efface les fichiers au bout de 30 jours.
+La durée annoncée doit être celle qui s'applique vraiment. Par défaut, Nextcloud garde les fichiers de la corbeille « {{< lang en >}}for at least 30 days{{< /lang >}} », puis ne les efface que « {{< lang en >}}if space is needed{{< /lang >}} » ([documentation](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/config_sample_php_parameters.html)). Sans quota, la limite est l'espace libre du disque : la corbeille peut grossir pendant des années. Le réglage `'trashbin_retention_obligation' => '30, 30'` efface les fichiers au bout de 30 jours.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -187,8 +187,8 @@ Profil(s) métier concerné(s) : Architecte Logiciel, Administrateur Système
 
 Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) couvrent le 7.2 dans deux fiches :
 
-- dans [**« Store data according to the needs of users »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), que cite aussi le critère [5.8](../../contenus/5-8_archivage-suppression/), le critère de succès « Lifecycle management » demande de classer les données pour fixer leurs règles de « retention, expiration, and archiving », et de déplacer les moins consultées « to energy-efficient storage ». C'est le support froid du 7.2 ;
-- dans [**« Reduce the number and complexity of database queries »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « Data lifecycle controls » cite la durée de vie (« Time-to-Live (TTL) »), l'anonymisation et la minimisation des données stockées.
+- dans [**« {{< lang en >}}Store data according to the needs of users{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users), que cite aussi le critère [5.8](../../contenus/5-8_archivage-suppression/), le critère de succès « {{< lang en >}}Lifecycle management{{< /lang >}} » demande de classer les données pour fixer leurs règles de « {{< lang en >}}retention, expiration, and archiving{{< /lang >}} », et de déplacer les moins consultées « {{< lang en >}}to energy-efficient storage{{< /lang >}} ». C'est le support froid du 7.2 ;
+- dans [**« {{< lang en >}}Reduce the number and complexity of database queries{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#reduce-the-number-and-complexity-of-database-queries), le critère « {{< lang en >}}Data lifecycle controls{{< /lang >}} » cite la durée de vie (« {{< lang en >}}Time-to-Live (TTL){{< /lang >}} »), l'anonymisation et la minimisation des données stockées.
 
 {{% /tab %}}
 {{< /tabs >}}

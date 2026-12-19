@@ -158,7 +158,7 @@ Elle rappelle pourquoi : plus un centre de données est disponible, plus son emp
 
 Profil(s) métier concerné(s) : Ingénieur en stockage de données, Responsable de la sécurité informatique
 
-Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent les sauvegardes dans la fiche [**« Back up critical data at routine intervals »**](https://www.w3.org/TR/web-sustainability-guidelines/#back-up-critical-data-at-routine-intervals). Son critère « Data backups » demande des sauvegardes « secure and incremental », à l'accès limité, et des mécanismes qui évitent de conserver longtemps des informations permettant d'identifier les utilisateurs.
+Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) du W3C (version du 14 décembre 2026) traitent les sauvegardes dans la fiche [**« {{< lang en >}}Back up critical data at routine intervals{{< /lang >}} »**](https://www.w3.org/TR/web-sustainability-guidelines/#back-up-critical-data-at-routine-intervals). Son critère « {{< lang en >}}Data backups{{< /lang >}} » demande des sauvegardes « {{< lang en >}}secure and incremental{{< /lang >}} », à l'accès limité, et des mécanismes qui évitent de conserver longtemps des informations permettant d'identifier les utilisateurs.
 
 {{% /tab %}}
 {{< /tabs >}}
