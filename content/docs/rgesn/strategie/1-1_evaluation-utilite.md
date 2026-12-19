@@ -2,7 +2,7 @@
 weight: 100
 title: "1.1 - Évaluation de l'utilité"
 description: "Critère 1.1 du RGESN : comment évaluer l'utilité d'un service numérique en tenant compte de ses impacts environnementaux."
-icon: "article"
+icon: "lightbulb"
 date: "2025-12-21T13:29:05+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -258,7 +258,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="3" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Exemples d'**effets rebond** ou de services non questionnés :
 

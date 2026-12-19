@@ -1,8 +1,9 @@
 ---
 weight: 400
-title: "Run"
+title: "Run : critères RGESN"
+linkTitle: "Run"
 description: "Les critères RGESN à appliquer lors de la phase de run d'un projet numérique."
-icon: "monitoring"
+icon: "play_circle"
 date: "2026-07-05T00:00:00+01:00"
 lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
@@ -78,4 +79,4 @@ Le RGESN ne rattache aucun critère à la phase de **run**, en dehors des critè
 
 ---
 
-Voir la page [Outils > Run](../../../outils/par-phase-projet/run/) pour les outils concrets de supervision continue déjà documentés sur ce site (Kepler, Scaphandre, Cloud Carbon Footprint…).
+Voir la page [Run : outils](../../../outils/par-phase-projet/run/) pour les outils concrets de supervision continue déjà documentés sur ce site (Kepler, Scaphandre, Cloud Carbon Footprint…).

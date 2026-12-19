@@ -1,15 +1,18 @@
 ---
 weight: 800
-title: "Responsable RSE/Numérique soutenable"
+title: "Responsable RSE : outils"
+linkTitle: "Responsable RSE"
 description: "Tableau récapitulatif des outils pour piloter, documenter et faire monter en compétences une démarche d'écoconception à l'échelle de l'organisation."
-icon: "eco"
+icon: "volunteer_activism"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
 
 Contrairement à la page [Porteur de projet](../porteur-de-projet/), centrée sur la décision au niveau d'un service, les ressources ci-dessous s'adressent au pilotage **transverse** : déclaration, objectifs, compétences, achats et gouvernance de la démarche à l'échelle de l'organisation.
+
+Les critères RGESN qui concernent ce métier, avec ce qu'il y a à faire pour chacun, sont sur la page [Responsable RSE : critères RGESN](../../../getting-started/par-metier/responsable-rse/).
 
 Les **outils prioritaires** sont à mettre en place en premier : gratuits, utiles à la plupart des projets et liés à un critère « Prioritaire » du RGESN ou à plusieurs critères à la fois. Les **outils complémentaires** répondent à un besoin plus ciblé (un type de contenu, un écosystème ou un fournisseur particulier), sont payants, ou offrent une alternative à un outil prioritaire.
 

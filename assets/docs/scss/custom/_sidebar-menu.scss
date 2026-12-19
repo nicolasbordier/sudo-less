@@ -1,0 +1,33 @@
+//
+// _sidebar-menu.scss
+// sudo-less : menu latéral contextuel (layouts/partials/docs/sidebar.html). Les rubriques ne sont
+// plus des boutons dépliants mais des liens vers leur page de section ; seule la branche de la
+// page affichée est dépliée. Ces règles leur redonnent l'apparence des anciens boutons
+//
+
+.page-wrapper .sidebar-wrapper .sidebar-menu {
+    // Rubrique de la page affichée : en couleur, comme l'ancien bouton déplié, sans le fond
+    // ni la bordure qui signalent la page courante
+    li.sidebar-dropdown.active:not(.current) > a {
+        color: var(--sidebar-primary) !important;
+    }
+
+    // Sous-rubrique (une thématique, « Par métier ») : flèche de dossier au lieu du tiret des
+    // pages, icône centrée et texte en gras, comme les anciens boutons
+    .sidebar-dropdown .sidebar-submenu ul li a.sidebar-section-link {
+        align-items: center;
+        font-weight: 600;
+
+        &:before {
+            content: var(--sidebar-directory-icon);
+        }
+    }
+}
+
+// Icônes insérées en CSS : texte alternatif vide, pour que leur caractère ne s'ajoute pas au
+// nom des liens. Les navigateurs sans cette syntaxe gardent la règle précédente
+@supports (content: "x" / "") {
+    .page-wrapper .sidebar-wrapper .sidebar-menu .sidebar-dropdown .sidebar-submenu ul li a.sidebar-section-link:before {
+        content: var(--sidebar-directory-icon) / "";
+    }
+}

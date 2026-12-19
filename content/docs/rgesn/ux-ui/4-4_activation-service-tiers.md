@@ -133,7 +133,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »** : « Le service tiers Chorus est nécessaire au fonctionnement du produit à des fins de vérifications réglementaires. » Ce statut ne correspond pas à l'applicabilité du critère, « N/A si le service ne repose pas sur un service tiers » : FACE repose justement sur Chorus. Comme Chorus est indispensable, il peut se charger sans demander ; le critère pouvait donc être **« Validé »**, à condition qu'aucun autre service tiers ne se charge par défaut.
 

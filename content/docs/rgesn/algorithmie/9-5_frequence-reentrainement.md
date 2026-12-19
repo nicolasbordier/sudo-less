@@ -127,7 +127,7 @@ Dans la fiche [**« {{< lang en >}}Establish responsible practices around AI and
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les déclarations ont été relues le 16 décembre 2026.
 

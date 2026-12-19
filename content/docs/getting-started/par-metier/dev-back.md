@@ -1,6 +1,7 @@
 ---
 weight: 200
-title: "Dev Back"
+title: "Dev Back : critères RGESN"
+linkTitle: "Dev Back"
 description: "Le rôle et les actions concrètes d'un développeur back-end dans une démarche d'écoconception numérique."
 icon: "dns"
 date: "2026-07-05T00:00:00+01:00"
@@ -80,4 +81,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > Dev Back](../../../outils/par-metier/dev-back/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.
+Voir la page [Dev Back : outils](../../../outils/par-metier/dev-back/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.

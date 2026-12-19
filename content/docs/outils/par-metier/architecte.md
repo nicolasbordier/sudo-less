@@ -1,15 +1,18 @@
 ---
 weight: 500
-title: "Architecte"
+title: "Architecte : outils"
+linkTitle: "Architecte"
 description: "Tableau récapitulatif des outils pour dimensionner une infrastructure, choisir un hébergeur et sécuriser un service en tenant compte de l'empreinte environnementale."
 icon: "account_tree"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
 
 Contrairement aux outils de mesure applicative des pages [Dev Back](../dev-back/) et [Dev Mobile](../dev-mobile/), les ressources ci-dessous interviennent au niveau des **choix d'infrastructure, de composants et de dimensionnement** : type d'instance, hébergeur, services tiers, frameworks, protocoles, algorithme de chiffrement (voir le [critère 1.7](../../../rgesn/strategie/1-7_niveau-chiffrement/), la famille [Architecture](../../../rgesn/architecture/) et le détail infra du [critère 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)).
+
+Les critères RGESN qui concernent ce métier, avec ce qu'il y a à faire pour chacun, sont sur la page [Architecte : critères RGESN](../../../getting-started/par-metier/architecte/).
 
 Les **outils prioritaires** sont à mettre en place en premier : gratuits, utiles à la plupart des projets et liés à un critère « Prioritaire » du RGESN ou à plusieurs critères à la fois. Les **outils complémentaires** répondent à un besoin plus ciblé (un type de contenu, un écosystème ou un fournisseur particulier), sont payants, ou offrent une alternative à un outil prioritaire.
 

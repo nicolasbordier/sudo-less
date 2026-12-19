@@ -87,7 +87,7 @@ La mesure ne compte que les règles appliquées au chargement, sans survol, menu
 | [Bulma](https://bulma.io/) 1.0.4 | 65,0 Ko | aucun |
 | [DSFR](https://www.systeme-de-design.gouv.fr/) 1.15.4 | 93,7 Ko | 29,9 Ko |
 
-Ces systèmes ne rendent pas les mêmes services : le DSFR, obligatoire pour les sites de l'État (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)), intègre l'accessibilité et l'identité de l'État. La comparaison sert alors à choisir ce qu'on importe, plus qu'à changer de système.
+Ces systèmes ne rendent pas les mêmes services : le DSFR, obligatoire pour les sites de l'État (voir les [« Retours d'expérience »](#plus-loin-retours-dexperience)), intègre l'accessibilité et l'identité de l'État. La comparaison sert alors à choisir ce qu'on importe, plus qu'à changer de système.
 
 **3. N'importer que ce qui sert.** Le DSFR publie ses icônes par catégorie : dans sa version 1.15.4, `icons-system.min.css` pèse 42 Ko brut, contre 356 Ko pour `icons.min.css`, qui les regroupe toutes. Bootstrap permet d'importer ses modules Sass un par un plutôt que sa feuille complète. Après la construction, un outil comme [PurgeCSS](https://purgecss.com/) retire les règles qu'aucune page n'utilise. Avant d'ajouter un composant, vérifier ce que le navigateur propose déjà ([critère 4.5](../../ux-ui/4-5_composants-natifs/)) : `<dialog>`, `<details>`, `<input type="date">`.
 
@@ -155,7 +155,7 @@ Pour appliquer le moyen de test, mesurer une page type construite avec le constr
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »** : « Le service numérique a recours à des composants prêts à l'emploi basés sur Bootstrap 4. Aucune information n'a été trouvée sur la minimisation de l'impact environnemental de cette technologie. »
 
@@ -163,7 +163,7 @@ Bootstrap, largement adopté, est ici utilisé par défaut, sans comparaison ave
 
 À l'inverse, le [DSFR (Système de Design de l'État)](https://www.systeme-de-design.gouv.fr/), obligatoire pour les sites de l'État depuis juillet 2023, illustre la démarche côté fournisseur du design system plutôt que côté service qui le consomme. Dans une [interview donnée à la mission Numérique écoresponsable](https://ecoresponsable.numerique.gouv.fr/actualites/parolesdexperts-episode7-DSFR/), Maxime Beaugrand (responsable du DSFR) explique : « on va travailler avec l'équipe en charge du RGESN pour pouvoir l'appliquer au design system composant par composant et critère par critère. » Il cite un chantier prévu pour une future version 2 (interview publiée le 7 janvier 2025, alors que la version actuelle est la 1.15) : l'intégration d'une **typographie variable**, pour que les utilisateurs du DSFR n'aient plus à charger 3 ou 4 fichiers de police différents mais un seul fichier gérant tous les niveaux de graisse et de taille — une optimisation que recommande aussi le W3C (onglet [« {{< lang en >}}W3C - Web Sustainability Guidelines{{< /lang >}} »](#sources-w3c-web-sustainability-guidelines)).
 
-[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) a développé son propre thème, avec des composants « open source et bien optimisés », mais l'audit relève qu'un composant tiers, le calculateur impactco2.fr, alourdit nettement une page (voir les [« Retours d'expériences »](../2-10_services-tiers/#plus-loin-retours-dexperiences) du critère 2.10).
+[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) a développé son propre thème, avec des composants « open source et bien optimisés », mais l'audit relève qu'un composant tiers, le calculateur impactco2.fr, alourdit nettement une page (voir les [« Retours d'expérience »](../2-10_services-tiers/#plus-loin-retours-dexperience) du critère 2.10).
 
 L'épisode 12 du talk-show [Instant Coding](https://www.youtube.com/watch?v=uEp7hPIRBC0) raconte un composant remis en question : le métier demandait, sur la page d'accueil d'un site public, une carte de France interactive prête à l'emploi de **3 Mo**, chargée par tous les visiteurs de la page la plus fréquentée du site. L'équipe a gardé la carte, le besoin étant réel, mais ne la charge plus qu'à la demande de l'utilisateur : seuls les visiteurs qui s'en servent téléchargent les 3 Mo.
 

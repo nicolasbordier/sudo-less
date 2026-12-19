@@ -160,7 +160,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) chiffre son test : « La page d'accueil non authentifiée, d'un poids total d'environ 1,35 Mo de données transférées (compressées), met environ 15 secondes pour être chargée complètement, et être utilisable, sur un profil de connexion **Regular 3G** (750 kbps). » Ce temps correspond au plancher que donne l'étape 2 de la [« Mise en œuvre »](#complement-mise-en-oeuvre) : 1,35 Mo à 750 kbit/s demandent au moins 14,4 secondes. La page authentifiée donne le même résultat, et les pages suivantes sont plus rapides, le service étant une application monopage (SPA). La déclaration ne teste pas en revanche le profil fixe à 512 kbit/s que demande aussi le moyen de test.
 

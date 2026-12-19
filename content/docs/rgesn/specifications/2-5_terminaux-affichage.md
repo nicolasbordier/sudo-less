@@ -187,7 +187,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) illustre un cas de **non-conformité documentée**, plutôt qu'une réussite : « Le service numérique web propose un affichage qui adapte les dimensions des composants sans être réellement responsive [...] Sur une configuration de 1200 x 800, le composant "Notes" en jaune déborde hors de la fenêtre horizontalement [...] Le composant "Notes" s'affiche correctement qu'à partir d'environ 1760 pixels, donc sur une configuration de type 1080p ou supérieur. »
 

@@ -1,6 +1,7 @@
 ---
 weight: 400
-title: "UX Designer"
+title: "UX Designer : critères RGESN"
+linkTitle: "UX Designer"
 description: "Le rôle et les actions concrètes d'un UX designer dans une démarche d'écoconception numérique."
 icon: "palette"
 date: "2026-07-05T00:00:00+01:00"
@@ -57,4 +58,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > UX Designer](../../../outils/par-metier/ux-designer/) pour les outils concrets qui permettent d'outiller ces décisions dès la phase de conception.
+Voir la page [UX Designer : outils](../../../outils/par-metier/ux-designer/) pour les outils concrets qui permettent d'outiller ces décisions dès la phase de conception.

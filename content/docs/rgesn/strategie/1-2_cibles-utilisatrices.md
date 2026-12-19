@@ -2,7 +2,7 @@
 weight: 200
 title: "1.2 - Cibles utilisatrices"
 description: "Critère 1.2 du RGESN : comment définir les cibles utilisatrices, les besoins métiers et les attentes réelles des utilisateurs d'un service numérique."
-icon: "article"
+icon: "person_search"
 date: "2025-12-21T13:29:09+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -165,7 +165,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="3" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Exemples de services numériques ayant documenté leurs cibles utilisatrices dans une démarche d'écoconception :
 

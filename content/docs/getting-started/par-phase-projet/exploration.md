@@ -1,6 +1,7 @@
 ---
 weight: 100
-title: "Exploration"
+title: "Exploration : critères RGESN"
+linkTitle: "Exploration"
 description: "Les critères RGESN à appliquer lors de la phase d'exploration d'un projet numérique."
 icon: "explore"
 date: "2026-07-05T00:00:00+01:00"
@@ -26,4 +27,4 @@ Le RGESN rattache 5 critères à la phase d'**exploration**, auxquels s'ajoutent
 
 ---
 
-Voir la page [Outils > Exploration](../../../outils/par-phase-projet/exploration/) pour les outils concrets utilisables à ce stade.
+Voir la page [Exploration : outils](../../../outils/par-phase-projet/exploration/) pour les outils concrets utilisables à ce stade.

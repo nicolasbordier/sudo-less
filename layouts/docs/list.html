@@ -3,7 +3,8 @@
          répétait sur chaque carte (critère 8.2) ;
        - titre de chaque carte en <h2>, avec l'apparence du thème (critère 9.1) ;
        - icônes décoratives masquées aux aides techniques (critère 1.2) ;
-       - texte de l'_index.md affiché avant les cartes, s'il y en a un (« Par métier »). */ -}}
+       - texte de l'_index.md affiché avant les cartes, s'il y en a un (« Par métier ») ;
+       - titre court des cartes (linkTitle), comme dans le menu latéral. */ -}}
 {{ define "main" }}
     {{ with .Content }}<div class="mt-3">{{ . }}</div>{{ end }}
     <ul class="row flex-xl-wrap list-unstyled mb-0 liste-cartes">
@@ -17,7 +18,7 @@
                         {{ if .IsSection }}<i class="material-icons icon-faint align-middle ms-auto">folder</i>{{ end }}
                     </span>
                     <div class="card-body p-0 content">
-                        <h2 class="fs-5 fw-semibold card-title mb-1">{{ .Title }}</h2>
+                        <h2 class="fs-5 fw-semibold card-title mb-1">{{ .LinkTitle }}</h2>
                         <p class="para card-text mb-0">{{ .Description | truncate (.Site.Params.docs.listDescTrunc | default 100) | markdownify }}</p>
                     </div>
                 </div>

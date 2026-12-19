@@ -215,7 +215,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »** : « Le service numérique repose sur le protocole HTTPS. La version de TLS utilisée prend en charge la version la plus récente (...) : TLS v1.3. Cependant, à ce jour, le service numérique n'est pas accessible en IPv6. »
 
@@ -227,7 +227,7 @@ Le [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/decla
 
 [Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) valident le critère sans parler des protocoles, en invoquant les mises à jour de la Debian de leur serveur. Grâce à Cloudflare placé devant le site, le test confirme IPv6 et TLS 1.3. Le 13 décembre 2026, le site acceptait pourtant encore TLS 1.0 et 1.1, que la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère demande de désactiver ; Cloudflare permet de fixer une version minimale.
 
-[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) valide le critère en une phrase : « l'hébergeur Datacampus est accessible en IPv6 / HTTPS / TLS 1.3. » L'échange de données n'est pas traité, et l'hébergeur ne répond pas pour les services tiers, que le moyen de test inclut : le même audit en cite au moins deux, Google Tag Manager et le calculateur d'impactco2.fr (voir le [critère 2.10](../../specifications/2-10_services-tiers/#plus-loin-retours-dexperiences)).
+[Alt Impact](https://altimpact.fr/ecoconception-du-site/) (site porté par l'ADEME, audit Conserto) valide le critère en une phrase : « l'hébergeur Datacampus est accessible en IPv6 / HTTPS / TLS 1.3. » L'échange de données n'est pas traité, et l'hébergeur ne répond pas pour les services tiers, que le moyen de test inclut : le même audit en cite au moins deux, Google Tag Manager et le calculateur d'impactco2.fr (voir le [critère 2.10](../../specifications/2-10_services-tiers/#plus-loin-retours-dexperience)).
 
 {{% /tab %}}
 

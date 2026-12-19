@@ -1,7 +1,8 @@
 ---
 weight: 600
-title: "OPS"
-description: "Le rôle et les actions concrètes d'un OPS dans une démarche d'écoconception numérique."
+title: "Ops : critères RGESN"
+linkTitle: "Ops"
+description: "Le rôle et les actions concrètes d'un Ops dans une démarche d'écoconception numérique."
 icon: "monitoring"
 date: "2026-07-05T00:00:00+01:00"
 lastmod: "2026-12-19T00:00:00+01:00"
@@ -11,7 +12,7 @@ toc: true
 
 ---
 
-L'OPS surveille le service une fois en production — c'est la seule phase où l'on observe la consommation réelle plutôt qu'une estimation, et où un dimensionnement excessif ou obsolète peut être corrigé sans attendre la prochaine version.
+L'Ops surveille le service une fois en production — c'est la seule phase où l'on observe la consommation réelle plutôt qu'une estimation, et où un dimensionnement excessif ou obsolète peut être corrigé sans attendre la prochaine version.
 
 Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
@@ -68,4 +69,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > OPS](../../../outils/par-metier/ops/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.
+Voir la page [Ops : outils](../../../outils/par-metier/ops/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.

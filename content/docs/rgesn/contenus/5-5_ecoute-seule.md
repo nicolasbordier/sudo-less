@@ -159,7 +159,7 @@ document.addEventListener('visibilitychange', () => {
 
 Au retour, la vidéo reprend à la bonne position après 3 à 4 secondes de chargement. Le comportement reste à vérifier sur Safari, Firefox et de vrais smartphones écran éteint. Pour contrôler soi-même : onglet **Réseau**, filtre **Media**, lancer la vidéo puis changer d'onglet. La requête vers la vidéo doit s'arrêter, remplacée par celle du fichier audio.
 
-**5. En streaming adaptatif (HLS, DASH)**, la solution passe par un flux audio **séparé** des flux vidéo dans le manifeste. Le lecteur peut alors cesser de télécharger les segments vidéo et ne garder que le son. C'est ce que fait PeerTube quand l'option correspondante est activée (voir les retours d'expériences).
+**5. En streaming adaptatif (HLS, DASH)**, la solution passe par un flux audio **séparé** des flux vidéo dans le manifeste. Le lecteur peut alors cesser de télécharger les segments vidéo et ne garder que le son. C'est ce que fait PeerTube quand l'option correspondante est activée (voir les retours d'expérience).
 
 **6. Avec une plateforme tierce sans mode « écoute seule »**, le moyen de test accepte un enregistrement audio sous chaque vidéo, sans préchargement de la vidéo associée :
 
@@ -237,7 +237,7 @@ La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}}
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque les critères [5.3](../5-3_definition-videos/), [5.4](../5-4_compression-videos/) et 5.5 **« Non-applicable »** : « Pas de vidéo ».
 

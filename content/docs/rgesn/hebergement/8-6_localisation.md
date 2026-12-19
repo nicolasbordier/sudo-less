@@ -75,11 +75,11 @@ ip=$(dig +short exemple.fr | tail -n 1)
 curl -sL "https://rdap.db.ripe.net/ip/$ip" | jq -r '.name, .country'
 ```
 
-La requête RDAP a été testée le 30 octobre et le 13 décembre 2026 sur les sites des retours d'expériences. Pour une adresse enregistrée hors d'Europe, la requête est redirigée vers le registre concerné, qui n'indique pas toujours le pays. Le pays affiché est celui de l'enregistrement de l'adresse, pas forcément celui du serveur. Derrière un CDN, l'adresse est celle du serveur de cache le plus proche du visiteur, et l'origine reste à demander à l'hébergeur.
+La requête RDAP a été testée le 30 octobre et le 13 décembre 2026 sur les sites des retours d'expérience. Pour une adresse enregistrée hors d'Europe, la requête est redirigée vers le registre concerné, qui n'indique pas toujours le pays. Le pays affiché est celui de l'enregistrement de l'adresse, pas forcément celui du serveur. Derrière un CDN, l'adresse est celle du serveur de cache le plus proche du visiteur, et l'origine reste à demander à l'hébergeur.
 
 Pour situer le centre de données lui-même, la [carte DCWatch](https://datacenters.hubblo.org/) de Hubblo recense plus de 2 200 centres de données européens en activité, avec leur exploitant et leurs coordonnées, en données ouvertes sous licence ODbL.
 
-**3. Recenser tout ce qui calcule pour le service** : tâches planifiées, intégration continue, services tiers de traitement. Une tâche qui tourne ailleurs que chez l'hébergeur déclaré a sa propre localisation (voir l'onglet [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
+**3. Recenser tout ce qui calcule pour le service** : tâches planifiées, intégration continue, services tiers de traitement. Une tâche qui tourne ailleurs que chez l'hébergeur déclaré a sa propre localisation (voir l'onglet [« Retours d'expérience »](#plus-loin-retours-dexperience)).
 
 **4. Vérifier l'intensité carbone du pays** sur [Electricity Maps](https://app.electricitymaps.com/map) : moyenne annuelle, sous 100 gCO2eq/kWh.
 
@@ -145,7 +145,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les déclarations ont été relues et les adresses des sites vérifiées le 13 décembre 2026.
 

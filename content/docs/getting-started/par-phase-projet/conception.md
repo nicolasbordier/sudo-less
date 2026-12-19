@@ -1,8 +1,9 @@
 ---
 weight: 200
-title: "Conception"
+title: "Conception : critères RGESN"
+linkTitle: "Conception"
 description: "Les critères RGESN à appliquer lors de la phase de conception d'un projet numérique."
-icon: "design_services"
+icon: "draw"
 date: "2026-07-05T00:00:00+01:00"
 lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
@@ -132,4 +133,4 @@ Le RGESN rattache 69 de ses 78 critères à la phase de **conception** : c'est l
 
 ---
 
-Voir la page [Outils > Conception](../../../outils/par-phase-projet/conception/) pour les outils concrets utilisables à ce stade.
+Voir la page [Conception : outils](../../../outils/par-phase-projet/conception/) pour les outils concrets utilisables à ce stade.

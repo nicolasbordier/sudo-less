@@ -78,7 +78,7 @@ Profil(s) métier concerné(s) : Responsable des achats, Responsable de l'héber
 
 **3. Vérifier la part majoritaire** sur l'électricité du site qui héberge le service, pas sur les bureaux de l'hébergeur.
 
-**4. Documenter** dans la déclaration d'écoconception : la part renouvelable, sa répartition par moyen et le lien vers la documentation de l'hébergeur. Si la part n'est pas majoritaire, le dire, comme FACE (voir l'onglet [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
+**4. Documenter** dans la déclaration d'écoconception : la part renouvelable, sa répartition par moyen et le lien vers la documentation de l'hébergeur. Si la part n'est pas majoritaire, le dire, comme FACE (voir l'onglet [« Retours d'expérience »](#plus-loin-retours-dexperience)).
 
 {{% /tab %}}
 
@@ -160,7 +160,7 @@ Une garantie d'origine annuelle, achetée dans un autre pays, ne respecte pas ce
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les déclarations ont été relues le 13 décembre 2026.
 

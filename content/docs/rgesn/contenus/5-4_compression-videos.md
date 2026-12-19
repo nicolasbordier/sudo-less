@@ -244,11 +244,11 @@ Un lecteur qui décode lui-même la vidéo, en JavaScript ou en WebAssembly, se 
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
-[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque les critères [5.3](../5-3_definition-videos/), 5.4 et [5.5](../5-5_ecoute-seule/) **« Non-applicable »** : « Pas de vidéo ». C'est le cas prévu par le RGESN pour le 5.4, pas pour le [5.3](../5-3_definition-videos/#plus-loin-retours-dexperiences).
+[DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque les critères [5.3](../5-3_definition-videos/), 5.4 et [5.5](../5-5_ecoute-seule/) **« Non-applicable »** : « Pas de vidéo ». C'est le cas prévu par le RGESN pour le 5.4, pas pour le [5.3](../5-3_definition-videos/#plus-loin-retours-dexperience).
 
-[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« Validé »**, comme les critères [5.3](../5-3_definition-videos/#plus-loin-retours-dexperiences) et [5.6](../5-6_compression-audio/), en s'en remettant aux plateformes : « L'optimisation des vidéos est prise en charge directement par Youtube. » Le moyen de test demande pourtant de documenter les codecs, le type d'encodage et le débit audio de chaque définition : la déclaration n'en donne aucun.
+[Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le marque **« Validé »**, comme les critères [5.3](../5-3_definition-videos/#plus-loin-retours-dexperience) et [5.6](../5-6_compression-audio/), en s'en remettant aux plateformes : « L'optimisation des vidéos est prise en charge directement par Youtube. » Le moyen de test demande pourtant de documenter les codecs, le type d'encodage et le débit audio de chaque définition : la déclaration n'en donne aucun.
 
 Netflix indique, dans un [billet de son blog technique](https://netflixtechblog.com/av1-now-powering-30-of-netflix-streaming-02f592242d80) de décembre 2025 repris par [Streaming Media Blog](https://www.streamingmediablog.com/2025/12/netflix-av1.html), qu'AV1 représente environ **30 %** des visionnages, derrière H.264. Les sessions en AV1 consomment **un tiers de bande passante en moins**, avec **45 %** d'interruptions pour chargement en moins. **88 %** des téléviseurs et boîtiers certifiés entre 2021 et 2025 prennent en charge AV1. Netflix garde H.264 pour les autres terminaux : c'est le schéma du 5.4, un codec efficace accompagné d'un repli.
 

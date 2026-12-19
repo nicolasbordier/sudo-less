@@ -1,6 +1,7 @@
 ---
 weight: 550
-title: "Data Scientist"
+title: "Data Scientist : critères RGESN"
+linkTitle: "Data Scientist"
 description: "Le rôle et les actions concrètes d'un data scientist dans une démarche d'écoconception numérique."
 icon: "model_training"
 date: "2026-11-01T00:00:00+01:00"
@@ -48,4 +49,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > Data Scientist](../../../outils/par-metier/data-scientist/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.
+Voir la page [Data Scientist : outils](../../../outils/par-metier/data-scientist/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.

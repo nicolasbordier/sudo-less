@@ -148,7 +148,7 @@ La seconde phrase correspond à l'étape 3 de l'onglet [« Mise en œuvre »](#c
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Les contenus apportés par le service numérique sont essentiellement textuels, et via des pièces jointes bureautique de taille modérée à moyenne. » La justification décrit le format retenu, mais pas les besoins des cibles qui le justifient.
 

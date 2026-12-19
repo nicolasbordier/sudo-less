@@ -2,7 +2,7 @@
 weight: 400
 title: "1.4 - Revue d'écoconception"
 description: "Critère 1.4 du RGESN : comment mettre en place des revues régulières et des outils de mesure pour vérifier dans la durée le respect de la démarche d'écoconception."
-icon: "article"
+icon: "checklist"
 date: "2025-12-21T13:29:09+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -237,7 +237,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [Territoires en Transitions](https://beta.gouv.fr/startups/territoires-en-transitions.html) (beta.gouv.fr, ADEME) intègre la revue au rythme de développement : « **Toutes les pages sont testées à la fin de chaque sprint (toutes les 2 semaines) pour suivre l'évolution du produit** », avec le poids de page, le nombre de requêtes et d'éléments DOM et des indicateurs de vitesse ([Retours d'expérience RGESN](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/retour-experience/)).
 

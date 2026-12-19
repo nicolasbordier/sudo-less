@@ -229,7 +229,7 @@ Dans la fiche [**« {{< lang en >}}Reduce the number and complexity of database 
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les pages ont été appelées le 30 octobre 2026 avec curl, plusieurs fois de suite. Le temps indiqué va jusqu'au premier octet de la réponse, ouverture de la connexion comprise.
 

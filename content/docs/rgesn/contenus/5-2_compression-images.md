@@ -209,14 +209,14 @@ Le second critère de succès fait écho à l'exigence documentaire du RGESN («
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »**, avec deux éléments :
 
 - « Présence de résolutions multiples : certaines images sont retirées en vue mobile car elle perdrait en visibilité. » Pour une image qui ne serait pas lisible sur un petit écran, la meilleure résolution mobile est parfois l'absence d'image.
 - « Politique de paramétrage de la qualité, lors de l'enregistrement des images : N/A côté entrée utilisateur, oui côté images statiques. » La déclaration distingue les images du service, dont la qualité est maîtrisée, des images envoyées par les utilisateurs, qui ne sont pas retraitées. Elle indique en revanche qu'une politique existe sans en donner les valeurs. Publier le tableau de cette politique (format, qualité, taille maximale), comme dans l'onglet [« Mise en œuvre »](#complement-mise-en-oeuvre), rendrait la déclaration vérifiable.
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non applicable »**, avec la justification et la réserve du [critère 5.1](../5-1_format-images/#plus-loin-retours-dexperiences) : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non applicable »**, avec la justification et la réserve du [critère 5.1](../5-1_format-images/#plus-loin-retours-dexperience) : la non-applicabilité n'est prévue que si le service n'utilise aucune image matricielle.
 
 Sur le site de [Niji](https://www.niji.fr/fr/), que citent aussi les critères [4.15](../../ux-ui/4-15_controle-usages/) et [5.1](../5-1_format-images/), chaque photo de la page d'accueil est proposée en deux largeurs (375 et 768 pixels) dans chacun des trois formats (AVIF, WebP, JPEG), avec un attribut `sizes` qui laisse le navigateur choisir (constaté le 20 octobre 2026).
 

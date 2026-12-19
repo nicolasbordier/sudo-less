@@ -76,11 +76,11 @@ Profil(s) métier concerné(s) : Développeur
 - recharger la page et lire le bas du panneau : nombre de requêtes, octets **transférés** (le poids réseau, celui du critère) et taille des ressources une fois décompressées ;
 - faire défiler la page et utiliser ses fonctions : les ressources chargées à la demande (images différées, carte, recherche) s'ajoutent au compteur.
 
-**2. Ne rien oublier.** Le RGESN demande de compter « toutes les ressources téléchargées ». Trois pièges, rencontrés en mesurant les sites des retours d'expériences :
+**2. Ne rien oublier.** Le RGESN demande de compter « toutes les ressources téléchargées ». Trois pièges, rencontrés en mesurant les sites des retours d'expérience :
 
 - **les workers** : une carte MapLibre charge ses tuiles depuis un Web Worker. Un outil qui n'observe que la page elle-même les ignore. Sur la carte de DiaLog, la mesure passe ainsi de 36 à 57 requêtes une fois les workers pris en compte ;
 - **les iframes d'un autre domaine** (vidéo, carte, formulaire intégrés) : ce sont des pages à part entière, avec leurs propres requêtes, qui comptent dans l'écran (voir le [critère 2.10](../../specifications/2-10_services-tiers/) sur les services tiers) ;
-- **les protections anti-robots** : un outil automatisé peut recevoir une page de vérification au lieu du site. Lors des mesures des retours d'expériences, l'un des sites a renvoyé une page de vérification de plus de 1 Mo : le résultat ne disait rien du site lui-même.
+- **les protections anti-robots** : un outil automatisé peut recevoir une page de vérification au lieu du site. Lors des mesures des retours d'expérience, l'un des sites a renvoyé une page de vérification de plus de 1 Mo : le résultat ne disait rien du site lui-même.
 
 **3. Automatiser le contrôle** dans l'intégration continue. Le fichier `budget.json` de Lighthouse a été supprimé dans sa version 12 ; les assertions de [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/configuration.md) sur l'audit `resource-summary` restent disponibles :
 
@@ -126,7 +126,7 @@ Le calcul inverse est tout aussi parlant : à 512 kbit/s, une page de 1 Mo deman
 
 Pour situer ces valeurs, l'[HTTP Archive](https://httparchive.org/reports/page-weight) mesure chaque mois des millions de pages. En novembre 2026, la page médiane pèse environ **2,6 Mo pour 69 requêtes** sur mobile (3 Mo et 74 requêtes sur ordinateur). Un quart des pages mobiles pèse moins de 1,2 Mo environ, un dixième moins de 510 Ko. Les exemples du RGESN (1 Mo, 30 requêtes) placent donc une page parmi les plus légères du web, environ le cinquième le plus léger.
 
-Le calcul permet aussi de vérifier qu'un budget publié tient ses promesses. La déclaration de [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) vise un service « utilisable confortablement pour le niveau « Regular 3G », c'est-à-dire 750 kbps », et fixe pour cela 2 Mo par page. À 750 kbit/s, 2 Mo demandent plus de **21 secondes**. Le budget est respecté (voir les retours d'expériences), mais il ne garantit pas le confort annoncé : il faudrait viser environ 470 Ko pour un affichage en 5 secondes.
+Le calcul permet aussi de vérifier qu'un budget publié tient ses promesses. La déclaration de [SPOTE](https://spote.developpement-durable.gouv.fr/article/declaration-d-ecoconception) vise un service « utilisable confortablement pour le niveau « Regular 3G », c'est-à-dire 750 kbps », et fixe pour cela 2 Mo par page. À 750 kbit/s, 2 Mo demandent plus de **21 secondes**. Le budget est respecté (voir les retours d'expérience), mais il ne garantit pas le confort annoncé : il faudrait viser environ 470 Ko pour un affichage en 5 secondes.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -190,7 +190,7 @@ Le W3C retient les mêmes limites que le RGESN (requêtes, ressources consommée
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Trois services publics ont publié un budget par écran, présenté au [critère 1.5](../../strategie/1-5_objectifs-environnementaux/). Leurs pages ont été mesurées le 20 octobre 2026 : premier chargement dans Chromium 155, cache désactivé, sans défilement ni interaction, workers et iframes compris, sur un écran d'ordinateur (1366 × 768 pixels).
 

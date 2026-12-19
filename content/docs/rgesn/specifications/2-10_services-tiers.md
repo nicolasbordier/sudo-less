@@ -163,7 +163,7 @@ La guideline ajoute deux points concrets qui recoupent les autres onglets de cet
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »** : « Le service numérique s'appuie sur le service tiers interne Chorus (par API), pour : Batchs, Vérifications diverses. Aucune étude d'impact environnementale n'existe à ce jour sur ce service tiers. Cependant, ce service n'est pas public et fournit des informations détenues uniquement par lui. »
 

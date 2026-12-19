@@ -30,6 +30,8 @@ L'audit de conformité réalisé en interne le 19 décembre 2026 révèle que **
 
 Cet audit fait suite à celui du 16 décembre 2026, qui donnait 75 %. Les 14 non-conformités relevées alors ont été corrigées : alternatives des icônes, contrastes des blocs de code, titres, listes, zones de la page, citations, langue des passages en anglais, page d'erreur 404, menu et plan du site.
 
+Le 19 décembre 2026, après cet audit, le menu latéral a été refait : seule la rubrique de la page affichée y est dépliée, les rubriques sont des liens vers leur page, et la page affichée y est signalée aux aides techniques. Des pages ont aussi été renommées, pour que deux pages n'aient plus le même titre. Les 18 pages de l'échantillon ont été vérifiées à nouveau : analyse automatisée, navigation au clavier, redisposition à 320 pixels et espacement du texte. Le résultat est inchangé.
+
 Ce résultat vient d'une auto-évaluation, sans test avec un lecteur d'écran : ses limites sont détaillées dans la section [« Établissement de cette déclaration »](#établissement-de-cette-déclaration).
 
 Résultat par critère :
@@ -82,11 +84,11 @@ L'échantillon compte 18 pages. Les fiches 1.3 et 4.3 ont été tirées au hasar
 1. Page d’accueil
 2. [Sommaire de la documentation](../../../docs/), avec le moteur de recherche
 3. [Bien débuter](../../getting-started/)
-4. [Bien débuter, profil Dev Front](../../getting-started/par-metier/dev-front/)
-5. [RGESN](../../rgesn/)
+4. [Dev Front : critères RGESN](../../getting-started/par-metier/dev-front/)
+5. [Critères RGESN](../../rgesn/)
 6. [Sommaire de la thématique Algorithmie](../../rgesn/algorithmie/)
 7. [Fiche 9.7, Stratégie d'inférence sobre](../../rgesn/algorithmie/9-7_strategie-inference/)
-8. [Outils, profil Data Scientist](../../outils/par-metier/data-scientist/)
+8. [Data Scientist : outils](../../outils/par-metier/data-scientist/)
 9. [Retours d'expérience](../../retours-experience/)
 10. [Autres référentiels](../../autres-referentiels/)
 11. [Rédiger ma déclaration](../../declaration/)

@@ -2,7 +2,7 @@
 weight: 500
 title: "1.5 - Objectifs environnementaux"
 description: "Critère 1.5 du RGESN : comment évaluer l'empreinte environnementale d'un service numérique et se fixer des objectifs de réduction chiffrés et suivis dans le temps."
-icon: "article"
+icon: "target"
 date: "2025-12-21T13:29:09+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -178,7 +178,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 En pratique, les déclarations d'écoconception publiées par les services publics numériques recourent plus souvent à des **budgets techniques proxy** (option 2 de l'onglet [« Designers Éthiques »](#sources-designers-ethiques)) qu'à une ACV multicritère complète :
 

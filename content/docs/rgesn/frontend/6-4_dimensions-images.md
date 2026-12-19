@@ -238,7 +238,7 @@ Les mots « {{< lang en >}}user needs{{< /lang >}} » vont plus loin que le RGES
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Trois pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155, entièrement défilées, sur les trois contextes de l'étape 6 de la [« Mise en œuvre »](#complement-mise-en-oeuvre), images d'arrière-plan CSS comprises. Le poids évitable est estimé en réencodant à leur taille utile les images plus de 1,5 fois trop larges. SPOTE, en maintenance ce jour-là, n'a pas pu être mesuré.
 

@@ -2,7 +2,7 @@
 weight: 700
 title: "1.7 - Niveau de chiffrement"
 description: "Critère 1.7 du RGESN : comment choisir un niveau et des mécanismes de chiffrement adaptés aux besoins de sécurité réels, sans surdimensionner leur coût environnemental."
-icon: "article"
+icon: "encrypted"
 date: "2026-07-03T00:00:00+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -75,7 +75,7 @@ Le critère est **non applicable** si le service n'a pas recours à un mécanism
 
 Profil(s) métier concerné(s) : Expert en sécurité informatique
 
-**1. Lister les mécanismes au-delà du HTTPS** : fichiers ou colonnes chiffrés en base, sauvegardes chiffrées, signatures, archives. S'il n'y en a aucun, le critère est non applicable (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)). La configuration de TLS relève du [critère 3.3](../../architecture/3-3_evolution-protocoles/).
+**1. Lister les mécanismes au-delà du HTTPS** : fichiers ou colonnes chiffrés en base, sauvegardes chiffrées, signatures, archives. S'il n'y en a aucun, le critère est non applicable (voir les [« Retours d'expérience »](#plus-loin-retours-dexperience)). La configuration de TLS relève du [critère 3.3](../../architecture/3-3_evolution-protocoles/).
 
 **2. Mesurer avant de choisir**, comme le demande la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) du critère. OpenSSL compare les algorithmes sur la machine qui les exécutera :
 
@@ -167,7 +167,7 @@ Ce guide fixe, pour chaque famille de mécanisme (chiffrement symétrique, asym�
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025, score global 48 %) illustre le cas le plus fréquent en pratique : le critère est marqué **« Non applicable »**, avec la justification suivante consignée dans la déclaration — « Aucun mécanisme de chiffrement, hormis l'accès HTTPS n'a été identifié. » Pour un service qui ne va pas au-delà du chiffrement de transport standard, ce critère n'appelle donc ni sur-ingénierie ni justification complexe : il suffit de documenter honnêtement ce constat de non-applicabilité dans la déclaration d'écoconception.
 

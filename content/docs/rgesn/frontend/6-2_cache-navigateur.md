@@ -190,7 +190,7 @@ La fiche [**« {{< lang en >}}Use Content Delivery Networks (CDNs) when benefici
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) valide les critères 6.2 et [7.1](../../backend/7-1_cache-serveur/) ensemble, avec côté terminal la « mise en cache des fichiers statiques par le navigateur ».
 
@@ -211,7 +211,7 @@ Quatre sites ont été analysés le 20 octobre 2026 dans Chromium 155 : une prem
 
 Profil(s) métier concerné(s) : Développeur, Architecte Logiciel
 
-- le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : le cache est le premier levier de ce budget ; à la deuxième visite, un cache bien réglé ramène le poids d'un écran de près de 1 Mo à quelques kilo-octets (voir les retours d'expériences) ;
+- le [critère 6.1](../6-1_poids-requetes-ecran/) (poids maximum et limite de requêtes par écran) : le cache est le premier levier de ce budget ; à la deuxième visite, un cache bien réglé ramène le poids d'un écran de près de 1 Mo à quelques kilo-octets (voir les retours d'expérience) ;
 - le [critère 2.3](../../specifications/2-3_connexion-bas-debit/) (connexion bas débit ou hors connexion) : pour la question du mode hors ligne ;
 - le [critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/) (requêtes lors de la saisie) : une liste de suggestions mise en cache évite de redemander les mêmes résultats à chaque frappe ;
 - le [critère 2.10](../../specifications/2-10_services-tiers/) (services tiers) : depuis le cloisonnement du cache par site, une ressource tierce n'est plus partagée entre sites, ce qui plaide pour héberger soi-même ses ressources ;

@@ -1,6 +1,7 @@
 ---
 weight: 500
-title: "Architecte"
+title: "Architecte : critères RGESN"
+linkTitle: "Architecte"
 description: "Le rôle et les actions concrètes d'un architecte logiciel dans une démarche d'écoconception numérique."
 icon: "account_tree"
 date: "2026-07-05T00:00:00+01:00"
@@ -97,4 +98,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > Architecte](../../../outils/par-metier/architecte/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.
+Voir la page [Architecte : outils](../../../outils/par-metier/architecte/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.

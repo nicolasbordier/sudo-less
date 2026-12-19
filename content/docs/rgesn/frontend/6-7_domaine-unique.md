@@ -103,7 +103,7 @@ curl -sI --http2 -o /dev/null -w 'HTTP/%{http_version}\n' https://exemple.fr/
 
 Profil(s) métier concerné(s) : Administrateur Système, Développeur
 
-**Chaque domaine coûte une connexion.** Avant le premier octet, le navigateur résout le nom (DNS), ouvre une connexion TCP et négocie le chiffrement TLS. Relevé le 30 octobre 2026 dans Chromium 155, sur une connexion fibre, sur les sites des retours d'expériences : de 17 à 84 ms pour la connexion et le chiffrement, plus jusqu'à 38 ms de DNS, pour chaque nouveau domaine. Sur un réseau mobile, chaque échange avec le serveur est plus long.
+**Chaque domaine coûte une connexion.** Avant le premier octet, le navigateur résout le nom (DNS), ouvre une connexion TCP et négocie le chiffrement TLS. Relevé le 30 octobre 2026 dans Chromium 155, sur une connexion fibre, sur les sites des retours d'expérience : de 17 à 84 ms pour la connexion et le chiffrement, plus jusqu'à 38 ms de DNS, pour chaque nouveau domaine. Sur un réseau mobile, chaque échange avec le serveur est plus long.
 
 **HTTP/1.1 multiplie les connexions.** En HTTP/1.1, une connexion ne transporte qu'une requête à la fois : le navigateur en ouvre plusieurs par domaine, six dans le relevé du Musée d'arts de Nantes. En HTTP/2, une seule connexion transporte toutes les requêtes en parallèle (le multiplexage) et compresse les en-têtes.
 
@@ -156,7 +156,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155, au premier chargement puis après défilement complet. Le protocole du site a été vérifié avec curl.
 

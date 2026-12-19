@@ -2,7 +2,7 @@
 weight: 1000
 title: "1.10 - API ouvertes pour le matériel"
 description: "Critère 1.10 du RGESN : pourquoi documenter et ouvrir les API des objets connectés et périphériques pour éviter qu'un matériel fonctionnel devienne inutilisable en cas d'abandon logiciel."
-icon: "article"
+icon: "api"
 date: "2026-07-04T00:00:00+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -162,7 +162,7 @@ Les objets connectés et les services associés mis sur le marché depuis le **1
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Le secteur de la domotique grand public documente, malheureusement en abondance, le scénario que ce critère cherche à éviter — des objets **matériellement fonctionnels rendus inutilisables** par la fermeture d'une API ou d'un service cloud propriétaire ([How-To Geek](https://www.howtogeek.com/smart-home-brands-that-bricked-products/)) :
 

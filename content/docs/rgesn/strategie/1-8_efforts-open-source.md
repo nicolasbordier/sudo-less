@@ -2,7 +2,7 @@
 weight: 800
 title: "1.8 - Efforts d'open source"
 description: "Critère 1.8 du RGESN : pourquoi et comment publier le code source d'un service numérique en licence libre pour allonger sa durée de vie et celle du matériel associé."
-icon: "article"
+icon: "share"
 date: "2026-07-03T00:00:00+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -72,7 +72,7 @@ Profil(s) métier concerné(s) : Responsable Développement, Responsable Juridiq
 
 **1. Réutiliser avant de développer**, comme le demande aussi le critère : chercher une brique libre existante dans le [SILL](https://code.gouv.fr/sill/) ou sur [code.gouv.fr](https://code.gouv.fr/fr/) (onglet [« code.gouv.fr / DINUM »](#sources-codegouvfr-dinum)), puis dans les registres de paquets usuels, en vérifiant sa licence et sa maintenance (date du dernier commit, nombre de mainteneurs). Le choix des composants relève aussi du [critère 3.1](../../architecture/3-1_architecture-composants/).
 
-Pour publier ensuite le code, les trois obstacles cités par les e-novateurs (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)), les clés d'API, l'historique Git et le README, se traitent dans cet ordre.
+Pour publier ensuite le code, les trois obstacles cités par les e-novateurs (voir les [« Retours d'expérience »](#plus-loin-retours-dexperience)), les clés d'API, l'historique Git et le README, se traitent dans cet ordre.
 
 **2. Chercher les secrets** dans les fichiers et dans tout l'historique, avec [Gitleaks](https://github.com/gitleaks/gitleaks) (open source) :
 
@@ -166,7 +166,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Trois déclarations d'écoconception publiques illustrent les issues possibles de ce critère :
 

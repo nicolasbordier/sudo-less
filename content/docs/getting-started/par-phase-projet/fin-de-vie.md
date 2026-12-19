@@ -1,6 +1,7 @@
 ---
 weight: 500
-title: "Fin de vie"
+title: "Fin de vie : critères RGESN"
+linkTitle: "Fin de vie"
 description: "Les critères RGESN à appliquer lors de la fin de vie d'un projet numérique."
 icon: "recycling"
 date: "2026-07-05T00:00:00+01:00"
@@ -27,4 +28,4 @@ Le RGESN ne rattache qu'un critère à la **fin de vie** d'un service, le 2.7, e
 
 ---
 
-Voir la page [Outils > Fin de vie](../../../outils/par-phase-projet/fin-de-vie/) pour les outils et pratiques déjà documentés sur ce site (réseau Ordi3.0, OS mobile open source, guide des licences libres…).
+Voir la page [Fin de vie : outils](../../../outils/par-phase-projet/fin-de-vie/) pour les outils et pratiques déjà documentés sur ce site (réseau Ordi3.0, OS mobile open source, guide des licences libres…).

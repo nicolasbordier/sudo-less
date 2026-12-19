@@ -224,7 +224,7 @@ La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}}
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) et [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marquent ce critère **« Non applicable »**, faute de vidéo. Le RGESN ne prévoit pourtant la non-applicabilité que pour la diffusion multicast ou broadcast : sans vidéo, le critère est rempli d'office. Se passer de vidéo reste la façon la plus sobre de traiter le sujet, si c'est un choix : le [critère 4.7](../../ux-ui/4-7_choix-sobre-format/) demande de préférer le format le plus léger capable de porter l'information.
 

@@ -188,7 +188,7 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 - « afficher des messages d'erreur explicites en cas d'erreur de saisie, et à l'emplacement du champ concerné » ;
 - « valider les saisies sans requête serveur côté frontend (nécessite l'aide de développeurs) ».
 
-La deuxième recommandation apporte une précision que le RGESN ne donne pas : l'exemple de format ne doit pas être placé dans l'attribut `placeholder` du champ, qui s'efface dès que l'utilisateur commence à taper — au moment précis où il en a besoin. La même section rappelle qu'avant d'optimiser un formulaire, il faut se demander s'il est utile (voir les [retours d'expériences](#plus-loin-retours-dexperiences)).
+La deuxième recommandation apporte une précision que le RGESN ne donne pas : l'exemple de format ne doit pas être placé dans l'attribut `placeholder` du champ, qui s'efface dès que l'utilisateur commence à taper — au moment précis où il en a besoin. La même section rappelle qu'avant d'optimiser un formulaire, il faut se demander s'il est utile (voir les [retours d'expérience](#plus-loin-retours-dexperience)).
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers), que cite aussi le [critère 4.9](../4-9_requetes-saisie-utilisateur/), reprend le critère dans sa rubrique **Formulaires** de la phase de prototypage : « Informer l'utilisateur du format de saisie attendu avant sa validation et indiquer les erreurs de saisie avant soumission du formulaire. »
 
@@ -201,7 +201,7 @@ La ressource [**« RGESN, ce que doivent faire les designers »**](https://desig
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** et applique la recommandation des Designers Éthiques : « Les champs sont accompagnés d'une description avec un exemple de format attendu, en dessous du label quand cela est nécessaire. » Tous les champs n'ont pas besoin d'un texte d'aide (un nom, une ville) ; en ajouter partout alourdirait le formulaire.
 

@@ -138,13 +138,13 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Aucun recours à des composants non natifs n'ont été détectés pour ce service numérique web. » La justification ne dit pas comment la détection a été faite, ni à quelle fréquence elle sera refaite, alors que le moyen de test demande un suivi régulier.
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) le marque **« Validé »** : l'interface s'appuie sur le système de design de l'État (DSFR), et « l'utilisation des composants non natifs est justifiée lorsque le DSFR ne fournit pas le composant nécessaire ». Le principe est posé, mais la liste de ces composants et leurs raisons, que le moyen de test demande de documenter, ne figure pas dans la déclaration.
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident en invoquant « les standards du web » (évaluation du 28 mai 2024). Le site est construit avec Next.js, un framework React : un inventaire de ses composants non natifs manque. La justification ajoute l'absence de « polices de caractères personnalisées », que le site contredit (voir le [critère 4.8](../4-8_polices-caracteres/#plus-loin-retours-dexperiences)).
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le valident en invoquant « les standards du web » (évaluation du 28 mai 2024). Le site est construit avec Next.js, un framework React : un inventaire de ses composants non natifs manque. La justification ajoute l'absence de « polices de caractères personnalisées », que le site contredit (voir le [critère 4.8](../4-8_polices-caracteres/#plus-loin-retours-dexperience)).
 
 [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide, ses composants étant « majoritairement ceux du socle WordPress ». Sa page d'accueil charge pourtant les bibliothèques Swiper (carrousels) et GSAP (animations) (relevé du 13 décembre 2026), deux composants non natifs dont la déclaration ne donne pas les raisons.
 

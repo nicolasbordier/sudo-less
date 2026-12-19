@@ -72,7 +72,7 @@ Profil(s) métier concerné(s) : Développeur, Data Scientist
 
 **3. N'appeler le modèle que sur une action de l'utilisateur**, jamais à chaque frappe ([critère 4.9](../../ux-ui/4-9_requetes-saisie-utilisateur/)).
 
-**4. Réutiliser les réponses aux questions identiques**, avec un cache à durée limitée ([critère 7.1](../../backend/7-1_cache-serveur/)), comme le fait compar:IA (voir les [« Retours d'expériences »](#plus-loin-retours-dexperiences)).
+**4. Réutiliser les réponses aux questions identiques**, avec un cache à durée limitée ([critère 7.1](../../backend/7-1_cache-serveur/)), comme le fait compar:IA (voir les [« Retours d'expérience »](#plus-loin-retours-dexperience)).
 
 **5. Fixer des quotas** par utilisateur ou par adresse, pour écarter les usages automatisés.
 
@@ -205,7 +205,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Le [code source](https://github.com/betagouv/ComparIA) de compar:IA a été consulté, et les déclarations relues, le 16 décembre 2026.
 

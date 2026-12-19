@@ -1,10 +1,10 @@
 ---
 weight: 320
-title: "Empreinte environnementale"
+title: "Empreinte environnementale du site"
 description: "Empreinte environnementale de sudo-less.dev : méthode, résultats par lecture et par an, hypothèses, limites, objectifs de réduction et budget par page."
-icon: "eco"
+icon: "footprint"
 date: "2026-11-01T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---

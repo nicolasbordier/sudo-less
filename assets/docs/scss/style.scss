@@ -1,5 +1,6 @@
-// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec un seul ajout :
-// l'import final de custom/a11y (corrections d'accessibilité). À resynchroniser si le thème change.
+// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec deux ajouts à la fin :
+// custom/sidebar-menu (menu latéral contextuel) et custom/a11y (corrections d'accessibilité).
+// À resynchroniser si le thème change.
 /* Template Name: Lotus Docs
    Author: Colin Wilson
    E-mail: colin@aigis.uk
@@ -74,5 +75,7 @@ $code-block-padding-top: {{ if eq .Site.Params.docs.prism true -}}0{{ else }}1.2
 
 // Mermaid
 @import "custom/plugins/mermaid/mermaid";
+// sudo-less : menu latéral contextuel
+@import "custom/sidebar-menu";
 // sudo-less : corrections d'accessibilité (RGAA), communes à la documentation et à l'accueil
 @import "../../scss/custom/a11y";

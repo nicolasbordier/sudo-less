@@ -218,7 +218,7 @@ La première phrase correspond au cœur du critère 4.9 (ne pas interroger le se
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « Le service ne propose pas d'autocomplétion. » C'est le premier cas de validation prévu par le moyen de test : sans suggestion, il n'y a ni délai ni seuil à vérifier. [Musée d'arts de Nantes](https://museedartsdenantes.nantesmetropole.fr/declaration-d-ecoconception/) (Nantes Métropole) le valide de la même façon : « Le formulaire de recherche n'intègre pas d'autocomplétion. »
 

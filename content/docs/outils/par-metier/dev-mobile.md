@@ -1,15 +1,18 @@
 ---
 weight: 300
-title: "Dev Mobile"
+title: "Dev Mobile : outils"
+linkTitle: "Dev Mobile"
 description: "Tableau récapitulatif des outils gratuits et payants pour mesurer et piloter l'écoconception d'une application mobile, Android et iOS."
 icon: "smartphone"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-10-23T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
 
 Cette page récapitule les outils déjà présentés dans les fiches RGESN, spécifiques au développement mobile : mesure d'énergie sur terminal réel, automatisation de parcours, suivi natif en production, et mécanismes natifs qui réduisent les données échangées (voir notamment le [critère 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)).
+
+Les critères RGESN qui concernent ce métier, avec ce qu'il y a à faire pour chacun, sont sur la page [Dev Mobile : critères RGESN](../../../getting-started/par-metier/dev-mobile/).
 
 Les **outils prioritaires** sont à mettre en place en premier : gratuits, utiles à la plupart des projets et liés à un critère « Prioritaire » du RGESN ou à plusieurs critères à la fois. Les **outils complémentaires** répondent à un besoin plus ciblé (un type de contenu, un écosystème ou un fournisseur particulier), sont payants, ou offrent une alternative à un outil prioritaire.
 

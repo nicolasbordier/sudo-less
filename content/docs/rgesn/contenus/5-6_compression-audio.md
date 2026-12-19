@@ -226,11 +226,11 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque le critère 5.6 **« Non applicable »** : « Pas d'audio ».
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent aussi **« Non applicable »** (évaluation du 28 mai 2024), sans justification. Leur déclaration indique pourtant, au [critère 5.5](../5-5_ecoute-seule/#plus-loin-retours-dexperiences), que leurs interviews existent « au format podcast » : si le service propose ces épisodes, le critère s'applique.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent aussi **« Non applicable »** (évaluation du 28 mai 2024), sans justification. Leur déclaration indique pourtant, au [critère 5.5](../5-5_ecoute-seule/#plus-loin-retours-dexperience), que leurs interviews existent « au format podcast » : si le service propose ces épisodes, le critère s'applique.
 
 Trois fichiers audio publics, issus de deux services, analysés avec `ffprobe` le 20 octobre 2026 :
 

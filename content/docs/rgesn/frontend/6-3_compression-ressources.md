@@ -193,7 +193,7 @@ Le RGESN demande la compression **et** la minification. Mesures du 21 octobre 20
 
 Profil(s) métier concerné(s) : Développeur, Administrateur Système
 
-La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR) demande, en priorité **High** : [« Les fichiers échangés sont-ils compressés ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-le-volume-de-donnees-transfere-augmente-lempreinte-c04347) Son test va plus loin que le RGESN : « La compression est-elle efficace ? » Un service peut compresser ses pages et oublier ses SVG (voir les retours d'expériences). Elle conseille aussi que les données soient « disponibles sous forme compressée » : compresser les fichiers statiques **une fois**, au déploiement, plutôt qu'à chaque requête.
+La [recommandation n°7 de la famille Frontend](https://gr491.isit-europe.org/?famille=frontend&num_reco=7) du [GR491](https://gr491.isit-europe.org/) (INR) demande, en priorité **High** : [« Les fichiers échangés sont-ils compressés ? »](https://gr491.isit-europe.org/crit.php?id=7-frontend-le-volume-de-donnees-transfere-augmente-lempreinte-c04347) Son test va plus loin que le RGESN : « La compression est-elle efficace ? » Un service peut compresser ses pages et oublier ses SVG (voir les retours d'expérience). Elle conseille aussi que les données soient « disponibles sous forme compressée » : compresser les fichiers statiques **une fois**, au déploiement, plutôt qu'à chaque requête.
 
 La [recommandation n°6](https://gr491.isit-europe.org/?famille=frontend&num_reco=6) reprend la mise en garde du RGESN : son critère sur les [volumétries d'échanges](https://gr491.isit-europe.org/crit.php?id=6-frontend-les-echanges-indispensables-doivent-permettre-de-reduire-76e6aa) prévient que la compression et la décompression « peuvent annuler le bénéfice de la compression des échanges ». Les mesures de l'onglet [« Gzip, Brotli, Zstandard »](#complement-gzip-brotli-zstandard) situent ce risque : il porte sur la compression aux niveaux élevés, pas sur la décompression.
 
@@ -230,7 +230,7 @@ La fiche [**« {{< lang en >}}Minify and remove unused code{{< /lang >}} »**](h
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Quatre pages d'accueil ont été relevées le 21 octobre 2026 dans Chromium 155. Chaque fichier texte hébergé par le site a ensuite été redemandé avec curl en n'acceptant que gzip, que Brotli ou que Zstandard, puis compressé en Brotli pour estimer le gain possible.
 

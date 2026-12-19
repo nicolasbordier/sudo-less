@@ -1,8 +1,9 @@
-{{- /* sudo-less : liste les pages et les sous-rubriques d'une rubrique, pour le shortcode plan-du-site */ -}}
+{{- /* sudo-less : liste les pages et les sous-rubriques d'une rubrique, pour le shortcode plan-du-site,
+       avec les libellés courts (linkTitle) du menu latéral */ -}}
 {{- with .Pages.ByWeight }}
 <ul>
     {{- range . }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .IsSection }}{{ partial "plan-du-site.html" . }}{{ end }}</li>
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ if .IsSection }}{{ partial "plan-du-site.html" . }}{{ end }}</li>
     {{- end }}
 </ul>
 {{- end -}}

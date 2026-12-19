@@ -211,7 +211,7 @@ Le premier point associe, comme le GR491, compression et **accessibilité**, et 
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 **Le référentiel lui-même.** Le PDF du RGESN (mai 2024, 4,18 Mo) illustre la [« Mise en œuvre »](#rgesn-mise-en-oeuvre) de son critère 5.7. D'après `pdfimages`, ses 11 images pleine page à 200 ppi pèsent à elles seules 2,19 Mo, soit **plus de la moitié du fichier**. Les pages de chapitre, un triangle en dégradé et un court texte, sont enregistrées comme des photos JPEG de 1 654 × 2 338 pixels (146 Ko pour la page « Contenus »). Le même triangle, dessiné en SVG, tient en **420 octets**, le texte restant du texte. C'est exactement l'exemple du RGESN : « utiliser une image vectorielle si c'est plus pertinent qu'une image matricielle ».
 
@@ -219,7 +219,7 @@ Le premier point associe, comme le GR491, compression et **accessibilité**, et 
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) le marque **« Non validé »** : « Le produit génère des rapports au format PDF de faible poids. Mais aucune stratégie n'a été encore définie. » Des fichiers légers ne suffisent pas : le moyen de test demande une stratégie documentée.
 
-[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Non applicable »** (évaluation du 28 mai 2024), alors qu'ils valident le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/#plus-loin-retours-dexperiences) en affichant le poids de leurs fichiers téléchargeables. Le critère ne serait « N/A » que si le service ne proposait aucun fichier.
+[Les e-novateurs](https://les-enovateurs.com/eco-conception) (média associatif sur le numérique responsable) le marquent **« Non applicable »** (évaluation du 28 mai 2024), alors qu'ils valident le [critère 4.11](../../ux-ui/4-11_poids-formats-fichiers/#plus-loin-retours-dexperience) en affichant le poids de leurs fichiers téléchargeables. Le critère ne serait « N/A » que si le service ne proposait aucun fichier.
 
 {{% /tab %}}
 

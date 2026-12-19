@@ -241,7 +241,7 @@ Pour le téléversement, la fiche [**« {{< lang en >}}Reduce data transfer with
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** pour le volet téléchargement : « L'utilisateur peut télécharger le fichier Word correspondant à l'arrêté. Le poids maximum et le format sont indiqués. » L'arrêté est généré à la demande, et son poids exact n'est pas connu à l'avance : indiquer un poids **maximum** répond au cas des documents générés, pour lequel les Designers Éthiques proposent un poids approximatif.
 

@@ -1,8 +1,9 @@
 ---
 weight: 700
-title: "Porteur de projet"
+title: "Porteur de projet : critères RGESN"
+linkTitle: "Porteur de projet"
 description: "Le rôle et les actions concrètes d'un porteur de projet dans une démarche d'écoconception numérique."
-icon: "flag"
+icon: "assignment_ind"
 date: "2026-07-05T00:00:00+01:00"
 lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
@@ -76,4 +77,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > Porteur de projet](../../../outils/par-metier/porteur-de-projet/) pour les ressources et guides qui outillent ces arbitrages.
+Voir la page [Porteur de projet : outils](../../../outils/par-metier/porteur-de-projet/) pour les ressources et guides qui outillent ces arbitrages.

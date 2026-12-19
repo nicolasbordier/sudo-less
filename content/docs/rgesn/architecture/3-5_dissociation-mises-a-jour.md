@@ -194,7 +194,7 @@ Les WSG ne demandent ni l'installation dissociée des correctifs ni de versions 
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification. La case « Applicabilité » ne prévoit pourtant cette exclusion que pour un service qui ne propose pas de mises à jour évolutives, et la déclaration ne dit pas que FACE n'en reçoit plus. La [« Mise en œuvre »](#rgesn-mise-en-oeuvre) indique seulement que le critère concerne « plus rarement » un service destiné aux utilisateurs finals. Pour un service web, l'installation dissociée n'a guère de sens, puisque le navigateur charge toujours la dernière version. Le premier point du [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) reste en revanche applicable : un journal des modifications qui indique, pour chaque version, s'il s'agit d'une correction ou d'une évolution.
 

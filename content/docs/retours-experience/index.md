@@ -1,5 +1,5 @@
 ---
-weight: 250
+weight: 200
 title: "Retours d'expérience"
 description: "Tous les retours d'expérience réels cités dans les fiches RGESN de ce site, des déclarations publiques à l'hébergement, regroupés par thème."
 icon: "reviews"

@@ -1,6 +1,7 @@
 ---
 weight: 300
-title: "Implémentation"
+title: "Implémentation : critères RGESN"
+linkTitle: "Implémentation"
 description: "Les critères RGESN à appliquer lors de la phase d'implémentation d'un projet numérique."
 icon: "code_blocks"
 date: "2026-07-05T00:00:00+01:00"
@@ -85,4 +86,4 @@ Le RGESN ne rattache aucun critère à la phase d'**implémentation**, en dehors
 
 ---
 
-Voir la page [Outils > Implémentation](../../../outils/par-phase-projet/implementation/) pour les outils concrets déjà documentés à ce stade (mesure d'impact au fil de l'eau, budgets de performance en CI).
+Voir la page [Implémentation : outils](../../../outils/par-phase-projet/implementation/) pour les outils concrets déjà documentés à ce stade (mesure d'impact au fil de l'eau, budgets de performance en CI).

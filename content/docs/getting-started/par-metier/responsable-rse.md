@@ -1,8 +1,9 @@
 ---
 weight: 800
-title: "Responsable RSE/Numérique soutenable"
+title: "Responsable RSE : critères RGESN"
+linkTitle: "Responsable RSE"
 description: "Le rôle et les actions concrètes d'un responsable RSE/numérique soutenable dans une démarche d'écoconception numérique."
-icon: "eco"
+icon: "volunteer_activism"
 date: "2026-07-05T00:00:00+01:00"
 lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
@@ -11,7 +12,7 @@ toc: true
 
 ---
 
-Le responsable RSE/numérique soutenable porte une vision transverse de la démarche, à cheval entre le cadrage stratégique et le suivi technique. C'est le deuxième métier le plus cité par le RGESN, après le développeur : il est concerné par 33 critères sur 78, parce qu'il fait le lien entre les autres métiers.
+Le responsable RSE (« Responsable RSE/Numérique soutenable » dans le RGESN) porte une vision transverse de la démarche, à cheval entre le cadrage stratégique et le suivi technique. C'est le deuxième métier le plus cité par le RGESN, après le développeur : il est concerné par 33 critères sur 78, parce qu'il fait le lien entre les autres métiers.
 
 Les critères sont classés par famille du RGESN. Commencez par les critères **prioritaires** : ce sont ceux que le référentiel pondère le plus dans le [score d'avancement](../../../declaration/#onglets-0-calculer-le-score-davancement).
 
@@ -80,4 +81,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > Responsable RSE/Numérique soutenable](../../../outils/par-metier/responsable-rse/) et le référentiel de maturité Green IT (page Autres référentiels, onglet [« Organisation et achats »](../../../autres-referentiels/#onglets-0-organisation-et-achats)) pour évaluer la démarche à l'échelle de toute une organisation.
+Voir la page [Responsable RSE : outils](../../../outils/par-metier/responsable-rse/) et le référentiel de maturité Green IT (page Autres référentiels, onglet [« Organisation et achats »](../../../autres-referentiels/#onglets-0-organisation-et-achats)) pour évaluer la démarche à l'échelle de toute une organisation.

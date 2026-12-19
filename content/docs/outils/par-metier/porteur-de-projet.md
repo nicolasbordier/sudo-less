@@ -1,8 +1,9 @@
 ---
 weight: 700
-title: "Porteur de projet"
+title: "Porteur de projet : outils"
+linkTitle: "Porteur de projet"
 description: "Tableau récapitulatif des outils et méthodologies pour questionner l'utilité d'un service numérique et fixer des objectifs avant tout développement."
-icon: "flag"
+icon: "assignment_ind"
 date: "2026-07-04T00:00:00+01:00"
 lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
@@ -10,6 +11,8 @@ toc: true
 ---
 
 Contrairement aux outils des autres pages, qui mesurent ou dimensionnent un service, les ressources ci-dessous servent surtout à **décider s'il faut développer, quoi développer, et jusqu'où** — la question posée dès le [critère 1.1](../../../rgesn/strategie/1-1_evaluation-utilite/).
+
+Les critères RGESN qui concernent ce métier, avec ce qu'il y a à faire pour chacun, sont sur la page [Porteur de projet : critères RGESN](../../../getting-started/par-metier/porteur-de-projet/).
 
 Les **outils prioritaires** sont à mettre en place en premier : gratuits, utiles à la plupart des projets et liés à un critère « Prioritaire » du RGESN ou à plusieurs critères à la fois. Les **outils complémentaires** répondent à un besoin plus ciblé (un type de contenu, un écosystème ou un fournisseur particulier), sont payants, ou offrent une alternative à un outil prioritaire.
 

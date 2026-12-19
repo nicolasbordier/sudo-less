@@ -1,0 +1,27 @@
+{{- /* Une entrée du menu latéral (voir sidebar.html). Paramètres : page, current (la page
+       affichée), root (premier niveau). Une rubrique est dépliée si elle contient la page
+       affichée ou si elle est cette page ; la page affichée porte aria-current="page" */ -}}
+{{- $p := .page }}
+{{- $current := .current }}
+{{- $isCurrent := eq $p $current }}
+{{- $open := and $p.IsSection (or $isCurrent ($p.IsAncestor $current)) }}
+{{- $classes := slice }}
+{{- if $p.IsSection }}{{ $classes = $classes | append "sidebar-dropdown" }}{{ end }}
+{{- if and $p.IsSection (not .root) }}{{ $classes = $classes | append "nested" }}{{ end }}
+{{- if $open }}{{ $classes = $classes | append "active" }}{{ end }}
+{{- if $isCurrent }}{{ $classes = $classes | append "current" }}{{ end }}
+<li{{ with $classes }} class="{{ delimit . " " }}"{{ end }}>
+    <a class="{{ if .root }}sidebar-root-link{{ else }}sidebar-nested-link{{ if $p.IsSection }} sidebar-section-link{{ end }}{{ end }}" href="{{ $p.RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
+        {{- if or .root $p.IsSection }}<i class="material-icons me-2" aria-hidden="true">{{ $p.Params.icon | default "notes" }}</i>{{ end -}}
+        {{ $p.LinkTitle -}}
+    </a>
+    {{- if $open }}
+    <div class="sidebar-submenu d-block">
+        <ul>
+            {{- range $p.Pages.ByWeight }}
+                {{- partial "docs/sidebar-item.html" (dict "page" . "current" $current "root" false) }}
+            {{- end }}
+        </ul>
+    </div>
+    {{- end }}
+</li>

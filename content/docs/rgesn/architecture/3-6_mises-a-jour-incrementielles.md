@@ -139,9 +139,9 @@ Le W3C vise le chargement initial, le critère 3.6 les mises à jour, mais le d�
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
-[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification. La case « Applicabilité » n'exclut pourtant que les services sans mises à jour. FACE est une application web monopage, écrite avec Angular ([critère 3.1](../3-1_architecture-composants/#plus-loin-retours-dexperiences)) : à chaque déploiement, les navigateurs de ses utilisateurs retéléchargent les fichiers modifiés, ce qui est le cas web de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre). La déclaration pouvait indiquer si ces fichiers portent une empreinte de leur contenu, ce qui limite le retéléchargement aux seuls fichiers modifiés.
+[FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non applicable »**, sans autre justification. La case « Applicabilité » n'exclut pourtant que les services sans mises à jour. FACE est une application web monopage, écrite avec Angular ([critère 3.1](../3-1_architecture-composants/#plus-loin-retours-dexperience)) : à chaque déploiement, les navigateurs de ses utilisateurs retéléchargent les fichiers modifiés, ce qui est le cas web de l'étape 1 de la [« Mise en œuvre »](#complement-mise-en-oeuvre). La déclaration pouvait indiquer si ces fichiers portent une empreinte de leur contenu, ce qui limite le retéléchargement aux seuls fichiers modifiés.
 
 Trois autres services web montrent que la déclaration et le fonctionnement réel ne coïncident pas toujours. Constats du 13 décembre 2026 :
 

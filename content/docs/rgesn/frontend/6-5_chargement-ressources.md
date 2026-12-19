@@ -243,7 +243,7 @@ Attention à l'exemple de [**« {{< lang en >}}Defer the loading of non-critical
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Quatre pages d'accueil ont été relevées le 30 octobre 2026 dans Chromium 155, sans cache ni consentement aux cookies, sur un écran de 1 366 × 768 pixels, puis après défilement complet. Le code non utilisé est mesuré comme le fait le panneau Couverture.
 

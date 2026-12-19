@@ -181,7 +181,7 @@ Ces deux phrases correspondent aux deux volets de la [« Mise en œuvre »](#rge
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** par la première voie prévue par le moyen de test, l'absence de fonctionnalité concernée : « Le service ne contient pas de fonctionnalité avec un impact environnemental significatif, par rapport à d'autres : pas de vidéo ou autre média consommateur ni de téléchargements avec un poids élevé. » La justification nomme les catégories examinées (vidéo, médias, téléchargements) et raisonne par comparaison, ce qui la rend vérifiable par un tiers.
 

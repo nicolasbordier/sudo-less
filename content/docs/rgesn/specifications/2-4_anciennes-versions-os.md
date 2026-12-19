@@ -152,7 +152,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) liste ses versions minimales et leur date de sortie : « Le service numérique, sous forme d'application web, s'affiche correctement sur les navigateurs suivants : Firefox 109.0 (janvier 2023) ou supérieur, Chrome/Chromium/Edge 110.0 (janvier 2023) ou supérieur (TODO a vérifier), Safari 14.1 (Avril 2021) ou supérieur, c'est-à-dire sur des ordinateurs Apple datant de 2012 ou au-delà. » La note « TODO a vérifier » était justifiée : d'après les données de MDN, Chrome 110 et Edge 110 sont sortis les 7 et 9 février 2023. Les critères ayant été évalués le 17 janvier 2025, seul Firefox 109, sorti le 17 janvier 2023, a exactement les deux ans demandés ; Chrome et Edge 110 en ont un peu moins. La mention de Safari relie la version du navigateur à l'âge du terminal (des Mac de 2012), comme le [critère 2.2](../2-2_anciens-terminaux/).
 

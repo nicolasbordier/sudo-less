@@ -17,7 +17,7 @@ toc: true
 
 {{< alert context="info" text=`**[Par métier](../par-metier/)** — si vous voulez d'abord comprendre ce que l'écoconception change concrètement pour votre rôle (développeur front, UX designer, porteur de projet…), commencez ici.` />}}
 
-{{< alert context="info" text=`**[Par phase projet](../par-phase-projet/)** — si vous démarrez un projet et voulez savoir quels critères s'appliquent à l'étape où vous en êtes (exploration, conception, run…), commencez ici.` />}}
+{{< alert context="info" text=`**[Par phase de projet](../par-phase-projet/)** — si vous démarrez un projet et voulez savoir quels critères s'appliquent à l'étape où vous en êtes (exploration, conception, run…), commencez ici.` />}}
 
 Ces deux entrées pointent vers les **mêmes fiches RGESN** — elles ne font que les regrouper différemment, selon l'angle qui vous est le plus utile aujourd'hui.
 
@@ -27,11 +27,11 @@ Ces deux entrées pointent vers les **mêmes fiches RGESN** — elles ne font qu
 
 | Page | Ce qu'on y trouve |
 |---|---|
-| **[RGESN](../../rgesn/)** | Les 78 fiches critère par critère, de la stratégie à l'algorithmie, avec pour chacune l'objectif officiel, comment l'appliquer concrètement, et des retours d'expérience réels. |
+| **[Critères RGESN](../../rgesn/)** | Les 78 fiches critère par critère, de la stratégie à l'algorithmie, avec pour chacune l'objectif officiel, comment l'appliquer concrètement, et des retours d'expérience réels. |
+| **[Outils](../../outils/)** | Les logiciels et services concrets pour mesurer, tester ou outiller chaque critère, classés par métier et par phase de projet. |
 | **[Retours d'expérience](../../retours-experience/)** | Tous les retours d'expérience réels cités dans les fiches, des déclarations publiques à l'hébergement, regroupés par thème. |
-| **[Outils](../../outils/)** | Les logiciels et services concrets pour mesurer, tester ou outiller chaque critère, classés par métier et par phase projet. |
-| **[Autres référentiels](../../autres-referentiels/)** | Les référentiels complémentaires au RGESN (GR491, RWEB, guide des Designers Éthiques…), classés par domaine. |
 | **[Rédiger ma déclaration](../../declaration/)** | Comment rédiger votre déclaration d'écoconception et calculer votre score d'avancement. |
+| **[Autres référentiels](../../autres-referentiels/)** | Les référentiels complémentaires au RGESN (GR491, RWEB, guide des Designers Éthiques…), classés par domaine. |
 | **[À propos](../../a-propos/)** | Comment contribuer au site ou [signaler un problème](../../a-propos/signaler-un-probleme/), les déclarations d'écoconception et d'accessibilité du site, et son plan. |
 
 ---
@@ -40,4 +40,4 @@ Ces deux entrées pointent vers les **mêmes fiches RGESN** — elles ne font qu
 
 {{< alert context="success" text=`1. **Situez votre service** : consultez la fiche [1.1 - Évaluation de l'utilité](../../rgesn/strategie/1-1_evaluation-utilite/), le point de départ officiel du référentiel.
 2. **Identifiez les critères qui vous concernent** : via votre métier ou la phase actuelle de votre projet (voir ci-dessus), en commençant par les critères prioritaires.
-3. **Outillez-vous et documentez** : chaque fiche RGESN renvoie vers des outils gratuits ou payants (page [Outils](../../outils/)) et vers des retours d'expériences réels, dans son onglet « Retours d'expériences ». Pour votre déclaration d'écoconception, la page Rédiger ma déclaration réunit des [exemples réels](../../declaration/#onglets-0-exemples-reels).` />}}
+3. **Outillez-vous et documentez** : chaque fiche RGESN renvoie vers des outils gratuits ou payants (page [Outils](../../outils/)) et vers des retours d'expérience réels, dans son onglet « Retours d'expérience ». Pour votre déclaration d'écoconception, la page Rédiger ma déclaration réunit des [exemples réels](../../declaration/#onglets-0-exemples-reels).` />}}

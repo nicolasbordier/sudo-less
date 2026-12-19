@@ -2,7 +2,7 @@
 weight: 300
 title: "1.3 - Référent écoconception"
 description: "Critère 1.3 du RGESN : pourquoi et comment désigner un ou plusieurs référents en écoconception numérique au sein d'un projet ou d'une organisation."
-icon: "article"
+icon: "badge"
 date: "2025-12-21T13:29:09+01:00"
 lastmod: "2026-12-12T00:00:00+01:00"
 draft: false
@@ -77,7 +77,7 @@ Le critère est validé si un **contact** (nominal ou générique) est **précis
 
 Profil(s) métier concerné(s) : Porteur de projet, Responsable RSE/Numérique soutenable
 
-**1. Écrire le mandat du référent.** Sans mandat, le rôle reste symbolique, comme le montrent les [« Retours d'expériences »](#plus-loin-retours-dexperiences) des ministères. Une lettre de mission d'une page suffit :
+**1. Écrire le mandat du référent.** Sans mandat, le rôle reste symbolique, comme le montrent les [« Retours d'expérience »](#plus-loin-retours-dexperience) des ministères. Une lettre de mission d'une page suffit :
 
 - le périmètre : quels services, quelles équipes ;
 - le temps alloué, en jours ou en part du temps de travail ;
@@ -191,7 +191,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Le réseau des référents numérique éco-responsable ministériels, animé par MiNumEco depuis 2021, illustre à la fois l'intérêt et les limites du rôle de référent dans une grande organisation (source : [Acteurs Publics](https://acteurspublics.fr/articles/numerique-ecoresponsable-la-voie-reste-a-baliser-dans-les-ministeres/)) :
 

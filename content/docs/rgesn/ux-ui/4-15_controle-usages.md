@@ -124,7 +124,7 @@ bouton.addEventListener('click', () => {
 - **`navigator.connection?.saveData`** active le mode sobre par défaut si le navigateur transmet une préférence d'économie de données (voir l'onglet [W3C](#sources-w3c-web-sustainability-guidelines)).
 - **Vidéos** : avec `preload="none"`, rien n'est téléchargé avant la lecture, et le mode sobre choisit la source en 360p.
 
-Masquer une balise `<img>` par une classe CSS n'empêche pas son téléchargement (voir le [critère 6.5](../../frontend/6-5_chargement-ressources/)). Pour afficher les images au clic, la version sobre doit être produite côté serveur, ou les images insérées par JavaScript à la demande, comme au Low-tech Lab (voir les [retours d'expériences](#plus-loin-retours-dexperiences)).
+Masquer une balise `<img>` par une classe CSS n'empêche pas son téléchargement (voir le [critère 6.5](../../frontend/6-5_chargement-ressources/)). Pour afficher les images au clic, la version sobre doit être produite côté serveur, ou les images insérées par JavaScript à la demande, comme au Low-tech Lab (voir les [retours d'expérience](#plus-loin-retours-dexperience)).
 
 **3. Informer sur l'empreinte de l'usage**, dans la page « Ce que change le mode sobre » signalée par le lien du bouton : le poids des pages principales dans les deux modes, et, si on les convertit en énergie ou en CO2, la méthode reconnue utilisée (voir l'onglet [« Arcom et RCP de l'ADEME »](#sources-arcom-et-rcp-de-lademe)).
 
@@ -196,7 +196,7 @@ Le service doit donc proposer son propre réglage, dont ces préférences peuven
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Non validé »** et l'argumente : « Pour ce service, cela ne ferait pas de sens d'ajouter de la confusion et des fonctionnalités pour estimer un impact qui serait moindre dans tous les cas. […] L'interface est conçue pour être sobre par défaut. » Pour un service déjà léger, un mode sobre ajoute du code pour un gain faible. Ce qui manque surtout, c'est l'information environnementale dans l'interface et la documentation des gains de cette sobriété par défaut.
 

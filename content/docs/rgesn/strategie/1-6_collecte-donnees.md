@@ -2,7 +2,7 @@
 weight: 600
 title: "1.6 - Collecte de données"
 description: "Critère 1.6 du RGESN : comment collecter, stocker et conserver les données d'un service numérique de façon responsable et raisonnée, au-delà des seules obligations RGPD."
-icon: "article"
+icon: "database"
 date: "2025-12-21T13:29:09+01:00"
 lastmod: "2026-12-13T00:00:00+01:00"
 draft: false
@@ -186,7 +186,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Contrairement aux autres critères de la famille Stratégie, les déclarations d'écoconception consultées détaillent peu leur politique de collecte. [DiaLog](https://dialog.beta.gouv.fr/ecoconception) et [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) valident le critère en deux phrases : pas de « collecte de métadonnées à des fins publicitaires », et des données personnelles traitées selon le RGPD. Aucune ne parle du nombre d'outils de mesure ni de la durée de conservation des données. Ce silence documentaire est en soi une indication : la minimisation des données reste, en pratique, plus documentée sous l'angle RGPD (registre de traitement, PIA) que sous l'angle écoconception.
 

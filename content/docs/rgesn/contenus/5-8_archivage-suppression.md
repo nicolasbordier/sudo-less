@@ -240,7 +240,7 @@ La fiche [**« {{< lang en >}}Store data according to the needs of users{{< /lan
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque le critère **« Non validé »** : « Une règle d'archivage automatique des brouillons après 6 mois est prévue et sera mise en place prochainement. » Son [code source](https://github.com/MTES-MCT/dialog), consulté le 20 octobre 2026, ne la contient pas encore. Le mécanisme existe pourtant pour un autre type de donnée : `cron.json` lance chaque nuit `app:user_tokens:purge`, qui supprime les jetons expirés. La règle des brouillons tient dans le même schéma.
 

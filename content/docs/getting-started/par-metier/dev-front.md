@@ -1,6 +1,7 @@
 ---
 weight: 100
-title: "Dev Front"
+title: "Dev Front : critères RGESN"
+linkTitle: "Dev Front"
 description: "Le rôle et les actions concrètes d'un développeur front-end dans une démarche d'écoconception numérique."
 icon: "code"
 date: "2026-07-05T00:00:00+01:00"
@@ -83,4 +84,4 @@ Les critères sont classés par famille du RGESN. Commencez par les critères **
 
 ---
 
-Voir la page [Outils > Dev Front](../../../outils/par-metier/dev-front/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.
+Voir la page [Dev Front : outils](../../../outils/par-metier/dev-front/) pour les outils concrets qui permettent de mesurer et vérifier chacun de ces points.

@@ -138,7 +138,7 @@ Profil(s) métier concerné(s) : Développeur
 
 Les iframes d'autres origines sont donc protégées par défaut. L'en-tête verrouille surtout les scripts tiers chargés dans la page elle-même, et documente les capteurs que le service utilise. D'après [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy), une liste vide `()` désactive la fonctionnalité « {{< lang en >}}in top-level and nested browsing contexts{{< /lang >}} ».
 
-**Le code d'un capteur n'est pas son usage.** Chercher `geolocation` dans le JavaScript d'un service ne suffit pas : celui de DiaLog contient tout le code de géolocalisation de MapLibre, sans jamais l'appeler (voir les retours d'expériences). Le contrôle porte sur les appels réels.
+**Le code d'un capteur n'est pas son usage.** Chercher `geolocation` dans le JavaScript d'un service ne suffit pas : celui de DiaLog contient tout le code de géolocalisation de MapLibre, sans jamais l'appeler (voir les retours d'expérience). Le contrôle porte sur les appels réels.
 
 {{% /tab %}}
 
@@ -211,7 +211,7 @@ Une position, une image ou un son sont des données personnelles : l'objectif du
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les pages ont été relevées le 30 octobre 2026 dans Chromium 155, en émulation smartphone. Les appels aux API de capteurs (géolocalisation, caméra, micro, orientation, mouvement) ont été surveillés dès le chargement, puis pendant le défilement.
 

@@ -184,7 +184,7 @@ MiCA ne concerne que les crypto-actifs. Un service public qui utilise une blockc
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les déclarations ont été relues le 13 décembre 2026.
 

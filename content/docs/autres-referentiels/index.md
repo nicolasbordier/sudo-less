@@ -1,5 +1,5 @@
 ---
-weight: 200
+weight: 300
 title: "Autres référentiels"
 description: "Panorama des référentiels, normes, guides et textes réglementaires cités sur ce site en complément du RGESN : GR491, RWEB, W3C, Designers Éthiques, ISO, RGAA, CNIL, DSA..."
 icon: "library_books"

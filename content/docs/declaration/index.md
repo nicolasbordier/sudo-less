@@ -1,8 +1,8 @@
 ---
-weight: 150
+weight: 250
 title: "Rédiger ma déclaration"
 description: "Comment rédiger une déclaration d'écoconception RGESN et calculer son score d'avancement : contenu obligatoire, modèles officiels, formule de calcul et exemples réels."
-icon: "fact_check"
+icon: "edit_document"
 date: "2026-07-05T00:00:00+01:00"
 lastmod: "2026-12-19T00:00:00+01:00"
 draft: false

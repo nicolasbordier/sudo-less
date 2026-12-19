@@ -103,7 +103,7 @@ L'état d'utilisation se mesure plutôt qu'il ne se déclare : mesure d'audience
 
 Profil(s) métier concerné(s) : Architecte Logiciel, Responsable IT
 
-Le texte du critère recommande, en cas de fin de vie d'un service propriétaire, une **publication en open source** du code source, comme le [critère 1.8](../../strategie/1-8_efforts-open-source/) et le [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) de la DINUM. Publier le code **avant** l'arrêt du service est la seule mesure qui donne à une communauté une chance réelle de le reprendre (voir les [« Retours d'expériences »](../../strategie/1-8_efforts-open-source/#plus-loin-retours-dexperiences) du critère 1.8).
+Le texte du critère recommande, en cas de fin de vie d'un service propriétaire, une **publication en open source** du code source, comme le [critère 1.8](../../strategie/1-8_efforts-open-source/) et le [guide des licences libres](https://code.gouv.fr/fr/doc/licences-libres-dinum/) de la DINUM. Publier le code **avant** l'arrêt du service est la seule mesure qui donne à une communauté une chance réelle de le reprendre (voir les [« Retours d'expérience »](../../strategie/1-8_efforts-open-source/#plus-loin-retours-dexperience) du critère 1.8).
 
 Pour les données non personnelles, la mise en **open data** rejoint la logique de collecte raisonnée du [critère 1.6](../../strategie/1-6_collecte-donnees/) : une donnée qui ne sert plus au service peut encore avoir de la valeur pour d'autres, à condition d'anticiper cette seconde vie avant la suppression pure et simple.
 
@@ -195,7 +195,7 @@ Les [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-gui
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Non validé »**, avec une justification réduite à une phrase : « Aucune stratégie identifiée à ce jour. »
 

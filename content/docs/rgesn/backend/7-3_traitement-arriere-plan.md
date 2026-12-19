@@ -190,7 +190,7 @@ Le GOV.UK propose `data-prevent-double-click="true"`, qui ignore un second clic.
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 Les déclarations ont été relues et le code source de DiaLog consulté le 30 octobre 2026.
 

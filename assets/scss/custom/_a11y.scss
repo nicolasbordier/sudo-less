@@ -60,19 +60,11 @@
 }
 
 // Icônes du menu latéral insérées en CSS : texte alternatif vide, pour que leur caractère
-// ne s'ajoute pas au nom des boutons et des liens. Les navigateurs sans cette syntaxe
-// gardent la règle du thème
+// ne s'ajoute pas au nom des liens. Les navigateurs sans cette syntaxe gardent la règle du
+// thème. Les sous-rubriques ont leur propre règle (assets/docs/scss/custom/_sidebar-menu.scss)
 @supports (content: "x" / "") {
     .page-wrapper .sidebar-wrapper .sidebar-menu .sidebar-dropdown .sidebar-submenu ul li a:before {
         content: var(--sidebar-file-icon) / "";
-    }
-
-    .page-wrapper .sidebar-wrapper .sidebar-menu .sidebar-dropdown.nested button:before {
-        content: var(--sidebar-directory-icon) / "";
-    }
-
-    .page-wrapper .sidebar-wrapper .sidebar-menu .sidebar-dropdown > button:after {
-        content: "\e5cc" / "" !important;
     }
 }
 

@@ -215,7 +215,7 @@ La fiche [**« {{< lang en >}}Optimize media to reduce resource use{{< /lang >}}
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [DiaLog](https://dialog.beta.gouv.fr/files/2025-04-23%20-%20Declaration.ecoconception.DiaLog-2_compressed.pdf) (beta.gouv.fr, déclaration du 23 avril 2025) marque ce critère **« Validé »** : « La plupart des images sont au format svg et webp. Certaines sont en PNG mais elles sont très légères et comprises entre 1 et 4 Ko. » La justification combine les deux leviers du critère : le vectoriel (SVG) quand c'est possible, un format matriciel efficace (WebP) sinon. Les quelques PNG restants ne remettent pas en cause la validation, puisque le seuil porte sur la **proportion** d'images (plus de 75 %) et non sur leur poids.
 

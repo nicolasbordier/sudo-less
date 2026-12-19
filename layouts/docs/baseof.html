@@ -117,14 +117,6 @@
                     new MutationObserver(sync).observe(wrapper, { attributes: true, attributeFilter: ['class'] });
                     wide.addEventListener('change', sync);
                 }
-                // Rubriques du menu latéral : déplié quand le sous-menu porte la classe d-block
-                for (const button of document.querySelectorAll('#sidebar .sidebar-dropdown > button')) {
-                    const submenu = button.nextElementSibling;
-                    if (!submenu) continue;
-                    const sync = () => button.setAttribute('aria-expanded', submenu.classList.contains('d-block') ? 'true' : 'false');
-                    sync();
-                    new MutationObserver(sync).observe(submenu, { attributes: true, attributeFilter: ['class'] });
-                }
             })();
         </script>
 

@@ -184,7 +184,7 @@ Quand les caractères ne sont pas connus à l'avance (contenu saisi par les util
 ### Pour aller plus loin
 
 {{< tabs tabTotal="2" id="plus-loin" >}}
-{{% tab tabName="Retours d'expériences" %}}
+{{% tab tabName="Retours d'expérience" %}}
 
 [FACE](https://declarations-f52e8c.gitlab-pages.din.developpement-durable.gouv.fr/uploads/73f86f8cf0659b4e84d9c83adc0f0a97/face_rgesn_2024_outil_declaration_ecoconception.pdf) (Ministères Territoires Écologie Logement, déclaration du 3 avril 2025) marque ce critère **« Validé »** : « L'analyse montre que seules deux polices sont téléchargées et concerne uniquement des icônes : Fontawesome, Prime Icons (Angular). » Une police d'icônes livrée en webfont télécharge tout le jeu d'icônes pour n'en afficher que quelques-unes ; des icônes en SVG, importées une à une, ne chargent que celles qui servent.
 
