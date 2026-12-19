@@ -106,7 +106,7 @@ Le site n'a ni page de mentions légales, ni page d'aide, ni page d'authentifica
 
 Si vous n'arrivez pas à accéder à un contenu ou à un service de ce site, vous pouvez contacter le responsable du site pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.
 
-- **Signaler un problème** : ouvrez une [issue sur le dépôt GitHub du site](https://github.com/nicolasbordier/sudo-less/issues).
+- **Signaler un problème** : ouvrez une [issue sur le dépôt GitHub du site](https://github.com/nicolasbordier/sudo-less/issues). La page [Signaler un problème](../signaler-un-probleme/) détaille la démarche et les informations utiles.
 
 Ce canal demande de créer un compte GitHub. Le RGAA attend une adresse électronique ou un formulaire accessible : c'est une limite de cette déclaration.
 

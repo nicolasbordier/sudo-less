@@ -11,7 +11,7 @@ toc: true
 
 **sudo-less.dev** est un projet open source — les contributions sont les bienvenues. Vous pouvez :
 
-- **Signaler une erreur ou un lien cassé** via une [issue](https://github.com/nicolasbordier/sudo-less/issues).
+- **Signaler une erreur, un lien cassé ou un problème d'accessibilité** via une issue : la page [Signaler un problème](../signaler-un-probleme/) explique comment faire.
 - **Proposer un retour d'expérience ou un outil manquant** via une [pull request](https://github.com/nicolasbordier/sudo-less/pulls).
 - **Améliorer une fiche existante** : préciser une mise en œuvre, corriger une source, ajouter un exemple réel.
 
