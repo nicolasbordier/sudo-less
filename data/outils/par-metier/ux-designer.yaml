@@ -1,0 +1,60 @@
+# Tableaux de la page « UX Designer », rendus par le shortcode « outils ».
+# Une ligne : outils (identifiants du catalogue), modele (facultatif : texte de la cellule,
+# où {id} devient un lien vers l'outil et {id|texte} un lien portant ce texte), categorie et
+# gratuit (facultatifs pour une ligne d'un seul outil : le catalogue les donne), apporte, extra.
+
+entete: "Outil"
+extra: "Intégré au poste de travail ?"
+prioritaires:
+  - outils: [ecosimulateur]
+    apporte: "Prédit en temps réel le score **EcoIndex** d'une maquette (complexité visuelle, structure) directement dans Figma, avant tout développement"
+    extra: "Oui (plugin Figma)"
+  - outils: [guide-d-ecoconception-des-designers-ethiques]
+    apporte: "Questionne la pertinence du besoin, aide à définir le périmètre fonctionnel minimal et propose un [arbre de décision Figma](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6)"
+    extra: "Oui (fichier Figma)"
+  - outils: [matrice-de-captologie]
+    apporte: "Évalue la captation de l'attention et la persuasion d'un service par des questions oui/non (notifications, défilement infini, lecture automatique, gamification, dark patterns, trackers…), converties en un score de A à G, avec des exemples d'application à des services connus. Utile pour les critères [4.1](../../../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../../../rgesn/ux-ui/4-2_defilement-infini/), [4.13](../../../rgesn/ux-ui/4-13_notifications/) et [4.14](../../../rgesn/ux-ui/4-14_dark-patterns/). Document de travail (version 0.1)"
+    extra: "Non (tableur en ligne)"
+  - outils: [squoosh]
+    apporte: "Convertit une image en AVIF, WebP ou JPEG XL (ou en JPEG et PNG optimisés pour le repli) et règle sa qualité grâce à une comparaison avant/après en direct, avec le poids obtenu. La compression est ainsi choisie d'après le rendu de chaque image plutôt qu'avec une valeur fixe. Utile pour le critère [5.1](../../../rgesn/contenus/5-1_format-images/). Images traitées localement dans le navigateur (le site utilise Google Analytics)"
+    extra: "Oui (application web installable)"
+  - outils: [formations-designgouv]
+    apporte: "Recherche utilisateur, définition de proto-personas, priorisation des segments d'utilisateurs à étudier"
+    extra: "Non (formation)"
+complementaires:
+  - outils: [greenit-analysis]
+    apporte: "Auditer une maquette déjà en ligne ou un concurrent, pour objectiver un existant avant de concevoir une alternative plus sobre"
+    extra: "Oui (extension navigateur)"
+  - outils: [numecodiag]
+    apporte: "Auto-évaluation sur les 79 critères du RGESN (version 2022) — utile pour situer les responsabilités du design dans l'ensemble de la démarche"
+    extra: "Oui (extension navigateur)"
+  - outils: [triz-40-principes-d-innovation]
+    apporte: "Grille de 40 principes de résolution de problèmes (théorie TRIZ, Altshuller) pour explorer des solutions de conception alternatives — segmenter, simplifier, faire autrement — avant de figer un choix technique coûteux à revenir en arrière. Utile pour la revue de conception du critère [2.6](../../../rgesn/specifications/2-6_revue-conception-code/)"
+    extra: "Non (méthode)"
+  - outils: [impact-poker, tarot-cards-of-tech]
+    modele: "{impact-poker} (Suricats Consulting) / {tarot-cards-of-tech} (Artefact)"
+    categorie: "Ateliers en équipe"
+    apporte: "Impact Poker adapte le planning poker : lors d'un rituel agile, chacun évalue l'impact environnemental et/ou social d'une user story avant une discussion collective. Les Tarot Cards of Tech révèlent, dès le cadrage, les conséquences involontaires d'un produit (changement d'échelle, usages, équité d'accès). Utiles pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    gratuit: "Oui (licences libres)"
+    extra: "Non (atelier ; cartes en PDF pour Tarot Cards of Tech)"
+  - outils: [commando-ux]
+    apporte: "Accompagnement gratuit par des experts en recherche utilisateur, que les équipes de l'administration peuvent solliciter. Utile pour le critère [1.2](../../../rgesn/strategie/1-2_cibles-utilisatrices/)"
+    extra: "Non (accompagnement)"
+  - outils: [matomo, plausible, posthog]
+    modele: "{matomo} / {plausible} / {posthog}"
+    categorie: "Mesure d'audience respectueuse de la vie privée"
+    apporte: "Mesurent les pages visitées, le temps passé et les actions effectuées sans cookies tiers : Matomo configuré sans cookie est exempté de recueil du consentement par la CNIL, Plausible ne dépose aucun cookie. PostHog (open source, auto-hébergeable) ajoute l'analyse des chemins (« <span lang=\"en\">user paths</span> ») et l'enregistrement de session, pour voir à quelle étape un parcours s'allonge. Utiles pour le critère [4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/)"
+    gratuit: "Oui en auto-hébergement (offres hébergées payantes)"
+    extra: "Non (outil web)"
+  - outils: [systeme-de-design-de-l-etat-dsfr, gov-uk-design-system]
+    modele: "{systeme-de-design-de-l-etat-dsfr} / {gov-uk-design-system}"
+    categorie: "Systèmes de design publics"
+    apporte: "Composants et règles prêts à l'emploi : le DSFR impose d'indiquer le format et le poids de chaque fichier à télécharger ; GOV.UK recommande de valider un formulaire à son envoi plutôt que dès qu'on quitte un champ, et de n'ajouter une validation côté client que si un besoin utilisateur le justifie. L'usage du DSFR est réservé à l'administration française. Utiles pour les critères [2.9](../../../rgesn/specifications/2-9_composants-interface/), [4.10](../../../rgesn/ux-ui/4-10_format-saisie/) et [4.11](../../../rgesn/ux-ui/4-11_poids-formats-fichiers/)"
+    gratuit: "Oui"
+    extra: "Non (bibliothèques de composants)"
+  - outils: [impact-co2]
+    apporte: "Estime l'impact des usages numériques (streaming, visioconférence, e-mails) en citant sa source, la Base Empreinte de l'ADEME, mais n'affiche qu'un seul indicateur, les émissions en CO2e. Intégré en widget sur le site Alt Impact, il ajoute 66 requêtes et 2 Mo au chargement, selon l'audit du site. Utile pour le critère [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/)"
+    extra: "Non (outil web)"
+  - outils: [handbrake]
+    apporte: "Réduit le poids d'une vidéo avant sa mise en ligne, sans ligne de commande : le guide de The Shift Project [« Comment réduire en 5 minutes le poids d'une vidéo »](https://theshiftproject.org/app/uploads/2025/05/Guide-Reduire-le-poids-de-vos-videos-en-5-minutes_V6.pdf) en détaille le réglage (mode « <span lang=\"en\">Constant Quality</span> », aperçu pour calibrer la qualité). Encodeur AV1 disponible depuis la version 1.6.0. Utile pour le critère [5.4](../../../rgesn/contenus/5-4_compression-videos/)"
+    extra: "Oui (logiciel de bureau)"

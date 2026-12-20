@@ -1,0 +1,957 @@
+# Catalogue des outils cités dans la rubrique Outils, par identifiant (ordre alphabétique).
+# Les tableaux des pages (data/outils/par-metier/, data/outils/par-phase-projet/) renvoient à ces
+# identifiants ; la page « Tous les outils » liste le catalogue entier. Champs :
+#   nom        nom affiché (et texte du lien)
+#   precision  éditeur ou contexte, affiché entre parenthèses après le nom (facultatif)
+#   url        adresse de l'outil (facultatif)
+#   categorie  catégorie par défaut, reprise quand une ligne n'en donne pas
+#   gratuit    réponse par défaut à la colonne « Gratuit ? »
+#   statut     état du projet (archivé, à l'arrêt…), affiché en italique devant « Ce qu'il apporte »
+
+7-zip:
+  nom: "7-Zip"
+  url: "https://www.7-zip.org/"
+  categorie: "Logiciels de chiffrement"
+afnor-spec-2201:
+  nom: "AFNOR SPEC 2201"
+  url: "https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315"
+  categorie: "Grille de questionnement"
+ai-energy-score:
+  nom: "AI Energy Score"
+  precision: "Hugging Face"
+  url: "https://huggingface.github.io/AIEnergyScore/"
+  categorie: "Classement en ligne et banc de mesure open source"
+  gratuit: "Oui"
+android-app-bundle:
+  nom: "Android App Bundle"
+  url: "https://developer.android.com/guide/app-bundle"
+  categorie: "Mécanismes de distribution natifs"
+android-vitals:
+  nom: "Android Vitals"
+  url: "https://developer.android.com/google/play/vitals"
+  categorie: "Natif Play Console"
+  gratuit: "Oui"
+ansible:
+  nom: "Ansible"
+  url: "https://docs.ansible.com/"
+  categorie: "Environnements à la demande"
+app-thinning:
+  nom: "App Thinning"
+  url: "https://help.apple.com/xcode/mac/current/en.lproj/devbbdc5ce4f.html"
+  categorie: "Mécanismes de distribution natifs"
+arbre-de-decision:
+  nom: "Arbre de décision"
+  url: "https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6"
+  categorie: "Grille de questionnement"
+astro:
+  nom: "Astro"
+  url: "https://astro.build/"
+  categorie: "Générateurs de sites statiques"
+avifenc:
+  nom: "`avifenc`"
+  url: "https://github.com/AOMediaCodec/libavif"
+  categorie: "Outils en ligne de commande"
+aws:
+  nom: "AWS Customer Carbon Footprint Tool"
+  url: "https://aws.amazon.com/sustainability/tools/console/"
+  categorie: "Dashboards fournisseurs"
+aws-auto-scaling:
+  nom: "AWS Auto Scaling"
+  url: "https://aws.amazon.com/autoscaling/"
+  categorie: "Auto-scaling"
+aws-compute-optimizer:
+  nom: "AWS Compute Optimizer"
+  url: "https://aws.amazon.com/compute-optimizer/"
+  categorie: "Recommandations natives des fournisseurs"
+aws-trusted-advisor:
+  nom: "AWS Trusted Advisor"
+  url: "https://aws.amazon.com/trustedadvisor/"
+  categorie: "Recommandations natives des fournisseurs"
+azure:
+  nom: "Azure Carbon Optimization"
+  url: "https://learn.microsoft.com/en-us/azure/carbon-optimization/overview"
+  categorie: "Dashboards fournisseurs"
+azure-advisor:
+  nom: "Azure Advisor"
+  url: "https://learn.microsoft.com/en-us/azure/advisor/advisor-cost-recommendations"
+  categorie: "Recommandations natives des fournisseurs"
+azure-devtest-labs:
+  nom: "Azure DevTest Labs"
+  url: "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-auto-shutdown"
+  categorie: "Planification d'arrêt et de redémarrage"
+background-tasks:
+  nom: "Background Tasks"
+  url: "https://developer.apple.com/documentation/backgroundtasks"
+  categorie: "Bibliothèques natives"
+backstage:
+  nom: "Backstage"
+  url: "https://backstage.io/"
+  categorie: "Service catalog (CNCF)"
+  gratuit: "Oui"
+barometre-du-numerique:
+  nom: "Baromètre du numérique"
+  precision: "Arcep, CRÉDOC, ANCT, Arcom"
+  url: "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/barometre-du-numerique/le-barometre-du-numerique-edition-2026.html"
+  categorie: "Enquête annuelle, données ouvertes"
+  gratuit: "Oui"
+baseline:
+  nom: "Baseline"
+  url: "https://web.dev/baseline"
+  categorie: "Référence de compatibilité"
+blue-angel:
+  nom: "Blue Angel"
+  url: "https://www.blauer-engel.de/en"
+  categorie: "Labels vérifiés par un tiers"
+boaviztapi:
+  nom: "Boaviztapi"
+  precision: "Boavizta"
+  url: "https://boavizta.org/en/blog/empreinte-de-la-fabrication-d-un-serveur"
+  categorie: "API ouverte"
+  gratuit: "Oui"
+browserslist:
+  nom: "Browserslist"
+  url: "https://browsersl.ist/"
+  categorie: "Fichier de configuration"
+  gratuit: "Oui (open source)"
+browserstack:
+  nom: "BrowserStack"
+  url: "https://www.browserstack.com/"
+  categorie: "Accès distant à des terminaux réels"
+  gratuit: "Non (payant)"
+bsdiff:
+  nom: "bsdiff"
+  url: "https://www.daemonology.net/bsdiff/"
+  categorie: "Algorithmes de différentiel binaire"
+bubblewrap:
+  nom: "Bubblewrap"
+  url: "https://github.com/GoogleChromeLabs/bubblewrap"
+  categorie: "Outils open source (Microsoft / Google Chrome Labs)"
+bundlephobia:
+  nom: "Bundlephobia"
+  url: "https://bundlephobia.com/"
+  categorie: "Outil en ligne / extension VS Code"
+cahier-ip9:
+  nom: "Cahier IP n°9 « Données, empreinte et libertés »"
+  precision: "LINC, CNIL"
+  url: "https://linc.cnil.fr/cahier-ip9-donnees-empreinte-et-libertes"
+  categorie: "Guide de synthèse"
+  gratuit: "Oui"
+can-i-use:
+  nom: "Can I Use"
+  url: "https://caniuse.com/"
+  categorie: "Référence de compatibilité"
+cloud-carbon-footprint:
+  nom: "Cloud Carbon Footprint"
+  precision: "Thoughtworks"
+  url: "https://www.cloudcarbonfootprint.org/"
+  categorie: "Tableau de bord open source"
+  gratuit: "Oui"
+cloud-scanner:
+  nom: "Cloud Scanner"
+  precision: "Boavizta"
+  url: "https://www.sfeir.dev/cloud/surveillez-limpact-environnemental-de-vos-instances-ec2-avec-cloud-scanner-de-boavizta/"
+  categorie: "Outil open source"
+  gratuit: "Oui"
+cloudflare-turnstile:
+  nom: "Cloudflare Turnstile"
+  url: "https://www.cloudflare.com/products/turnstile/"
+  categorie: "Scripts et services de remplacement"
+codecarbon:
+  nom: "CodeCarbon"
+  precision: "Data For Good"
+  url: "https://github.com/mlco2/codecarbon"
+  categorie: "Package Python open source"
+  gratuit: "Oui"
+commando-ux:
+  nom: "Commando UX"
+  precision: "DesignGouv"
+  url: "https://design.numerique.gouv.fr/commando-ux/"
+  categorie: "Accompagnement"
+  gratuit: "Oui"
+compar-ia:
+  nom: "compar:IA"
+  precision: "ministère de la Culture"
+  url: "https://comparia.beta.gouv.fr/"
+  categorie: "Comparateur en ligne"
+  gratuit: "Oui"
+core-data:
+  nom: "Core Data"
+  url: "https://developer.apple.com/documentation/coredata"
+  categorie: "Bibliothèques natives"
+core-web-vitals:
+  nom: "Core Web Vitals"
+  url: "https://web.dev/articles/vitals"
+  categorie: "Métriques Google"
+courgette:
+  nom: "Courgette"
+  url: "https://www.chromium.org/developers/design-documents/software-updates-courgette/"
+  categorie: "Algorithmes de différentiel binaire"
+creedengo:
+  nom: "Creedengo"
+  precision: "Green Code Initiative"
+  url: "https://github.com/green-code-initiative/creedengo-rules-specifications/blob/main/RULES.md"
+  categorie: "Règles d'analyse statique open source (SonarQube)"
+  gratuit: "Oui (licence GPL v3)"
+cssnano:
+  nom: "cssnano"
+  url: "https://cssnano.github.io/cssnano/"
+  categorie: "Minifieurs (JS, CSS, SVG, HTML)"
+cwebp:
+  nom: "`cwebp`"
+  url: "https://developers.google.com/speed/webp/docs/cwebp"
+  categorie: "Outils en ligne de commande"
+dailyclean:
+  nom: "DailyClean"
+  url: "https://github.com/AxaFrance/dailyclean"
+  categorie: "Planification d'arrêt et de redémarrage"
+datavizta:
+  nom: "Datavizta"
+  precision: "Boavizta"
+  url: "https://dataviz.boavizta.org/"
+  categorie: "Dashboard d'exploration"
+  gratuit: "Oui"
+dcfootprint:
+  nom: "DCFootprint"
+  precision: "Hubblo"
+  url: "https://dcfootprint.org/"
+  categorie: "Calculateur open source"
+  gratuit: "Oui (licence AGPL)"
+dcwatch:
+  nom: "DCWatch"
+  precision: "Hubblo"
+  url: "https://dcwatch.hubblo.org/"
+  categorie: "Calculateur et base de données ouverte"
+dependency-analysis-gradle-plugin:
+  nom: "Dependency Analysis Gradle Plugin"
+  url: "https://github.com/autonomousapps/dependency-analysis-gradle-plugin"
+  categorie: "Plugin Gradle open source"
+  gratuit: "Oui"
+doiuse:
+  nom: "doiuse"
+  url: "https://github.com/anandthakker/doiuse"
+  categorie: "Linters (JS / CSS)"
+e-os:
+  nom: "/e/OS"
+  url: "https://murena.com/"
+  categorie: "OS mobile open source"
+ecoindex-badge:
+  nom: "EcoIndex Badge"
+  precision: "CNUMR"
+  url: "https://github.com/cnumr/ecoindex_badge"
+  categorie: "Badge à intégrer aux pages"
+  gratuit: "Oui (licence CC BY-NC-ND 3.0, usage non commercial)"
+ecoindex-cli:
+  nom: "EcoIndex CLI"
+  precision: "CNUMR"
+  url: "https://github.com/cnumr/EcoIndex_python/tree/main/projects/ecoindex_cli"
+  categorie: "CLI / Docker"
+  gratuit: "Oui (licence CC BY-NC-ND 3.0, usage non commercial)"
+ecoindex-fr:
+  nom: "EcoIndex.fr"
+  url: "https://www.ecoindex.fr/"
+  categorie: "Outil en ligne"
+  gratuit: "Oui"
+ecologits:
+  nom: "EcoLogits"
+  url: "https://ecologits.ai/latest/"
+  categorie: "Bibliothèque Python open source"
+  gratuit: "Oui"
+ecosimulateur:
+  nom: "EcoSimulateur"
+  precision: "Adveris"
+  url: "https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur"
+  categorie: "Plugin Figma"
+  gratuit: "Oui"
+ecosonar:
+  nom: "EcoSonar"
+  url: "https://github.com/green-code-initiative/EcoSonar"
+  categorie: "Plugin SonarQube"
+  gratuit: "Oui (open source)"
+ecovadis:
+  nom: "EcoVadis"
+  url: "https://ecovadis.com/"
+  categorie: "Plateforme de notation RSE (commerciale)"
+  gratuit: "Non"
+electricity-maps:
+  nom: "Electricity Maps"
+  url: "https://www.electricitymaps.com/"
+  categorie: "Données d'intensité carbone de l'électricité"
+  gratuit: "Carte gratuite ; API payante (à partir de 2 500 € par an et par pays)"
+eleventy:
+  nom: "Eleventy"
+  url: "https://www.11ty.dev/"
+  categorie: "Générateurs de sites statiques"
+emmabuntus:
+  nom: "Emmabuntüs"
+  url: "https://emmabuntus.org/"
+  categorie: "Distribution GNU/Linux libre"
+  gratuit: "Oui"
+empreinte-projet-niveau-1:
+  nom: "Empreinte Projet niveau 1"
+  precision: "ADEME"
+  url: "https://base-empreinte.ademe.fr/empreinte-projet"
+  categorie: "Outil en ligne"
+  gratuit: "Oui"
+encode:
+  nom: "`encode`"
+  url: "https://caddyserver.com/docs/caddyfile/directives/encode"
+  categorie: "Modules serveur / outils de précompression"
+endoflife-date:
+  nom: "endoflife.date"
+  url: "https://endoflife.date/"
+  categorie: "Base communautaire"
+  gratuit: "Oui"
+epeat:
+  nom: "EPEAT"
+  url: "https://www.epeat.net/"
+  categorie: "Labels vérifiés par un tiers"
+esbuild:
+  nom: "esbuild"
+  url: "https://esbuild.github.io/"
+  categorie: "Minifieurs (JS, CSS, SVG, HTML)"
+eslint-plugin-compat:
+  nom: "eslint-plugin-compat"
+  url: "https://github.com/amilajack/eslint-plugin-compat"
+  categorie: "Linters (JS / CSS)"
+esphome:
+  nom: "ESPHome"
+  url: "https://esphome.io/"
+  categorie: "Firmware et hub libres"
+exemple-de-declaration-d-ecoconception:
+  nom: "Exemple de déclaration d'écoconception"
+  precision: "Arcep"
+  url: "https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.docx"
+  categorie: "Modèle rédigé"
+  gratuit: "Oui"
+ffmpeg:
+  nom: "FFmpeg"
+  precision: "avec `ffprobe`"
+  url: "https://ffmpeg.org/"
+  categorie: "Outil en ligne de commande"
+  gratuit: "Oui (open source)"
+flashlight:
+  nom: "Flashlight"
+  url: "https://flashlight.dev/"
+  categorie: "CLI open source (BAM.tech)"
+  gratuit: "Oui"
+formations-designgouv:
+  nom: "Formations DesignGouv"
+  url: "https://design.numerique.gouv.fr/formations/recherche-utilisateur/introduction-recherche-utilisateur/"
+  categorie: "Formations gratuites"
+  gratuit: "Oui"
+fruggr:
+  nom: "Fruggr"
+  precision: "Digital4Better"
+  url: "https://www.fruggr.io/fr/"
+  categorie: "Plateforme SaaS"
+  gratuit: "Non (essai limité)"
+fsc:
+  nom: "FSC"
+  url: "https://fr.fsc.org/"
+  categorie: "Labels vérifiés par un tiers"
+gcp-recommender:
+  nom: "GCP Recommender"
+  url: "https://docs.cloud.google.com/compute/docs/instances/apply-machine-type-recommendations-for-instances"
+  categorie: "Recommandations natives des fournisseurs"
+glpi:
+  nom: "GLPI"
+  url: "https://www.glpi-project.org/"
+  categorie: "CMDB open source"
+glyphhanger:
+  nom: "glyphhanger"
+  url: "https://github.com/zachleat/glyphhanger"
+  categorie: "Référence / outils en ligne de commande"
+google-cloud:
+  nom: "Google Cloud Carbon Footprint"
+  url: "https://cloud.google.com/carbon-footprint"
+  categorie: "Dashboards fournisseurs"
+gov-uk-design-system:
+  nom: "GOV.UK Design System"
+  url: "https://design-system.service.gov.uk/"
+  categorie: "Systèmes de design publics"
+gr491:
+  nom: "GR491"
+  precision: "Institut du Numérique Responsable"
+  url: "https://gr491.isit-europe.org/"
+  categorie: "Grille de questionnement"
+grafana-tempo:
+  nom: "Grafana Tempo"
+  url: "https://grafana.com/oss/tempo/"
+  categorie: "Traçage distribué"
+green-algorithms:
+  nom: "Green Algorithms"
+  precision: "université de Cambridge"
+  url: "https://calculator.green-algorithms.org/"
+  categorie: "Calculateur en ligne"
+  gratuit: "Oui"
+greenframe:
+  nom: "GreenFrame"
+  url: "https://greenframe.io/"
+  categorie: "CLI open source"
+  gratuit: "Oui (CLI)"
+  statut: "Projet à l'arrêt : aucune modification de son code depuis août 2024, à vérifier avant de l'intégrer à une CI"
+greenit-analysis:
+  nom: "GreenIT-Analysis"
+  url: "https://github.com/cnumr/GreenIT-Analysis"
+  categorie: "Extension navigateur"
+  gratuit: "Oui"
+greenspector:
+  nom: "GreenSpector"
+  url: "https://greenspector.com/en/consulting/software-ecodesign/"
+  categorie: "Solution commerciale (labo + Studio)"
+  gratuit: "Non"
+guide-anssi-pg-083:
+  nom: "Guide ANSSI-PG-083"
+  url: "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf"
+  categorie: "Référentiel officiel"
+  gratuit: "Oui"
+guide-d-ecoconception-des-designers-ethiques:
+  nom: "Guide d'écoconception des Designers Éthiques"
+  url: "https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception"
+  categorie: "Méthodologie + arbre de décision"
+  gratuit: "Oui"
+guide-de-questionnement:
+  nom: "Guide de questionnement"
+  precision: "ADEME / Ouishare"
+  url: "https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html"
+  categorie: "Guide d'atelier"
+  gratuit: "Oui (sur inscription)"
+guide-des-licences-libres:
+  nom: "Guide des licences libres"
+  precision: "DINUM"
+  url: "https://code.gouv.fr/fr/doc/licences-libres-dinum/"
+  categorie: "Guide de référence"
+  gratuit: "Oui"
+guide-pratique-pour-des-achats-numeriques-responsables:
+  nom: "Guide pratique pour des achats numériques responsables"
+  precision: "Direction des Achats de l'État, INR, DINUM…"
+  url: "https://ecoresponsable.numerique.gouv.fr/publications/guide-pratique-achats-numeriques-responsables/"
+  categorie: "Guide avec fiches par segment d'achat"
+  gratuit: "Oui"
+handbrake:
+  nom: "HandBrake"
+  url: "https://handbrake.fr/"
+  categorie: "Logiciel libre d'encodage vidéo"
+  gratuit: "Oui"
+hcaptcha:
+  nom: "hCaptcha"
+  url: "https://www.hcaptcha.com/"
+  categorie: "Scripts et services de remplacement"
+hls-js:
+  nom: "hls.js"
+  url: "https://github.com/video-dev/hls.js"
+  categorie: "Bibliothèque JavaScript de lecture vidéo (HLS)"
+  gratuit: "Oui (open source)"
+home-assistant:
+  nom: "Home Assistant"
+  url: "https://www.home-assistant.io/"
+  categorie: "Firmware et hub libres"
+horizontal-pod-autoscaler:
+  nom: "Horizontal Pod Autoscaler"
+  url: "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+  categorie: "Auto-scaling"
+html-minifier:
+  nom: "HTMLMinifier"
+  url: "https://github.com/j9t/html-minifier"
+  categorie: "Minification"
+  gratuit: "Oui (licence MIT)"
+http-archive:
+  nom: "HTTP Archive"
+  url: "https://httparchive.org/"
+  categorie: "Jeu de données / rapports"
+  gratuit: "Oui"
+hub-de-hugging-face:
+  nom: "Hub de Hugging Face"
+  url: "https://huggingface.co/models"
+  categorie: "Catalogue de modèles et de jeux de données"
+  gratuit: "Oui (consultation et téléchargement)"
+hugo:
+  nom: "Hugo"
+  url: "https://gohugo.io/"
+  categorie: "Générateurs de sites statiques"
+ibm-turbonomic:
+  nom: "IBM Turbonomic"
+  url: "https://www.ibm.com/products/turbonomic"
+  categorie: "Plateforme commerciale"
+  gratuit: "Non"
+imagemagick:
+  nom: "ImageMagick"
+  url: "https://imagemagick.org/"
+  categorie: "Outil en ligne de commande"
+  gratuit: "Oui (open source)"
+impact-co2:
+  nom: "Impact CO2"
+  precision: "ADEME"
+  url: "https://impactco2.fr/outils/usagenumerique"
+  categorie: "Calculateur en ligne"
+  gratuit: "Oui"
+impact-poker:
+  nom: "Impact Poker"
+  precision: "Suricats Consulting"
+  url: "https://www.suricats-consulting.com/impact-poker-agile-engage/"
+  categorie: "Atelier agile"
+  gratuit: "Oui (CC BY-SA)"
+import-cost:
+  nom: "Import Cost"
+  url: "https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost"
+  categorie: "Outil en ligne / extension VS Code"
+imprim-vert:
+  nom: "Imprim'Vert"
+  url: "https://www.imprimvert.fr/"
+  categorie: "Labels vérifiés par un tiers"
+instance-scheduler-on-aws:
+  nom: "Instance Scheduler on AWS"
+  url: "https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html"
+  categorie: "Planification d'arrêt et de redémarrage"
+itop:
+  nom: "iTop"
+  url: "https://www.itophub.io/"
+  categorie: "CMDB open source"
+itu-t-l-1470:
+  nom: "ITU-T L.1470"
+  url: "https://www.itu.int/rec/T-REC-L.1470"
+  categorie: "Trajectoire climatique"
+jaeger:
+  nom: "Jaeger"
+  url: "https://www.jaegertracing.io/"
+  categorie: "Traçage distribué"
+keda:
+  nom: "KEDA"
+  precision: "CNCF"
+  url: "https://keda.sh/"
+  categorie: "Auto-scaling"
+keep-a-changelog:
+  nom: "Keep a Changelog"
+  url: "https://keepachangelog.com/fr/1.1.0/"
+  categorie: "Conventions"
+kepler:
+  nom: "Kepler"
+  precision: "CNCF Sandbox"
+  url: "https://github.com/sustainable-computing-io/kepler"
+  categorie: "Exporter Prometheus"
+  gratuit: "Oui"
+kube-green:
+  nom: "kube-green"
+  url: "https://kube-green.dev/"
+  categorie: "Opérateur Kubernetes open source"
+  gratuit: "Oui (licence MIT)"
+libreoffice:
+  nom: "LibreOffice"
+  url: "https://www.libreoffice.org/"
+  categorie: "Outils en ligne de commande"
+lighthouse:
+  nom: "Lighthouse"
+  url: "https://developer.chrome.com/docs/lighthouse"
+  categorie: "Audit intégré (DevTools / CLI)"
+lighthouse-ci:
+  nom: "Lighthouse CI"
+  url: "https://github.com/GoogleChrome/lighthouse-ci"
+  categorie: "Audit intégré CI"
+  gratuit: "Oui"
+lightning-css:
+  nom: "Lightning CSS"
+  url: "https://lightningcss.dev/"
+  categorie: "Minifieurs (JS, CSS, SVG, HTML)"
+lite-youtube-embed:
+  nom: "lite-youtube-embed"
+  url: "https://github.com/paulirish/lite-youtube-embed"
+  categorie: "Scripts et services de remplacement"
+llama-cpp:
+  nom: "llama.cpp"
+  url: "https://github.com/ggml-org/llama.cpp"
+  categorie: "Outils de déploiement"
+lora:
+  nom: "LoRA"
+  url: "https://arxiv.org/abs/2106.09685"
+  categorie: "Méthode d'affinage partiel"
+maestro:
+  nom: "Maestro"
+  url: "https://maestro.dev/"
+  categorie: "CLI open source"
+  gratuit: "Oui"
+matomo:
+  nom: "Matomo"
+  url: "https://matomo.org/"
+  categorie: "Scripts et services de remplacement"
+matrice-de-captologie:
+  nom: "Matrice de captologie"
+  precision: "Designers Éthiques"
+  url: "https://docs.google.com/spreadsheets/d/1dj_KIKzyPlSND1-fSYNb0BgupCmh2XoYTPkFTKPiaq0/edit?gid=1991215211#gid=1991215211"
+  categorie: "Grille d'évaluation"
+  gratuit: "Oui (CC-BY)"
+mdn:
+  nom: "MDN"
+  url: "https://developer.mozilla.org/"
+  categorie: "Référence de compatibilité"
+mediainfo:
+  nom: "MediaInfo"
+  url: "https://mediaarea.net/fr/MediaInfo"
+  categorie: "Logiciels libres avec interface graphique"
+meilisearch:
+  nom: "Meilisearch"
+  url: "https://www.meilisearch.com/"
+  categorie: "Alternatives sans apprentissage"
+metrickit:
+  nom: "MetricKit"
+  url: "https://developer.apple.com/documentation/MetricKit"
+  categorie: "Framework natif iOS"
+  gratuit: "Oui"
+mod-brotli:
+  nom: "`mod_brotli`"
+  url: "https://httpd.apache.org/docs/2.4/mod/mod_brotli.html"
+  categorie: "Modules serveur / outils de précompression"
+monacvnumerique-fr:
+  nom: "monACVnumérique.fr"
+  url: "https://globalecoconcept.com/outil/"
+  categorie: "Outil en ligne"
+  gratuit: "Non précisé par l'éditeur"
+mozilla-ssl-configuration-generator:
+  nom: "Mozilla SSL Configuration Generator"
+  url: "https://ssl-config.mozilla.org/"
+  categorie: "Outils de test et de configuration"
+murena:
+  nom: "Murena"
+  url: "https://murena.com/your-fairphone-3-isnt-obsolete-heres-what-to-do-when-android-support-ends/"
+  categorie: "OS mobile open source"
+ngx-brotli:
+  nom: "ngx_brotli"
+  url: "https://github.com/google/ngx_brotli"
+  categorie: "Modules serveur / outils de précompression"
+numecodiag:
+  nom: "NumEcoDiag"
+  precision: "MiNumEco / DINUM"
+  url: "https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/"
+  categorie: "Extension navigateur"
+  gratuit: "Oui"
+numecoeval:
+  nom: "NumEcoEval"
+  precision: "MiNumEco / MTE"
+  url: "https://spote.developpement-durable.gouv.fr/offre/numecoeval-outil-de-mesure-de-l-empreinte-environnementale-du-numerique"
+  categorie: "Solution open source"
+  gratuit: "Oui (open source)"
+onnx-runtime:
+  nom: "ONNX Runtime"
+  url: "https://onnxruntime.ai/"
+  categorie: "Outils de déploiement"
+opentelemetry:
+  nom: "OpenTelemetry"
+  url: "https://opentelemetry.io/"
+  categorie: "Traçage distribué"
+ordi3-0:
+  nom: "Ordi3.0"
+  url: "https://www.ordi3-0.fr/"
+  categorie: "Réseau de réemploi"
+  gratuit: "Oui (réseau associatif)"
+outil-de-declaration-d-ecoconception:
+  nom: "Outil de déclaration d'écoconception"
+  precision: "Arcep/DINUM"
+  url: "https://ecoresponsable.numerique.gouv.fr/docs/2024/rgesn-mai2024/rgesn_2024_outil_declaration_ecoconception.xlsx"
+  categorie: "Tableur avec score automatisé"
+  gratuit: "Oui"
+outils-de-developpement-des-navigateurs:
+  nom: "Outils de développement des navigateurs"
+  precision: "DevTools de Chrome, Edge, Firefox"
+  categorie: "Outils intégrés au navigateur"
+  gratuit: "Oui"
+ovhcloud-impact-tracker:
+  nom: "OVHcloud Impact Tracker"
+  url: "https://www.ovhcloud.com/en/about-us/environmental-impact-tracker/"
+  categorie: "Dashboards hébergeurs souverains"
+pagespeed-insights:
+  nom: "PageSpeed Insights"
+  url: "https://pagespeed.web.dev/"
+  categorie: "Métriques Google"
+peazip:
+  nom: "PeaZip"
+  url: "https://peazip.github.io/"
+  categorie: "Logiciels de chiffrement"
+peertube:
+  nom: "PeerTube"
+  precision: "Framasoft"
+  url: "https://joinpeertube.org/"
+  categorie: "Plateforme vidéo libre"
+  gratuit: "Oui (logiciel libre)"
+peft:
+  nom: "PEFT"
+  url: "https://github.com/huggingface/peft"
+  categorie: "Méthode d'affinage partiel"
+performancebudget-io:
+  nom: "PerformanceBudget.io"
+  url: "https://www.performancebudget.io/"
+  categorie: "Définition de budget"
+  gratuit: "Oui"
+plausible:
+  nom: "Plausible"
+  url: "https://plausible.io/"
+  categorie: "Scripts et services de remplacement"
+play-feature-delivery:
+  nom: "Play Feature Delivery"
+  url: "https://developer.android.com/guide/playcore/feature-delivery"
+  categorie: "Mécanismes de distribution natifs"
+playwright:
+  nom: "Playwright"
+  url: "https://playwright.dev/"
+  categorie: "Framework de test open source"
+  gratuit: "Oui (open source)"
+poppler:
+  nom: "Poppler"
+  url: "https://poppler.freedesktop.org/"
+  categorie: "Outils en ligne de commande"
+posthog:
+  nom: "PostHog"
+  url: "https://posthog.com/"
+  categorie: "Mesure d'audience respectueuse de la vie privée"
+power-profiler-xcode:
+  nom: "Power Profiler Xcode"
+  url: "https://developer.apple.com/documentation/Xcode/measuring-your-app-s-power-use-with-power-profiler"
+  categorie: "Profiler natif de l'IDE"
+powerapi:
+  nom: "PowerAPI"
+  precision: "Inria, Université de Lille"
+  url: "https://powerapi.org/"
+  categorie: "Framework Python open source"
+  gratuit: "Oui"
+profiler-android-studio:
+  nom: "Profiler Android Studio"
+  url: "https://developer.android.com/studio/profile/power-profiler"
+  categorie: "Profiler natif de l'IDE"
+proxyman:
+  nom: "Proxyman"
+  url: "https://proxyman.com/"
+  categorie: "Proxy de débogage réseau"
+  gratuit: "Version de base gratuite, licence payante pour les fonctions avancées"
+purgecss:
+  nom: "PurgeCSS"
+  url: "https://purgecss.com/"
+  categorie: "Outil de build open source"
+  gratuit: "Oui (licence MIT)"
+pwabuilder:
+  nom: "PWABuilder"
+  url: "https://www.pwabuilder.com/"
+  categorie: "Outils open source (Microsoft / Google Chrome Labs)"
+py-ios-device:
+  nom: "py-ios-device"
+  url: "https://github.com/YueChen-C/py-ios-device"
+  categorie: "CLI Python communautaire"
+  gratuit: "Oui"
+pyftsubset:
+  nom: "pyftsubset"
+  url: "https://fonttools.readthedocs.io/en/latest/subset/"
+  categorie: "Référence / outils en ligne de commande"
+python-package-size:
+  nom: "python-package-size"
+  url: "https://pypi.org/project/python-package-size/"
+  categorie: "Outils en ligne de commande"
+  statut: "Dernière version publiée en novembre 2023"
+pytorch:
+  nom: "PyTorch"
+  url: "https://pytorch.org/"
+  categorie: "Outils de déploiement"
+qpdf:
+  nom: "qpdf"
+  url: "https://qpdf.readthedocs.io/"
+  categorie: "Outils en ligne de commande"
+qualys-ssl-labs:
+  nom: "Qualys SSL Labs"
+  url: "https://www.ssllabs.com/ssltest/"
+  categorie: "Outils de test et de configuration"
+rapport-de-pre-lancement:
+  nom: "Rapport de pré-lancement"
+  precision: "Firebase Test Lab"
+  url: "https://support.google.com/googleplay/android-developer/answer/9842757"
+  categorie: "Natif Play Console"
+  gratuit: "Oui"
+recherche-plein-texte-de-postgresql:
+  nom: "Recherche plein texte de PostgreSQL"
+  url: "https://www.postgresql.org/docs/current/textsearch.html"
+  categorie: "Alternatives sans apprentissage"
+referentiel-de-competences-numerique-eco-responsable:
+  nom: "Référentiel de compétences numérique éco-responsable"
+  precision: "DINUM"
+  url: "https://ecoresponsable.numerique.gouv.fr/actualites/referentiel-competences-beta/"
+  categorie: "Grille de compétences"
+  gratuit: "Oui"
+regle-des-3u:
+  nom: "Règle des 3U"
+  categorie: "Grille de questionnement"
+reglement-europeen-sur-les-donnees-data-act:
+  nom: "Règlement européen sur les données (Data Act)"
+  url: "https://digital-strategy.ec.europa.eu/en/policies/data-act"
+  categorie: "Référentiel légal"
+  gratuit: "Oui (référentiel)"
+request-map-generator:
+  nom: "Request Map Generator"
+  url: "https://requestmap.webperf.tools/"
+  categorie: "Outil en ligne (Simon Hearne, basé sur l'API WebPageTest)"
+  gratuit: "Oui"
+respimagelint:
+  nom: "RespImageLint"
+  url: "https://ausi.github.io/respimagelint/"
+  categorie: "Bookmarklet open source"
+  gratuit: "Oui (licence MIT)"
+review-apps-de-gitlab:
+  nom: "Review Apps de GitLab"
+  url: "https://docs.gitlab.com/ci/review_apps/"
+  categorie: "Environnements à la demande"
+rollup-plugin-visualizer:
+  nom: "rollup-plugin-visualizer"
+  url: "https://github.com/btd/rollup-plugin-visualizer"
+  categorie: "Analyse de bundle open source"
+  gratuit: "Oui (licence MIT)"
+room:
+  nom: "Room"
+  url: "https://developer.android.com/training/data-storage/room"
+  categorie: "Bibliothèques natives"
+rweb-0023:
+  nom: "RWEB 0023"
+  precision: "Collectif GreenIT"
+  url: "https://rweb.greenit.fr/fr/fiches/RWEB_0023-reduire-le-volume-de-donnees-stockees-au-strict-necessaire"
+  categorie: "Fiche de bonnes pratiques"
+  gratuit: "Oui"
+scaleway-environmental-footprint-calculator:
+  nom: "Scaleway Environmental Footprint Calculator"
+  url: "https://www.scaleway.com/en/environmental-footprint-calculator/"
+  categorie: "Dashboards hébergeurs souverains"
+scaphandre:
+  nom: "Scaphandre"
+  precision: "Hubblo"
+  url: "https://github.com/hubblo-org/scaphandre"
+  categorie: "Agent de métrologie open source"
+  gratuit: "Oui"
+science-based-targets-initiative:
+  nom: "Science Based Targets initiative"
+  url: "https://sciencebasedtargets.org/"
+  categorie: "Trajectoire climatique"
+scikit-learn:
+  nom: "scikit-learn"
+  url: "https://scikit-learn.org/"
+  categorie: "Bibliothèque Python open source"
+  gratuit: "Oui"
+search-console:
+  nom: "Search Console"
+  url: "https://support.google.com/webmasters/answer/9205520"
+  categorie: "Métriques Google"
+semantic-versioning:
+  nom: "Semantic Versioning"
+  url: "https://semver.org/lang/fr/"
+  categorie: "Conventions"
+serie-referents:
+  nom: "Série « Référents »"
+  precision: "MiNumEco"
+  url: "https://ecoresponsable.numerique.gouv.fr/ressources/videos/serie/referents/"
+  categorie: "Vidéos de témoignages"
+  gratuit: "Oui"
+sitespeed-io:
+  nom: "sitespeed.io"
+  url: "https://www.sitespeed.io/"
+  categorie: "CLI / Docker open source"
+  gratuit: "Oui"
+socle-interministeriel-des-logiciels-libres-sill:
+  nom: "Socle interministériel des logiciels libres (SILL)"
+  url: "https://code.gouv.fr/sill/"
+  categorie: "Catalogue"
+  gratuit: "Oui"
+squoosh:
+  nom: "Squoosh"
+  precision: "Google Chrome Labs"
+  url: "https://squoosh.app/"
+  categorie: "Application web de compression d'images"
+  gratuit: "Oui (open source)"
+svgo:
+  nom: "SVGO"
+  url: "https://svgo.dev/"
+  categorie: "Minifieurs (JS, CSS, SVG, HTML)"
+systeme-de-design-de-l-etat-dsfr:
+  nom: "Système de design de l'État (DSFR)"
+  url: "https://www.systeme-de-design.gouv.fr/"
+  categorie: "Systèmes de design publics"
+systemfontstack-com:
+  nom: "systemfontstack.com"
+  url: "https://www.systemfontstack.com/"
+  categorie: "Référence / outils en ligne de commande"
+tarot-cards-of-tech:
+  nom: "Tarot Cards of Tech"
+  precision: "Artefact"
+  url: "https://tarotcardsoftech.artefactgroup.com/"
+  categorie: "Jeu de cartes"
+  gratuit: "Oui (licence libre)"
+tarteaucitron-js:
+  nom: "tarteaucitron.js"
+  url: "https://tarteaucitron.io/fr/"
+  categorie: "Gestionnaire de consentement open source (licence MIT)"
+  gratuit: "Oui"
+tasmota:
+  nom: "Tasmota"
+  url: "https://tasmota.github.io/docs/"
+  categorie: "Firmware et hub libres"
+tco-certified:
+  nom: "TCO Certified"
+  url: "https://tcocertified.com/"
+  categorie: "Labels vérifiés par un tiers"
+techempower-framework-benchmarks:
+  nom: "TechEmpower Framework Benchmarks"
+  url: "https://github.com/TechEmpower/FrameworkBenchmarks"
+  categorie: "Benchmark open source"
+  gratuit: "Oui"
+  statut: "Projet archivé en mars 2026 : ses derniers résultats donnent un ordre de grandeur, mais ne sont plus mis à jour"
+terraform:
+  nom: "Terraform"
+  url: "https://www.hashicorp.com/en/products/terraform"
+  categorie: "Environnements à la demande"
+terser:
+  nom: "Terser"
+  url: "https://terser.org/"
+  categorie: "Minifieurs (JS, CSS, SVG, HTML)"
+test-ipv6-com:
+  nom: "test-ipv6.com"
+  url: "https://test-ipv6.com/"
+  categorie: "Outils de test et de configuration"
+testssl-sh:
+  nom: "testssl.sh"
+  url: "https://testssl.sh/"
+  categorie: "Outils de test et de configuration"
+triz-40-principes-d-innovation:
+  nom: "TRIZ — 40 principes d'innovation"
+  url: "https://innover-malin.com/triz-pour-les-nuls-partie-2-40-principes-d-innovation/"
+  categorie: "Méthodologie de créativité"
+  gratuit: "Oui"
+umami:
+  nom: "Umami"
+  url: "https://umami.is/"
+  categorie: "Scripts et services de remplacement"
+vcf-operations:
+  nom: "VCF Operations"
+  precision: "ex-VMware Aria Operations"
+  url: "https://www.vmware.com/products/cloud-infrastructure/vcf-operations"
+  categorie: "Supervision de virtualisation (commerciale)"
+  gratuit: "Non (licence VMware)"
+veracrypt:
+  nom: "VeraCrypt"
+  url: "https://veracrypt.io/"
+  categorie: "Logiciels de chiffrement"
+vllm:
+  nom: "vLLM"
+  url: "https://github.com/vllm-project/vllm"
+  categorie: "Outils de déploiement"
+web-almanac:
+  nom: "Web Almanac"
+  url: "https://almanac.httparchive.org/"
+  categorie: "Rapport annuel sur l’état du web"
+webpack-bundle-analyzer:
+  nom: "webpack-bundle-analyzer"
+  url: "https://github.com/webpack/webpack-bundle-analyzer"
+  categorie: "Analyse de bundle open source"
+  gratuit: "Oui (licence MIT)"
+webpagetest:
+  nom: "WebPageTest"
+  url: "https://www.webpagetest.org/"
+  categorie: "Outil en ligne"
+  gratuit: "Oui"
+workmanager:
+  nom: "WorkManager"
+  url: "https://developer.android.com/develop/background-work/background-tasks/persistent"
+  categorie: "Bibliothèques natives"
+zed:
+  nom: "Zed!"
+  url: "https://www.primx.eu/en/encryption-software/zed-en/"
+  categorie: "Logiciels de chiffrement"

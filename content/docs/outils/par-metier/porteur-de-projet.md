@@ -18,23 +18,11 @@ Les **outils prioritaires** sont à mettre en place en premier : gratuits, utile
 
 ## Outils prioritaires
 
-| Outil / Méthode | Catégorie | Ce qu'il apporte | Gratuit ? | Format |
-|---|---|---|---|---|
-| [Arbre de décision](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6) ([version PDF](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf), Designers Éthiques) | Grille de questionnement | 6 critères pour juger si un service numérique répond à un vrai besoin et crée plus de valeur qu'il n'en détruit | Oui | Figma ou PDF (364 Ko) |
-| [Empreinte Projet niveau 1](https://base-empreinte.ademe.fr/empreinte-projet) (ADEME) | Outil en ligne | Construit un arbre de conséquences comparant un scénario « avec projet » à un scénario « sans projet », pour objectiver les risques d'effet rebond | Oui | Outil web, sans inscription |
-| Règle des 3U ([AFNOR SPEC 2201](https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2201/ecoconception-des-services-numeriques/fa203506/323315) / [INR](https://fr.wiki.isit-europe.org/nr/Utile_Utilisable_Utilis%C3%A9)) | Grille de questionnement | Vérifie qu'une fonctionnalité est **Utile**, **Utilisable** et **Utilisée** — sinon, c'est un candidat à la suppression | Oui | Fiche de synthèse |
-| [PerformanceBudget.io](https://www.performancebudget.io/) | Définition de budget | Aide à fixer, avant le développement, des cibles techniques chiffrées (poids, requêtes, temps de chargement) opposables à l'équipe | Oui | Outil web |
+{{< outils prioritaires >}}
 
 ## Outils complémentaires
 
-| Outil / Méthode | Catégorie | Ce qu'il apporte | Gratuit ? | Format |
-|---|---|---|---|---|
-| [Guide de questionnement](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html) (ADEME / Ouishare) | Guide d'atelier | Ouvre un espace de discussion en équipe projet, avant même le cadrage technique, sur le sens et l'utilité du recours au numérique | Oui (sur inscription) | PDF, 23 pages |
-| [NumEcoDiag](https://ecoresponsable.numerique.gouv.fr/ressources/documents-reference/referentiel-general-ecoconception/numecodiag/) (MiNumEco / DINUM) | Extension navigateur | Auto-évaluation sur les 79 critères du RGESN (version 2022), génère un badge HTML et un export CSV pour la déclaration d'écoconception | Oui | Extension navigateur |
-| [Impact Poker](https://www.suricats-consulting.com/impact-poker-agile-engage/) (Suricats Consulting) | Atelier agile | Adapte le planning poker à l'évaluation d'impact : lors d'un rituel agile (refinement, planning), chaque membre de l'équipe évalue l'impact environnemental et/ou social d'une user story avant une discussion collective — l'utilité est ainsi questionnée au fil de l'eau, fonctionnalité par fonctionnalité. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) | Oui (CC BY-SA) | Atelier |
-| [Tarot Cards of Tech](https://tarotcardsoftech.artefactgroup.com/) (Artefact) | Jeu de cartes | Révèle les conséquences involontaires d'un produit avant sa mise en œuvre, sur trois dimensions (changement d'échelle, usages, équité d'accès), pour anticiper les effets rebond dès le cadrage. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) | Oui (licence libre) | Cartes en PDF |
-| [monACVnumérique.fr](https://globalecoconcept.com/outil/) | Outil en ligne | ACV simplifiée (screening) d'un service numérique en quelques minutes, à partir d'une dizaine de questions : un premier ordre de grandeur des impacts, pour argumenter l'utilité du service face à ces impacts. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/) | Non précisé par l'éditeur | Outil web |
-| [Guide pratique pour des achats numériques responsables](https://ecoresponsable.numerique.gouv.fr/publications/guide-pratique-achats-numeriques-responsables/) (Direction des Achats de l'État, INR, DINUM…) | Guide avec fiches par segment d'achat | Fiches pratiques par segment (matériel, cloud, prestations intellectuelles, logiciels…) avec exemples de clauses et questionnaires réutilisables en appel d'offres ; la fiche « Prestations intellectuelles » couvre le développement et la TMA d'un service numérique. Utile pour le critère [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) | Oui | Site web |
+{{< outils complementaires >}}
 
 ---
 

@@ -1,0 +1,65 @@
+# Tableaux de la page « Fin de vie », rendus par le shortcode « outils ».
+# Une ligne : outils (identifiants du catalogue), modele (facultatif : texte de la cellule,
+# où {id} devient un lien vers l'outil et {id|texte} un lien portant ce texte), critere
+# (numéros séparés par des virgules, liés aux fiches), role, apporte, gratuit (facultatif pour une
+# ligne d'un seul outil : le catalogue le donne).
+
+entete: "Outil / Pratique"
+prioritaires:
+  - outils: [glpi, itop]
+    modele: "{glpi} / {itop}"
+    critere: "2.7"
+    role: "Architecte / Ops"
+    apporte: "Cartographie déclarative des composants et de leurs dépendances, pour ne pas décommissionner un service dont un autre dépend encore"
+    gratuit: "Oui"
+  - outils: [opentelemetry, grafana-tempo, jaeger]
+    modele: "{opentelemetry} + {grafana-tempo} / {jaeger}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Observe les appels réellement effectués entre services en production, y compris les dépendances non documentées — plus fiable qu'un inventaire tenu à jour manuellement"
+    gratuit: "Oui"
+  - outils: [guide-des-licences-libres]
+    critere: "1.8"
+    role: "Responsable RSE"
+    apporte: "Publier le code source avant l'arrêt d'un service permet à des tiers de le maintenir au-delà de sa fin de vie officielle ([critère 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"
+complementaires:
+  - outils: [backstage]
+    critere: "2.7"
+    role: "Architecte / Ops"
+    apporte: "Combine registre déclaratif des services/propriétaires et données de traçage réelles pour fiabiliser la décision de décommissionnement"
+  - outils: [aws-trusted-advisor, aws-compute-optimizer]
+    modele: "{aws-trusted-advisor} / {aws-compute-optimizer|Compute Optimizer}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Identifient les ressources sous-utilisées (par exemple une instance EC2 peu chargée depuis plusieurs semaines) et peuvent déclencher une notification : les candidats au décommissionnement remontent sans attendre une revue manuelle ([critère 2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/))"
+    gratuit: "Oui (certains contrôles Trusted Advisor demandent un plan de support payant)"
+  - outils: [tasmota, home-assistant, esphome]
+    modele: "{tasmota} / {home-assistant} / {esphome}"
+    critere: "1.10"
+    role: "Dev Back / Porteur de projet"
+    apporte: "Reprend la main sur un objet connecté dont le fabricant a fermé l'API ou le service cloud"
+    gratuit: "Oui"
+  - outils: [murena, e-os]
+    modele: "{murena} / {e-os}"
+    critere: "2.2"
+    role: "Dev Mobile / Responsable RSE"
+    apporte: "Prolonge la durée de vie d'un smartphone au-delà de la fin de support officielle du fabricant"
+    gratuit: "Oui/Payant selon modèle"
+  - outils: [reglement-europeen-sur-les-donnees-data-act]
+    critere: "1.10"
+    role: "Porteur de projet / Responsable RSE"
+    apporte: "Impose des API ouvertes pour les objets connectés, condition légale pour éviter une fin de vie forcée"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/crit.php?id=1-hebergement-le-traitement-des-dechets-generes-par-un-f4fc71) — Hébergement n°1"
+    critere: "8.2"
+    role: "Responsable RSE"
+    apporte: "Vérifie que les déchets matériels issus d'un datacenter sont valorisés ou recyclés plutôt qu'enfouis"
+    gratuit: "Oui"
+  - outils: [ordi3-0]
+    critere: "1.8, 2.2"
+    role: "Responsable RSE"
+    apporte: "300 000 ordinateurs reconditionnés par an (302 structures labellisées en 2025), avec logiciels libres pour prolonger leur durée de vie jusqu'à 18 ans"
+  - outils: [emmabuntus]
+    critere: "1.8"
+    role: "Responsable RSE"
+    apporte: "Conçue pour simplifier le reconditionnement d'ordinateurs usagés par des associations, elle prolonge la durée de vie d'un parc matériel ([critère 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"

@@ -148,3 +148,10 @@ q {
 html {
     scroll-padding-bottom: 4.5rem;
 }
+
+// Code en ligne dans un lien, en mode sombre (critère 3.2) : la couleur des liens (#6aa0f6) ne
+// donne que 4,4:1 sur le fond gris du code (#343a40). La teinte plus claire du thème
+// (--primary-200) le porte à plus de 6:1, sans changer la couleur des autres liens
+[data-dark-mode] .docs-content .main-content a code {
+    color: var(--primary-200);
+}

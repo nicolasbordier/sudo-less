@@ -1,0 +1,69 @@
+# Tableaux de la page « Responsable RSE », rendus par le shortcode « outils ».
+# Une ligne : outils (identifiants du catalogue), modele (facultatif : texte de la cellule,
+# où {id} devient un lien vers l'outil et {id|texte} un lien portant ce texte), categorie et
+# gratuit (facultatifs pour une ligne d'un seul outil : le catalogue les donne), apporte, extra.
+
+entete: "Outil / Méthode"
+extra: "Format"
+prioritaires:
+  - outils: [outil-de-declaration-d-ecoconception]
+    apporte: "Rédige la déclaration et calcule un score d'avancement pondéré par priorité des 78 critères RGESN, export PDF prêt à publier"
+    extra: "Excel/ODS"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    apporte: "Fiches pratiques par segment (matériels bureautiques, impression, réseaux et télécoms, infrastructures et cloud, prestations intellectuelles, logiciels) directement transposables en clauses d'appel d'offres, avec des questions types réutilisables. Utile pour le critère [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Site web"
+  - outils: [science-based-targets-initiative, itu-t-l-1470]
+    modele: "{science-based-targets-initiative} + {itu-t-l-1470}"
+    categorie: "Trajectoire climatique"
+    apporte: "Aligne les objectifs de réduction sur une trajectoire scientifique reconnue (-45 % de GES entre 2015 et 2030 pour le secteur TIC)"
+    gratuit: "Oui (référentiel)"
+    extra: "Documents de référence"
+complementaires:
+  - outils: [exemple-de-declaration-d-ecoconception]
+    apporte: "Exemple de déclaration sans calcul de score, pour qui ne s'intéresse qu'à la rédaction, en Word, [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.html) ou [texte brut](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.txt). Utile pour le critère [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)"
+    extra: "Word, ODT, HTML, texte"
+  - outils: [ecoindex-badge]
+    apporte: "Affiche aux visiteurs le score EcoIndex de la page, mis en cache 7 jours, avec un lien vers le détail de la mesure : un indicateur visible en complément de la déclaration d'écoconception. Il ne reflète que la page mesurée et ajoute une requête vers un service tiers à chaque affichage"
+    extra: "Image SVG ou script"
+  - outils: [referentiel-de-competences-numerique-eco-responsable]
+    apporte: "9 domaines × 5 niveaux pour objectiver les compétences d'une équipe et construire une fiche de poste de référent"
+    extra: "Excel"
+  - outils: [serie-referents]
+    apporte: "Des référents ministériels décrivent concrètement leur rôle : présentation du réseau, enjeux du numérique responsable, actions menées dans les ministères, rôle de la DINUM — pour cadrer la mission d'un référent écoconception ([critère 1.3](../../../rgesn/strategie/1-3_referent-ecoconception/))"
+    extra: "Vidéos"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/?famille=strategie&num_reco=2) — recommandation n°2 (Stratégie)"
+    categorie: "Grille de questionnement"
+    apporte: "Vérifie que les ressources humaines et compétences NR sont identifiées, communiquées et dotées d'un pouvoir de décision réel"
+    gratuit: "Oui"
+    extra: "Site web"
+  - outils: [numecoeval]
+    apporte: "Calcule l'empreinte environnementale d'un système d'information complet (équipements, VM, applications) — plus adaptée à l'échelle d'un SI qu'à un seul service. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Application à déployer"
+  - outils: [cahier-ip9]
+    apporte: "Documente les convergences et les tensions entre protection des données et sobriété numérique, pour arbitrer les cas ambigus"
+    extra: "PDF"
+  - outils: [guide-des-licences-libres]
+    apporte: "Licences recommandées (MIT, Apache 2.0, GPL/AGPL, CeCILL) pour cadrer une politique d'ouverture de code à l'échelle de l'organisation"
+    extra: "Page web"
+  - outils: [socle-interministeriel-des-logiciels-libres-sill]
+    apporte: "Référence les logiciels libres recommandés pour l'administration, à privilégier lors du choix de composants tiers. Utile pour le critère [1.8](../../../rgesn/strategie/1-8_efforts-open-source/)"
+    extra: "Catalogue en ligne"
+  - outils: [ecovadis]
+    apporte: "Note les fournisseurs sur 21 critères répartis en 4 thèmes (environnement, social, éthique, achats responsables), pour comparer objectivement plusieurs prestataires candidats à un appel d'offres. Utile pour le critère [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Plateforme web"
+  - outils: [epeat, tco-certified, blue-angel, imprim-vert, fsc]
+    modele: "Écolabels : {epeat}, {tco-certified}, {blue-angel} (matériel), {imprim-vert}, {fsc} (impression et papier)"
+    categorie: "Labels vérifiés par un tiers"
+    apporte: "À exiger dans un cahier des charges plutôt que d'évaluer chaque fournisseur au cas par cas : EPEAT et TCO Certified évaluent le cycle de vie complet des équipements (efficacité énergétique, substances dangereuses, durabilité). Utiles pour le critère [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    gratuit: "Oui (consultation)"
+    extra: "Sites web"
+  - outils: [barometre-du-numerique]
+    apporte: "Photographie chiffrée du parc d'équipements réel en France, publiée chaque année depuis 2007 : une base pour définir un profil matériel réaliste plutôt que de se caler sur les derniers modèles. Utile pour le critère [2.1](../../../rgesn/specifications/2-1_profils-materiels/)"
+    extra: "Rapport et données ouvertes"
+  - outils: [impact-co2]
+    apporte: "Estime l'impact des usages numériques (streaming, visioconférence, e-mails) en citant sa source, la Base Empreinte de l'ADEME, mais n'affiche qu'un seul indicateur, les émissions en CO2e. Utile pour le critère [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/)"
+    extra: "Outil web"
+  - outils: [dcfootprint]
+    apporte: "Estime l'empreinte d'un centre de données sur plusieurs critères (climat, ressources minérales et métalliques, particules fines), ou celle d'une baie louée en colocation, selon le RCP de l'ADEME pour l'hébergement : de quoi compléter la déclaration quand l'hébergeur ne publie pas d'analyse de cycle de vie. Version bêta, sans le WUE pour l'instant. Utile pour le critère [8.1](../../../rgesn/hebergement/8-1_demarche-hebergeur/)"
+    extra: "Outil web"

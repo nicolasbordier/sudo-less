@@ -4,7 +4,7 @@ title: "2.6 - Revue de conception et de code"
 description: "Critère 2.6 du RGESN : pourquoi et comment intégrer la réduction des impacts environnementaux, par fonctionnalité, dans une revue de conception puis une revue de code."
 icon: "rate_review"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -109,7 +109,7 @@ Profil(s) métier concerné(s) : Architecte Logiciel, Développeur
 
 Cette revue en deux temps s'outille différemment selon la phase :
 
-- **Revue de conception** : [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (plugin Figma) donne un retour immédiat sur l'impact d'une maquette pendant que les choix sont encore modifiables — voir la page [Outils > UX Designer](../../../outils/par-metier/ux-designer/).
+- **Revue de conception** : [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (plugin Figma) donne un retour immédiat sur l'impact d'une maquette pendant que les choix sont encore modifiables. Pour chercher une autre solution avant de figer un choix coûteux à défaire, les [40 principes d'innovation de TRIZ](https://innover-malin.com/triz-pour-les-nuls-partie-2-40-principes-d-innovation/) (segmenter, simplifier, faire autrement…) servent de grille d'atelier. Voir la page [Outils > UX Designer](../../../outils/par-metier/ux-designer/).
 - **Revue de code** : [GreenIT-Analysis](https://github.com/cnumr/GreenIT-Analysis), [EcoSonar](https://github.com/green-code-initiative/EcoSonar) et les outils de mesure par processus (Scaphandre, GreenFrame) permettent d'objectiver le coût environnemental du code produit — voir le détail complet sur les pages [Outils > Dev Front](../../../outils/par-metier/dev-front/) et [Outils > Dev Back](../../../outils/par-metier/dev-back/).
 
 {{% /tab %}}

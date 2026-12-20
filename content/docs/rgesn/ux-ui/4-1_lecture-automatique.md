@@ -4,7 +4,7 @@ title: "4.1 - Désactivation de la lecture automatique"
 description: "Critère 4.1 du RGESN : pourquoi et comment désactiver par défaut la lecture automatique des animations, vidéos et sons pour limiter la captation de l'attention et les ressources mobilisées."
 icon: "play_disabled"
 date: "2026-07-15T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -175,6 +175,8 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 
 - [**7.2 Vidéos et sons**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-2-videos-et-sons) : « Désactiver la lecture automatique des vidéos et des sons permet de valider en partie le critère 4.1 du référentiel général de l'écoconception des services numériques. » Le guide illustre le coût de la lecture automatique par deux cas mesurés : une page avec vidéo de fond qui transfère plus de **17,8 Mo** avant tout défilement (Hennessy), et la page d'accueil de La Chaîne Météo à **13,7 Mo**. Il rappelle aussi que désactiver la lecture automatique profite aux utilisateurs de lecteurs d'écran, perturbés par un son qui démarre sans prévenir.
 - [**7.3 Animations**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-3-animations) : reprend l'interdiction des graphismes animés non contrôlables (GIF en particulier) et impose des moyens de contrôle dès qu'une animation visuelle dépasse **5 secondes** ou qu'un son dépasse **3 secondes**. Ces seuils sont un peu plus permissifs que ceux du RGESN (4 et 2 secondes) : ils reprennent les critères WCAG [2.2.2 « {{< lang en >}}Pause, Stop, Hide{{< /lang >}} »](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) (5 secondes) et [1.4.2 « {{< lang en >}}Audio Control{{< /lang >}} »](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) (3 secondes). Le guide relie aussi ce sujet au [critère 4.6](../4-6_contenu-porteur-information/) : une animation sans information utile est à supprimer plutôt qu'à doter de contrôles.
+
+Leur [matrice de captologie](https://docs.google.com/spreadsheets/d/1dj_KIKzyPlSND1-fSYNb0BgupCmh2XoYTPkFTKPiaq0/edit?gid=1991215211#gid=1991215211) (document de travail, version 0.1) note aussi la lecture automatique : 20 points si le service l'utilise, plus 10 sans son ou 30 avec son, dans un total converti en score de A à G. Elle permet de vérifier le critère sur un service existant, avec les autres procédés de captation de l'attention.
 
 {{% /tab %}}
 

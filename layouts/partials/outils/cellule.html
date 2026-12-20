@@ -1,0 +1,30 @@
+{{- /* sudo-less : cellule « Outil » d'une ligne de tableau (shortcode « outils »).
+       Sans modèle : chaque outil de la ligne, lié à son adresse, suivi de sa précision entre
+       parenthèses, séparés par « / ». Avec un modèle : {id} devient [nom](url), {id|texte}
+       devient [texte](url). Un identifiant inconnu arrête la construction. */ -}}
+{{- $r := .ligne }}
+{{- $cat := .catalogue }}
+{{- range $r.outils }}
+  {{- if not (index $cat .) }}{{ errorf "outils : identifiant %q absent du catalogue (page %s)" . $.page.File.Path }}{{ end }}
+{{- end }}
+{{- $s := "" }}
+{{- with $r.modele }}
+  {{- $s = . }}
+  {{- range $r.outils }}
+    {{- $o := index $cat . }}
+    {{- $lien := cond (isset $o "url") (printf "[%s](%s)" $o.nom $o.url) $o.nom }}
+    {{- $s = replace $s (printf "{%s}" .) $lien }}
+    {{- $s = replaceRE (printf `\{%s\|([^}]*)\}` .) (cond (isset $o "url") (printf "[$1](%s)" $o.url) "$1") $s }}
+  {{- end }}
+  {{- with findRE `\{[a-z0-9-]+(\|[^}]*)?\}` $s }}{{ errorf "outils : %v ne correspond à aucun outil de la ligne (page %s)" . $.page.File.Path }}{{ end }}
+{{- else }}
+  {{- $noms := slice }}
+  {{- range $r.outils }}
+    {{- $o := index $cat . }}
+    {{- $n := cond (isset $o "url") (printf "[%s](%s)" $o.nom $o.url) $o.nom }}
+    {{- with $o.precision }}{{ $n = printf "%s (%s)" $n . }}{{ end }}
+    {{- $noms = $noms | append $n }}
+  {{- end }}
+  {{- $s = delimit $noms " / " }}
+{{- end }}
+{{- return $s }}

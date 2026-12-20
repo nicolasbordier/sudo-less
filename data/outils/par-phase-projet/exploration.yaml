@@ -1,0 +1,83 @@
+# Tableaux de la page « Exploration », rendus par le shortcode « outils ».
+# Une ligne : outils (identifiants du catalogue), modele (facultatif : texte de la cellule,
+# où {id} devient un lien vers l'outil et {id|texte} un lien portant ce texte), critere
+# (numéros séparés par des virgules, liés aux fiches), role, apporte, gratuit (facultatif pour une
+# ligne d'un seul outil : le catalogue le donne).
+
+entete: "Outil"
+prioritaires:
+  - outils: [guide-d-ecoconception-des-designers-ethiques, arbre-de-decision]
+    modele: "{guide-d-ecoconception-des-designers-ethiques|Guide d'écoconception} et {arbre-de-decision|arbre de décision} (Designers Éthiques)"
+    critere: "1.1"
+    role: "Porteur de projet / UX Designer"
+    apporte: "Le guide questionne la pertinence du besoin et aide à définir le périmètre fonctionnel minimal ; l'arbre de décision donne 6 critères pour juger si le service répond à un vrai besoin et crée plus de valeur qu'il n'en détruit"
+    gratuit: "Oui"
+  - outils: [ecosimulateur]
+    critere: "1.1"
+    role: "UX Designer"
+    apporte: "Prédit le score EcoIndex d'une maquette Figma en temps réel, avant tout développement"
+  - outils: [empreinte-projet-niveau-1]
+    critere: "1.1"
+    role: "Porteur de projet"
+    apporte: "Arbre de conséquences comparant un scénario « avec » et « sans » projet, pour objectiver les risques d'effet rebond"
+  - outils: [afnor-spec-2201]
+    modele: "Règle des 3U ({afnor-spec-2201})"
+    critere: "1.1"
+    role: "Porteur de projet"
+    apporte: "Vérifie qu'une fonctionnalité est Utile, Utilisable et Utilisée"
+    gratuit: "Oui"
+  - outils: [formations-designgouv]
+    critere: "1.2"
+    role: "UX Designer"
+    apporte: "Recherche utilisateur, proto-personas, priorisation des segments à étudier"
+  - outils: [performancebudget-io]
+    critere: "1.5"
+    role: "Porteur de projet"
+    apporte: "Fixe des cibles techniques chiffrées avant développement, opposables à l'équipe"
+  - outils: [barometre-du-numerique]
+    critere: "2.1"
+    role: "Responsable IT / Responsable RSE"
+    apporte: "Photographie annuelle du parc d'équipements réel en France, en données ouvertes, pour définir un profil matériel réaliste plutôt que de se caler sur les derniers modèles"
+complementaires:
+  - outils: [guide-de-questionnement]
+    critere: "1.1"
+    role: "Porteur de projet"
+    apporte: "Ouvre un espace de discussion en équipe sur le sens et l'utilité du recours au numérique"
+  - outils: [numecodiag]
+    critere: "1.1 (transverse)"
+    role: "Porteur de projet / RSE"
+    apporte: "Auto-évaluation sur les 79 critères RGESN (version 2022), badge et export pour la déclaration"
+  - outils: [impact-poker]
+    critere: "1.1"
+    role: "Équipe projet"
+    apporte: "Planning poker appliqué à l'impact environnemental et social de chaque user story, lors des rituels agiles"
+  - outils: [tarot-cards-of-tech]
+    critere: "1.1"
+    role: "Équipe projet / UX Designer"
+    apporte: "Jeu de cartes qui révèle, dès le cadrage, les conséquences involontaires d'un produit"
+  - outils: [monacvnumerique-fr]
+    critere: "1.1"
+    role: "Porteur de projet"
+    apporte: "ACV simplifiée en une dizaine de questions, pour un premier ordre de grandeur des impacts du service"
+  - outils: [numecoeval]
+    critere: "1.1"
+    role: "Responsable RSE"
+    apporte: "Empreinte environnementale d'un système d'information complet (équipements, VM, applications), plus adaptée à un SI qu'à un seul service"
+  - outils: [commando-ux]
+    critere: "1.2"
+    role: "UX Designer"
+    apporte: "Accompagnement gratuit par des experts en recherche utilisateur, pour les équipes de l'administration"
+  - outils: [referentiel-de-competences-numerique-eco-responsable]
+    critere: "1.3"
+    role: "Responsable RSE"
+    apporte: "Grille de 9 domaines sur 5 niveaux pour objectiver les compétences d'une équipe et construire la fiche de poste d'un référent"
+  - outils: [serie-referents]
+    critere: "1.3"
+    role: "Responsable RSE"
+    apporte: "Vidéos où des référents ministériels décrivent leur rôle et les actions menées, pour cadrer la mission d'un référent écoconception"
+  - outils: [science-based-targets-initiative, itu-t-l-1470]
+    modele: "{science-based-targets-initiative} + {itu-t-l-1470}"
+    critere: "1.5"
+    role: "Responsable RSE"
+    apporte: "Aligne les objectifs de réduction sur une trajectoire climatique reconnue"
+    gratuit: "Oui"

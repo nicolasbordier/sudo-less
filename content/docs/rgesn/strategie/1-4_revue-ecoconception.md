@@ -4,7 +4,7 @@ title: "1.4 - Revue d'écoconception"
 description: "Critère 1.4 du RGESN : comment mettre en place des revues régulières et des outils de mesure pour vérifier dans la durée le respect de la démarche d'écoconception."
 icon: "checklist"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -126,12 +126,13 @@ Profil(s) métier concerné(s) : Développeur, Responsable IT
 
 Le chapitre « **Évaluer l'impact du parcours utilisateur** » de la page [Évaluer et mesurer](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/3-evaluer-et-mesurer) du guide des **Designers Éthiques** explique comment évaluer périodiquement l'empreinte d'un site avec [`GreenIT-Analysis`](https://github.com/cnumr/GreenIT-Analysis) ([Chrome](https://chromewebstore.google.com/detail/greenit-analysis/mofbfhffeklkbebfclfaiifefjflcpad?pli=1), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/greenit-analysis/)), l'extension du [Collectif GreenIT](https://collectif.greenit.fr/).
 
-Intégrée aux outils de développement, elle calcule le score **EcoIndex** de la page à partir de trois mesures : la **complexité du DOM**, le **poids transféré** et le **nombre de requêtes**. Elle donne une note sur 100, une lettre de A à G et une estimation de l'eau consommée et des gaz à effet de serre émis. Comme elle fonctionne dans le navigateur, elle mesure aussi un **parcours derrière une authentification**. Pour le détail de l'algorithme : [Sous le capot de la mesure (Pierrick Crepy, 2021)](https://blog.octo.com/sous-le-capot-de-la-mesure-ecoindex).
+Intégrée aux outils de développement, elle calcule le score **EcoIndex** de la page à partir de trois mesures : la **complexité du DOM**, le **poids transféré** et le **nombre de requêtes**. Elle donne une note sur 100, une lettre de A à G et une estimation de l'eau consommée et des gaz à effet de serre émis. Comme elle fonctionne dans le navigateur, elle mesure aussi un **parcours derrière une authentification**. Pour le détail de l'algorithme : [Sous le capot de la mesure (Pierrick Crepy, 2021)](https://blog.octo.com/sous-le-capot-de-la-mesure-ecoindex). Le [badge EcoIndex](https://github.com/cnumr/ecoindex_badge) du Collectif Numérique Responsable affiche ce score dans la page elle-même, mis en cache 7 jours, avec un lien vers le détail de la mesure ; il ajoute une requête vers un service tiers à chaque affichage.
 
 Avant même d'écrire du code, le plugin Figma [EcoSimulateur](https://www.figma.com/community/plugin/1430170108116488365/ecosimulateur) (Adveris) prédit le score EcoIndex d'une maquette.
 
 Pour automatiser la revue :
 
+- [EcoIndex CLI](https://github.com/cnumr/EcoIndex_python/tree/main/projects/ecoindex_cli), du [Collectif Numérique Responsable](https://github.com/cnumr), calcule le même score en ligne de commande sur une liste d'URL, le sitemap ou tout le site, avec un export CSV ou JSON : c'est à un script de la CI de le comparer au budget ;
 - [EcoSonar](https://github.com/green-code-initiative/EcoSonar), de la [Green Code Initiative](https://www.greencodeinitiative.org/), combine EcoIndex, Lighthouse et le validateur W3C avec une **analyse statique du code** dans SonarQube : une bonne option pour une équipe qui l'utilise déjà ;
 - [Fruggr](https://www.fruggr.io/fr/), de [Digital4Better](https://digital4better.com/), solution **payante**, mesure l'empreinte par une **analyse du cycle de vie** de l'ensemble du système, plus large que l'EcoIndex ([Carenews](https://www.carenews.com/carenews-pro/news/fruggr-la-tech-au-service-de-la-reduction-de-l-impact-numerique)) ;
 - [**Lighthouse CI**](https://github.com/GoogleChrome/lighthouse-ci) fait échouer un build qui dépasse un **budget de performance**. Lighthouse mesure l'expérience perçue, pas directement l'impact environnemental, mais les deux sont corrélés ;
@@ -172,7 +173,7 @@ Profil(s) métier concerné(s) : Développeur
 
 Pour une API ou un traitement batch, il faut mesurer la consommation **au niveau du processus**, pas seulement de la machine.
 
-[Scaphandre](https://github.com/hubblo-org/scaphandre), agent open source de [Hubblo](https://hubblo.org/), mesure en temps réel la puissance consommée par la machine et par **chaque processus**, sur serveur physique, VM ou Kubernetes. Exporté vers Prometheus et Grafana, il transforme la revue ponctuelle en **surveillance continue**.
+[Scaphandre](https://github.com/hubblo-org/scaphandre), agent open source de [Hubblo](https://hubblo.org/), mesure en temps réel la puissance consommée par la machine et par **chaque processus**, sur serveur physique, VM ou Kubernetes. Exporté vers Prometheus et Grafana, il transforme la revue ponctuelle en **surveillance continue**. [PowerAPI](https://powerapi.org/) (Inria, Université de Lille), framework Python open source, estime de la même façon la consommation d'un processus, d'un conteneur ou d'une VM à partir des compteurs du processeur, sans wattmètre.
 
 [GreenFrame](https://greenframe.io/) ([CLI open source](https://github.com/marmelab/greenframe-cli), de [Marmelab](https://marmelab.com/)) mesure **avant la mise en production** : il démarre la stack dans des conteneurs Docker, rejoue un scénario et estime la consommation en Wh. En CI, il peut bloquer une pull request qui dépasse un **seuil d'émissions**.
 

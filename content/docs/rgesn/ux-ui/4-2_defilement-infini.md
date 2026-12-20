@@ -4,7 +4,7 @@ title: "4.2 - Absence de défilement infini"
 description: "Critère 4.2 du RGESN : pourquoi et comment éviter le défilement infini et les murs de contenu, au profit d'une pagination ou d'un chargement à la demande."
 icon: "format_list_numbered"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -132,6 +132,8 @@ Profil(s) métier concerné(s) : Concepteur UX / UI, Designer
 Le [Guide d'écoconception de services numériques](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/) des Designers Éthiques cite **explicitement** le critère 4.2 dans sa section [**7.8 Interactions**](https://designersethiques.org/fr/thematiques/ecoconception/guide-d-ecoconception/7-realiser-et-developper/7-8-interactions) : « Bannir le défilement infini permet de valider le critère 4.2 du référentiel général de l'écoconception ». Le guide en détaille le mécanisme psychologique : « Scroller est tellement simple qu'il est difficile de se rendre compte ou de s'arrêter soi-même ». Le défilement infini supprime le clic vers la page suivante, qui offrait un point de décision. La solution recommandée rejoint celle du RGESN : « Remplacer autant que possible le scroll infini par une action, comme une pagination, ou un bouton "Voir plus" ».
 
 Le guide cite aussi le défilement infini comme un exemple de *dark pattern*, au même titre que l'enchaînement automatique de vidéos ou les « séries » de jours consécutifs (Duolingo, Snapchat) : un procédé conçu pour prolonger l'usage plutôt que pour répondre à un besoin.
+
+Leur [matrice de captologie](https://docs.google.com/spreadsheets/d/1dj_KIKzyPlSND1-fSYNb0BgupCmh2XoYTPkFTKPiaq0/edit?gid=1991215211#gid=1991215211) (document de travail, version 0.1) en fait une question : 30 points si le service utilise le défilement infini, plus 30 pour un fil chronologique et 60 pour un fil trié par un algorithme, rien de plus pour des résultats de recherche. Le total est converti en score de A à G.
 
 {{% /tab %}}
 

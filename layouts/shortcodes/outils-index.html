@@ -1,0 +1,68 @@
+{{- /* sudo-less : index alphabétique du catalogue data/outils/catalogue.yaml, avec pour chaque
+       outil les pages Outils (par métier, par phase de projet) dont les tableaux le citent.
+       Usage : {{< outils-index >}} ; {{< outils-index nombre >}} donne seulement le nombre d'outils.
+       Pour rester sous le budget de 1 500 éléments par page (critère RGESN 2.9), le nom de chaque
+       outil est un simple lien vers son site, sans icône « nouvel onglet » : il s'ouvre dans le même
+       onglet. */ -}}
+{{- $cat := hugo.Data.outils.catalogue }}
+{{- if eq (.Get 0) "nombre" }}{{ len $cat }}{{ return }}{{ end }}
+{{- $p := .Page }}
+{{- /* identifiant → pages qui le citent, dans l'ordre du menu */}}
+{{- $cite := dict }}
+{{- range $groupe := slice "par-metier" "par-phase-projet" }}
+  {{- range (site.GetPage (printf "/docs/outils/%s" $groupe)).Pages.ByWeight }}
+    {{- $page := . }}
+    {{- with index hugo.Data.outils $groupe .File.ContentBaseName }}
+      {{- $d := . }}
+      {{- range $liste := slice "prioritaires" "complementaires" }}
+        {{- range index $d $liste }}
+          {{- range .outils }}
+            {{- $deja := index $cite . | default (dict "par-metier" slice "par-phase-projet" slice) }}
+            {{- if not (in (index $deja $groupe) $page) }}
+              {{- $deja = merge $deja (dict $groupe ((index $deja $groupe) | append $page)) }}
+            {{- end }}
+            {{- $cite = merge $cite (dict . $deja) }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- /* tri sur le nom, sans casse, accents ni balisage Markdown */}}
+{{- $tri := slice }}
+{{- range $id, $o := $cat }}
+  {{- $k := $o.nom | lower | replaceRE "[`*/]" "" | strings.TrimSpace }}
+  {{- range $a, $b := dict "é" "e" "è" "e" "ê" "e" "à" "a" "â" "a" "ç" "c" "î" "i" "ô" "o" "ü" "u" "û" "u" }}{{ $k = replace $k $a $b }}{{ end }}
+  {{- $l := upper (substr $k 0 1) }}{{ if findRE `^\d` $l }}{{ $l = "0–9" }}{{ end }}
+  {{- $tri = $tri | append (dict "id" $id "k" $k "l" $l) }}
+{{- end }}
+{{- $tri = sort $tri "k" }}
+{{- $lettres := slice }}
+{{- range $tri }}{{ if not (in $lettres .l) }}{{ $lettres = $lettres | append .l }}{{ end }}{{ end }}
+<nav aria-label="Lettres de l'index" class="mb-4">
+  {{- range $i, $l := $lettres }}{{ if $i }} · {{ end }}<a href="#lettre-{{ cond (eq $l "0–9") "0-9" (lower $l) }}">{{ $l }}</a>{{ end -}}
+</nav>
+{{- range $lettres }}
+  {{- $l := . }}
+<h2 id="lettre-{{ cond (eq $l "0–9") "0-9" (lower $l) }}">{{ $l }}</h2>
+<ul>
+  {{- range $tri }}
+    {{- if eq .l $l }}
+      {{- $id := .id }}{{ $o := index $cat $id }}
+      {{- $nom := $o.nom | $p.RenderString }}
+      {{- $c := index $cite $id }}
+  <li>
+    {{- with $o.url }}<a href="{{ . }}" rel="external">{{ $nom }}</a>{{ else }}{{ $nom }}{{ end }}
+    {{- with $o.precision }} ({{ . | $p.RenderString }}){{ end }}
+    {{- with $o.categorie }} — {{ . | $p.RenderString }}{{ end }}.
+    {{- with $o.statut }} <em>{{ . | $p.RenderString }}.</em>{{ end }}
+    {{- with $c }}
+      {{- $m := index . "par-metier" }}{{ $ph := index . "par-phase-projet" }}
+      {{- with $m }} Métier{{ if gt (len .) 1 }}s{{ end }} : {{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ $x.RelPermalink }}">{{ $x.LinkTitle }}</a>{{ end }}{{ if $ph }} ;{{ else }}.{{ end }}{{ end }}
+      {{- with $ph }} {{ if $m }}phase{{ else }}Phase{{ end }}{{ if gt (len .) 1 }}s{{ end }} : {{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ $x.RelPermalink }}">{{ $x.LinkTitle }}</a>{{ end }}.{{ end }}
+    {{- end -}}
+  </li>
+    {{- end }}
+  {{- end }}
+</ul>
+{{- end }}

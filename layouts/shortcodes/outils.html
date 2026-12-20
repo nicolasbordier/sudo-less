@@ -1,0 +1,52 @@
+{{- /* sudo-less : tableau d'outils d'une page de la rubrique Outils, construit à partir de
+       data/outils/<par-metier|par-phase-projet>/<page>.yaml et du catalogue data/outils/catalogue.yaml.
+       Usage : {{< outils prioritaires >}} ou {{< outils complementaires >}}.
+       Le tableau est écrit en Markdown puis rendu avec les gabarits du site (render-table, render-link),
+       comme un tableau tapé dans la page. */ -}}
+{{- $liste := .Get 0 }}
+{{- $p := .Page }}
+{{- $groupe := $p.Parent.File.ContentBaseName }}
+{{- $d := index hugo.Data.outils $groupe $p.File.ContentBaseName }}
+{{- if not $d }}{{ errorf "outils : pas de données pour %s (data/outils/%s/%s.yaml)" $p.File.Path $groupe $p.File.ContentBaseName }}{{ end }}
+{{- $lignes := index $d $liste }}
+{{- if not $lignes }}{{ errorf "outils : liste %q absente pour %s" $liste $p.File.Path }}{{ end }}
+{{- $cat := hugo.Data.outils.catalogue }}
+{{- $fiches := partialCached "outils/fiches.html" site }}
+{{- $phase := eq $groupe "par-phase-projet" }}
+{{- $md := "" }}
+{{- if $phase }}
+  {{- $md = printf "| %s | Critère RGESN | Rôle typique | Ce qu'il apporte | Gratuit ? |\n|---|---|---|---|---|\n" $d.entete }}
+{{- else }}
+  {{- $md = printf "| %s | Catégorie | Ce qu'il apporte | Gratuit ? | %s |\n|---|---|---|---|---|\n" $d.entete $d.extra }}
+{{- end }}
+{{- range $lignes }}
+  {{- $r := . }}
+  {{- $cellule := partial "outils/cellule.html" (dict "ligne" $r "catalogue" $cat "page" $p) }}
+  {{- $un := and (eq (len $r.outils) 1) (not $r.modele) }}
+  {{- $o := index $cat (index $r.outils 0) }}
+  {{- /* statut (projet archivé, à l'arrêt…) en tête de « Ce qu'il apporte » */}}
+  {{- $statuts := slice }}
+  {{- range $id := $r.outils }}
+    {{- $oo := index $cat $id }}
+    {{- with $oo.statut }}
+      {{- if eq (len $r.outils) 1 }}{{ $statuts = $statuts | append (printf "*%s.*" .) }}
+      {{- else }}{{ $statuts = $statuts | append (printf "*%s : %s%s.*" $oo.nom (substr . 0 1 | lower) (substr . 1)) }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- $apporte := $r.apporte }}
+  {{- with $statuts }}{{ $apporte = printf "%s %s" (delimit . " ") $apporte }}{{ end }}
+  {{- $gratuit := $r.gratuit }}
+  {{- if and (not $gratuit) $un }}{{ $gratuit = $o.gratuit }}{{ end }}
+  {{- if $phase }}
+    {{- $crit := slice }}
+    {{- range $n := split $r.critere ", " }}
+      {{- with index $fiches $n }}{{ $crit = $crit | append (printf "[%s](%s)" $n .) }}{{ else }}{{ $crit = $crit | append $n }}{{ end }}
+    {{- end }}
+    {{- $md = printf "%s| %s | %s | %s | %s | %s |\n" $md $cellule (delimit $crit ", ") $r.role $apporte $gratuit }}
+  {{- else }}
+    {{- $categorie := $r.categorie }}
+    {{- if and (not $categorie) $un }}{{ $categorie = $o.categorie }}{{ end }}
+    {{- $md = printf "%s| %s | %s | %s | %s | %s |\n" $md $cellule $categorie $apporte $gratuit $r.extra }}
+  {{- end }}
+{{- end }}
+{{- $md | $p.RenderString (dict "display" "block") }}

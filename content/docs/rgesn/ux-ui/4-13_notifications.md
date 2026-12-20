@@ -4,7 +4,7 @@ title: "4.13 - Limitation des notifications"
 description: "Critère 4.13 du RGESN : pourquoi et comment limiter les notifications (push, e-mail, SMS, pop-in), éviter leur multiplication sur plusieurs canaux et permettre à l'utilisateur de les désactiver simplement."
 icon: "notifications_off"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -189,6 +189,8 @@ Le [Guide d'écoconception de services numériques](https://designersethiques.or
 La dernière piste montre que le critère ne concerne pas que les notifications push ou les e-mails. Le RGESN cite aussi les « notification[s] d'interface » et les « pop-in » parmi les canaux à ne pas multiplier. Un message de confirmation affiché dans l'interface peut souvent être remplacé par l'état visible du résultat lui-même.
 
 La ressource [**« RGESN, ce que doivent faire les designers »**](https://designersethiques.org/fr/thematiques/ecoconception/rgesn-ce-que-doivent-faire-les-designers) reprend le seuil chiffré du critère : « Se fixer des quantités et fréquences maximales de notifications (ex : 5 par jour maximum) et les suivre. »
+
+Leur [matrice de captologie](https://docs.google.com/spreadsheets/d/1dj_KIKzyPlSND1-fSYNb0BgupCmh2XoYTPkFTKPiaq0/edit?gid=1991215211#gid=1991215211) (document de travail, version 0.1) consacre une dizaine de questions aux notifications : l'utilisateur les a-t-il demandées, acceptées ou subies, peut-il en choisir les catégories, sont-elles formulées pour faire cliquer ? Le total est converti en score de A à G, qui permet de comparer deux versions d'un service.
 
 {{% /tab %}}
 

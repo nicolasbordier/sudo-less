@@ -1,0 +1,115 @@
+# Tableaux de la page « Run », rendus par le shortcode « outils ».
+# Une ligne : outils (identifiants du catalogue), modele (facultatif : texte de la cellule,
+# où {id} devient un lien vers l'outil et {id|texte} un lien portant ce texte), critere
+# (numéros séparés par des virgules, liés aux fiches), role, apporte, gratuit (facultatif pour une
+# ligne d'un seul outil : le catalogue le donne).
+
+entete: "Outil"
+prioritaires:
+  - outils: [kepler]
+    critere: "2.7, 3.2"
+    role: "Ops"
+    apporte: "Consommation énergétique par conteneur, pod et nœud dans un cluster Kubernetes"
+  - outils: [scaphandre, powerapi]
+    modele: "{scaphandre} / {powerapi}"
+    critere: "1.4, 3.2"
+    role: "Dev Back / Ops"
+    apporte: "Puissance par processus, en continu, exportable vers Prometheus/Grafana"
+    gratuit: "Oui"
+  - outils: [cloud-carbon-footprint]
+    critere: "1.4, 2.7"
+    role: "Architecte / Ops"
+    apporte: "Suivi dans le temps des émissions multi-cloud à partir des données de facturation"
+  - outils: [android-vitals, metrickit]
+    modele: "{android-vitals} / {metrickit}"
+    critere: "1.4"
+    role: "Dev Mobile"
+    apporte: "Réveils excessifs, wake locks, impact énergétique, remontés depuis les terminaux réels en production"
+    gratuit: "Oui"
+  - outils: [outil-de-declaration-d-ecoconception]
+    critere: "1.4"
+    role: "Responsable RSE"
+    apporte: "Rédige la déclaration et calcule un score d'avancement pondéré par la priorité des 78 critères, avec un export PDF prêt à publier ; la déclaration se met à jour au moins à chaque changement significatif du service ([critère 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [aws-compute-optimizer, aws-trusted-advisor, azure-advisor, gcp-recommender]
+    modele: "Recommandations de redimensionnement des clouds : {aws-compute-optimizer} et {aws-trusted-advisor|Trusted Advisor}, {azure-advisor}, {gcp-recommender}"
+    critere: "2.7, 3.2"
+    role: "Ops"
+    apporte: "Signalent les ressources sous-utilisées ou surdimensionnées et proposent un redimensionnement ou une extinction ([critères 2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/) et [3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+    gratuit: "Oui (certains contrôles Trusted Advisor demandent un plan de support payant)"
+  - outils: [instance-scheduler-on-aws, azure-devtest-labs, keda, dailyclean, kube-green]
+    modele: "Extinction planifiée hors production : {instance-scheduler-on-aws}, {azure-devtest-labs}, {keda} (déclencheur `cron`), {dailyclean} (AXA France), {kube-green} (Kubernetes)"
+    critere: "3.7"
+    role: "Architecte / Ops"
+    apporte: "Éteignent les environnements de développement et de test en dehors des horaires ouvrés et les rallument automatiquement ([critère 3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+    gratuit: "Oui (services cloud facturés aux ressources consommées)"
+complementaires:
+  - outils: [aws, google-cloud, azure]
+    modele: "Tableaux de bord natifs — {aws|AWS}, {google-cloud|Google Cloud}, {azure|Azure}"
+    critere: "1.4, 2.7"
+    role: "Architecte / Ops"
+    apporte: "Suivi mensuel natif, sans agent à déployer"
+    gratuit: "Oui"
+  - outils: [ovhcloud-impact-tracker, scaleway-environmental-footprint-calculator]
+    modele: "{ovhcloud-impact-tracker} / {scaleway-environmental-footprint-calculator}"
+    critere: "1.4"
+    role: "Architecte"
+    apporte: "Émissions (et consommation d'eau pour Scaleway) par produit et par région ; méthode d'OVHcloud validée de façon indépendante (GHG Protocol, ISO 14067) ([critère 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+    gratuit: "Oui"
+  - outils: [cloud-scanner]
+    critere: "1.4"
+    role: "Architecte"
+    apporte: "Applique la méthodologie Boavizta aux instances AWS EC2 déjà déployées, avec un export par région et par type d'instance ([critère 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/?famille=hebergement&num_reco=3) — Hébergement n°3"
+    critere: "3.2"
+    role: "Ops"
+    apporte: "Vérifie que les ressources (CPU, mémoire) allouées sont ajustées dynamiquement à l'usage réel"
+    gratuit: "Oui"
+  - outils: [horizontal-pod-autoscaler, keda, aws-auto-scaling]
+    modele: "{horizontal-pod-autoscaler} / {keda} / {aws-auto-scaling}"
+    critere: "3.2"
+    role: "Architecte / Ops"
+    apporte: "Ajustent le nombre de pods ou d'instances à la charge réelle, jusqu'à zéro réplique pour un service sans trafic avec KEDA ([critère 3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+    gratuit: "Oui"
+  - outils: [vcf-operations]
+    critere: "3.2, 3.7"
+    role: "Ops"
+    apporte: "Signale les VM surdimensionnées ou inactives d'un parc vSphere sur site et chiffre leur impact environnemental (tableau de bord documenté pour Aria Operations 8.x ; [critères 3.2](../../../rgesn/architecture/3-2_architecture-elastique/) et [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+  - outils: [ibm-turbonomic]
+    critere: "3.2"
+    role: "Ops"
+    apporte: "Redimensionne et replace en continu VM, conteneurs et répliques Kubernetes sur un périmètre hybride, chaque action étant simulée avant exécution ([critère 3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+  - outils: [review-apps-de-gitlab, terraform, ansible]
+    modele: "{review-apps-de-gitlab} / {terraform} / {ansible}"
+    critere: "3.7"
+    role: "Architecte / Ops"
+    apporte: "Remplacent les préproductions permanentes par des environnements créés pour un besoin puis supprimés ([critère 3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+    gratuit: "Oui"
+  - outils: [matomo, plausible, posthog]
+    modele: "{matomo} / {plausible} / {posthog}"
+    critere: "4.3"
+    role: "Dev Front / UX Designer"
+    apporte: "Mesurent les parcours réels sans cookies tiers, pour repérer les étapes qui allongent la navigation ([critère 4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/))"
+    gratuit: "Oui en auto-hébergement (offres hébergées payantes)"
+  - outils: [ecoindex-badge]
+    critere: "1.4"
+    role: "Dev Front / Responsable RSE"
+    apporte: "Affiche en production le score EcoIndex de la page, mis en cache 7 jours, avec un lien vers le détail de la mesure ; ajoute une requête vers un service tiers à chaque affichage"
+  - outils: [core-web-vitals, pagespeed-insights, search-console]
+    modele: "{core-web-vitals} ({pagespeed-insights}, {search-console})"
+    critere: "1.4, 1.5"
+    role: "Dev Front"
+    apporte: "Suivent le LCP, l'INP et le CLS en données de terrain, issues des vrais visiteurs, pour repérer une dérive progressive ([critères 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) et [1.5](../../../rgesn/strategie/1-5_objectifs-environnementaux/))"
+    gratuit: "Oui"
+  - outils: [fruggr]
+    critere: "1.4, 1.5"
+    role: "Dev Front"
+    apporte: "Analyse du cycle de vie multicritère de l'ensemble du service, plus large que l'EcoIndex, avec un budget par unité fonctionnelle ([critères 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) et [1.5](../../../rgesn/strategie/1-5_objectifs-environnementaux/))"
+  - outils: [exemple-de-declaration-d-ecoconception]
+    critere: "1.4"
+    role: "Responsable RSE"
+    apporte: "Exemple de déclaration sans calcul de score, pour qui ne s'intéresse qu'à la rédaction, en Word, [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.html) ou [texte brut](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_exemple_declaration_ecoconception.txt) ([critère 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [electricity-maps]
+    critere: "8.5, 8.6"
+    role: "Architecte / Ops"
+    apporte: "Suit l'intensité carbone de l'électricité du pays d'hébergement, heure par heure, pour vérifier dans le temps le choix d'hébergement"

@@ -29,6 +29,17 @@ Une nouvelle fonctionnalité passe aussi par la [revue de conception](../revue-c
 
 ---
 
+## Ajouter ou corriger un outil
+
+Les tableaux de la rubrique [Outils](../../outils/) ne sont pas écrits dans les pages : ils sont construits à partir de fichiers de données.
+
+- `data/outils/catalogue.yaml` décrit chaque outil une seule fois : nom, adresse, éditeur, catégorie, gratuité et, s'il y a lieu, son état (projet archivé, à l'arrêt).
+- `data/outils/par-metier/` et `data/outils/par-phase-projet/` contiennent un fichier par page. Chaque fichier liste les outils prioritaires puis complémentaires de la page, en renvoyant aux identifiants du catalogue, avec ce que chaque outil apporte et le critère RGESN qu'il sert.
+
+Pour ajouter un outil, on l'inscrit au catalogue, puis on ajoute une ligne dans chaque page concernée. Une correction faite au catalogue, comme une nouvelle adresse, s'applique à toutes les pages qui citent l'outil. La page [Tous les outils](../../outils/tous-les-outils/) se met à jour seule. Un identifiant absent du catalogue arrête la construction du site : un outil mal référencé ne peut pas être publié. De préférence, l'outil est aussi présenté dans la fiche du critère qu'il sert.
+
+---
+
 ## Durée de vie des contenus
 
 Un contenu dépassé induit en erreur, et il alourdit le site : chaque page s'ajoute à l'index de recherche et au menu de toutes les autres. Chaque fiche indique la version et la date du critère RGESN qu'elle traite, et chaque page la date de sa dernière mise à jour. Entre deux relectures, les pages s'enrichissent au fil des nouveautés : outils, retours d'expérience, sources.
@@ -37,7 +48,7 @@ Un contenu dépassé induit en erreur, et il alourdit le site : chaque page s'aj
 |---|---|---|
 | Fiche RGESN | le critère existe dans la version en vigueur du RGESN | Quand le RGESN évolue, la fiche est mise à jour dans les 3 mois. Si le critère est supprimé, la fiche est retirée et redirige vers le critère le plus proche ; si des critères sont fusionnés, leurs fiches le sont aussi. |
 | Toute page | sa dernière mise à jour date de moins de 12 mois | La page est relue : texte du critère, liens, outils et retours d'expérience. Elle est alors mise à jour, fusionnée avec une autre ou retirée. |
-| Outil cité | son site répond et l'outil est maintenu | L'outil est retiré à la relecture si son site a disparu, si son dépôt est archivé ou s'il n'a publié aucune version depuis 2 ans. |
+| Outil cité | son site répond et l'outil est maintenu | L'outil est retiré à la relecture si son site a disparu. S'il est archivé ou n'a publié aucune version depuis 2 ans, il est retiré, sauf s'il n'a pas d'équivalent maintenu : il reste alors parmi les outils complémentaires, avec son état écrit devant sa description. |
 | Retour d'expérience | sa source est en ligne | La source est remplacée par sa copie sur le [Web Archive](https://web.archive.org/) si elle existe ; sinon, le retour est retiré. Il l'est aussi quand un retour plus récent de la même organisation le remplace. |
 | Mesure datée | elle a moins de 2 ans | La mesure est refaite, ou retirée. |
 

@@ -4,7 +4,7 @@ title: "2.9 - Composants d'interface prêts à l'emploi"
 description: "Critère 2.9 du RGESN : pourquoi et comment comparer les impacts environnementaux des composants d'interface et des design systems prêts à l'emploi."
 icon: "widgets"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -106,7 +106,7 @@ Pour comparer objectivement le poids de composants d'interface avant de les int�
 - [Bundlephobia](https://bundlephobia.com/) donne, pour n'importe quel package npm, sa taille minifiée et gzippée, son temps de téléchargement estimé, ses sous-dépendances et sa compatibilité avec le tree-shaking — utile pour comparer deux bibliothèques de composants avant de choisir (ex. une librairie de date-picker complète face à une alternative plus légère).
 - [Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost) (extension VS Code, basée sur le même principe que Bundlephobia) affiche directement dans l'éditeur, ligne par ligne, le poids réel de chaque import — en tenant compte du tree-shaking, donc du composant effectivement importé plutôt que de la bibliothèque entière.
 
-Ces deux outils ne mesurent que les paquets npm. Ils répondent à la question que pose l'onglet [« INR - GR491 »](#sources-inr-gr491) : un système de design complet importé pour un seul composant signale une dépendance non optimisée.
+Ces deux outils ne mesurent que les paquets npm. Pour Python, [python-package-size](https://pypi.org/project/python-package-size/) donne le poids sur disque d'un paquet avec ses dépendances (dernière version publiée en novembre 2023) ; pour Java et Android, le [Dependency Analysis Gradle Plugin](https://github.com/autonomousapps/dependency-analysis-gradle-plugin) repère les dépendances inutilisées ou mal déclarées. Ces outils répondent à la question que pose l'onglet [« INR - GR491 »](#sources-inr-gr491) : un système de design complet importé pour un seul composant signale une dépendance non optimisée.
 
 {{% /tab %}}
 {{< /tabs >}}

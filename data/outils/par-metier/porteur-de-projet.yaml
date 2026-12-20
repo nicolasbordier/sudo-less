@@ -1,0 +1,45 @@
+# Tableaux de la page « Porteur de projet », rendus par le shortcode « outils ».
+# Une ligne : outils (identifiants du catalogue), modele (facultatif : texte de la cellule,
+# où {id} devient un lien vers l'outil et {id|texte} un lien portant ce texte), categorie et
+# gratuit (facultatifs pour une ligne d'un seul outil : le catalogue les donne), apporte, extra.
+
+entete: "Outil / Méthode"
+extra: "Format"
+prioritaires:
+  - outils: [arbre-de-decision]
+    modele: "{arbre-de-decision} ([version PDF](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf), Designers Éthiques)"
+    categorie: "Grille de questionnement"
+    apporte: "6 critères pour juger si un service numérique répond à un vrai besoin et crée plus de valeur qu'il n'en détruit"
+    gratuit: "Oui"
+    extra: "Figma ou PDF (364 Ko)"
+  - outils: [empreinte-projet-niveau-1]
+    apporte: "Construit un arbre de conséquences comparant un scénario « avec projet » à un scénario « sans projet », pour objectiver les risques d'effet rebond"
+    extra: "Outil web, sans inscription"
+  - outils: [afnor-spec-2201, regle-des-3u]
+    modele: "Règle des 3U ({afnor-spec-2201} / [INR](https://fr.wiki.isit-europe.org/nr/Utile_Utilisable_Utilis%C3%A9))"
+    categorie: "Grille de questionnement"
+    apporte: "Vérifie qu'une fonctionnalité est **Utile**, **Utilisable** et **Utilisée** — sinon, c'est un candidat à la suppression"
+    gratuit: "Oui"
+    extra: "Fiche de synthèse"
+  - outils: [performancebudget-io]
+    apporte: "Aide à fixer, avant le développement, des cibles techniques chiffrées (poids, requêtes, temps de chargement) opposables à l'équipe"
+    extra: "Outil web"
+complementaires:
+  - outils: [guide-de-questionnement]
+    apporte: "Ouvre un espace de discussion en équipe projet, avant même le cadrage technique, sur le sens et l'utilité du recours au numérique"
+    extra: "PDF, 23 pages"
+  - outils: [numecodiag]
+    apporte: "Auto-évaluation sur les 79 critères du RGESN (version 2022), génère un badge HTML et un export CSV pour la déclaration d'écoconception"
+    extra: "Extension navigateur"
+  - outils: [impact-poker]
+    apporte: "Adapte le planning poker à l'évaluation d'impact : lors d'un rituel agile (refinement, planning), chaque membre de l'équipe évalue l'impact environnemental et/ou social d'une user story avant une discussion collective — l'utilité est ainsi questionnée au fil de l'eau, fonctionnalité par fonctionnalité. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Atelier"
+  - outils: [tarot-cards-of-tech]
+    apporte: "Révèle les conséquences involontaires d'un produit avant sa mise en œuvre, sur trois dimensions (changement d'échelle, usages, équité d'accès), pour anticiper les effets rebond dès le cadrage. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Cartes en PDF"
+  - outils: [monacvnumerique-fr]
+    apporte: "ACV simplifiée (screening) d'un service numérique en quelques minutes, à partir d'une dizaine de questions : un premier ordre de grandeur des impacts, pour argumenter l'utilité du service face à ces impacts. Utile pour le critère [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Outil web"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    apporte: "Fiches pratiques par segment (matériel, cloud, prestations intellectuelles, logiciels…) avec exemples de clauses et questionnaires réutilisables en appel d'offres ; la fiche « Prestations intellectuelles » couvre le développement et la TMA d'un service numérique. Utile pour le critère [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Site web"

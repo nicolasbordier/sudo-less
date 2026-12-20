@@ -1,0 +1,10 @@
+{{- /* sudo-less : numéro de critère (« 1.4 ») → chemin de sa fiche, pour lier la colonne
+       « Critère RGESN » des tableaux d'outils. Appelé avec partialCached. */ -}}
+{{- $m := dict }}
+{{- range (site.GetPage "/docs/rgesn").RegularPagesRecursive }}
+  {{- with .File }}
+    {{- $n := index (split .ContentBaseName "_") 0 | replace "-" "." }}
+    {{- if findRE `^\d+\.\d+$` $n }}{{ $m = merge $m (dict $n (printf "/%s" (strings.TrimSuffix ".md" .Path | replace "\\" "/"))) }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return $m }}

@@ -4,7 +4,7 @@ title: "9.5 - Fréquence de réentraînement des modèles"
 description: "Critère 9.5 du RGESN : déclencher un réentraînement sur un signal mesuré (baisse de qualité, dérive des données, retours des utilisateurs, contrainte légale) plutôt que sur un calendrier fixe, et documenter ces conditions."
 icon: "event_repeat"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-10-31T00:00:00+01:00"
+lastmod: "2026-12-19T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -68,9 +68,9 @@ Profil(s) métier concerné(s) : Data Scientist, Porteur de projet
 
 **2. Écrire les conditions de déclenchement**, sur le modèle du tableau de l'onglet [« Déclencher sur un signal »](#complement-declencher-sur-un-signal), avec leurs seuils, avant la mise en production.
 
-**3. Suivre les trois familles d'indicateurs** que cite le moyen de test : performance (précision sur l'échantillon), satisfaction (retours, corrections) et consommation (énergie de chaque entraînement, mesurée comme au [critère 9.3](../9-3_quantite-entrainement/)).
+**3. Suivre les trois familles d'indicateurs** que cite le moyen de test : performance (précision sur l'échantillon), satisfaction (retours, corrections) et consommation (énergie de chaque entraînement, mesurée par exemple avec [CodeCarbon](https://github.com/mlco2/codecarbon) comme au [critère 9.3](../9-3_quantite-entrainement/)).
 
-**4. Préférer un affinage à un réentraînement complet** quand un signal se déclenche : le modèle apprend les nouvelles données, avec un échantillon des anciennes pour ne pas oublier ce qu'il savait.
+**4. Préférer un affinage à un réentraînement complet** quand un signal se déclenche : le modèle apprend les nouvelles données, avec un échantillon des anciennes pour ne pas oublier ce qu'il savait. Pour un réseau de neurones pré-entraîné, [LoRA](https://arxiv.org/abs/2106.09685), disponible dans la bibliothèque [PEFT](https://github.com/huggingface/peft) de Hugging Face, n'entraîne qu'une petite partie des paramètres : pour GPT-3, ses auteurs indiquent 10 000 fois moins de paramètres entraînables et 3 fois moins de mémoire GPU qu'un affinage complet.
 
 **5. Planifier l'entraînement au bon moment**, quand l'électricité est peu carbonée ([critère 8.10](../../hebergement/8-10_decalage-asynchrone/)).
 

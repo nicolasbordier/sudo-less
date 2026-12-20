@@ -1,0 +1,63 @@
+# Tableaux de la page « Dev Mobile », rendus par le shortcode « outils ».
+# Une ligne : outils (identifiants du catalogue), modele (facultatif : texte de la cellule,
+# où {id} devient un lien vers l'outil et {id|texte} un lien portant ce texte), categorie et
+# gratuit (facultatifs pour une ligne d'un seul outil : le catalogue les donne), apporte, extra.
+
+entete: "Outil"
+extra: "Intégrable en CI/CD ?"
+prioritaires:
+  - outils: [maestro]
+    apporte: "Automatise un parcours utilisateur reproductible sur émulateur ou terminal réel (Android/iOS)"
+    extra: "Oui"
+  - outils: [flashlight]
+    apporte: "Score de performance CPU/RAM/FPS ; supporte nativement les flows Maestro"
+    extra: "Oui"
+  - outils: [android-vitals]
+    apporte: "Réveils excessifs, wake locks partiels, données réelles remontées depuis les terminaux en production"
+    extra: "Non (natif, suivi continu)"
+  - outils: [rapport-de-pre-lancement]
+    apporte: "Teste automatiquement chaque build importé sur un panel d'appareils réels avant mise en production"
+    extra: "Oui (à chaque build)"
+  - outils: [metrickit]
+    apporte: "CPU, mémoire, réseau et impact énergétique, agrégés quotidiennement depuis les terminaux réels des utilisateurs"
+    extra: "Non (natif, suivi continu)"
+  - outils: [profiler-android-studio, power-profiler-xcode]
+    modele: "{profiler-android-studio} / {power-profiler-xcode}"
+    categorie: "Profiler natif de l'IDE"
+    apporte: "Inspection CPU/mémoire/énergie en local, pour investiguer une régression ponctuelle"
+    gratuit: "Oui"
+    extra: "Non (manuel)"
+complementaires:
+  - outils: [greenspector]
+    apporte: "Audit statique et sonde de mesure dynamique sur banc de 100+ terminaux réels (Android/iOS) ; suit un budget de performance dans le temps"
+    extra: "Oui (Greenspector Studio)"
+  - outils: [proxyman]
+    apporte: "Capture le trafic HTTP/HTTPS d'un parcours pour en chiffrer le volume de données"
+    extra: "Non"
+  - outils: [py-ios-device]
+    apporte: "Accès scriptable au protocole `instruments` d'Apple (CPU, GPU, mémoire) sans passer par l'interface Xcode"
+    extra: "Oui"
+  - outils: [pwabuilder, bubblewrap]
+    modele: "{pwabuilder} / {bubblewrap}"
+    categorie: "Outils open source (Microsoft / Google Chrome Labs)"
+    apporte: "Empaquette une Progressive Web App existante en application installable App Store / Play Store ; PWABuilder s'appuie sur Bubblewrap pour le Play Store"
+    gratuit: "Oui"
+    extra: "Non"
+  - outils: [room, workmanager, core-data, background-tasks]
+    modele: "{room} / {workmanager} (Android), {core-data} / {background-tasks} (iOS)"
+    categorie: "Bibliothèques natives"
+    apporte: "Gardent en local les données déjà consultées pour les afficher sans réseau (Room, Core Data), et rejouent à la reconnexion les actions faites hors ligne grâce à une tâche différée (WorkManager, Background Tasks). Utiles pour le critère [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/)"
+    gratuit: "Oui"
+    extra: "Sans objet (intégrées à l'application)"
+  - outils: [android-app-bundle, play-feature-delivery, app-thinning]
+    modele: "{android-app-bundle} / {play-feature-delivery}, {app-thinning} (iOS)"
+    categorie: "Mécanismes de distribution natifs"
+    apporte: "Google Play sert des APK optimisés par appareil, ne télécharge certains modules qu'à la demande et ne retransmet que les portions modifiées à chaque mise à jour (patch delta) ; App Thinning ne livre à chaque appareil que les ressources de sa configuration (Slicing) et télécharge certains contenus au besoin (On-Demand Resources). Utiles pour le critère [3.6](../../../rgesn/architecture/3-6_mises-a-jour-incrementielles/)"
+    gratuit: "Oui"
+    extra: "Oui (à la publication)"
+  - outils: [dependency-analysis-gradle-plugin]
+    apporte: "Détecte les dépendances inutilisées, mal déclarées ou transitives non explicites, et repère les plus lourdes grâce à un « <span lang=\"en\">dominator tree</span> ». Utile pour le critère [2.9](../../../rgesn/specifications/2-9_composants-interface/)"
+    extra: "Oui"
+  - outils: [creedengo]
+    apporte: "Signalent dans le code Android et iOS un capteur ou une localisation jamais arrêtés, ou une précision de géolocalisation trop élevée. Utile pour les critères [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) et [6.6](../../../rgesn/frontend/6-6_capteurs-terminaux/)"
+    extra: "Oui — via l'analyse SonarQube de la CI"
