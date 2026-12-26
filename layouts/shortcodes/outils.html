@@ -1,23 +1,25 @@
 {{- /* sudo-less : tableau d'outils d'une page de la rubrique Outils, construit à partir de
-       data/outils/<par-metier|par-phase-projet>/<page>.yaml et du catalogue data/outils/catalogue.yaml.
+       data/outils/<par-metier|par-phase-projet>/<page>.yaml et du catalogue data/outils/catalogue.yaml,
+       ou de leur traduction dans data/outils-<langue>/ (partial outils/donnees.html).
        Usage : {{< outils prioritaires >}} ou {{< outils complementaires >}}.
        Le tableau est écrit en Markdown puis rendu avec les gabarits du site (render-table, render-link),
        comme un tableau tapé dans la page. */ -}}
 {{- $liste := .Get 0 }}
 {{- $p := .Page }}
 {{- $groupe := $p.Parent.File.ContentBaseName }}
-{{- $d := index hugo.Data.outils $groupe $p.File.ContentBaseName }}
+{{- $donnees := partialCached "outils/donnees.html" site site.Language.Lang }}
+{{- $d := index $donnees.pages $groupe $p.File.ContentBaseName }}
 {{- if not $d }}{{ errorf "outils : pas de données pour %s (data/outils/%s/%s.yaml)" $p.File.Path $groupe $p.File.ContentBaseName }}{{ end }}
 {{- $lignes := index $d $liste }}
 {{- if not $lignes }}{{ errorf "outils : liste %q absente pour %s" $liste $p.File.Path }}{{ end }}
-{{- $cat := hugo.Data.outils.catalogue }}
-{{- $fiches := partialCached "outils/fiches.html" site }}
+{{- $cat := $donnees.catalogue }}
+{{- $fiches := partialCached "outils/fiches.html" site site.Language.Lang }}
 {{- $phase := eq $groupe "par-phase-projet" }}
 {{- $md := "" }}
 {{- if $phase }}
-  {{- $md = printf "| %s | Critère RGESN | Rôle typique | Ce qu'il apporte | Gratuit ? |\n|---|---|---|---|---|\n" $d.entete }}
+  {{- $md = printf "| %s | %s | %s | %s | %s |\n|---|---|---|---|---|\n" $d.entete (i18n "outils_critere") (i18n "outils_role") (i18n "outils_apporte") (i18n "outils_gratuit") }}
 {{- else }}
-  {{- $md = printf "| %s | Catégorie | Ce qu'il apporte | Gratuit ? | %s |\n|---|---|---|---|---|\n" $d.entete $d.extra }}
+  {{- $md = printf "| %s | %s | %s | %s | %s |\n|---|---|---|---|---|\n" $d.entete (i18n "outils_categorie") (i18n "outils_apporte") (i18n "outils_gratuit") $d.extra }}
 {{- end }}
 {{- range $lignes }}
   {{- $r := . }}
@@ -30,7 +32,7 @@
     {{- $oo := index $cat $id }}
     {{- with $oo.statut }}
       {{- if eq (len $r.outils) 1 }}{{ $statuts = $statuts | append (printf "*%s.*" .) }}
-      {{- else }}{{ $statuts = $statuts | append (printf "*%s : %s%s.*" $oo.nom (substr . 0 1 | lower) (substr . 1)) }}{{ end }}
+      {{- else }}{{ $statuts = $statuts | append (printf "*%s.*" (i18n "outils_statut" (dict "nom" $oo.nom "statut" (printf "%s%s" (substr . 0 1 | lower) (substr . 1))))) }}{{ end }}
     {{- end }}
   {{- end }}
   {{- $apporte := $r.apporte }}

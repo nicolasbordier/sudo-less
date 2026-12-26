@@ -4,7 +4,7 @@ title: "4.1 - Désactivation de la lecture automatique"
 description: "Critère 4.1 du RGESN : pourquoi et comment désactiver par défaut la lecture automatique des animations, vidéos et sons pour limiter la captation de l'attention et les ressources mobilisées."
 icon: "play_disabled"
 date: "2026-07-15T00:00:00+01:00"
-lastmod: "2026-12-19T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -47,7 +47,7 @@ Ce critère permet de donner le contrôle à l'utilisateur pour limiter l'usage 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Désactiver par défaut le chargement et la lecture automatiques de contenu vidéo et/ou sonores dans les paramètres du service. Si ce n'est pas possible, permettre à l'utilisateur de supprimer ces fonctionnalités avec un bouton ou une interface directement accessible et visible.
+Désactiver par défaut le chargement et la lecture automatiques de contenus vidéo et/ou sonores dans les paramètres du service. Si ce n'est pas possible, permettre à l'utilisateur de supprimer ces fonctionnalités avec un bouton ou une interface directement accessible et visible.
 
 Autant que possible, ne pas utiliser de graphismes animés non contrôlables, ou encore partiellement contrôlables par l'utilisateur (images gif animées notamment). Les fonds vidéo et/ou audio en lecture automatique devront en particulier être évités, s'ils sont à visée purement esthétique.
 

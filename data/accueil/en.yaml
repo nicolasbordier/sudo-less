@@ -1,0 +1,125 @@
+# English version of fr.yaml: same keys, same order
+# Note: Template blocks require a 'weight' parameter so they're correctly ordered on the landing page
+
+# Hero
+hero:
+  enable: true
+  weight: 10
+  template: hero
+
+  badge:
+    text: RGESN v2 — 2024
+    color: success
+    pill: false
+    soft: true
+
+  titleLogo:
+    path: "images/logos"
+    filename: "title_logo.svg"
+    alt: "sudo-less"
+
+  title: "sudo less"
+  subtitle: The practical guide to the **RGESN**, France's ecodesign framework for digital services, criterion by criterion. Tools, methods and case studies to **ecodesign** your digital services. Because the best line of code is the one you don't write.
+
+  image:
+    path: "images"
+    filename: "hero_sudo_less.png"
+    alt: "Ecodesign of digital services"
+    boxShadow: true
+    rounded: true
+
+  ctaButton:
+    icon: eco
+    btnText: "Explore the criteria"
+    url: "docs/rgesn/"
+  cta2Button:
+    icon: code
+    btnText: "Contribute"
+    url: "https://github.com/nicolasbordier/sudo-less"
+
+  info: "78 criteria · 9 themes · 100% actionable"
+
+# Feature Grid
+featureGrid:
+  enable: true
+  weight: 20
+  template: feature grid
+
+  title: Why sudo-less?
+  subtitle: The RGESN is a powerful framework, but it can be hard to put into practice. sudo-less turns it into actionable factsheets, with concrete tools and case studies from the field.
+
+  items:
+    - title: Criterion by criterion
+      icon: checklist
+      description: Each RGESN criterion is broken down into its goal, its practical implementation, the occupations concerned and the testing methods.
+      ctaLink:
+        text: get started
+        url: docs/rgesn/strategie/
+
+    - title: Free tools
+      icon: build
+      description: NumEcoDiag, Empreinte Projet, monACVnumérique… For each criterion, the tools available to move from theory to practice.
+      ctaLink:
+        text: see the tools
+        url: docs/outils/
+
+    - title: Multiple frameworks
+      icon: library_books
+      description: RGESN, AFNOR SPEC 2201, GR491, ISO 20125, RWEB… The bridges between frameworks are mapped out to broaden your approach.
+      ctaLink:
+        text: find out more
+        url: docs/autres-referentiels/
+
+    - title: Case studies
+      icon: groups
+      description: SPOTE, DiaLog, Orange, Digital4Better… Organisations that have taken action share what they have learned.
+      ctaLink:
+        text: read the case studies
+        url: docs/retours-experience/
+
+    - title: For every occupation
+      icon: person
+      description: Project leader, UX designer, developer, CSR manager — each factsheet identifies the occupations concerned, so you know who does what.
+      ctaLink:
+        text: find my role
+        url: docs/
+
+    - title: Open source
+      icon: code
+      description: Code under the MIT licence, content under CC BY-SA 4.0. Contribute, reuse, share — in the spirit of the digital commons.
+      ctaLink:
+        text: contribute
+        url: https://github.com/nicolasbordier/sudo-less
+
+    - title: Ecodesign declaration
+      icon: description
+      description: Learn how to write your ecodesign declaration and calculate your RGESN progress score.
+      ctaLink:
+        text: see the guide
+        url: docs/declaration/
+
+    - title: Sufficiency first
+      icon: eco
+      description: "50 to 80% of features are rarely or never used. The first best practice: question the need before you build."
+      ctaLink:
+        text: criterion 1.1
+        url: docs/rgesn/strategie/1-1_evaluation-utilite/
+
+    - title: Accessible and ecodesigned
+      icon: accessibility
+      description: A light, fast and accessible site, built by applying the recommendations it describes. Walk the talk.
+      ctaLinks:
+        - text: ecodesign declaration
+          url: docs/a-propos/declaration-ecoconception/
+        - text: accessibility statement
+          url: docs/a-propos/declaration-accessibilite/
+
+imageText:
+  enable: false
+  weight: 25
+  template: image text
+
+imageCompare:
+  enable: false
+  weight: 30
+  template: image compare

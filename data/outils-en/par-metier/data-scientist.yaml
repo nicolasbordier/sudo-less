@@ -1,0 +1,48 @@
+# Version anglaise de data/outils/par-metier/data-scientist.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+extra: "Usable by API/code?"
+prioritaires:
+  - outils: [codecarbon]
+    apporte: "Measures the energy and emissions of each training run, to set them against the accuracy obtained. Without read access to the processor's RAPL counters, it falls back on an estimate based on its load, and says so in its log. Useful for criteria [9.2](../../../rgesn/algorithmie/9-2_methode-apprentissage/), [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) and [9.5](../../../rgesn/algorithmie/9-5_frequence-reentrainement/)"
+    extra: "Yes"
+  - outils: [ecologits]
+    apporte: "Estimates the energy and emissions of each response from a language model, based on the number of tokens produced, without counting the tokens read (instructions, documents, history); this is the method used by compar:IA. For a model whose architecture is not published, it returns a range. Useful for criteria [9.6](../../../rgesn/algorithmie/9-6_compression-modeles/) and [9.7](../../../rgesn/algorithmie/9-7_strategie-inference/)"
+    extra: "Yes"
+  - outils: [scikit-learn]
+    apporte: "Provides the simple baseline methods to compare before any neural network (logistic regression, Naive Bayes, decision tree), early stopping of training (`early_stopping=True`) and the plotting of learning curves. Useful for criteria [9.2](../../../rgesn/algorithmie/9-2_methode-apprentissage/), [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) and [9.4](../../../rgesn/algorithmie/9-4_donnees-apprentissage/)"
+    extra: "Yes"
+  - outils: [hub-de-hugging-face]
+    apporte: "Makes it possible to consult the state of the art by task, then to reuse a pre-trained model or open dataset before training or collecting. Useful for criteria [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) and [9.4](../../../rgesn/algorithmie/9-4_donnees-apprentissage/)"
+    extra: "Yes"
+complementaires:
+  - outils: [lora, peft]
+    modele: "{lora}, implemented by {peft} (Hugging Face) among others"
+    categorie: "Partial fine-tuning method"
+    apporte: "Only trains a small part of the parameters of a pre-trained model. For GPT-3, its authors report 10,000 times fewer trainable parameters and 3 times less GPU memory than full fine-tuning. Useful for criteria [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) and [9.5](../../../rgesn/algorithmie/9-5_frequence-reentrainement/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes"
+  - outils: [pytorch, onnx-runtime, llama-cpp, vllm]
+    modele: "{pytorch} / {onnx-runtime} / {llama-cpp} / {vllm}"
+    categorie: "Deployment tools"
+    apporte: "Offer post-training quantisation, to 8 or 4 bits: the simplest compression to try, measuring quality at each step. Useful for criterion [9.6](../../../rgesn/algorithmie/9-6_compression-modeles/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes"
+  - outils: [green-algorithms]
+    apporte: "Estimates the energy and emissions of a computation before launching it, based on the hardware, duration, location and PUE; a page dedicated to AI separates training and inference. Also counts a share of hardware manufacturing, in carbon and mineral resources, which CodeCarbon does not do. Useful for criterion [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/)"
+    extra: "No (web interface)"
+  - outils: [compar-ia]
+    apporte: "Compares the responses of conversational models blind and displays an order of magnitude of the energy of each one, estimated with EcoLogits: a way of checking that a smaller model is sufficient. Useful for criteria [9.1](../../../rgesn/algorithmie/9-1_necessite-entrainement/) and [9.7](../../../rgesn/algorithmie/9-7_strategie-inference/)"
+    extra: "No (web interface)"
+  - outils: [ai-energy-score]
+    apporte: "Compares, task by task, the measured energy of many models on the same graphics card, with a rating from one to five stars: a way of shortlisting a lean model, before checking its quality, about which it says nothing. Its benchmark can also be used to rate your own model. Useful for criterion [9.7](../../../rgesn/algorithmie/9-7_strategie-inference/)"
+    extra: "Yes (benchmark, on a graphics card)"
+  - outils: [recherche-plein-texte-de-postgresql, meilisearch]
+    modele: "{recherche-plein-texte-de-postgresql} / {meilisearch}"
+    categorie: "Alternatives without machine learning"
+    apporte: "Meet a document search need without a model to train. Useful for criterion [9.1](../../../rgesn/algorithmie/9-1_necessite-entrainement/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes"
+  - outils: [cahier-ip9]
+    apporte: "Shows where data protection and digital sufficiency converge, and where they conflict: support for limiting the data collected and training data. Useful for criteria [1.6](../../../rgesn/strategie/1-6_collecte-donnees/) and [9.4](../../../rgesn/algorithmie/9-4_donnees-apprentissage/)"
+    extra: "No (document)"

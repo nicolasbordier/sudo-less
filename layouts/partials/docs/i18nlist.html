@@ -1,0 +1,6 @@
+{{- /* sudo-less : à la place du partial du thème Lotus Docs v0.3.0, qui utilise .Site.Languages, retiré
+       dans Hugo 0.156, et envoie à la racine de la documentation quand la page n'est pas traduite. Ne
+       liste que les traductions de la page (voir top-header.html). */ -}}
+{{- range .Translations }}
+<li><a class="dropdown-item" href="{{ .RelPermalink }}" rel="alternate" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
+{{- end }}

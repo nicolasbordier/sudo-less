@@ -1,0 +1,42 @@
+# Version anglaise de data/outils/par-metier/porteur-de-projet.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool / Method"
+extra: "Format"
+prioritaires:
+  - outils: [arbre-de-decision]
+    modele: "{arbre-de-decision} ([PDF version](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf), Designers Éthiques)"
+    categorie: "Question grid"
+    apporte: "6 criteria to judge whether a digital service meets a real need and creates more value than it destroys"
+    gratuit: "Yes"
+    extra: "Figma or PDF (364 KB)"
+  - outils: [empreinte-projet-niveau-1]
+    apporte: "Builds a consequence tree comparing a “with project” scenario to a “without project” scenario, to identify the risks of rebound effects"
+    extra: "Web tool, no registration"
+  - outils: [afnor-spec-2201, regle-des-3u]
+    modele: "3U rule ({afnor-spec-2201} / [INR](https://en.wiki.isit-europe.org/nr/Useful_Usable_Used))"
+    categorie: "Question grid"
+    apporte: "Checks that a feature is **Useful**, **Usable** and **Used** — otherwise, it is a candidate for removal"
+    gratuit: "Yes"
+    extra: "Summary sheet"
+  - outils: [performancebudget-io]
+    apporte: "Helps to set, before development, quantified technical targets (weight, requests, loading time) that are binding on the team"
+    extra: "Web tool"
+complementaires:
+  - outils: [guide-de-questionnement]
+    apporte: "Opens up a space for discussion within the project team, even before technical scoping, on the meaning and utility of using digital technology"
+    extra: "PDF, 23 pages"
+  - outils: [numecodiag]
+    apporte: "Self-assessment on the 79 criteria of the RGESN (2022 version), generates an HTML badge and a CSV export for the ecodesign declaration"
+    extra: "Browser extension"
+  - outils: [impact-poker]
+    apporte: "Adapts planning poker to impact assessment: during an agile ceremony (refinement, planning), each team member assesses the environmental and/or social impact of a user story before a group discussion — utility is therefore questioned as the work progresses, feature by feature. Useful for criterion [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Workshop"
+  - outils: [tarot-cards-of-tech]
+    apporte: "Reveals the unintended consequences of a product before it is built, across three dimensions (change of scale, uses, equity of access), to anticipate rebound effects from the scoping stage. Useful for criterion [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Cards in PDF"
+  - outils: [monacvnumerique-fr]
+    apporte: "Simplified LCA (screening) of a digital service in a few minutes, based on around ten questions: a first order of magnitude of the impacts, to argue the utility of the service in the light of these impacts. Useful for criterion [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Web tool"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    apporte: "Practical factsheets by segment (hardware, cloud, professional services, software…) with sample clauses and questionnaires that can be reused in calls for tenders; the “<span lang=\"fr\">Prestations intellectuelles</span>” (professional services) factsheet covers the development and application maintenance of a digital service. Useful for criterion [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Website"

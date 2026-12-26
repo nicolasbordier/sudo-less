@@ -4,7 +4,7 @@ title: "Contribuer"
 description: "Comment contribuer à sudo-less.dev : signaler une erreur, proposer un retour d'expérience ou un outil, améliorer une fiche."
 icon: "handshake"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-19T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -40,6 +40,20 @@ Pour ajouter un outil, on l'inscrit au catalogue, puis on ajoute une ligne dans 
 
 ---
 
+## Traduire une page
+
+Les pages en français sont dans `content/`, leur traduction anglaise dans `content-en/`. Une page pas encore traduite reste accessible : les liens des pages anglaises mènent alors à la version française, avec la mention « {{< lang en >}}in French{{< /lang >}} ».
+
+- **Emplacement** : la traduction garde le chemin et le nom de fichier de la page française. L'adresse est donc la même, précédée de `/en/`.
+- **Date** : l'en-tête reprend dans `source_lastmod` la date `lastmod` de la version française traduite, par exemple `source_lastmod: "2026-12-26"`. À chaque publication, la construction du site liste les traductions dont la page française a changé depuis.
+- **Onglets** : chaque onglet traduit reçoit dans `id` le nom de l'onglet français, par exemple `{{%/* tab tabName="Implementation" id="Mise en œuvre" */%}}`. Un lien vers un onglet vaut ainsi dans toutes les langues.
+- **Texte officiel** : les onglets « Fiche RGESN » reprennent mot pour mot la [traduction anglaise de l'Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf). Quand son sens s'écarte du texte français, une note commençant par « {{< lang en >}}Editor's note{{< /lang >}} » le signale.
+- **Citations** : elles sont écrites entre guillemets anglais (“ ”) ; les passages laissés en français sont entourés du shortcode `{{</* lang fr */>}}…{{</* /lang */>}}`.
+
+Les textes de l'interface sont dans `i18n/`, ceux de la page d'accueil dans `data/accueil/` et ceux des tableaux d'outils dans `data/outils-en/`. Ces derniers suivent les fichiers français : le catalogue ne contient que les champs traduits, et chaque page garde les mêmes lignes, dans le même ordre. À chaque publication, la construction du site signale les tableaux dont les lignes ont changé en français.
+
+---
+
 ## Durée de vie des contenus
 
 Un contenu dépassé induit en erreur, et il alourdit le site : chaque page s'ajoute à l'index de recherche et au menu de toutes les autres. Chaque fiche indique la version et la date du critère RGESN qu'elle traite, et chaque page la date de sa dernière mise à jour. Entre deux relectures, les pages s'enrichissent au fil des nouveautés : outils, retours d'expérience, sources.
@@ -66,6 +80,6 @@ Ce projet utilise une double licence :
 | Périmètre | Licence | Fichier |
 |---|---|---|
 | **Code source** (templates, configuration, assets techniques) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Contenu éditorial** (fiches, textes, analyses dans `content/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Contenu éditorial** (fiches, textes, analyses dans `content/` et `content-en/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
 En résumé : vous pouvez librement réutiliser, modifier et redistribuer le code et le contenu, y compris à des fins commerciales, à condition de créditer sudo-less.dev et de partager vos modifications du contenu éditorial sous la même licence CC BY-SA 4.0.

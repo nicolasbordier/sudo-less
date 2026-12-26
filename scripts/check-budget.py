@@ -1,6 +1,6 @@
 """Vérifie que chaque page du site respecte le budget publié dans la page « Empreinte environnementale ».
 
-Usage : python3 scripts/check-budget.py public [--chrome COMMANDE]
+Usage : python3 scripts/check-budget.py public [--chrome COMMANDE] [--jobs N]
 
 À lancer sur le site tel qu'il sera publié, après purge-css.py et subset-icons.py. Le script sert
 le dossier en local, compressé en gzip comme par GitHub Pages, puis ouvre chaque page dans Chrome,
@@ -9,18 +9,23 @@ de requêtes, le poids transféré et le nombre d'éléments du DOM, et échoue 
 budget. Il écrit aussi dans le pied de chaque page son poids et son nombre de requêtes, les plus
 élevés des deux tailles d'écran, pour informer les visiteurs.
 
+Plusieurs Chrome se partagent les pages (--jobs) : par défaut un par processeur, 8 au plus.
+
 Les pages appellent certains fichiers par leur adresse publique (https://…) : Chrome les demande
 au serveur local, sans que la page voie la différence.
 
 Dépendance : websocket-client (pip install websocket-client), et Chrome ou Chromium installé.
 """
 import argparse
+import concurrent.futures
+import glob
 import gzip
 import http.server
 import json
 import math
 import mimetypes
 import os
+import queue
 import re
 import shlex
 import shutil
@@ -52,17 +57,28 @@ SCROLL = """(async () => {
   scrollTo(0, document.documentElement.scrollHeight);
   return true;
 })()"""
+ICONS = "[...document.querySelectorAll('link[rel~=icon]')].map(link => link.href)"
+# Sans effet sur les pages : évite à Chrome des tâches et des téléchargements inutiles ici
+CHROME_FLAGS = ["--disable-extensions", "--disable-background-networking", "--disable-component-update",
+                "--disable-sync", "--disable-default-apps"]
 # Indicateur du pied de page, masqué tant qu'il n'est pas rempli (voir les partials footer.html)
 PAGE_COST = re.compile(r'<span data-page-cost hidden(?:="")?></span>')
+# Unité et nom des requêtes dans chaque langue du site
+COST_WORDS = {"fr": ("Ko", "requête"), "en": ("KB", "request")}
 
 mimetypes.add_type("application/manifest+json", ".webmanifest")
 mimetypes.add_type("font/woff2", ".woff2")
 
 
-def free_port():
-    with socket.socket() as s:
+def free_ports(count):
+    """Ports libres, tous différents : ils sont réservés ensemble avant d'être rendus."""
+    sockets = [socket.socket() for _ in range(count)]
+    for s in sockets:
         s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+    ports = [s.getsockname()[1] for s in sockets]
+    for s in sockets:
+        s.close()
+    return ports
 
 
 def serve(root, prefix):
@@ -115,14 +131,13 @@ def serve(root, prefix):
 class Chrome:
     """Chrome sans interface, piloté par le protocole DevTools."""
 
-    def __init__(self, command, site_origin, local_origin):
+    def __init__(self, command, port, site_origin, local_origin):
         self.site_origin, self.local_origin = site_origin, local_origin
         self.profile = tempfile.mkdtemp()
-        port = free_port()
         self.process = subprocess.Popen(
             shlex.split(command) + ["--headless=new", f"--remote-debugging-port={port}",
                                     f"--user-data-dir={self.profile}", "--no-first-run",
-                                    "--no-default-browser-check", "about:blank"],
+                                    "--no-default-browser-check", *CHROME_FLAGS, "about:blank"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(100):
             try:
@@ -213,6 +228,10 @@ def measure(chrome, url, width, height):
 
     chrome.send("Page.navigate", {"url": url}, s)
     chrome.wait_for(lambda: seen("Page.loadEventFired"), 30)
+    # Chrome demande l'icône de l'onglet après le chargement, plus tard si le processeur est occupé
+    icons = chrome.send("Runtime.evaluate", {"expression": ICONS, "returnByValue": True}, s)["result"]["value"]
+    chrome.wait_for(lambda: not icons or any(p["request"]["url"] in icons
+                                             for p in seen("Network.requestWillBeSent")), 5)
     idle()
     chrome.send("Runtime.evaluate", {"expression": SCROLL, "awaitPromise": True}, s)
     idle()
@@ -224,10 +243,38 @@ def measure(chrome, url, width, height):
     return {"poids": size, "requêtes": len(requests), "DOM": dom}
 
 
+def measure_all(names, base, command, local_origin, jobs):
+    """Mesures de chaque page, une par taille d'écran, réparties entre `jobs` Chrome."""
+    site_origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(base))
+    todo, results = queue.SimpleQueue(), {}
+    for name in names:
+        todo.put(name)
+
+    def work(port):
+        chrome = Chrome(command, port, site_origin, local_origin)
+        try:
+            while True:
+                try:
+                    name = todo.get_nowait()
+                except queue.Empty:
+                    return
+                results[name] = [measure(chrome, base + name, *viewport) for viewport in VIEWPORTS]
+        finally:
+            chrome.close()
+
+    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+        for future in [pool.submit(work, port) for port in free_ports(jobs)]:
+            future.result()
+    return results
+
+
 def site_url(root):
-    """Adresse publique du site, lue dans le sitemap (la plus courte est l'accueil)."""
-    with open(os.path.join(root, "sitemap.xml"), encoding="utf-8") as f:
-        return min(re.findall(r"<loc>([^<]+)</loc>", f.read()), key=len)
+    """Adresse publique du site, lue dans les sitemaps, un par langue (la plus courte est l'accueil)."""
+    urls = []
+    for path in glob.glob(os.path.join(root, "**", "sitemap.xml"), recursive=True):
+        with open(path, encoding="utf-8") as f:
+            urls += [u for u in re.findall(r"<loc>([^<]+)</loc>", f.read()) if not u.endswith(".xml")]
+    return min(urls, key=len)
 
 
 def pages(root):
@@ -245,7 +292,9 @@ def write_cost(root, page, size, requests):
         html = f.read()
     # Arrondi au Ko supérieur : les en-têtes de GitHub Pages ajoutent quelques centaines d'octets
     # au poids mesuré ici
-    text = f" ({math.ceil(size / 1024)} Ko, {requests} requête{'s' if requests > 1 else ''})"
+    lang = re.search(r"<html\b[^>]*\blang=[\"']?([a-z]+)", html, re.I)
+    unit, request = COST_WORDS[lang.group(1) if lang else "fr"]
+    text = f" ({math.ceil(size / 1024)} {unit}, {requests} {request}{'s' if requests > 1 else ''})"
     updated = PAGE_COST.sub(f"<span data-page-cost>{text}</span>", html)
     if updated != html:
         with open(path, "w", encoding="utf-8") as f:
@@ -260,6 +309,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("root", nargs="?", default="public")
     parser.add_argument("--chrome", help="commande qui lance Chrome ou Chromium")
+    parser.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 8),
+                        help="nombre de Chrome lancés en parallèle")
     args = parser.parse_args()
     root = os.path.abspath(args.root)
     command = args.chrome or next((c for c in CHROMES if shutil.which(c)), None)
@@ -267,33 +318,31 @@ def main():
         sys.exit("Chrome ou Chromium introuvable : préciser --chrome")
 
     base = site_url(root)
-    origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(base))
-    prefix = urllib.parse.urlsplit(base).path or "/"
-    server = serve(root, prefix)
-    chrome = Chrome(command, origin, f"http://127.0.0.1:{server.server_address[1]}")
+    server = serve(root, urllib.parse.urlsplit(base).path or "/")
+    names = sorted(pages(root))
+    start = time.time()
+    try:
+        results = measure_all(names, base, command, f"http://127.0.0.1:{server.server_address[1]}", args.jobs)
+    finally:
+        server.shutdown()
+    print(f"{len(names)} pages mesurées en {time.time() - start:.0f} s avec {args.jobs} Chrome")
 
     github = os.environ.get("GITHUB_ACTIONS")
     worst, over = {m: (0, None) for m in BUDGET}, 0
-    try:
-        for page in sorted(pages(root)):
-            results = []
-            for width, height in VIEWPORTS:
-                result = measure(chrome, base + page, width, height)
-                results.append(result)
-                label = f"/{page} ({width} × {height})"
-                for metric, value in result.items():
-                    if value > worst[metric][0]:
-                        worst[metric] = (value, label)
-                exceeded = [m for m in BUDGET if result[m] > BUDGET[m]]
-                if exceeded:
-                    over += 1
-                    detail = ", ".join(f"{m} {show(m, result[m])} (budget {show(m, BUDGET[m])})" for m in exceeded)
-                    print(("::error title=Budget par page dépassé::" if github else "Budget dépassé : ")
-                          + f"{label} : {detail}")
-            write_cost(root, page, max(r["poids"] for r in results), max(r["requêtes"] for r in results))
-    finally:
-        chrome.close()
-        server.shutdown()
+    for name in names:
+        for (width, height), result in zip(VIEWPORTS, results[name]):
+            label = f"/{name} ({width} × {height})"
+            for metric, value in result.items():
+                if value > worst[metric][0]:
+                    worst[metric] = (value, label)
+            exceeded = [m for m in BUDGET if result[m] > BUDGET[m]]
+            if exceeded:
+                over += 1
+                detail = ", ".join(f"{m} {show(m, result[m])} (budget {show(m, BUDGET[m])})" for m in exceeded)
+                print(("::error title=Budget par page dépassé::" if github else "Budget dépassé : ")
+                      + f"{label} : {detail}")
+        # Après toutes les mesures : une page peut en précharger une autre
+        write_cost(root, name, max(r["poids"] for r in results[name]), max(r["requêtes"] for r in results[name]))
 
     lines = [f"| {m} | {show(m, BUDGET[m])} | {show(m, value)} | {label} |" for m, (value, label) in worst.items()]
     print("\n".join(["Maximum mesuré par critère :"] + lines))

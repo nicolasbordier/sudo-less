@@ -1,0 +1,51 @@
+# Version anglaise de data/outils/par-metier/dev-back.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+extra: "Can be integrated into CI/CD?"
+prioritaires:
+  - outils: [scaphandre]
+    apporte: "Real-time power consumption, by host machine and by **process**, exportable to Prometheus/Grafana"
+    extra: "Yes (bare metal, VM, Kubernetes)"
+  - outils: [boaviztapi]
+    apporte: "Manufacturing **and** use footprint (GWP, primary energy, abiotic resources) of a server or cloud instance, based on its type"
+    extra: "Yes (can be queried by code)"
+complementaires:
+  - outils: [greenframe]
+    apporte: "Consumption (CPU, memory, network) of an API scenario replayed in a complete Dockerised stack (API + database)"
+    extra: "Yes — blocks a PR if an emissions threshold is exceeded"
+  - outils: [powerapi]
+    apporte: "Model-based estimate of electricity consumption (no hardware sensor required), at different levels (VM, container, application, process, code) — maintained by Inria/University of Lille"
+    extra: "Yes"
+  - outils: [cloud-carbon-footprint]
+    apporte: "Estimates emissions from billing data, with a unified **multi-cloud** view (AWS, Azure, GCP) and optimisation recommendations"
+    extra: "Yes"
+  - outils: [codecarbon]
+    apporte: "Estimates the CPU, GPU and RAM consumption of a function, marked with a simple `@track_emissions` decorator, and converts it into kg of CO2e according to the carbon intensity of the local power grid — suited to machine learning algorithms, rarely measured in practice. Limited to Python code. Useful for criterion [3.1](../../../rgesn/architecture/3-1_architecture-composants/)"
+    extra: "Yes"
+  - outils: [techempower-framework-benchmarks]
+    apporte: "Compares API frameworks within the same ecosystem (plain text, JSON serialisation, database queries). Useful for criterion [3.1](../../../rgesn/architecture/3-1_architecture-composants/)"
+    extra: "No (reference)"
+  - outils: [python-package-size, dependency-analysis-gradle-plugin]
+    modele: "{python-package-size} / {dependency-analysis-gradle-plugin}"
+    categorie: "Command-line tools"
+    apporte: "python-package-size measures the size on disk of a Python dependency along with its transitive dependencies; the Gradle plugin detects unused or incorrectly declared dependencies and identifies the heaviest ones. Equivalents of Bundlephobia outside the npm ecosystem. Useful for criterion [2.9](../../../rgesn/specifications/2-9_composants-interface/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes"
+  - outils: [ngx-brotli, mod-brotli, encode]
+    modele: "Response compression: {ngx-brotli} (Nginx), {mod-brotli} (Apache), {encode} directive (Caddy), `gzip` and `brotli` on the command line"
+    categorie: "Server modules / precompression tools"
+    apporte: "Compress text resources (HTML, CSS, JavaScript, SVG) on the fly, or only once at deployment for static files (`gzip -k -9`, `brotli -k -q 11`). Nginx only natively offers gzip: Brotli requires the ngx_brotli module. Useful for criterion [6.3](../../../rgesn/frontend/6-3_compression-ressources/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes (server configuration, deployment step)"
+  - outils: [imagemagick]
+    apporte: "Resizes only once, when saving, uploaded images that are too large (`magick upload.jpg -auto-orient -resize '1920x1920>'`): the `>` suffix only reduces those that exceed the limit. Useful for criterion [6.4](../../../rgesn/frontend/6-4_dimensions-images/)"
+    extra: "Yes"
+  - outils: [qpdf, libreoffice, poppler]
+    modele: "{qpdf}, {libreoffice} (command-line export), `pdfinfo` / `pdfimages` ({poppler})"
+    categorie: "Command-line tools"
+    apporte: "LibreOffice exports a tagged, and therefore accessible, PDF, with image compression set at source; qpdf then optimises and linearises it without loss; `pdfinfo` and `pdfimages` check the tagging, linearisation and image resolution. By contrast, Ghostscript removes the tagging. Useful for criterion [5.7](../../../rgesn/contenus/5-7_format-documents/)"
+    gratuit: "Yes (free software)"
+    extra: "Yes"
+  - outils: [creedengo]
+    apporte: "Ecodesign rules for Java, Python, PHP, C# and JavaScript, which flag costly practices in the code at each SonarQube analysis. Useful for criterion [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)"
+    extra: "Yes — through the SonarQube analysis in CI"

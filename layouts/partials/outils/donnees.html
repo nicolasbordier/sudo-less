@@ -1,0 +1,20 @@
+{{- /* sudo-less : données de la rubrique Outils dans la langue du site, retournées sous la forme
+       (dict "catalogue" … "pages" …). Le français est dans data/outils/ ; une autre langue est dans
+       data/outils-<langue>/ : son catalogue ne contient que les champs traduits, complétés par ceux
+       du catalogue français, et ses pages ont les mêmes lignes que les pages françaises. Une page
+       absente est reprise du français. Appelé avec partialCached et la langue en variante. */ -}}
+{{- $fr := hugo.Data.outils }}
+{{- $tr := index hugo.Data (printf "outils-%s" site.Language.Lang) | default dict }}
+{{- $cat := dict }}
+{{- $trCat := index $tr "catalogue" | default dict }}
+{{- range $id, $o := $fr.catalogue }}
+  {{- $cat = merge $cat (dict $id (merge $o (index $trCat $id | default dict))) }}
+{{- end }}
+{{- range $id, $_ := $trCat }}
+  {{- if not (index $fr.catalogue $id) }}{{ errorf "outils : identifiant %q de data/outils-%s absent du catalogue français" $id site.Language.Lang }}{{ end }}
+{{- end }}
+{{- $pages := dict }}
+{{- range $groupe := slice "par-metier" "par-phase-projet" }}
+  {{- $pages = merge $pages (dict $groupe (merge (index $fr $groupe) (index $tr $groupe | default dict))) }}
+{{- end }}
+{{- return (dict "catalogue" $cat "pages" $pages) }}

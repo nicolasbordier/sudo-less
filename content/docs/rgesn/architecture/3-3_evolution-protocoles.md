@@ -4,7 +4,7 @@ title: "3.3 - Évolution technique des protocoles"
 description: "Critère 3.3 du RGESN : pourquoi et comment garantir la pérennité du service face à l'évolution des protocoles réseau (IPv6, HTTPS/TLS, protocoles d'échange de données)."
 icon: "network_check"
 date: "2026-07-14T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -40,7 +40,7 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 
 Le choix des protocoles sous-jacents aux échanges réseaux associés au service numérique développé a un impact sur la sollicitation des infrastructures, mais aussi sur la durée de vie du service numérique. En effet, les évolutions techniques des protocoles non supportées par le service numérique peuvent conduire à des dysfonctionnements de certains modules ou fonctionnalités de celui-ci. Prendre en compte ces risques d'obsolescence pour faire les meilleurs choix en matière de protocole permettra de limiter les mises à jour/modernisations nécessaires, et rendra ainsi le service numérique plus durable et pérenne. L'objectif est donc de limiter l'obsolescence du service induite par l'obsolescence des protocoles utilisés, en tenant compte particulièrement des éléments suivants :
 
-- **Protocole d'adressage** : face à la pénurie d'IPv4 et la généralisation d'IPv6 (à moyen terme, certains accès à internet ne proposeront plus de connectivité IPv4), un service disponible en IPv6 assure sa pérennité. Ce choix permet aussi de limiter le nombre de plateformes nécessaires et la consommation d'énergie associée chez les opérateurs ayant recours à du partage d'IPv4 entre clients. L'IPv6 n'a pas besoin de passer par la plateforme CG-NAT, coûteuse en matériel et en énergie.
+- **Protocole d'adressage** : face à la pénurie d'IPv4 et la généralisation d'IPv6 (à moyen terme, certains accès à internet ne proposeront plus de connectivité IPv4), un service disponible en IPv6 en assure sa pérennité. Ce choix permet aussi de limiter le nombre de plateformes nécessaires et la consommation d'énergie associée chez les opérateurs ayant recours à du partage d'IPv4 entre clients. L'IPv6 n'a pas besoin de passer par la plateforme CG-Nat qui est coûteuse en matériel et en énergie ([voir la présentation vidéo « Adressage et transition IPv6 » de décembre 2023](https://www.dailymotion.com/video/x8qpqtz)).
 - **Protocole de chiffrement/d'authentification** : les navigateurs tendent vers le blocage du protocole HTTP et l'obligation d'utiliser HTTPS, qui devient donc le choix le plus pérenne. En outre, la couche de chiffrement TLS doit être adaptée à l'évolution de ce protocole puisque les anciennes versions de TLS (TLS v1.0 et TLS v1.1) ne sont plus prises en charge par les navigateurs web.
 - **Protocole d'échanges de données** : s'assurer de l'adéquation entre le choix du protocole et le type des contenus échangés.
 

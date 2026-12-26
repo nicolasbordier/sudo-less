@@ -4,7 +4,7 @@ title: "Déclaration d'écoconception"
 description: "Déclaration d'écoconception de sudo-less.dev selon le RGESN 2024 : score d'avancement, résultat de chaque critère et plan d'avancement."
 icon: "fact_check"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-19T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -15,9 +15,9 @@ Cette page est la déclaration d'écoconception propre à **sudo-less.dev**, ré
 |---|---|
 | **Service évalué** | sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
 | **Date de rédaction** | 31 octobre 2026 |
-| **Dernière mise à jour** | 1er novembre 2026 |
+| **Dernière mise à jour** | 26 décembre 2026 |
 | **Référentiel appliqué** | RGESN, version 2024 |
-| **Méthode** | Auto-évaluation par le mainteneur du site, avec des mesures dans Chromium 155 et une évaluation d'empreinte avec l'API Boavizta |
+| **Méthode** | Auto-évaluation par le mainteneur du site, avec des mesures dans Chromium 155 et 159 et une évaluation d'empreinte avec l'API Boavizta |
 | **Contact écoconception** | Le mainteneur du site, par les [issues du dépôt GitHub](https://github.com/nicolasbordier/sudo-less/issues) |
 
 ---
@@ -66,7 +66,7 @@ Les équipes qui débutent en écoconception ne savent pas par où commencer. Le
 1. **L'utilisation du numérique est-elle nécessaire ?** Oui. Les publics visés conçoivent des services numériques, et ce qu'ils cherchent se copie : configurations, commandes, liens vers les sources et les outils. Une page web se corrige à chaque nouvelle version d'un référentiel ou d'un outil, et reste gratuite pour tous.
 2. **Existe-t-il d'autres solutions non numériques ?** La formation et les livres (tableau ci-dessus). Le site ne remplace pas la formation : il la prolonge, quand les questions de mise en œuvre se posent sur le projet.
 3. **Quels sont les réels besoins justifiant la création du service ?** Trouver les bonnes pratiques pertinentes parmi des référentiels qui se recoupent, savoir les mettre en œuvre, et automatiser la mesure. Voir [Publics visés et besoins](#publics-visés-et-besoins).
-4. **La valeur ajoutée du service justifie-t-elle les ressources mobilisées ?** Les ressources sont connues : 1,4 à 1,6 g CO2e par lecture d'une fiche, 14 à 16 kg CO2e par an pour une hypothèse de 10 000 lectures, et le temps du mainteneur. La valeur ajoutée n'est pas mesurée : faute de mesure d'audience, elle s'apprécie à chaque revue annuelle, d'après les retours des participants aux formations, les issues et les retours d'expérience proposés. Si le site cesse d'être utilisé, sa [fin de vie](#maintenance-et-fin-de-vie) est prévue.
+4. **La valeur ajoutée du service justifie-t-elle les ressources mobilisées ?** Les ressources sont connues : 1,6 à 1,8 g CO2e par lecture d'une fiche, 16 à 18 kg CO2e par an pour une hypothèse de 10 000 lectures, et le temps du mainteneur. La valeur ajoutée n'est pas mesurée : faute de mesure d'audience, elle s'apprécie à chaque revue annuelle, d'après les retours des participants aux formations, les issues et les retours d'expérience proposés. Si le site cesse d'être utilisé, sa [fin de vie](#maintenance-et-fin-de-vie) est prévue.
 5. **Est-ce qu'on crée plus de valeur qu'on en détruit ?** Probablement, sans pouvoir le démontrer : le gain dépend de ce que les équipes appliquent ensuite sur leurs propres services, ce qui n'est pas suivi. Les conséquences négatives, effets rebond compris, sont décrites dans l'[arbre des conséquences](../revue-conception/#arbre-des-conséquences).
 6. **Pour chaque fonctionnalité, est-elle vraiment nécessaire ?** La [revue de conception](../revue-conception/) examine sept fonctionnalités. Toutes sont gardées ; la page d'accueil a été allégée, et la recherche ne se charge qu'à la première saisie.
 7. **Que se passerait-il si on ne l'avait pas ?** Les équipes partiraient du PDF du RGESN, chercheraient elles-mêmes les référentiels complémentaires, site par site, et trouveraient seules la configuration, souvent par essais et erreurs. C'est le [scénario de référence](../revue-conception/#scénario-de-référence) de la revue de conception.
@@ -96,47 +96,49 @@ Les équipes qui débutent en écoconception ne savent pas par où commencer. Le
 
 ## Chemins critiques et unités fonctionnelles évalués
 
-Quatre parcours ont été testés le 31 octobre 2026 dans Chromium 155, cache désactivé, page entièrement défilée, sur trois écrans : 1 366 × 768, 1 200 × 720 et 390 × 844 pixels.
+Quatre parcours ont été testés le 26 décembre 2026 dans Chromium 159, en français et en anglais, sur trois écrans : 1 366 × 768, 1 200 × 720 et 390 × 844 pixels. Tous fonctionnent.
 
 1. Arriver sur la page d'accueil.
 2. Ouvrir une fiche RGESN depuis le menu, et passer d'un onglet à l'autre.
 3. Rechercher un terme, ici « cache », et ouvrir un résultat.
 4. Consulter les pages de synthèse « Retours d'expérience » et « Autres référentiels ».
 
+Poids des pages en français, cache désactivé et page entièrement défilée, arrondi au Ko supérieur. Le site construit était servi en local, compressé comme par GitHub Pages. Les pages en anglais correspondantes pèsent un peu moins.
+
 | Page | Requêtes | Poids transféré |
 |---|---:|---:|
-| Accueil | 7 | 44 Ko |
+| Accueil | 7 | 47 Ko |
 | Sommaire de la documentation | 7 | 62 Ko |
-| Fiche [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 73 Ko |
+| Fiche [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 74 Ko |
 | Retours d'expérience | 7 | 71 Ko |
-| Autres référentiels | 7 | 71 Ko |
+| Autres référentiels | 7 | 73 Ko |
 
-Sur une fiche, ce poids se répartit en 22 Ko de HTML, 14 Ko de CSS, 24 Ko de JavaScript (Bootstrap 19 Ko, thème 5 Ko) et 11,3 Ko pour la police d'icônes. La première saisie dans la recherche télécharge en plus la bibliothèque FlexSearch et l'index de recherche : 344 Ko compressés, 1 076 Ko une fois décompressés.
+Sur une fiche, ce poids se répartit en 21 Ko de HTML, 15 Ko de CSS, 24 Ko de JavaScript (Bootstrap 19 Ko, thème 5 Ko) et 12,8 Ko pour la police d'icônes. La première saisie dans la recherche télécharge en plus la bibliothèque FlexSearch et l'index de recherche : 388 Ko compressés, environ 1,2 Mo une fois décompressés (415 Ko et 1,3 Mo en anglais).
 
 ---
 
 ## Empreinte environnementale et budget par page
 
-Détaillés dans la page [Empreinte environnementale du site](../empreinte-environnementale/), évaluée le 1er novembre 2026 :
+Détaillés dans la page [Empreinte environnementale du site](../empreinte-environnementale/), évaluée le 1er novembre 2026 et mise à jour le 26 décembre 2026 :
 
-- **Empreinte** : lire une fiche émet 1,4 à 1,6 g CO2e, à plus de 95 % pour la fabrication du terminal du lecteur ; 14 à 16 kg CO2e par an pour une hypothèse de 10 000 lectures.
-- **Objectifs** : aucune hausse de l'empreinte d'une lecture jusqu'en 2030 ; −50 % par publication d'ici octobre 2027.
+- **Empreinte** : lire une fiche émet 1,6 à 1,8 g CO2e, à plus de 95 % pour la fabrication du terminal du lecteur ; 16 à 18 kg CO2e par an pour une hypothèse de 10 000 lectures.
+- **Objectifs** : 1,8 g CO2e au plus par lecture jusqu'en 2030 ; −50 % par publication d'ici octobre 2027. Le premier a été relevé de 13 % le 26 décembre 2026, car les fiches se sont allongées. L'empreinte d'une publication n'a pas encore baissé ([détail](../empreinte-environnementale/#objectifs)).
 - **Budget par page**, vérifié à chaque publication : 100 Ko transférés, 10 requêtes et 1 500 éléments du DOM au plus.
 
 ---
 
 ## Maintenance et fin de vie
 
-Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements du site. Il est revu chaque année en octobre, avec cette déclaration ; la construction du site signale cette page si elle n'a pas été mise à jour depuis 12 mois.
+Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements du site ; contenus et scripts mis à jour le 26 décembre 2026. Il est revu chaque année en octobre, avec cette déclaration ; la construction du site signale cette page si elle n'a pas été mise à jour depuis 12 mois.
 
 | Élément | État d'utilisation | Maintenance |
 |---|---|---|
 | Fonctionnalités de la [revue de conception](../revue-conception/) : fiches, recherche, pages de synthèse, déclaration, page d'accueil, mode sombre | Utilisées. Faute de mesure d'audience (critère 1.6), leur usage est estimé à chaque revue d'après les tests utilisateurs menés en formation, les issues et les retours reçus. | Une fonctionnalité retirée passe par la revue de conception ; son code et ses fichiers sont supprimés. |
-| Contenus | 129 pages, 27 Mo une fois le site construit | Durée de vie décrite dans la page [Contribuer](../contribuer/#durée-de-vie-des-contenus). |
+| Contenus | 136 pages en français et autant en anglais, 24 Mo une fois le site construit | Durée de vie décrite dans la page [Contribuer](../contribuer/#durée-de-vie-des-contenus). |
 | Production : GitHub Pages | Utilisé | Voir la famille 8. Hébergement. |
 | Construction : GitHub Actions | Utilisé à chaque publication | L'archive de déploiement expire après 1 jour, le cache après 7 jours sans usage, les journaux après 30 jours. |
 | Développement : `hugo server` sur le poste du mainteneur | Utilisé | Pas d'environnement de préproduction. |
-| Outils de construction : Hugo 0.168, Go, Dart Sass 1.105, Python et 6 scripts | Utilisés | Versions fixées dans la construction, mises à jour à chaque revue. |
+| Outils de construction : Hugo 0.168, Go, Dart Sass 1.105, Python et 8 scripts | Utilisés | Versions fixées dans la construction, mises à jour à chaque revue. |
 | Thème Lotus Docs 0.3.0 et Bootstrap 5.3 | Utilisés. La dernière version du thème date d'avril 2026 ; il emploie des fonctions que Hugo a dépréciées, et Bootstrap 5 des règles Sass que Dart Sass 3 supprimera. | À chaque revue, vérifier leur compatibilité avec Hugo et Dart Sass. Si le thème n'est plus maintenu, le figer dans le dépôt ou le remplacer. |
 
 Retirés le 31 octobre 2026, car inutilisés : l'analyse de sécurité GitLab (le dépôt n'est que sur GitHub), l'installation de Node.js dans la construction (aucune dépendance JavaScript), LibSass, remplacé par Dart Sass qui était installé sans servir, les cartes de source du CSS publiées sans utilité (1,7 Mo) et le JavaScript de Bootstrap sur la page d'accueil, qui n'a pas d'onglets.
@@ -163,7 +165,7 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 | [1.2](../../rgesn/strategie/1-2_cibles-utilisatrices/) Cibles utilisatrices | Validé | Publics primaires et secondaires, besoins recueillis auprès d'environ 1 000 participants aux formations du mainteneur depuis 2020, et choix du site qui y répondent : section [Publics visés et besoins](#publics-visés-et-besoins). Les besoins n'ont pas été recueillis lors d'entretiens dédiés. |
 | [1.3](../../rgesn/strategie/1-3_referent-ecoconception/) Référent écoconception | Validé | Contact : le mainteneur du site, par les issues du dépôt GitHub. |
 | [1.4](../../rgesn/strategie/1-4_revue-ecoconception/) Revue d'écoconception | Non validé | Cette déclaration est la première auto-évaluation. La suivante sera réalisée à chaque évolution importante du site, et au plus tard en octobre 2027. Il manque encore des audits de performance réguliers ; des tests de charge n'auraient pas de sens pour un site statique servi par un CDN mutualisé. |
-| [1.5](../../rgesn/strategie/1-5_objectifs-environnementaux/) Objectifs environnementaux | Validé | Empreinte évaluée sur les quatre indicateurs prioritaires, par lecture de fiche, par publication et par an (14 à 16 kg CO2e pour 10 000 lectures, une hypothèse), selon le référentiel de l'ADEME et avec l'API Boavizta. Objectifs : aucune hausse par lecture jusqu'en 2030, −50 % par publication d'ici octobre 2027. Réévaluation chaque année en octobre. Voir la page [Empreinte environnementale du site](../empreinte-environnementale/). L'eau ne couvre que l'électricité, faute de données ouvertes sur la fabrication des terminaux. |
+| [1.5](../../rgesn/strategie/1-5_objectifs-environnementaux/) Objectifs environnementaux | Validé | Empreinte évaluée sur les quatre indicateurs prioritaires, par lecture de fiche, par publication et par an (16 à 18 kg CO2e pour 10 000 lectures, une hypothèse), selon le référentiel de l'ADEME et avec l'API Boavizta. Objectifs : 1,8 g CO2e au plus par lecture jusqu'en 2030 (plafond relevé en décembre 2026), −50 % par publication d'ici octobre 2027. Réévaluation chaque année en octobre. Voir la page [Empreinte environnementale du site](../empreinte-environnementale/). L'eau ne couvre que l'électricité, faute de données ouvertes sur la fabrication des terminaux. |
 | [1.6](../../rgesn/strategie/1-6_collecte-donnees/) Collecte de données | Validé | Le site ne pose aucun cookie et n'a ni mesure d'audience, ni formulaire, ni compte : il ne collecte aucune donnée. GitHub Pages enregistre l'adresse IP des visiteurs « {{< lang en >}}for security purposes{{< /lang >}} » ([documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)). |
 | [1.7](../../rgesn/strategie/1-7_niveau-chiffrement/) Niveau de chiffrement | Non applicable | Aucun chiffrement au-delà du HTTPS. |
 | [1.8](../../rgesn/strategie/1-8_efforts-open-source/) Efforts d'open source | Validé | Code sous licence MIT et contenu sous CC BY-SA 4.0, dans un [dépôt public](https://github.com/nicolasbordier/sudo-less). Le site repose lui-même sur des logiciels libres : Hugo, le thème Lotus Docs, Bootstrap et FlexSearch. |
@@ -178,13 +180,13 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 |---|---|---|
 | [2.1](../../rgesn/specifications/2-1_profils-materiels/) Profils de matériels | Validé | Profil minimal établi par l'analyse du code servi : tout terminal équipé de Chrome ou Edge 88 (janvier 2021), Firefox 89 (juin 2021) ou Safari 15 (septembre 2021), versions imposées par la propriété CSS `aspect-ratio`. La recherche fonctionne dès Chrome 85, Firefox 79 et Safari 14 (2020), à cause de l'opérateur `??=`. Sur iPhone, Safari 15 est disponible dès l'iPhone 6s (2015). Aucune évolution n'est prévue. |
 | [2.2](../../rgesn/specifications/2-2_anciens-terminaux/) Anciens modèles de terminaux | Validé | Testé le 31 octobre 2026 sur un ordinateur de bureau équipé d'un processeur Intel Core i5 760 (2010), sous Linux Mint 22.3 avec Firefox 158 : les parcours essentiels fonctionnent. |
-| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Connexion bas débit | Validé | Débit limité dans Chromium. À 512 kbit/s (latence 100 ms), une fiche s'affiche en 0,8 s, et la recherche donne ses résultats 6,4 s après son ouverture. À 400 kbit/s (latence 400 ms), 1,3 s et 8,2 s. Débit minimum testé : 400 kbit/s. |
+| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Connexion bas débit | Validé | Mesuré le 26 décembre 2026 sur le site en ligne, en français, avec un débit limité dans Chromium. À 512 kbit/s (latence 100 ms), une fiche s'affiche en 0,8 s, et la recherche donne ses résultats 7,1 s après son ouverture. À 400 kbit/s (latence 400 ms), 1,3 s et 9,3 s. Débit minimum testé : 400 kbit/s. |
 | [2.4](../../rgesn/specifications/2-4_anciennes-versions-os/) Anciennes versions d'OS et de navigateurs | Validé | Testé le 31 octobre 2026 sur Chrome 120 (décembre 2023) et Firefox 115 ESR (juillet 2023), dans des versions sans mise à jour automatique : les parcours essentiels fonctionnent. Safari n'a pas encore été testé. Les versions minimales du critère 2.1 restent estimées par l'analyse du code. |
-| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Terminaux d'affichage | Validé | Testé le 31 octobre 2026 sur les 130 pages du site, à 1 200, 768 et 390 pixels de large : aucune page ne déborde, les tableaux larges défilant dans leur propre cadre. Le menu latéral s'ouvre par un bouton et ses rubriques sont des liens : il s'utilise au clavier comme à la souris ou au doigt. |
+| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Terminaux d'affichage | Validé | Testé le 26 décembre 2026 sur les 276 pages du site, en français et en anglais, à 1 200, 768 et 390 pixels de large : aucune page ne déborde, les tableaux larges défilant dans leur propre cadre. Le menu latéral s'ouvre par un bouton et ses rubriques sont des liens : il s'utilise au clavier comme à la souris ou au doigt. |
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Revue de conception et de code | Validé | Revue de conception : l'[arbre des conséquences](../revue-conception/) de chaque fonctionnalité, selon le niveau 1 de la méthode Empreinte Projet de l'ADEME (31 octobre 2026). Revue de code : le mainteneur relit chaque commit, code ou contenu, et chaque contribution externe avant de l'intégrer, selon les points décrits dans la page [Contribuer](../contribuer/). |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Maintenance et décommissionnement | Validé | Inventaire et stratégie dans la section [Maintenance et fin de vie](#maintenance-et-fin-de-vie) : revue chaque année en octobre, avec un rappel automatique ; cinq éléments inutilisés retirés le 31 octobre 2026 ; en fin de vie, dépôt archivé et site dépublié 12 mois plus tard. |
 | [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Fournisseurs | Non validé | Le seul fournisseur, GitHub (hébergement et intégration continue), a été choisi sans critère environnemental documenté. |
-| [2.9](../../rgesn/specifications/2-9_composants-interface/) Composants d'interface prêts à l'emploi | Validé | Le thème Lotus Docs apporte Bootstrap 5, allégé à la construction du site. Depuis le 31 octobre 2026, le CSS est réduit aux règles qui s'appliquent aux pages : 14 Ko compressés sur une fiche, au lieu de 43 Ko. Le JavaScript de Bootstrap (19 Ko) se limite à cinq composants, dont un seul ne sert sur aucune page : l'infobulle. La police d'icônes est réduite aux icônes utilisées (12,9 Ko), et l'index de recherche n'est téléchargé qu'à la demande. |
+| [2.9](../../rgesn/specifications/2-9_composants-interface/) Composants d'interface prêts à l'emploi | Validé | Le thème Lotus Docs apporte Bootstrap 5, allégé à la construction du site. Depuis le 31 octobre 2026, le CSS est réduit aux règles qui s'appliquent aux pages : 15 Ko compressés sur une fiche, au lieu de 43 Ko. Le JavaScript de Bootstrap (19 Ko) se limite à cinq composants, dont un seul ne sert sur aucune page : l'infobulle. La police d'icônes est réduite aux icônes utilisées (12,8 Ko), et l'index de recherche n'est téléchargé qu'à la demande. |
 | [2.10](../../rgesn/specifications/2-10_services-tiers/) Services tiers | Non validé | Deux services tiers : GitHub Pages (hébergement, avec le CDN Fastly) et GitHub Actions (construction du site). Leur avancement sur les critères 1.4 et 1.5 n'a pas été vérifié. |
 
 {{% /tab %}}
@@ -214,14 +216,14 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 | [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Composants natifs | Validé | Liens, listes, tableaux et titres sont en HTML natif. Deux composants reposent sur JavaScript, faute d'équivalent natif : les onglets des fiches (Bootstrap) et la recherche (FlexSearch). |
 | [4.6](../../rgesn/ux-ui/4-6_contenu-porteur-information/) Contenu porteur d'information | Validé | Ni vidéo, ni son, ni animation décorative. |
 | [4.7](../../rgesn/ux-ui/4-7_choix-sobre-format/) Format le plus sobre | Validé | Contenu textuel, sans vidéo, son ni animation. |
-| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Polices de caractères | Validé | Une seule police téléchargée, celle des icônes (12,9 Ko). Le texte utilise les polices du système. |
+| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Polices de caractères | Validé | Une seule police téléchargée, celle des icônes (12,8 Ko). Le texte utilise les polices du système. |
 | [4.9](../../rgesn/ux-ui/4-9_requetes-saisie-utilisateur/) Requêtes lors de la saisie | Validé | La recherche s'exécute dans le navigateur : aucune requête au serveur pendant la saisie, et un seul téléchargement de l'index par page. |
 | [4.10](../../rgesn/ux-ui/4-10_format-saisie/) Format de saisie | Non applicable | Aucun formulaire envoyé au serveur ; le champ de recherche reste local. |
 | [4.11](../../rgesn/ux-ui/4-11_poids-formats-fichiers/) Poids et formats de fichier | Non applicable | Aucun envoi ni téléchargement de fichier. |
-| [4.12](../../rgesn/ux-ui/4-12_impacts-fonctionnalites/) Fonctionnalités à fort impact | Validé | La fonctionnalité la plus lourde, la recherche, annonce son poids dès son ouverture : « La recherche télécharge l'index du site, soit 344 Ko, à la première saisie. » Rien n'est téléchargé avant cette saisie. Ce poids, plus de quatre fois celui d'une page, est recalculé à chaque publication. |
+| [4.12](../../rgesn/ux-ui/4-12_impacts-fonctionnalites/) Fonctionnalités à fort impact | Validé | La fonctionnalité la plus lourde, la recherche, annonce son poids dès son ouverture : « La recherche télécharge l'index du site, soit 388 Ko, à la première saisie. » (415 Ko en anglais). Rien n'est téléchargé avant cette saisie. Ce poids, environ cinq fois celui d'une page, est recalculé à chaque publication. |
 | [4.13](../../rgesn/ux-ui/4-13_notifications/) Notifications | Validé | Aucune notification. |
 | [4.14](../../rgesn/ux-ui/4-14_dark-patterns/) Dark patterns | Validé | Interface relue au regard des exemples de l'article 25 du DSA : ni compte à rebours, ni case précochée, ni bandeau de consentement, ni incitation à s'inscrire. |
-| [4.15](../../rgesn/ux-ui/4-15_controle-usages/) Contrôle des usages et mode sobre | Validé | **Information** : depuis le 1er novembre 2026, chaque fiche affiche sous son titre l'empreinte de sa lecture, à 0,23 g CO2e par minute selon la méthode de la page [Empreinte environnementale du site](../empreinte-environnementale/) ; chaque page affiche en pied de page son poids et son nombre de requêtes. **Mode sobre par défaut** : le site n'a pas de mode distinct, car il est sobre pour tous ses lecteurs. Ses paramètres : un budget de 100 Ko et 10 requêtes par page, vérifié à chaque publication ; aucune vidéo ; une recherche téléchargée seulement à la première saisie, avec son poids annoncé dès son ouverture. **Gains** : une page consultée sans recherche évite 344 Ko, soit au plus 0,004 g CO2e, 0,3 % d'une lecture sur réseau mobile. Aucun mode ne réduirait sensiblement l'empreinte d'une lecture : plus de 95 % vient de la fabrication du terminal, au prorata du temps de lecture, que la page [Contribuer](../contribuer/) limite à 10 minutes par fiche. Le mode sombre n'est pas compté comme mode sobre : il ne réduit pas le poids des pages, et n'économise l'énergie de l'écran que sur un smartphone OLED, de 39 à 47 % à pleine luminosité et de 3 à 9 % entre 30 et 50 %, selon une [étude de l'université Purdue](https://www.purdue.edu/research/features/stories/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think-but-there-are-a-few-silver-linings) (2021). |
+| [4.15](../../rgesn/ux-ui/4-15_controle-usages/) Contrôle des usages et mode sobre | Validé | **Information** : depuis le 1er novembre 2026, chaque fiche affiche sous son titre l'empreinte de sa lecture, à 0,23 g CO2e par minute selon la méthode de la page [Empreinte environnementale du site](../empreinte-environnementale/) ; chaque page affiche en pied de page son poids et son nombre de requêtes. **Mode sobre par défaut** : le site n'a pas de mode distinct, car il est sobre pour tous ses lecteurs. Ses paramètres : un budget de 100 Ko et 10 requêtes par page, vérifié à chaque publication ; aucune vidéo ; une recherche téléchargée seulement à la première saisie, avec son poids annoncé dès son ouverture. **Gains** : une page consultée sans recherche évite 388 Ko, soit au plus 0,004 g CO2e, 0,3 % d'une lecture sur réseau mobile. Aucun mode ne réduirait sensiblement l'empreinte d'une lecture : plus de 95 % vient de la fabrication du terminal, au prorata du temps de lecture, que la page [Contribuer](../contribuer/) limite à 10 minutes par fiche. Le mode sombre n'est pas compté comme mode sobre : il ne réduit pas le poids des pages, et n'économise l'énergie de l'écran que sur un smartphone OLED, de 39 à 47 % à pleine luminosité et de 3 à 9 % entre 30 et 50 %, selon une [étude de l'université Purdue](https://www.purdue.edu/research/features/stories/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think-but-there-are-a-few-silver-linings) (2021). |
 
 {{% /tab %}}
 
@@ -244,8 +246,8 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 
 | Critère | Statut | Justification |
 |---|---|---|
-| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Poids et requêtes par écran | Validé | Budget par page, détaillé dans la page [Empreinte environnementale du site](../empreinte-environnementale/#budget-par-page) : 100 Ko transférés, 10 requêtes et 1 500 éléments au plus, au chargement de la page, recherche non comprise. Toutes les pages le respectent : 73 Ko, 7 requêtes et 1 389 éléments au plus. Il est vérifié à chaque publication : si une page le dépasse, le site n'est pas mis en ligne. |
-| [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Cache côté utilisateur | Validé | À la deuxième visite d'une fiche, les 8 ressources viennent du cache. GitHub Pages fixe la durée de cache à 10 minutes (`max-age=600`) pour tous les fichiers, sans réglage possible. Au-delà, le navigateur revalide chaque fichier, sans le télécharger de nouveau (réponse 304). Les CSS et JavaScript ont un nom qui change avec leur contenu : ils pourraient être gardés bien plus longtemps. |
+| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Poids et requêtes par écran | Validé | Budget par page, détaillé dans la page [Empreinte environnementale du site](../empreinte-environnementale/#budget-par-page) : 100 Ko transférés, 10 requêtes et 1 500 éléments au plus, au chargement de la page, recherche non comprise. Toutes les pages le respectent : 76 Ko, 7 requêtes et 1 160 éléments au plus. Il est vérifié à chaque publication : si une page le dépasse, le site n'est pas mis en ligne. |
+| [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Cache côté utilisateur | Validé | À la deuxième visite d'une fiche, les 7 fichiers viennent du cache. GitHub Pages fixe la durée de cache à 10 minutes (`max-age=600`) pour tous les fichiers, sans réglage possible. Au-delà, le navigateur revalide chaque fichier, sans le télécharger de nouveau (réponse 304). Les CSS et JavaScript ont un nom qui change avec leur contenu : ils pourraient être gardés bien plus longtemps. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression des ressources | Validé | Tous les fichiers texte arrivent compressés en gzip. GitHub Pages ne propose pas Brotli. |
 | [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensions des images | Validé | L'illustration d'accueil existe en quatre largeurs, de 480 à 1 280 pixels, et l'attribut `sizes` indique sa largeur affichée à chaque taille d'écran. Vérifié dans Chromium de 360 à 1 920 pixels de large : en densité 1 et 2, le navigateur charge une version au plus 1,5 fois plus large que l'affichage. Sur un ordinateur de densité 1, elle pèse 17,6 Ko au lieu de 45 Ko. |
 | [6.5](../../rgesn/frontend/6-5_chargement-ressources/) Ressources utiles | Validé | Depuis le 31 octobre 2026, chaque ressource chargée sert sur la page : la bibliothèque de recherche et son index ne se téléchargent qu'à la première saisie, la page d'accueil ne charge plus le JavaScript de Bootstrap, le CSS est réduit aux règles utilisées et la police d'icônes aux icônes utilisées. Seul le module d'infobulle de Bootstrap reste inutilisé, dans un fichier qui sert par ailleurs (critère 2.9). |
@@ -259,7 +261,7 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 | Critère | Statut | Justification |
 |---|---|---|
 | [7.1](../../rgesn/backend/7-1_cache-serveur/) Cache serveur | Validé | Site statique : chaque page est calculée une seule fois, à la construction, puis servie depuis le cache du CDN de GitHub Pages, renouvelé à chaque publication. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Durées de conservation | Validé | Le site ne stocke aucune donnée de visiteur. Les contenus sont relus au plus tard 12 mois après leur dernière mise à jour (critère 5.8). Chez GitHub, l'archive de chaque déploiement expire après 1 jour, le cache de construction après 7 jours sans usage, et les journaux de construction après 30 jours. Le 31 octobre 2026, le site construit pèse 27 Mo, dont 1 Mo d'index de recherche ; ce poids est relevé à chaque mise à jour de cette déclaration. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Durées de conservation | Validé | Le site ne stocke aucune donnée de visiteur. Les contenus sont relus au plus tard 12 mois après leur dernière mise à jour (critère 5.8). Chez GitHub, l'archive de chaque déploiement expire après 1 jour, le cache de construction après 7 jours sans usage, et les journaux de construction après 30 jours. Le 26 décembre 2026, le site construit pèse 24 Mo, dont 2,5 Mo pour les index de recherche des deux langues ; ce poids est relevé à chaque mise à jour de cette déclaration. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Information sur un traitement en cours | Validé | Seul traitement long : le chargement de l'index de recherche. Le message « Chargement de l'index de recherche… » s'affiche, et une saisie pendant le chargement ne relance pas le téléchargement. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Mécanisme de consensus | Non applicable | Aucune blockchain. |
 
@@ -278,7 +280,7 @@ Le site est hébergé par GitHub Pages et servi par le CDN Fastly. Aucune inform
 | [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Électricité renouvelable | Non validé | Information non trouvée pour GitHub Pages. |
 | [8.6](../../rgesn/hebergement/8-6_localisation/) Localisation | Non validé | L'adresse du site est enregistrée par GitHub aux États-Unis. Les pages sont servies par un cache Fastly à Paris, mais l'emplacement des serveurs d'origine n'est pas publié. |
 | [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Chaleur fatale | Non validé | Information non trouvée pour GitHub Pages. |
-| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Données chaudes et froides | Non applicable | Le site construit pèse 27 Mo, loin du seuil de 10 To. |
+| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Données chaudes et froides | Non applicable | Le site construit pèse 24 Mo, loin du seuil de 10 To. |
 | [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Duplication des données | Non validé | Aucun niveau de service défini : la redondance est celle de GitHub. Le site peut être reconstruit à tout moment depuis son dépôt. |
 | [8.10](../../rgesn/hebergement/8-10_decalage-asynchrone/) Calculs asynchrones | Non applicable | Aucun calcul ni transfert asynchrone. La construction du site se lance à chaque publication. |
 

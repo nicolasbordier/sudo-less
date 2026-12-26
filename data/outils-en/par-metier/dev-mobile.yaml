@@ -1,0 +1,60 @@
+# Version anglaise de data/outils/par-metier/dev-mobile.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+extra: "Can be integrated into CI/CD?"
+prioritaires:
+  - outils: [maestro]
+    apporte: "Automates a reproducible user journey on an emulator or real device (Android/iOS)"
+    extra: "Yes"
+  - outils: [flashlight]
+    apporte: "CPU/RAM/FPS performance score; natively supports Maestro flows"
+    extra: "Yes"
+  - outils: [android-vitals]
+    apporte: "Excessive wake-ups, partial wake locks, real data reported from devices in production"
+    extra: "No (native, continuous monitoring)"
+  - outils: [rapport-de-pre-lancement]
+    apporte: "Automatically tests each imported build on a panel of real devices before release"
+    extra: "Yes (on each build)"
+  - outils: [metrickit]
+    apporte: "CPU, memory, network and energy impact, aggregated daily from users' real devices"
+    extra: "No (native, continuous monitoring)"
+  - outils: [profiler-android-studio, power-profiler-xcode]
+    modele: "{profiler-android-studio} / {power-profiler-xcode}"
+    categorie: "Native IDE profiler"
+    apporte: "Local CPU/memory/energy inspection, to investigate a one-off regression"
+    gratuit: "Yes"
+    extra: "No (manual)"
+complementaires:
+  - outils: [greenspector]
+    apporte: "Static audit and dynamic measurement probe on a bench of 100+ real devices (Android/iOS); monitors a performance budget over time"
+    extra: "Yes (Greenspector Studio)"
+  - outils: [proxyman]
+    apporte: "Captures the HTTP/HTTPS traffic of a user journey to quantify its volume of data"
+    extra: "No"
+  - outils: [py-ios-device]
+    apporte: "Scriptable access to Apple's `instruments` protocol (CPU, GPU, memory) without going through the Xcode interface"
+    extra: "Yes"
+  - outils: [pwabuilder, bubblewrap]
+    modele: "{pwabuilder} / {bubblewrap}"
+    categorie: "Open source tools (Microsoft / Google Chrome Labs)"
+    apporte: "Packages an existing Progressive Web App as an application that can be installed from the App Store / Play Store; PWABuilder relies on Bubblewrap for the Play Store"
+    gratuit: "Yes"
+    extra: "No"
+  - outils: [room, workmanager, core-data, background-tasks]
+    modele: "{room} / {workmanager} (Android), {core-data} / {background-tasks} (iOS)"
+    categorie: "Native libraries"
+    apporte: "Keep data already viewed locally so that it can be displayed offline (Room, Core Data), and replay actions performed offline on reconnection using a deferred task (WorkManager, Background Tasks). Useful for criterion [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/)"
+    gratuit: "Yes"
+    extra: "Not applicable (integrated into the application)"
+  - outils: [android-app-bundle, play-feature-delivery, app-thinning]
+    modele: "{android-app-bundle} / {play-feature-delivery}, {app-thinning} (iOS)"
+    categorie: "Native distribution mechanisms"
+    apporte: "Google Play serves APKs optimised for each device, only downloads some modules on demand and only retransmits the modified parts with each update (delta patch); App Thinning only delivers to each device the resources for its configuration (Slicing) and downloads some content as needed (On-Demand Resources). Useful for criterion [3.6](../../../rgesn/architecture/3-6_mises-a-jour-incrementielles/)"
+    gratuit: "Yes"
+    extra: "Yes (on publication)"
+  - outils: [dependency-analysis-gradle-plugin]
+    apporte: "Detects unused, incorrectly declared or non-explicit transitive dependencies, and identifies the heaviest ones using a “dominator tree”. Useful for criterion [2.9](../../../rgesn/specifications/2-9_composants-interface/)"
+    extra: "Yes"
+  - outils: [creedengo]
+    apporte: "Flag in Android and iOS code a sensor or location tracking that is never stopped, or geolocation accuracy that is too high. Useful for criteria [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) and [6.6](../../../rgesn/frontend/6-6_capteurs-terminaux/)"
+    extra: "Yes — through the SonarQube analysis in CI"

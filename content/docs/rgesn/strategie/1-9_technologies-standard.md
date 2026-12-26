@@ -4,7 +4,7 @@ title: "1.9 - Technologies standard et interopérables"
 description: "Critère 1.9 du RGESN : pourquoi privilégier des technologies standard et interopérables (web plutôt que natif) pour lutter contre l'obsolescence des terminaux."
 icon: "integration_instructions"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,25 +38,25 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-L'objectif est de **lutter contre l'obsolescence des équipements induite par le logiciel**. Tout service numérique qui s'attache à être le plus **stable et pérenne dans le temps** permet d'allonger la durée pendant laquelle les terminaux restent utilisables.
+L'objectif est de **lutter contre l'obsolescence des équipements induite par le logiciel**. Tout service numérique qui s'attachera à être le plus **stable et pérenne dans le temps** permettra l'allongement de la durée pendant laquelle les terminaux restent utilisables.
 
-Le recours à de **nouvelles API** ou à de **nouveaux standards non supportés par les terminaux plus anciens** est susceptible de favoriser une obsolescence rapide de ces derniers. L'**interopérabilité des standards** est donc un vecteur pour allonger leur durée d'utilisation et de vie. De même, les **applications natives** peuvent nécessiter les toutes dernières versions d'OS — voire les tout derniers modèles d'équipements — pour fonctionner, ce qui induit une obsolescence matérielle.
+Typiquement, le recours à de **nouvelles interfaces de programmation (API)** ou de **nouveaux standards non supportés par les terminaux plus anciens** sont susceptibles de favoriser une obsolescence rapide des terminaux. Ainsi, l'**interopérabilité des standards** est un vecteur pour allonger la durée d'utilisation et de vie de ces derniers. De même, les **applications natives** peuvent avoir besoin des dernières versions d'OS (système d'exploitation) ou même les dernières versions des équipements pour fonctionner, ce qui induit une obsolescence des matériels.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Évaluer, **bien en amont du développement**, la faisabilité de concevoir le service avec des **technologies standard** (par exemple le web plutôt qu'une application native) pour répondre au besoin des utilisateurs et des métiers. S'assurer également que les **API utilisées sont standard et bien supportées** (API JavaScript des navigateurs web, par exemple).
+Évaluer, **bien en amont du développement**, la faisabilité de concevoir le service avec des **technologies standard** (par exemple, web plutôt que des applications natives) pour répondre au besoin des utilisateurs et des métiers. Il s'agit aussi de s'assurer que les **API utilisées sont standard et bien supportées** (API JavaScript dans les navigateurs web par exemple).
 
-S'appuyer sur des technologies interopérables permet de lutter contre l'**obsolescence logicielle**. De même, construire son service à partir de **composants open source** permet de garder la main sur la maintenance du code utilisé, et donc d'améliorer sa durabilité.
+S'appuyer sur des technologies interopérables permet de lutter contre l'**obsolescence logicielle**. De même, construire son service à partir de **composants open source** permet de garder la main sur la maintenance du code utilisé, par conséquent d'améliorer la durabilité du code et de réduire le risque d'obsolescence induite par le logiciel sur le matériel.
 
-Lorsqu'une **application native est nécessaire** (par exemple pour des traitements de données particulièrement sensibles), s'assurer qu'elle repose sur des standards **compatibles avec les principaux systèmes d'exploitation**.
+Dans le cas où une **application native est nécessaire** (par exemple, si le service numérique nécessite des traitements de données particulièrement sensibles), s'assurer qu'elle utilise des standards **compatibles avec les principaux systèmes d'exploitation**.
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Vérifier que le service numérique est **utilisable par une même interface sur l'ensemble des terminaux pertinents** (par exemple une Web App). Si le service est une application native, évaluer la **nécessité réelle** de ce choix : contraintes techniques ? Matériel cible maîtrisé ?
+Vérifier que le service numérique est **utilisable par une même interface sur l'ensemble des terminaux pertinents** (par exemple : une Web App). Si le service numérique est une application native, évaluer la **nécessité d'avoir choisi de développer une application native** : contraintes techniques, matériel cible maîtrisé ?
 
-Le critère est **validé** si le service s'appuie sur des **standards interopérables communs aux principaux écosystèmes** (terminaux, systèmes d'exploitation, navigateurs…).
+Le critère est **validé** si le service s'appuie sur des **standards interopérables communs aux principaux écosystèmes** (terminaux, systèmes d'exploitation, navigateurs...).
 
 {{% /tab %}}
 {{< /tabs >}}

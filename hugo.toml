@@ -1,6 +1,7 @@
 baseURL = 'https://example.org/'
-locale = 'fr-FR'
 defaultContentLanguage = 'fr'
+# Pas de page /fr/ qui redirige vers l'accueil
+disableDefaultLanguageRedirect = true
 title = 'Sudo Less'
 
 # Attributs de bloc Markdown, comme {.text-end .small} sous un paragraphe : alignent la date de version
@@ -14,21 +15,50 @@ title = 'Sudo Less'
 [markup.goldmark.renderer]
     unsafe = true
 
-# Menu de l'en-tête de l'accueil et de la page 404, qui n'ont ni menu latéral ni recherche :
-# avec le plan du site, deux systèmes de navigation sur chaque page (critère RGAA 12.1)
-[menus]
-    [[menus.primary]]
-        name = "Documentation"
-        url = "docs/"
-        weight = 10
-    [[menus.primary]]
-        name = "Critères RGESN"
-        url = "docs/rgesn/"
-        weight = 20
-    [[menus.primary]]
-        name = "Plan du site"
-        url = "docs/a-propos/plan-du-site/"
-        weight = 30
+# Langues : le français garde ses adresses, les autres langues sont sous /<code>/. Les fichiers et les
+# ancres portent le même nom dans toutes les langues : les liens relatifs restent valables d'une langue à
+# l'autre, et une page pas encore traduite est remplacée par la page française (partial lien.html).
+# menus.primary : menu de l'en-tête de l'accueil et de la page 404, qui n'ont ni menu latéral ni
+# recherche ; avec le plan du site, deux systèmes de navigation sur chaque page (critère RGAA 12.1)
+[languages]
+    [languages.fr]
+        label = "Français"
+        locale = "fr-FR"
+        weight = 1
+        contentDir = "content"
+        [languages.fr.params]
+            description = "Guide pratique du RGESN critère par critère : outils, retours d'expérience et méthodes pour écoconcevoir vos services numériques."
+        [[languages.fr.menus.primary]]
+            name = "Documentation"
+            url = "docs/"
+            weight = 10
+        [[languages.fr.menus.primary]]
+            name = "Critères RGESN"
+            url = "docs/rgesn/"
+            weight = 20
+        [[languages.fr.menus.primary]]
+            name = "Plan du site"
+            url = "docs/a-propos/plan-du-site/"
+            weight = 30
+    [languages.en]
+        label = "English"
+        locale = "en-GB"
+        weight = 2
+        contentDir = "content-en"
+        [languages.en.params]
+            description = "A practical guide to the RGESN, France's ecodesign framework for digital services, criterion by criterion: tools, case studies and methods."
+        [[languages.en.menus.primary]]
+            name = "Documentation"
+            url = "docs/"
+            weight = 10
+        [[languages.en.menus.primary]]
+            name = "RGESN criteria"
+            url = "docs/rgesn/"
+            weight = 20
+        [[languages.en.menus.primary]]
+            name = "Sitemap"
+            url = "docs/a-propos/plan-du-site/"
+            weight = 30
 
 [module]
     [[module.imports]]
@@ -39,8 +69,6 @@ title = 'Sudo Less'
         disable = false
 
 [params]
-    description = "Guide pratique du RGESN critère par critère : outils, retours d'expérience et méthodes pour écoconcevoir vos services numériques."
-
     [params.docs]
         darkMode = true
         sidebarIcons = true

@@ -4,7 +4,7 @@ title: "1.7 - Niveau de chiffrement"
 description: "Critère 1.7 du RGESN : comment choisir un niveau et des mécanismes de chiffrement adaptés aux besoins de sécurité réels, sans surdimensionner leur coût environnemental."
 icon: "encrypted"
 date: "2026-07-03T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,30 +38,27 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Dans la plupart des situations, le recours à des **mécanismes cryptographiques** est absolument essentiel pour protéger les systèmes informatiques ainsi que les données — notamment personnelles — collectées ou traitées. Ces mécanismes ont cependant une **empreinte environnementale à considérer** : le chiffrement augmente la consommation énergétique, d'abord par le calcul nécessaire à l'opération et au déchiffrement, mais aussi par le stockage et la charge des réseaux de communication qu'il génère.
+Dans la plupart des situations, le recours à des **mécanismes cryptographiques** est absolument essentiel pour protéger les systèmes informatiques, ainsi que les données – notamment personnelles – collectées ou traitées. Ces mécanismes ont une **empreinte environnementale à considérer**. Par exemple, le chiffrement augmente automatiquement la consommation énergétique, d'abord par le calcul nécessaire à cette opération et au déchiffrement, mais aussi par le stockage et la charge pour les réseaux de communication. Néanmoins, ils peuvent dans certains cas permettre d'**alléger les systèmes informatiques** (par la compression des archives en parallèle du chiffrement, ou en évitant de conserver ou de faire circuler certains fichiers).
 
-Dans certains cas, le chiffrement peut au contraire **alléger** les systèmes informatiques (compression des archives en parallèle du chiffrement, évitement de la conservation ou de la circulation de certains fichiers). Ce critère vise donc à **minimiser le coût environnemental du chiffrement**, en tenant compte des contraintes de sécurité à respecter — le chiffrement contribuant par ailleurs à réduire le risque de faille et de fuite de données, dont les traitements ultérieurs ont eux aussi une empreinte énergétique.
+Cette pratique vise donc à promouvoir la **minimisation du coût environnemental du chiffrement**, en tenant compte des contraintes de sécurité à respecter. Le chiffrement contribue par ailleurs à la protection et à la sécurité des données, et réduit le risque de faille et de fuite de données, dont les traitements ultérieurs ont une empreinte énergétique.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
 Chercher, pour un **niveau de sécurité donné**, les choix optimaux pour la préservation des ressources :
 
-- En réalisant des **mesures comparatives** de différents algorithmes de chiffrement, afin de sélectionner celui qui introduit la plus faible quantité de ressources processeur pour une performance équivalente ;
-- En évaluant la **pertinence du chiffrement** au regard de la nature des données et des risques associés — ne pas chiffrer par défaut ce qui ne le justifie pas ;
-- Lorsque le chiffrement est retenu, mettre en œuvre, quand cela est possible, un **algorithme et une implémentation qui minimisent l'empreinte environnementale** du service, sans préjudice du niveau de sécurité requis.
+- En réalisant des **mesures comparatives** de différents algorithmes de chiffrement, afin de sélectionner celui qui introduit la plus faible quantité de ressources processeurs pour une même performance ;
+- En évaluant la **pertinence du chiffrement** au regard de la nature des données et des risques associés ;
+- Dans le cas où le chiffrement est envisagé, mettre en œuvre, quand cela est possible, **un algorithme et une implémentation qui minimisent l'empreinte environnementale du service** (sans préjudice du niveau de sécurité requis).
 
-Privilégier des mécanismes cryptographiques permettant de **générer des preuves sans nécessiter de conserver ou de divulguer le fichier à prouver** (ex. preuve de fourniture de pièce d'identité). Conserver des **archives chiffrées et compressées** plutôt que des fichiers chiffrés isolés (des outils gratuits comme 7-Zip ou Zed! fonctionnent sur ce principe).
+Avoir recours à des mécanismes cryptographiques qui permettent de **générer des preuves sans nécessité de conserver ou de divulguer le fichier à prouver** (par exemple : preuve de fourniture de pièce d'identité, etc.).
+
+Conserver des **archives chiffrées et compressées** (des outils gratuits comme 7zip ou Zed! fonctionnent sur ce principe).
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Si le service repose sur des **mécanismes de chiffrement**, documenter dans la **déclaration d'écoconception** du service la **pertinence du choix de mise en œuvre** des mécanismes cryptographiques, au regard :
-
-- des **risques de sécurité informatique** propres au service ;
-- de la **minimisation de l'empreinte environnementale** associée à ce choix.
-
-Le critère est **non applicable** si le service n'a pas recours à un mécanisme de chiffrement au-delà du chiffrement du transport standard (HTTPS).
+Si le service repose sur des **mécanismes de chiffrement**, documenter dans la **déclaration d'écoconception** du service la **pertinence du choix de mise en œuvre** des mécanismes cryptographiques en fonction des **risques de sécurité informatique** du service et de la **minimisation de l'empreinte environnementale** associée.
 
 {{% /tab %}}
 {{< /tabs >}}

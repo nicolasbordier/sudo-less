@@ -2,10 +2,10 @@
        (critère RGAA 8.7) et <div> à la place de l'élément inconnu <toc> (critère 8.2). Zone de
        navigation nommée, pour la distinguer du menu et du fil d'Ariane (critère 12.6). */ -}}
 <div class="docs-toc-content">
-    <div class="fw-bold text-uppercase mb-2">Sur cette page</div>
+    <div class="fw-bold text-uppercase mb-2">{{ i18n "on_this_page" }}</div>
     {{ if eq .Site.Params.docs.scrollSpy true -}}
-        {{ .TableOfContents | replaceRE "<nav id=\"TableOfContents\">" "<nav id=\"toc\" aria-label=\"Sur cette page\">" | safeHTML }}
+        {{ .TableOfContents | replaceRE "<nav id=\"TableOfContents\">" (printf "<nav id=\"toc\" aria-label=\"%s\">" (i18n "on_this_page")) | safeHTML }}
     {{ else -}}
-        {{ .TableOfContents | replaceRE "<nav id=\"TableOfContents\">" "<nav id=\"TableOfContents\" aria-label=\"Sur cette page\">" | safeHTML }}
+        {{ .TableOfContents | replaceRE "<nav id=\"TableOfContents\">" (printf "<nav id=\"TableOfContents\" aria-label=\"%s\">" (i18n "on_this_page")) | safeHTML }}
     {{ end -}}
 </div>

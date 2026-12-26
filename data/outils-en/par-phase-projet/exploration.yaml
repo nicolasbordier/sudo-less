@@ -1,0 +1,79 @@
+# Version anglaise de data/outils/par-phase-projet/exploration.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+prioritaires:
+  - outils: [guide-d-ecoconception-des-designers-ethiques, arbre-de-decision]
+    modele: "{guide-d-ecoconception-des-designers-ethiques|Ecodesign guide} and {arbre-de-decision|decision tree} (Designers Éthiques)"
+    critere: "1.1"
+    role: "Project leader / UX Designer"
+    apporte: "The guide questions the relevance of the need and helps to define the minimum functional scope; the decision tree gives 6 criteria to judge whether the service meets a real need and creates more value than it destroys"
+    gratuit: "Yes"
+  - outils: [ecosimulateur]
+    critere: "1.1"
+    role: "UX Designer"
+    apporte: "Predicts the EcoIndex score of a Figma mock-up in real time, before any development"
+  - outils: [empreinte-projet-niveau-1]
+    critere: "1.1"
+    role: "Project leader"
+    apporte: "Consequence tree comparing a “with” and a “without” project scenario, to identify the risks of rebound effects"
+  - outils: [afnor-spec-2201]
+    modele: "3U rule ({afnor-spec-2201})"
+    critere: "1.1"
+    role: "Project leader"
+    apporte: "Checks that a feature is Useful, Usable and Used"
+    gratuit: "Yes"
+  - outils: [formations-designgouv]
+    critere: "1.2"
+    role: "UX Designer"
+    apporte: "User research, proto-personas, prioritisation of the segments to study"
+  - outils: [performancebudget-io]
+    critere: "1.5"
+    role: "Project leader"
+    apporte: "Sets quantified technical targets before development, binding on the team"
+  - outils: [barometre-du-numerique]
+    critere: "2.1"
+    role: "IT Manager / CSR manager"
+    apporte: "Annual snapshot of the equipment actually in use in France, as open data, to define a realistic hardware profile rather than relying on the latest models"
+complementaires:
+  - outils: [guide-de-questionnement]
+    critere: "1.1"
+    role: "Project leader"
+    apporte: "Opens up a space for team discussion on the meaning and utility of using digital technology"
+  - outils: [numecodiag]
+    critere: "1.1 (transverse)"
+    role: "Project leader / CSR"
+    apporte: "Self-assessment on the 79 RGESN criteria (2022 version), badge and export for the declaration"
+  - outils: [impact-poker]
+    critere: "1.1"
+    role: "Project team"
+    apporte: "Planning poker applied to the environmental and social impact of each user story, during agile ceremonies"
+  - outils: [tarot-cards-of-tech]
+    critere: "1.1"
+    role: "Project team / UX Designer"
+    apporte: "Deck of cards that reveals, from the scoping stage, the unintended consequences of a product"
+  - outils: [monacvnumerique-fr]
+    critere: "1.1"
+    role: "Project leader"
+    apporte: "Simplified LCA in around ten questions, for a first order of magnitude of the service's impacts"
+  - outils: [numecoeval]
+    critere: "1.1"
+    role: "CSR manager"
+    apporte: "Environmental footprint of a complete information system (equipment, VMs, applications), better suited to an information system than to a single service"
+  - outils: [commando-ux]
+    critere: "1.2"
+    role: "UX Designer"
+    apporte: "Free support from user research experts, for French public administration teams"
+  - outils: [referentiel-de-competences-numerique-eco-responsable]
+    critere: "1.3"
+    role: "CSR manager"
+    apporte: "Grid of 9 areas over 5 levels to assess a team's skills objectively and draw up a supervisor's job description"
+  - outils: [serie-referents]
+    critere: "1.3"
+    role: "CSR manager"
+    apporte: "Videos in which ministerial supervisors describe their role and the actions carried out, to frame the remit of an ecodesign supervisor"
+  - outils: [science-based-targets-initiative, itu-t-l-1470]
+    modele: "{science-based-targets-initiative} + {itu-t-l-1470}"
+    critere: "1.5"
+    role: "CSR manager"
+    apporte: "Aligns reduction goals with a recognised climate trajectory"
+    gratuit: "Yes"

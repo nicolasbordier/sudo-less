@@ -9,16 +9,16 @@
                         {{ replace $.Site.Params.footer.copyright $yearToken (string (now.Format "2006")) | markdownify }}
                         ·
                         {{- /* sudo-less : licences du code (MIT) et du contenu (CC BY-SA 4.0), détaillées dans la page Contribuer */}}
-                        <a href="{{ "docs/a-propos/contribuer/#licences" | relURL }}" style="white-space: nowrap;">Open source</a>
+                        {{ with partial "lien.html" "docs/a-propos/contribuer/#licences" }}<a href="{{ .href }}"{{ with .lang }} hreflang="{{ . }}"{{ end }} style="white-space: nowrap;">{{ i18n "open_source" }}{{ .note }}</a>{{ end }}
                         ·
                         {{- /* sudo-less : plan du site, second système de navigation de chaque page (critère RGAA 12.1) */}}
-                        <a href="{{ "docs/a-propos/plan-du-site/" | relURL }}" style="white-space: nowrap;">Plan du site</a>
+                        {{ with partial "lien.html" "docs/a-propos/plan-du-site/" }}<a href="{{ .href }}"{{ with .lang }} hreflang="{{ . }}"{{ end }} style="white-space: nowrap;">{{ i18n "sitemap" }}{{ .note }}</a>{{ end }}
                         ·
-                        {{- /* sudo-less : mention obligatoire du RGAA, à mettre à jour avec l'état de conformité de la déclaration */}}
-                        <a href="{{ "docs/a-propos/declaration-accessibilite/" | relURL }}" style="white-space: nowrap;">Accessibilité : totalement conforme</a>
+                        {{- /* sudo-less : mention obligatoire du RGAA, à mettre à jour dans i18n/ avec l'état de conformité de la déclaration */}}
+                        {{ with partial "lien.html" "docs/a-propos/declaration-accessibilite/" }}<a href="{{ .href }}"{{ with .lang }} hreflang="{{ . }}"{{ end }} style="white-space: nowrap;">{{ i18n "accessibility" }}{{ .note }}</a>{{ end }}
                         ·
                         {{- /* sudo-less : lien vers la déclaration d'écoconception ; poids et requêtes de la page, écrits à la publication par scripts/check-budget.py */}}
-                        <a href="{{ "docs/a-propos/declaration-ecoconception/" | relURL }}" style="white-space: nowrap;">Écoconçu<span data-page-cost hidden></span></a>
+                        {{ with partial "lien.html" "docs/a-propos/declaration-ecoconception/" }}<a href="{{ .href }}"{{ with .lang }} hreflang="{{ . }}"{{ end }} style="white-space: nowrap;">{{ i18n "ecodesigned" }}<span data-page-cost hidden></span>{{ .note }}</a>{{ end }}
                     </p>
                 </div>
             </div><!--end col-->

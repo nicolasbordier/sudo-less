@@ -1,0 +1,6 @@
+{{- /* sudo-less : versions de la page dans les autres langues, pour les moteurs de recherche */ -}}
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}

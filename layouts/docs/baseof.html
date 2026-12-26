@@ -15,7 +15,7 @@
 <html lang="{{ site.LanguageCode }}">
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head.html") . -}}
     <body>
-        <a class="visually-hidden-focusable skip-link" href="#contenu">Aller au contenu</a>
+        <a class="visually-hidden-focusable skip-link" href="#contenu">{{ i18n "skip_link" }}</a>
         <div class="content">
             <div class="page-wrapper toggled">
                 {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "sidebar.html") . -}}
@@ -48,7 +48,7 @@
                                         {{ if site.Params.docs.tocMobile | default true }}
                                         <div class="docs-toc-mobile {{ if not $hasToc }}d-none {{ end }}d-print-none d-xl-none">
                                             <button id="toc-dropdown-btn" class="btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-offset="0,0" aria-expanded="false">
-                                                Sommaire de la page
+                                                {{ i18n "toc_mobile" }}
                                             </button>
                                             {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "toc-mobile.html") . -}}
                                         </div>
@@ -87,7 +87,7 @@
 
         {{ if site.Params.docs.backToTop | default true }}
         <!-- Back to top -->
-        <button onclick="topFunction()" id="back-to-top" type="button" aria-label="Revenir en haut de la page" class="back-to-top fs-5"><svg width="24" height="24" aria-hidden="true" focusable="false"><path d="M12,10.224l-6.3,6.3L4.32,15.152,12,7.472l7.68,7.68L18.3,16.528Z" style="fill:#fff"/></svg></button>
+        <button onclick="topFunction()" id="back-to-top" type="button" aria-label="{{ i18n "back_to_top" }}" class="back-to-top fs-5"><svg width="24" height="24" aria-hidden="true" focusable="false"><path d="M12,10.224l-6.3,6.3L4.32,15.152,12,7.472l7.68,7.68L18.3,16.528Z" style="fill:#fff"/></svg></button>
         <!-- Back to top -->
         {{ end }}
 

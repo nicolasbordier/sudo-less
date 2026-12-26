@@ -4,7 +4,7 @@ title: "4.4 - Décision de l'utilisateur sur l'activation d'un service tiers"
 description: "Critère 4.4 du RGESN : pourquoi et comment laisser l'utilisateur décider de l'activation d'un service tiers, plutôt que de le charger systématiquement par défaut."
 icon: "cookie"
 date: "2026-07-16T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,7 +38,7 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Limiter le chargement de services tiers non nécessaires au bon fonctionnement du service. Par exemple, sans activation des cookies, certains lecteurs vidéo sont désactivés et en attente de consentement pour le visionnage la vidéo.
+Limiter le chargement de services tiers non nécessaires au bon fonctionnement du service. Par exemple, sans activation des cookies, certains lecteurs vidéo sont désactivés et en attente de consentement pour le visionnage de la vidéo.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}

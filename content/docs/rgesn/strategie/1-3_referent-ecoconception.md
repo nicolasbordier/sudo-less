@@ -4,7 +4,7 @@ title: "1.3 - Référent écoconception"
 description: "Critère 1.3 du RGESN : pourquoi et comment désigner un ou plusieurs référents en écoconception numérique au sein d'un projet ou d'une organisation."
 icon: "badge"
 date: "2025-12-21T13:29:09+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -59,7 +59,7 @@ Il **vérifie que les équipes** impliquées dans la conception du service numé
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Vérifier le nom du ou des référents et les **certifications ou qualifications obtenues**.
+Vérifier les noms du ou des référents et les **certifications ou qualifications obtenues**.
 
 Le référent pourra notamment être chargé du suivi de la mise en œuvre du référentiel général de l’écoconception des services numériques.
 

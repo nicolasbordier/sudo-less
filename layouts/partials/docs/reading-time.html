@@ -13,8 +13,8 @@
 {{- $minutes := int (math.Max 1 (math.Round (add (div (float (sub $mots $code)) 230) (div (float $code) 600)))) -}}
 <p class="reading-time mb-2 opacity-85">
     <span class="material-icons size-20 align-text-bottom opacity-75" aria-hidden="true">schedule</span>
-    Temps de lecture : environ {{ $minutes }} minute{{ if gt $minutes 1 }}s{{ end }}
-    {{- with site.Params.footprint.gco2ePerMinute }}, soit environ <a href="{{ "docs/a-propos/empreinte-environnementale/" | relURL }}">{{ replace (printf "%.1f" (mul $minutes .)) "." "," }}&nbsp;g CO2e</a>{{ end }}
+    {{ i18n "reading_time" $minutes }}
+    {{- with site.Params.footprint.gco2ePerMinute }}, {{ i18n "reading_footprint" }} {{ $g := lang.FormatNumber 1 (mul $minutes .) }}{{ with partial "lien.html" "docs/a-propos/empreinte-environnementale/" }}<a href="{{ .href }}"{{ with .lang }} hreflang="{{ . }}"{{ end }}>{{ $g }}&nbsp;g CO2e</a>{{ .note }}{{ end }}{{ end }}
 </p>
 {{- end -}}
 {{- end -}}

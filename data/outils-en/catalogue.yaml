@@ -1,0 +1,546 @@
+# Version anglaise du catalogue data/outils/catalogue.yaml : seulement les champs qui diffèrent
+# (nom, precision, url, categorie, gratuit, statut). Le reste est repris du catalogue français.
+
+7-zip:
+  categorie: "Encryption software"
+afnor-spec-2201:
+  url: "https://www.boutique.afnor.org/en-gb/standard/afnor-spec-2201/ecoresponsible-digital-services/fa203506/323315"
+  categorie: "Question grid"
+ai-energy-score:
+  categorie: "Online ranking and open source benchmark"
+  gratuit: "Yes"
+android-app-bundle:
+  categorie: "Native distribution mechanisms"
+android-vitals:
+  categorie: "Built into Play Console"
+  gratuit: "Yes"
+ansible:
+  categorie: "On-demand environments"
+app-thinning:
+  categorie: "Native distribution mechanisms"
+arbre-de-decision:
+  nom: "Decision tree"
+  categorie: "Question grid"
+astro:
+  categorie: "Static site generators"
+avifenc:
+  categorie: "Command-line tools"
+aws:
+  categorie: "Provider dashboards"
+aws-auto-scaling:
+  categorie: "Autoscaling"
+aws-compute-optimizer:
+  categorie: "Native provider recommendations"
+aws-trusted-advisor:
+  categorie: "Native provider recommendations"
+azure:
+  categorie: "Provider dashboards"
+azure-advisor:
+  categorie: "Native provider recommendations"
+azure-devtest-labs:
+  categorie: "Scheduled shutdown and restart"
+background-tasks:
+  categorie: "Native libraries"
+backstage:
+  gratuit: "Yes"
+barometre-du-numerique:
+  nom: "French Digital Barometer"
+  precision: "Arcep, CRÉDOC, ANCT, Arcom; in French"
+  categorie: "Annual survey, open data"
+  gratuit: "Yes"
+baseline:
+  categorie: "Compatibility reference"
+blue-angel:
+  categorie: "Labels verified by a third party"
+boaviztapi:
+  categorie: "Open API"
+  gratuit: "Yes"
+browserslist:
+  categorie: "Configuration file"
+  gratuit: "Yes (open source)"
+browserstack:
+  categorie: "Remote access to real devices"
+  gratuit: "No (paid)"
+bsdiff:
+  categorie: "Binary differencing algorithms"
+bubblewrap:
+  categorie: "Open source tools (Microsoft / Google Chrome Labs)"
+bundlephobia:
+  categorie: "Online tool / VS Code extension"
+cahier-ip9:
+  nom: "Cahier IP no. 9, “<span lang=\"fr\">Données, empreinte et libertés</span>”"
+  precision: "LINC, CNIL; in French"
+  categorie: "Summary guide"
+  gratuit: "Yes"
+can-i-use:
+  categorie: "Compatibility reference"
+cloud-carbon-footprint:
+  categorie: "Open source dashboard"
+  gratuit: "Yes"
+cloud-scanner:
+  categorie: "Open source tool"
+  gratuit: "Yes"
+cloudflare-turnstile:
+  categorie: "Replacement scripts and services"
+codecarbon:
+  categorie: "Open source Python package"
+  gratuit: "Yes"
+commando-ux:
+  categorie: "Support"
+  gratuit: "Yes"
+compar-ia:
+  precision: "French Ministry of Culture"
+  categorie: "Online comparison tool"
+  gratuit: "Yes"
+core-data:
+  categorie: "Native libraries"
+core-web-vitals:
+  categorie: "Google metrics"
+courgette:
+  categorie: "Binary differencing algorithms"
+creedengo:
+  categorie: "Open source static analysis rules (SonarQube)"
+  gratuit: "Yes (GPL v3 licence)"
+cssnano:
+  categorie: "Minifiers (JS, CSS, SVG, HTML)"
+cwebp:
+  categorie: "Command-line tools"
+dailyclean:
+  categorie: "Scheduled shutdown and restart"
+datavizta:
+  categorie: "Exploration dashboard"
+  gratuit: "Yes"
+dcfootprint:
+  categorie: "Open source calculator"
+  gratuit: "Yes (AGPL licence)"
+dcwatch:
+  categorie: "Calculator and open database"
+dependency-analysis-gradle-plugin:
+  categorie: "Open source Gradle plugin"
+  gratuit: "Yes"
+e-os:
+  categorie: "Open source mobile OS"
+ecoindex-badge:
+  categorie: "Badge to embed in pages"
+  gratuit: "Yes (CC BY-NC-ND 3.0 licence, non-commercial use)"
+ecoindex-cli:
+  gratuit: "Yes (CC BY-NC-ND 3.0 licence, non-commercial use)"
+ecoindex-fr:
+  categorie: "Online tool"
+  gratuit: "Yes"
+ecologits:
+  categorie: "Open source Python library"
+  gratuit: "Yes"
+ecosimulateur:
+  categorie: "Figma plugin"
+  gratuit: "Yes"
+ecosonar:
+  categorie: "SonarQube plugin"
+  gratuit: "Yes (open source)"
+ecovadis:
+  categorie: "CSR rating platform (commercial)"
+  gratuit: "No"
+electricity-maps:
+  categorie: "Electricity carbon intensity data"
+  gratuit: "Free map; paid API (from €2,500 per year and per country)"
+eleventy:
+  categorie: "Static site generators"
+emmabuntus:
+  categorie: "Free GNU/Linux distribution"
+  gratuit: "Yes"
+empreinte-projet-niveau-1:
+  nom: "Empreinte Projet level 1"
+  precision: "ADEME, in French"
+  categorie: "Online tool"
+  gratuit: "Yes"
+encode:
+  categorie: "Server modules / precompression tools"
+endoflife-date:
+  categorie: "Community database"
+  gratuit: "Yes"
+epeat:
+  categorie: "Labels verified by a third party"
+esbuild:
+  categorie: "Minifiers (JS, CSS, SVG, HTML)"
+esphome:
+  categorie: "Free firmware and hub"
+exemple-de-declaration-d-ecoconception:
+  nom: "Sample ecodesign declaration"
+  url: "https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.docx"
+  categorie: "Written template"
+  gratuit: "Yes"
+ffmpeg:
+  precision: "with `ffprobe`"
+  categorie: "Command-line tool"
+  gratuit: "Yes (open source)"
+flashlight:
+  categorie: "Open source CLI (BAM.tech)"
+  gratuit: "Yes"
+formations-designgouv:
+  nom: "DesignGouv training courses"
+  categorie: "Free training courses"
+  gratuit: "Yes"
+fruggr:
+  url: "https://www.fruggr.io/en/"
+  categorie: "SaaS platform"
+  gratuit: "No (limited trial)"
+fsc:
+  categorie: "Labels verified by a third party"
+gcp-recommender:
+  categorie: "Native provider recommendations"
+glpi:
+  categorie: "Open source CMDB"
+glyphhanger:
+  categorie: "Reference / command-line tools"
+google-cloud:
+  categorie: "Provider dashboards"
+gov-uk-design-system:
+  categorie: "Public design systems"
+gr491:
+  url: "https://gr491.isit-europe.org/en/"
+  categorie: "Question grid"
+grafana-tempo:
+  categorie: "Distributed tracing"
+green-algorithms:
+  precision: "University of Cambridge"
+  categorie: "Online calculator"
+  gratuit: "Yes"
+greenframe:
+  categorie: "Open source CLI"
+  gratuit: "Yes (CLI)"
+  statut: "Project at a standstill: no changes to its code since August 2024, to be checked before integrating it into CI"
+greenit-analysis:
+  categorie: "Browser extension"
+  gratuit: "Yes"
+greenspector:
+  categorie: "Commercial solution (lab + Studio)"
+  gratuit: "No"
+guide-anssi-pg-083:
+  nom: "ANSSI-PG-083 guide"
+  categorie: "Official framework"
+  gratuit: "Yes"
+guide-d-ecoconception-des-designers-ethiques:
+  nom: "Designers Éthiques ecodesign guide"
+  url: "https://designersethiques.org/en/topics/eco-design/eco-design-guide-for-digital-services"
+  categorie: "Methodology + decision tree"
+  gratuit: "Yes"
+guide-de-questionnement:
+  nom: "Questioning guide"
+  precision: "ADEME / Ouishare, in French"
+  categorie: "Workshop guide"
+  gratuit: "Yes (registration required)"
+guide-des-licences-libres:
+  nom: "Guide to open source licences"
+  precision: "DINUM, in French"
+  categorie: "Reference guide"
+  gratuit: "Yes"
+guide-pratique-pour-des-achats-numeriques-responsables:
+  nom: "Practical guide to sustainable digital procurement"
+  precision: "French State Procurement Department, INR, DINUM…; in French"
+  categorie: "Guide with factsheets by purchasing segment"
+  gratuit: "Yes"
+handbrake:
+  categorie: "Free video encoding software"
+  gratuit: "Yes"
+hcaptcha:
+  categorie: "Replacement scripts and services"
+hls-js:
+  categorie: "JavaScript video playback library (HLS)"
+  gratuit: "Yes (open source)"
+home-assistant:
+  categorie: "Free firmware and hub"
+horizontal-pod-autoscaler:
+  categorie: "Autoscaling"
+html-minifier:
+  gratuit: "Yes (MIT licence)"
+http-archive:
+  categorie: "Dataset / reports"
+  gratuit: "Yes"
+hub-de-hugging-face:
+  nom: "Hugging Face Hub"
+  categorie: "Catalogue of models and datasets"
+  gratuit: "Yes (browsing and download)"
+hugo:
+  categorie: "Static site generators"
+ibm-turbonomic:
+  categorie: "Commercial platform"
+  gratuit: "No"
+imagemagick:
+  categorie: "Command-line tool"
+  gratuit: "Yes (open source)"
+impact-co2:
+  precision: "ADEME, in French"
+  categorie: "Online calculator"
+  gratuit: "Yes"
+impact-poker:
+  categorie: "Agile workshop"
+  gratuit: "Yes (CC BY-SA)"
+import-cost:
+  categorie: "Online tool / VS Code extension"
+imprim-vert:
+  categorie: "Labels verified by a third party"
+instance-scheduler-on-aws:
+  categorie: "Scheduled shutdown and restart"
+itop:
+  categorie: "Open source CMDB"
+itu-t-l-1470:
+  categorie: "Climate trajectory"
+jaeger:
+  categorie: "Distributed tracing"
+keda:
+  categorie: "Autoscaling"
+keep-a-changelog:
+  url: "https://keepachangelog.com/en/1.1.0/"
+kepler:
+  categorie: "Prometheus exporter"
+  gratuit: "Yes"
+kube-green:
+  categorie: "Open source Kubernetes operator"
+  gratuit: "Yes (MIT licence)"
+libreoffice:
+  categorie: "Command-line tools"
+lighthouse:
+  categorie: "Integrated audit (DevTools / CLI)"
+lighthouse-ci:
+  categorie: "Audit integrated into CI"
+  gratuit: "Yes"
+lightning-css:
+  categorie: "Minifiers (JS, CSS, SVG, HTML)"
+lite-youtube-embed:
+  categorie: "Replacement scripts and services"
+llama-cpp:
+  categorie: "Deployment tools"
+lora:
+  categorie: "Partial fine-tuning method"
+maestro:
+  categorie: "Open source CLI"
+  gratuit: "Yes"
+matomo:
+  categorie: "Replacement scripts and services"
+matrice-de-captologie:
+  nom: "Captology matrix"
+  categorie: "Assessment grid"
+  gratuit: "Yes (CC-BY)"
+mdn:
+  categorie: "Compatibility reference"
+mediainfo:
+  url: "https://mediaarea.net/en/MediaInfo"
+  categorie: "Free software with a graphical interface"
+meilisearch:
+  categorie: "Alternatives without machine learning"
+metrickit:
+  categorie: "Native iOS framework"
+  gratuit: "Yes"
+mod-brotli:
+  categorie: "Server modules / precompression tools"
+monacvnumerique-fr:
+  categorie: "Online tool"
+  gratuit: "Not specified by the publisher"
+mozilla-ssl-configuration-generator:
+  categorie: "Testing and configuration tools"
+murena:
+  categorie: "Open source mobile OS"
+ngx-brotli:
+  categorie: "Server modules / precompression tools"
+numecodiag:
+  precision: "MiNumEco / DINUM, in French"
+  categorie: "Browser extension"
+  gratuit: "Yes"
+numecoeval:
+  categorie: "Open source solution"
+  gratuit: "Yes (open source)"
+onnx-runtime:
+  categorie: "Deployment tools"
+opentelemetry:
+  categorie: "Distributed tracing"
+ordi3-0:
+  categorie: "Reuse network"
+  gratuit: "Yes (non-profit network)"
+outil-de-declaration-d-ecoconception:
+  nom: "Ecodesign declaration tool"
+  url: "https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_tool.xlsx"
+  categorie: "Spreadsheet with automated score"
+  gratuit: "Yes"
+outils-de-developpement-des-navigateurs:
+  nom: "Browser developer tools"
+  precision: "Chrome, Edge and Firefox DevTools"
+  categorie: "Tools built into the browser"
+  gratuit: "Yes"
+ovhcloud-impact-tracker:
+  categorie: "Dashboards of sovereign hosting providers"
+pagespeed-insights:
+  categorie: "Google metrics"
+peazip:
+  categorie: "Encryption software"
+peertube:
+  categorie: "Free video platform"
+  gratuit: "Yes (free software)"
+peft:
+  categorie: "Partial fine-tuning method"
+performancebudget-io:
+  categorie: "Budget definition"
+  gratuit: "Yes"
+plausible:
+  categorie: "Replacement scripts and services"
+play-feature-delivery:
+  categorie: "Native distribution mechanisms"
+playwright:
+  categorie: "Open source testing framework"
+  gratuit: "Yes (open source)"
+poppler:
+  categorie: "Command-line tools"
+posthog:
+  categorie: "Privacy-friendly audience measurement"
+power-profiler-xcode:
+  nom: "Xcode Power Profiler"
+  categorie: "Native IDE profiler"
+powerapi:
+  precision: "Inria, University of Lille"
+  categorie: "Open source Python framework"
+  gratuit: "Yes"
+profiler-android-studio:
+  nom: "Android Studio Profiler"
+  categorie: "Native IDE profiler"
+proxyman:
+  categorie: "Network debugging proxy"
+  gratuit: "Free basic version, paid licence for advanced features"
+purgecss:
+  categorie: "Open source build tool"
+  gratuit: "Yes (MIT licence)"
+pwabuilder:
+  categorie: "Open source tools (Microsoft / Google Chrome Labs)"
+py-ios-device:
+  categorie: "Community Python CLI"
+  gratuit: "Yes"
+pyftsubset:
+  categorie: "Reference / command-line tools"
+python-package-size:
+  categorie: "Command-line tools"
+  statut: "Latest version published in November 2023"
+pytorch:
+  categorie: "Deployment tools"
+qpdf:
+  categorie: "Command-line tools"
+qualys-ssl-labs:
+  categorie: "Testing and configuration tools"
+rapport-de-pre-lancement:
+  nom: "Pre-launch report"
+  categorie: "Built into Play Console"
+  gratuit: "Yes"
+recherche-plein-texte-de-postgresql:
+  nom: "PostgreSQL full-text search"
+  categorie: "Alternatives without machine learning"
+referentiel-de-competences-numerique-eco-responsable:
+  nom: "Skills framework for eco-responsible digital technology"
+  precision: "DINUM, in French"
+  categorie: "Skills grid"
+  gratuit: "Yes"
+regle-des-3u:
+  nom: "3U rule"
+  categorie: "Question grid"
+reglement-europeen-sur-les-donnees-data-act:
+  nom: "European Data Act"
+  categorie: "Legal framework"
+  gratuit: "Yes (framework)"
+request-map-generator:
+  categorie: "Online tool (Simon Hearne, based on the WebPageTest API)"
+  gratuit: "Yes"
+respimagelint:
+  categorie: "Open source bookmarklet"
+  gratuit: "Yes (MIT licence)"
+review-apps-de-gitlab:
+  nom: "GitLab Review Apps"
+  categorie: "On-demand environments"
+rollup-plugin-visualizer:
+  categorie: "Open source bundle analysis"
+  gratuit: "Yes (MIT licence)"
+room:
+  categorie: "Native libraries"
+rweb-0023:
+  url: "https://rweb.greenit.fr/en/fiches/RWEB_0023-reduce-stored-data-volume-to-the-bare-minimum"
+  categorie: "Good practice factsheet"
+  gratuit: "Yes"
+scaleway-environmental-footprint-calculator:
+  categorie: "Dashboards of sovereign hosting providers"
+scaphandre:
+  categorie: "Open source metrology agent"
+  gratuit: "Yes"
+science-based-targets-initiative:
+  categorie: "Climate trajectory"
+scikit-learn:
+  categorie: "Open source Python library"
+  gratuit: "Yes"
+search-console:
+  categorie: "Google metrics"
+semantic-versioning:
+  url: "https://semver.org/"
+serie-referents:
+  nom: "“<span lang=\"fr\">Référents</span>” series"
+  precision: "MiNumEco, in French"
+  categorie: "Video testimonials"
+  gratuit: "Yes"
+sitespeed-io:
+  categorie: "Open source CLI / Docker"
+  gratuit: "Yes"
+socle-interministeriel-des-logiciels-libres-sill:
+  nom: "Interministerial catalogue of free software (SILL)"
+  gratuit: "Yes"
+squoosh:
+  categorie: "Web application for image compression"
+  gratuit: "Yes (open source)"
+svgo:
+  categorie: "Minifiers (JS, CSS, SVG, HTML)"
+systeme-de-design-de-l-etat-dsfr:
+  nom: "French State design system (DSFR)"
+  categorie: "Public design systems"
+systemfontstack-com:
+  categorie: "Reference / command-line tools"
+tarot-cards-of-tech:
+  categorie: "Deck of cards"
+  gratuit: "Yes (open licence)"
+tarteaucitron-js:
+  url: "https://tarteaucitron.io/en/"
+  categorie: "Open source consent manager (MIT licence)"
+  gratuit: "Yes"
+tasmota:
+  categorie: "Free firmware and hub"
+tco-certified:
+  categorie: "Labels verified by a third party"
+techempower-framework-benchmarks:
+  categorie: "Open source benchmark"
+  gratuit: "Yes"
+  statut: "Project archived in March 2026: its latest results give an order of magnitude, but are no longer updated"
+terraform:
+  categorie: "On-demand environments"
+terser:
+  categorie: "Minifiers (JS, CSS, SVG, HTML)"
+test-ipv6-com:
+  categorie: "Testing and configuration tools"
+testssl-sh:
+  categorie: "Testing and configuration tools"
+triz-40-principes-d-innovation:
+  nom: "TRIZ — 40 inventive principles"
+  categorie: "Creativity methodology"
+  gratuit: "Yes"
+umami:
+  categorie: "Replacement scripts and services"
+vcf-operations:
+  precision: "formerly VMware Aria Operations"
+  categorie: "Virtualisation monitoring (commercial)"
+  gratuit: "No (VMware licence)"
+veracrypt:
+  categorie: "Encryption software"
+vllm:
+  categorie: "Deployment tools"
+web-almanac:
+  categorie: "Annual report on the state of the web"
+webpack-bundle-analyzer:
+  categorie: "Open source bundle analysis"
+  gratuit: "Yes (MIT licence)"
+webpagetest:
+  categorie: "Online tool"
+  gratuit: "Yes"
+workmanager:
+  categorie: "Native libraries"
+zed:
+  categorie: "Encryption software"

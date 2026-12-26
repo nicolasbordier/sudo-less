@@ -1,0 +1,57 @@
+# Version anglaise de data/outils/par-metier/ux-designer.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+extra: "Integrated into the workstation?"
+prioritaires:
+  - outils: [ecosimulateur]
+    apporte: "Predicts in real time the **EcoIndex** score of a mock-up (visual complexity, structure) directly in Figma, before any development"
+    extra: "Yes (Figma plugin)"
+  - outils: [guide-d-ecoconception-des-designers-ethiques]
+    apporte: "Questions the relevance of the need, helps to define the minimum functional scope and offers a [Figma decision tree](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6)"
+    extra: "Yes (Figma file)"
+  - outils: [matrice-de-captologie]
+    apporte: "Assesses how a service captures attention and persuades, through yes/no questions (notifications, infinite scroll, autoplay, gamification, dark patterns, trackers…), converted into a score from A to G, with examples applied to well-known services. Useful for criteria [4.1](../../../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../../../rgesn/ux-ui/4-2_defilement-infini/), [4.13](../../../rgesn/ux-ui/4-13_notifications/) and [4.14](../../../rgesn/ux-ui/4-14_dark-patterns/). Working document (version 0.1)"
+    extra: "No (online spreadsheet)"
+  - outils: [squoosh]
+    apporte: "Converts an image to AVIF, WebP or JPEG XL (or optimised JPEG and PNG for the fallback) and adjusts its quality with a live before/after comparison, showing the resulting weight. Compression is therefore chosen from how each image looks rather than with a fixed value. Useful for criterion [5.1](../../../rgesn/contenus/5-1_format-images/). Images are processed locally in the browser (the site uses Google Analytics)"
+    extra: "Yes (installable web application)"
+  - outils: [formations-designgouv]
+    apporte: "User research, definition of proto-personas, prioritisation of the user segments to study"
+    extra: "No (training)"
+complementaires:
+  - outils: [greenit-analysis]
+    apporte: "Audit an online mock-up or a competitor, to establish the facts about what exists before designing a leaner alternative"
+    extra: "Yes (browser extension)"
+  - outils: [numecodiag]
+    apporte: "Self-assessment on the 79 criteria of the RGESN (2022 version) — useful for situating design responsibilities within the overall approach"
+    extra: "Yes (browser extension)"
+  - outils: [triz-40-principes-d-innovation]
+    apporte: "Grid of 40 problem-solving principles (TRIZ theory, Altshuller) to explore alternative design solutions — segment, simplify, do it differently — before settling on a technical choice that is costly to reverse. Useful for the design review of criterion [2.6](../../../rgesn/specifications/2-6_revue-conception-code/)"
+    extra: "No (method)"
+  - outils: [impact-poker, tarot-cards-of-tech]
+    modele: "{impact-poker} (Suricats Consulting) / {tarot-cards-of-tech} (Artefact)"
+    categorie: "Team workshops"
+    apporte: "Impact Poker adapts planning poker: during an agile ceremony, each person assesses the environmental and/or social impact of a user story before a group discussion. The Tarot Cards of Tech reveal, from the scoping stage, the unintended consequences of a product (change of scale, uses, equity of access). Useful for criterion [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    gratuit: "Yes (open licences)"
+    extra: "No (workshop; cards in PDF for the Tarot Cards of Tech)"
+  - outils: [commando-ux]
+    apporte: "Free support from user research experts, which French public administration teams can request. Useful for criterion [1.2](../../../rgesn/strategie/1-2_cibles-utilisatrices/)"
+    extra: "No (support)"
+  - outils: [matomo, plausible, posthog]
+    modele: "{matomo} / {plausible} / {posthog}"
+    categorie: "Privacy-friendly audience measurement"
+    apporte: "Measure the pages visited, the time spent and the actions performed without third-party cookies: Matomo configured without cookies is exempted by the CNIL from collecting consent, Plausible does not set any cookies. PostHog (open source, self-hostable) adds path analysis (“user paths”) and session recording, to see at which stage a journey gets longer. Useful for criterion [4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/)"
+    gratuit: "Yes when self-hosted (paid hosted plans)"
+    extra: "No (web tool)"
+  - outils: [systeme-de-design-de-l-etat-dsfr, gov-uk-design-system]
+    modele: "{systeme-de-design-de-l-etat-dsfr} / {gov-uk-design-system}"
+    categorie: "Public design systems"
+    apporte: "Ready-to-use components and rules: the DSFR requires the format and weight of each downloadable file to be stated; GOV.UK recommends validating a form when it is submitted rather than as soon as the user leaves a field, and only adding client-side validation if a user need justifies it. The DSFR may only be used by the French public administration. Useful for criteria [2.9](../../../rgesn/specifications/2-9_composants-interface/), [4.10](../../../rgesn/ux-ui/4-10_format-saisie/) and [4.11](../../../rgesn/ux-ui/4-11_poids-formats-fichiers/)"
+    gratuit: "Yes"
+    extra: "No (component libraries)"
+  - outils: [impact-co2]
+    apporte: "Estimates the impact of digital uses (streaming, videoconferencing, emails) citing its source, ADEME's Base Empreinte, but only displays one indicator, CO2e emissions. Embedded as a widget on the Alt Impact site, it adds 66 requests and 2 MB on loading, according to the site's audit. Useful for criterion [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/)"
+    extra: "No (web tool)"
+  - outils: [handbrake]
+    apporte: "Reduces the weight of a video before it is put online, without a command line: The Shift Project's guide [“<span lang=\"fr\">Comment réduire en 5 minutes le poids d'une vidéo</span>”](https://theshiftproject.org/app/uploads/2025/05/Guide-Reduire-le-poids-de-vos-videos-en-5-minutes_V6.pdf) (in French) details its settings (“Constant Quality” mode, preview to calibrate quality). AV1 encoder available since version 1.6.0. Useful for criterion [5.4](../../../rgesn/contenus/5-4_compression-videos/)"
+    extra: "Yes (desktop software)"

@@ -1,0 +1,213 @@
+# Version anglaise de data/outils/par-phase-projet/implementation.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+prioritaires:
+  - outils: [greenit-analysis]
+    critere: "1.4, 4.3"
+    role: "Frontend developer / UX Designer"
+    apporte: "Live EcoIndex score during development, including behind authentication"
+  - outils: [ecoindex-cli]
+    critere: "1.4, 4.3"
+    role: "Frontend developer"
+    apporte: "Same EcoIndex score, calculated in CI on a list of URLs or a whole site (sitemap, crawl), with a CSV or JSON export to compare with the budget"
+  - outils: [lighthouse-ci]
+    critere: "1.4, 6.1"
+    role: "Frontend developer"
+    apporte: "Makes a pull request fail if a performance budget is exceeded"
+  - outils: [outils-de-developpement-des-navigateurs]
+    critere: "2.2, 2.3, 2.5"
+    role: "Frontend developer"
+    apporte: "Simulate a poor connection and any screen size, locally and without any hardware ([criteria 2.2](../../../rgesn/specifications/2-2_anciens-terminaux/), [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/) and [2.5](../../../rgesn/specifications/2-5_terminaux-affichage/))"
+  - outils: [scaphandre]
+    critere: "1.4, 3.1"
+    role: "Backend developer / Ops"
+    apporte: "Consumption by process during a test or continuously, exportable to Prometheus/Grafana"
+  - outils: [codecarbon]
+    critere: "3.1, 9.2, 9.3, 9.5"
+    role: "Backend developer / Architect / Data Scientist"
+    apporte: "Estimates the consumption of a Python function or training run and converts it into kg of CO2e according to the carbon intensity of the local power grid ([criteria 3.1](../../../rgesn/architecture/3-1_architecture-composants/), [9.2](../../../rgesn/algorithmie/9-2_methode-apprentissage/), [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) and [9.5](../../../rgesn/algorithmie/9-5_frequence-reentrainement/))"
+  - outils: [ecologits]
+    critere: "9.6, 9.7"
+    role: "Data Scientist"
+    apporte: "Estimates the energy and emissions of each response from a language model, based on the number of tokens produced; for a model whose architecture is not published, returns a range ([criteria 9.6](../../../rgesn/algorithmie/9-6_compression-modeles/) and [9.7](../../../rgesn/algorithmie/9-7_strategie-inference/))"
+  - outils: [scikit-learn]
+    critere: "9.2, 9.3, 9.4"
+    role: "Data Scientist"
+    apporte: "Provides the simple baseline methods to compare before any neural network, early stopping of training (`early_stopping=True`) and the plotting of learning curves ([criteria 9.2](../../../rgesn/algorithmie/9-2_methode-apprentissage/), [9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) and [9.4](../../../rgesn/algorithmie/9-4_donnees-apprentissage/))"
+  - outils: [maestro, flashlight]
+    modele: "{maestro} + {flashlight}"
+    critere: "1.4"
+    role: "Mobile developer"
+    apporte: "Automates a user journey and measures CPU/RAM/FPS while it runs"
+    gratuit: "Yes"
+  - outils: [rapport-de-pre-lancement]
+    critere: "1.4"
+    role: "Mobile developer"
+    apporte: "Automatically tests each imported build on a panel of real devices, before release ([criterion 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [profiler-android-studio, power-profiler-xcode]
+    modele: "{profiler-android-studio} / {power-profiler-xcode}"
+    critere: "1.4"
+    role: "Mobile developer"
+    apporte: "Inspects the processor, memory and energy locally, to investigate a one-off regression"
+    gratuit: "Yes"
+  - outils: [baseline, can-i-use]
+    modele: "{baseline} / {can-i-use}"
+    critere: "1.9, 2.4"
+    role: "Frontend developer"
+    apporte: "Checks that an API used in the code is standard and widely supported"
+    gratuit: "Yes"
+  - outils: [browserslist]
+    critere: "2.4"
+    role: "Frontend developer"
+    apporte: "Declares, in a single file read by Autoprefixer, Babel, ESLint or PostCSS, the exact range of supported browsers (for example `> 0.5%, last 2 versions, not dead`) ([criterion 2.4](../../../rgesn/specifications/2-4_anciennes-versions-os/))"
+  - outils: [squoosh]
+    critere: "5.1, 5.2"
+    role: "Frontend developer / UX Designer"
+    apporte: "Converts an image to AVIF, WebP or JPEG XL and adjusts its quality according to how it looks, with a live before/after comparison and the resulting weight ([criteria 5.1](../../../rgesn/contenus/5-1_format-images/) and [5.2](../../../rgesn/contenus/5-2_compression-images/))"
+  - outils: [ffmpeg]
+    critere: "4.1, 5.3, 5.6"
+    role: "Frontend developer"
+    apporte: "Converts animated GIFs to video, reduces the definition and bitrate of videos, extracts the soundtrack for an “audio-only” mode, encodes audio in Opus, then checks the result ([criteria 4.1](../../../rgesn/ux-ui/4-1_lecture-automatique/), [5.3](../../../rgesn/contenus/5-3_definition-videos/) to [5.6](../../../rgesn/contenus/5-6_compression-audio/))"
+complementaires:
+  - outils: [greenframe]
+    critere: "1.4, 2.6"
+    role: "Frontend developer / Backend developer"
+    apporte: "Consumption (CPU, memory, network) of a scenario replayed in a complete Dockerised stack (API, database)"
+  - outils: [boaviztapi, datavizta]
+    modele: "{boaviztapi} / {datavizta}"
+    critere: "1.4"
+    role: "Backend developer / Architect"
+    apporte: "Compares the footprint of several components or instances before integrating them into the code"
+    gratuit: "Yes"
+  - outils: [guide-anssi-pg-083]
+    critere: "1.7"
+    role: "Architect"
+    apporte: "Implements the encryption level chosen at the design stage with the least costly algorithm for equal security"
+  - outils: [sitespeed-io]
+    modele: "[sitespeed.io](https://www.sitespeed.io/documentation/sitespeed.io/connectivity/)"
+    critere: "2.3"
+    role: "Frontend developer"
+    apporte: "Replays page loading in CI at a simulated speed (`-c 3g`) to detect a regression before production ([criterion 2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/))"
+    gratuit: "Yes"
+  - outils: [ecoindex-fr]
+    critere: "4.3"
+    role: "Frontend developer"
+    apporte: "Same EcoIndex methodology as GreenIT-Analysis, without installation, for any public URL ([criterion 4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/))"
+  - outils: [webpagetest]
+    critere: "2.3, 2.10, 4.3"
+    role: "Frontend developer"
+    apporte: "Measures loading time from real servers around the world, on real connection profiles, including 3G ([criteria 2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/), [2.10](../../../rgesn/specifications/2-10_services-tiers/) and [4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/))"
+  - outils: [ecosonar]
+    critere: "1.4, 2.6"
+    role: "Frontend developer"
+    apporte: "Combines GreenIT-Analysis/EcoIndex, Lighthouse and the W3C validator, with static code analysis ([criteria 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) and [2.6](../../../rgesn/specifications/2-6_revue-conception-code/))"
+  - outils: [playwright]
+    critere: "2.5"
+    role: "Frontend developer"
+    apporte: "Checks on each pull request that there is no overflow or loss of functionality at precise screen sizes ([criterion 2.5](../../../rgesn/specifications/2-5_terminaux-affichage/))"
+  - outils: [eslint-plugin-compat, doiuse]
+    modele: "{eslint-plugin-compat} / {doiuse}"
+    critere: "1.9, 2.4"
+    role: "Frontend developer"
+    apporte: "Read the project's Browserslist configuration and make the build fail if a JavaScript API or CSS property is not supported by the declared range of browsers ([criteria 1.9](../../../rgesn/strategie/1-9_technologies-standard/) and [2.4](../../../rgesn/specifications/2-4_anciennes-versions-os/))"
+    gratuit: "Yes (open source)"
+  - outils: [browserstack]
+    critere: "2.2, 2.4, 2.5"
+    role: "Frontend developer"
+    apporte: "Old and recent versions of real browsers and operating systems, to validate critical features by hand at the limits of the declared range ([criteria 2.2](../../../rgesn/specifications/2-2_anciens-terminaux/), [2.4](../../../rgesn/specifications/2-4_anciennes-versions-os/) and [2.5](../../../rgesn/specifications/2-5_terminaux-affichage/))"
+  - outils: [lora, peft]
+    modele: "{lora}, implemented by {peft} (Hugging Face) among others"
+    critere: "9.3, 9.5"
+    role: "Data Scientist"
+    apporte: "Only trains a small part of the parameters of a pre-trained model: for GPT-3, its authors report 10,000 times fewer trainable parameters and 3 times less GPU memory than full fine-tuning ([criteria 9.3](../../../rgesn/algorithmie/9-3_quantite-entrainement/) and [9.5](../../../rgesn/algorithmie/9-5_frequence-reentrainement/))"
+    gratuit: "Yes (open source)"
+  - outils: [pytorch, onnx-runtime, llama-cpp, vllm]
+    modele: "{pytorch} / {onnx-runtime} / {llama-cpp} / {vllm}"
+    critere: "9.6"
+    role: "Data Scientist"
+    apporte: "Quantise a model after training, to 8 or 4 bits: the simplest compression to try, measuring quality at each step ([criterion 9.6](../../../rgesn/algorithmie/9-6_compression-modeles/))"
+    gratuit: "Yes (open source)"
+  - outils: [tarteaucitron-js]
+    critere: "4.4"
+    role: "Frontend developer"
+    apporte: "Blocks third-party services until the user explicitly consents ([criterion 4.4](../../../rgesn/ux-ui/4-4_activation-service-tiers/))"
+  - outils: [systemfontstack-com, pyftsubset, glyphhanger]
+    modele: "{systemfontstack-com} / {pyftsubset} / {glyphhanger}"
+    critere: "4.8"
+    role: "Frontend developer"
+    apporte: "Avoid downloading a font, or reduce it to only the characters displayed by the service ([criterion 4.8](../../../rgesn/ux-ui/4-8_polices-caracteres/))"
+    gratuit: "Yes"
+  - outils: [esbuild, terser, lightning-css, cssnano, svgo, html-minifier]
+    modele: "{esbuild}, {terser}, {lightning-css}, {cssnano}, {svgo}, {html-minifier}"
+    critere: "6.3"
+    role: "Frontend developer"
+    apporte: "Minify JavaScript, CSS, SVG and HTML at build time ([criterion 6.3](../../../rgesn/frontend/6-3_compression-ressources/))"
+    gratuit: "Yes"
+  - outils: [ngx-brotli, mod-brotli, encode]
+    modele: "Response compression: {ngx-brotli}, {mod-brotli}, Caddy's {encode} directive"
+    critere: "6.3"
+    role: "Backend developer / Ops"
+    apporte: "Compress text resources on the fly, or once at deployment for static files ([criterion 6.3](../../../rgesn/frontend/6-3_compression-ressources/))"
+    gratuit: "Yes"
+  - outils: [cwebp, avifenc, imagemagick]
+    modele: "{cwebp}, {avifenc}, {imagemagick}"
+    critere: "5.1, 6.4"
+    role: "Frontend developer / Backend developer"
+    apporte: "Convert images in batches and resize on upload those that exceed the maximum display size ([criteria 5.1](../../../rgesn/contenus/5-1_format-images/) and [6.4](../../../rgesn/frontend/6-4_dimensions-images/))"
+    gratuit: "Yes"
+  - outils: [respimagelint]
+    critere: "6.4"
+    role: "Frontend developer"
+    apporte: "Flags errors in responsive images (`sizes` that does not match the displayed width, missing version for some widths) ([criterion 6.4](../../../rgesn/frontend/6-4_dimensions-images/))"
+  - outils: [hls-js]
+    critere: "5.3"
+    role: "Frontend developer"
+    apporte: "Caps the definition of a video with adaptive streaming according to the device ([criterion 5.3](../../../rgesn/contenus/5-3_definition-videos/))"
+  - outils: [handbrake, mediainfo]
+    modele: "{handbrake} / {mediainfo}"
+    critere: "5.3, 5.4"
+    role: "Frontend developer / UX Designer"
+    apporte: "Encode a video at constant quality and check its definition and codecs, without a command line ([criteria 5.3](../../../rgesn/contenus/5-3_definition-videos/) and [5.4](../../../rgesn/contenus/5-4_compression-videos/))"
+    gratuit: "Yes"
+  - outils: [qpdf, libreoffice, poppler]
+    modele: "{qpdf}, {libreoffice}, `pdfinfo` / `pdfimages` ({poppler})"
+    critere: "5.7"
+    role: "Backend developer"
+    apporte: "Export a tagged PDF with images compressed at source, optimise it without loss, then check the result ([criterion 5.7](../../../rgesn/contenus/5-7_format-documents/))"
+    gratuit: "Yes"
+  - outils: [room, workmanager, core-data, background-tasks]
+    modele: "{room} / {workmanager}, {core-data} / {background-tasks}"
+    critere: "2.3"
+    role: "Mobile developer"
+    apporte: "Display data already viewed without a network and replay actions performed offline on reconnection ([criterion 2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/))"
+    gratuit: "Yes"
+  - outils: [android-app-bundle, app-thinning]
+    modele: "{android-app-bundle}, {app-thinning} (iOS)"
+    critere: "3.6"
+    role: "Mobile developer"
+    apporte: "Only deliver to each device what concerns it, and only retransmit the modified parts on update ([criterion 3.6](../../../rgesn/architecture/3-6_mises-a-jour-incrementielles/))"
+    gratuit: "Yes"
+  - outils: [bsdiff, courgette]
+    modele: "{bsdiff} / {courgette}"
+    critere: "3.6"
+    role: "Architect"
+    apporte: "Only transmit, when software is updated, the modified parts of the binary; in the example published by the Chromium blog, Courgette reduces the patch from 6.7% to 0.76% of the size of the full binary ([criterion 3.6](../../../rgesn/architecture/3-6_mises-a-jour-incrementielles/))"
+    gratuit: "Yes (open source)"
+  - outils: [greenspector]
+    critere: "1.4"
+    role: "Mobile developer"
+    apporte: "Static audit and dynamic measurement on a bench of more than 100 real Android and iOS devices, with a performance budget monitored over time ([criterion 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [proxyman]
+    critere: "1.4"
+    role: "Mobile developer"
+    apporte: "Captures the HTTP and HTTPS traffic of a user journey to quantify its volume of data ([criterion 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [py-ios-device]
+    critere: "1.4"
+    role: "Mobile developer"
+    apporte: "Scriptable access to Apple's `instruments` protocol (processor, GPU, memory), without going through the Xcode interface ([criterion 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [testssl-sh, qualys-ssl-labs, test-ipv6-com]
+    modele: "{testssl-sh} / {qualys-ssl-labs} / {test-ipv6-com}"
+    critere: "3.3"
+    role: "Architect / Ops"
+    apporte: "Check the TLS configuration of a server and its IPv6 accessibility before going into production ([criterion 3.3](../../../rgesn/architecture/3-3_evolution-protocoles/))"
+    gratuit: "Yes"

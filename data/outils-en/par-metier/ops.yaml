@@ -1,0 +1,72 @@
+# Version anglaise de data/outils/par-metier/ops.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+extra: "Integrated into existing observability?"
+prioritaires:
+  - outils: [kepler]
+    apporte: "Energy consumption by **container, pod and node** in a Kubernetes cluster, by reading hardware counters (RAPL, ACPI, GPU)"
+    extra: "Yes (native Prometheus/Grafana)"
+  - outils: [scaphandre]
+    apporte: "Power by host machine and by **process**, outside or in addition to a Kubernetes cluster"
+    extra: "Yes (Prometheus/Grafana)"
+  - outils: [cloud-carbon-footprint]
+    apporte: "Monitoring of multi-cloud emissions over time from billing data"
+    extra: "Yes"
+  - outils: [aws-compute-optimizer, aws-trusted-advisor, azure-advisor, gcp-recommender]
+    modele: "Cloud rightsizing recommendations: {aws-compute-optimizer} and {aws-trusted-advisor|Trusted Advisor}, {azure-advisor}, {gcp-recommender}"
+    categorie: "Native provider recommendations"
+    apporte: "Flag underused or oversized resources and suggest resizing or shutdown: Azure Advisor selects a VM whose CPU stays at 5% or less and network traffic at 7 MB or less for at least 4 days, GCP Recommender relies on 8 days of metrics. Also bring up dormant resources, candidates for decommissioning. Useful for criteria [2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/) and [3.2](../../../rgesn/architecture/3-2_architecture-elastique/)"
+    gratuit: "Yes (included with each provider; some Trusted Advisor checks require a paid support plan)"
+    extra: "Yes (provider's console)"
+  - outils: [instance-scheduler-on-aws, azure-devtest-labs, keda, dailyclean, kube-green]
+    modele: "Scheduled shutdown of non-production environments: {instance-scheduler-on-aws}, {azure-devtest-labs}, {keda} (`cron` trigger), {dailyclean} (AXA France), {kube-green} (Kubernetes)"
+    categorie: "Scheduled shutdown and restart"
+    apporte: "Switch off development and test environments outside working hours and switch them back on automatically: EC2 and RDS instances on AWS (up to 70% savings on these instances according to the documentation), VMs of an Azure lab, Kubernetes deployments scaled down to zero replicas. Useful for criterion [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/)"
+    gratuit: "Yes (DailyClean and kube-green under the MIT licence; cloud services billed according to the resources consumed)"
+    extra: "Not applicable (scheduling)"
+complementaires:
+  - outils: [powerapi]
+    apporte: "Model-based estimate (no hardware sensor required) at several levels: VM, container, application, process"
+    extra: "Yes (configurable output plugins)"
+  - outils: [aws, google-cloud, azure]
+    modele: "Native dashboards — {aws|AWS}, {google-cloud|Google Cloud}, {azure|Azure}"
+    categorie: "Provider dashboards"
+    apporte: "Native monthly monitoring, with no agent to deploy"
+    gratuit: "Yes"
+    extra: "Depends on the provider"
+  - outils: [horizontal-pod-autoscaler, keda, aws-auto-scaling]
+    modele: "{horizontal-pod-autoscaler} / {keda} (CNCF) / {aws-auto-scaling}"
+    categorie: "Autoscaling"
+    apporte: "Adjust the number of pods or instances to the actual load; KEDA also makes “scale-to-zero” possible: a service without traffic goes down to zero replicas and restarts at the first event. Useful for criterion [3.2](../../../rgesn/architecture/3-2_architecture-elastique/)"
+    gratuit: "Yes (AWS Auto Scaling at no extra cost beyond the resources consumed)"
+    extra: "Yes (cluster or provider metrics)"
+  - outils: [vcf-operations]
+    apporte: "For an on-premises vSphere estate: flags oversized VMs (less than 50% of CPU, memory or disk used over the period), and the “Environmental Impact of Idle VMs” dashboard, documented for Aria Operations 8.x, translates inactive VMs into wasted energy and CO2 emissions. Useful for criteria [3.2](../../../rgesn/architecture/3-2_architecture-elastique/) and [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/)"
+    extra: "Yes"
+  - outils: [ibm-turbonomic]
+    apporte: "Continuously analyses the actual demand of applications to resize VMs and containers, relocate workloads and adjust Kubernetes replicas, across a hybrid scope (VMware, AWS, Azure, GCP, OpenShift/Kubernetes); each action is simulated before execution. Useful for criterion [3.2](../../../rgesn/architecture/3-2_architecture-elastique/)"
+    extra: "Yes"
+  - outils: [review-apps-de-gitlab, terraform, ansible]
+    modele: "{review-apps-de-gitlab} / {terraform} / {ansible}"
+    categorie: "On-demand environments"
+    apporte: "Replace permanent preproduction environments: a Review App is deployed for each merge request then stopped when it is merged (or after the `auto_stop_in` delay); Terraform and Ansible describe the infrastructure as code to provision it for as long as it is needed, then delete it entirely. Useful for criterion [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/)"
+    gratuit: "Yes (Review Apps included in GitLab; Terraform and Ansible on the command line)"
+    extra: "Not applicable (deployment)"
+  - outils: [ngx-brotli, mod-brotli, encode]
+    modele: "Response compression: {ngx-brotli} (Nginx), {mod-brotli} (Apache), {encode} directive (Caddy)"
+    categorie: "Server modules"
+    apporte: "Compress the text resources (HTML, CSS, JavaScript, SVG) sent by the server. Nginx only natively offers gzip: Brotli requires the ngx_brotli module, to be compiled or installed from your distribution. Useful for criterion [6.3](../../../rgesn/frontend/6-3_compression-ressources/)"
+    gratuit: "Yes (open source)"
+    extra: "Not applicable (server configuration)"
+  - outils: [test-ipv6-com, qualys-ssl-labs, testssl-sh, mozilla-ssl-configuration-generator]
+    modele: "{test-ipv6-com} / {qualys-ssl-labs} / {testssl-sh} / {mozilla-ssl-configuration-generator}"
+    categorie: "Testing and configuration tools"
+    apporte: "Check the IPv6 accessibility of a service and the TLS configuration of a server (versions, cipher suites, grade from A to F), then generate an Apache or Nginx configuration without obsolete TLS versions. Useful for criterion [3.3](../../../rgesn/architecture/3-3_evolution-protocoles/)"
+    gratuit: "Yes"
+    extra: "Yes (testssl.sh on the command line)"
+  - outils: [endoflife-date]
+    apporte: "Lists the end-of-support dates of systems, languages and software, including those whose publisher has no official policy (macOS, for example). Useful for criterion [3.5](../../../rgesn/architecture/3-5_dissociation-mises-a-jour/)"
+    extra: "Yes (API)"
+  - outils: [electricity-maps]
+    apporte: "Hourly carbon intensity of the power grid, to convert measured consumption into emissions according to the country and time. Useful for criterion [8.5](../../../rgesn/hebergement/8-5_electricite-renouvelable/)"
+    extra: "Through the API (data to be imported)"

@@ -2,8 +2,8 @@
        liste ses pages et ses sous-rubriques dans l'ordre du menu latéral (poids). */ -}}
 {{- $docs := site.GetPage "/docs" -}}
 <ul class="plan-du-site">
-    <li><a href="{{ site.Home.RelPermalink }}">Accueil</a></li>
-    <li><a href="{{ $docs.RelPermalink }}">Documentation</a>
+    <li><a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a></li>
+    <li><a href="{{ $docs.RelPermalink }}">{{ i18n "documentation" }}</a>
         {{- partial "plan-du-site.html" $docs }}
     </li>
 </ul>

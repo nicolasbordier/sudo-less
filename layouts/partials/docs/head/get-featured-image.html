@@ -1,0 +1,10 @@
+{{- /* sudo-less : image de partage (Open Graph) commune à toutes les pages d'une langue, avec le nom et la
+       description du site. Le thème Lotus Docs v0.3.0 en dessinait une par page, avec son titre : 143
+       fichiers PNG, soit la moitié du poids du site publié. Le titre et la description de la page restent
+       affichés à côté de l'image, par les balises og:title et og:description. */ -}}
+{{- $image := resources.Get "/opengraph/card-base-2.png" }}
+{{- $police := resources.Get "/opengraph/poppins-bold.ttf" }}
+{{- $titre := images.Text "sudo-less" (dict "color" "#2e2e2e" "size" 80 "x" 65 "y" 180 "font" $police) }}
+{{- $description := images.Text site.Params.description (dict "color" "#6e6e6e" "size" 45 "lineSpacing" 10 "x" 65 "y" 300 "font" $police) }}
+{{- $image = $image | images.Filter $titre $description }}
+{{- return $image }}

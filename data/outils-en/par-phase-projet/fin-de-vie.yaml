@@ -1,0 +1,61 @@
+# Version anglaise de data/outils/par-phase-projet/fin-de-vie.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool / Practice"
+prioritaires:
+  - outils: [glpi, itop]
+    modele: "{glpi} / {itop}"
+    critere: "2.7"
+    role: "Architect / Ops"
+    apporte: "Declarative mapping of components and their dependencies, so as not to decommission a service on which another still depends"
+    gratuit: "Yes"
+  - outils: [opentelemetry, grafana-tempo, jaeger]
+    modele: "{opentelemetry} + {grafana-tempo} / {jaeger}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Observes the calls actually made between services in production, including undocumented dependencies — more reliable than a manually maintained inventory"
+    gratuit: "Yes"
+  - outils: [guide-des-licences-libres]
+    critere: "1.8"
+    role: "CSR manager"
+    apporte: "Publishing the source code before a service is shut down allows third parties to maintain it beyond its official end of life ([criterion 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"
+complementaires:
+  - outils: [backstage]
+    critere: "2.7"
+    role: "Architect / Ops"
+    apporte: "Combines a declarative register of services/owners with real tracing data to make the decommissioning decision more reliable"
+  - outils: [aws-trusted-advisor, aws-compute-optimizer]
+    modele: "{aws-trusted-advisor} / {aws-compute-optimizer|Compute Optimizer}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Identify underused resources (for example an EC2 instance that has been lightly loaded for several weeks) and can trigger a notification: candidates for decommissioning come up without waiting for a manual review ([criterion 2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/))"
+    gratuit: "Yes (some Trusted Advisor checks require a paid support plan)"
+  - outils: [tasmota, home-assistant, esphome]
+    modele: "{tasmota} / {home-assistant} / {esphome}"
+    critere: "1.10"
+    role: "Backend developer / Project leader"
+    apporte: "Takes back control of a connected device whose manufacturer has shut down the API or cloud service"
+    gratuit: "Yes"
+  - outils: [murena, e-os]
+    modele: "{murena} / {e-os}"
+    critere: "2.2"
+    role: "Mobile developer / CSR manager"
+    apporte: "Extends the lifespan of a smartphone beyond the end of the manufacturer's official support"
+    gratuit: "Yes/Paid depending on the model"
+  - outils: [reglement-europeen-sur-les-donnees-data-act]
+    critere: "1.10"
+    role: "Project leader / CSR manager"
+    apporte: "Requires open APIs for connected devices, a legal condition for avoiding a forced end of life"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/crit.php?id=1-hosting-the-treatment-of-waste-generated-by-a-fe84d5) — Hosting no. 1"
+    critere: "8.2"
+    role: "CSR manager"
+    apporte: "Checks that hardware waste from a data centre is recovered or recycled rather than sent to landfill"
+    gratuit: "Yes"
+  - outils: [ordi3-0]
+    critere: "1.8, 2.2"
+    role: "CSR manager"
+    apporte: "300,000 computers refurbished per year (302 certified organisations in 2025), with free software to extend their lifespan up to 18 years"
+  - outils: [emmabuntus]
+    critere: "1.8"
+    role: "CSR manager"
+    apporte: "Designed to make it easier for non-profits to refurbish used computers, it extends the lifespan of a hardware estate ([criterion 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"

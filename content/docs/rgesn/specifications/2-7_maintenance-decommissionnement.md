@@ -4,7 +4,7 @@ title: "2.7 - Maintenance et décommissionnement"
 description: "Critère 2.7 du RGESN : pourquoi et comment prévoir une stratégie de maintenance et de décommissionnement des environnements techniques inutilisés."
 icon: "delete_sweep"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -49,23 +49,16 @@ Définir et mettre à jour régulièrement une **stratégie de maintenance et d�
 
 Plus largement, en cas de non-utilisation ou de baisse importante d'utilisation, s'interroger sur l'**opportunité d'arrêter des parties du service** (ou tout le service) afin de diminuer les impacts de ce dernier, en prenant en compte les **équipements sous-jacents à réaffecter** pour prolonger leur durée de vie.
 
-En cas de décommissionnement, il conviendra de :
-
-- Donner une **nouvelle vie** au matériel et aux ressources libérées (réutilisation, reconditionnement, recyclage…) ;
-- Anticiper l'avenir des **données non personnelles collectées**, pour prévoir par exemple leur suppression ou leur mise en **open data** ;
-- Prévoir, en cas de fin de vie d'un service propriétaire, une **publication en open source** du code source du service.
+En cas de décommissionnement, il conviendra de donner une **nouvelle vie au matériel et aux ressources libérées** (réutilisation, reconditionnement, recyclage...) et d'anticiper l'avenir des **données non personnelles collectées** pour prévoir, par exemple, leur suppression ou leur mise en **open data**. En cas de fin de vie d'un service numérique propriétaire, il est recommandé de prévoir une **publication en open source** du code source du service.
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Lister les **fonctionnalités, composants et environnements actifs**, en précisant leur état d'utilisation.
+Lister les **fonctionnalités, les composants et les environnements actifs**, en précisant leur état d'utilisation.
 
-Le critère est **validé** si une stratégie de maintenance et de décommissionnement est définie pour le service, incluant :
+Le critère est **validé** si une stratégie de maintenance et de décommissionnement est définie pour le service incluant des **dates de rappel** pour les éléments non utilisés et les **actions prévues** pour optimiser la seconde vie ou fin de vie des ressources libérées en cas de décommissionnement. Les résultats doivent être documentés dans la **déclaration d'écoconception**.
 
-- des **dates de rappel** pour les éléments non utilisés ;
-- les **actions prévues** pour optimiser la seconde vie ou fin de vie des ressources libérées en cas de décommissionnement.
-
-Les résultats doivent être documentés dans la **déclaration d'écoconception**. En cas de fin de vie de tout ou partie du service, la gestion des données non personnelles et des équipements utilisés devra être planifiée, de manière à diminuer les impacts environnementaux associés.
+En cas de fin de vie de tout ou partie du service, la gestion des données non personnelles et des équipements utilisés pour leur service devra être planifiée, de manière à diminuer les impacts environnementaux associés.
 
 {{% /tab %}}
 {{< /tabs >}}

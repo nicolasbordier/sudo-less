@@ -4,7 +4,7 @@ title: "Empreinte environnementale du site"
 description: "Empreinte environnementale de sudo-less.dev : méthode, résultats par lecture et par an, hypothèses, limites, objectifs de réduction et budget par page."
 icon: "footprint"
 date: "2026-11-01T00:00:00+01:00"
-lastmod: "2026-12-19T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,18 +13,18 @@ Cette page détaille l'empreinte environnementale de **sudo-less.dev**, ses obje
 
 ## Méthode
 
-Évaluée le 1er novembre 2026, pour le critère 1.5. C'est une évaluation simplifiée, pas une analyse de cycle de vie complète : elle repose sur des données génériques, et GitHub ne publie rien sur son hébergement. Elle suit le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), relu le 12 décembre 2026 sans changer les calculs. La part d'un terminal est attribuée au temps d'utilisation, celle du réseau au volume de données transférées : ce sont des règles de second rang du RCP, justifiées dans les [limites](#limites). Les impacts de fabrication des terminaux viennent de la Base IMPACTS de l'ADEME, via l'[API de Boavizta](https://api.boavizta.org/) 2.5.0, et non des déclarations des fabricants, dont les périmètres diffèrent. Les durées de vie, les consommations et le réseau viennent de l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022. Le script [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) refait tout le calcul.
+Évaluée le 1er novembre 2026 et mise à jour le 26 décembre 2026, pour le critère 1.5. C'est une évaluation simplifiée, pas une analyse de cycle de vie complète : elle repose sur des données génériques, et GitHub ne publie rien sur son hébergement. Elle suit le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), relu le 12 décembre 2026 sans changer les calculs. La part d'un terminal est attribuée au temps d'utilisation, celle du réseau au volume de données transférées : ce sont des règles de second rang du RCP, justifiées dans les [limites](#limites). Les impacts de fabrication des terminaux viennent de la Base IMPACTS de l'ADEME, via l'[API de Boavizta](https://api.boavizta.org/) 3.0.0, et non des déclarations des fabricants, dont les périmètres diffèrent. Les durées de vie, les consommations et le réseau viennent de l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022. Le script [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) refait tout le calcul.
 
-**Unité fonctionnelle : lire une fiche RGESN en entier**, en France, sur un ordinateur portable relié à une box ou sur un smartphone en 4G. Une fiche se lit en 6,7 minutes en moyenne (78 fiches, temps de lecture affiché sous leur titre). Le calcul compte 100 Ko transférés : le [budget par page](#budget-par-page).
+**Unité fonctionnelle : lire une fiche RGESN en entier**, en France, sur un ordinateur portable relié à une box ou sur un smartphone en 4G. Une fiche se lit en 7,6 minutes en moyenne (78 fiches en français, temps de lecture affiché sous leur titre). Le calcul compte 100 Ko transférés : le [budget par page](#budget-par-page).
 
 ## Par lecture d'une fiche
 
 | Par lecture d'une fiche | Ordinateur portable | Smartphone |
 |---|---:|---:|
-| Émissions de gaz à effet de serre | 1,6 g CO2e | 1,4 g CO2e |
-| Énergie primaire | 34 kJ | 21 kJ |
-| Ressources abiotiques (minéraux et métaux) | 73 µg Sb éq. | 35 µg Sb éq. |
-| Eau bleue, pour l'électricité seulement | 1,1 mL | 0,17 mL |
+| Émissions de gaz à effet de serre | 1,8 g CO2e | 1,6 g CO2e |
+| Énergie primaire | 39 kJ | 24 kJ |
+| Ressources abiotiques (minéraux et métaux) | 83 µg Sb éq. | 39 µg Sb éq. |
+| Eau bleue, pour l'électricité seulement | 1,3 mL | 0,19 mL |
 
 La fabrication du terminal fait 96 % des émissions d'une lecture sur ordinateur portable, et 99 % sur smartphone. Le reste vient presque entièrement de l'électricité du terminal : le réseau compte pour moins de 0,1 %, l'hébergement pour moins de 0,01 %. L'empreinte d'une lecture dépend donc de sa durée, pas du poids de la page. Une fiche de 10 minutes, la plus longue autorisée, émet 2,4 g CO2e sur ordinateur portable. Chaque fiche affiche l'empreinte de sa lecture sous son titre, à côté de son temps de lecture : 0,23 g CO2e par minute, la moyenne de l'ordinateur portable et du smartphone (critère 4.15).
 
@@ -34,17 +34,17 @@ Le site ne mesure pas son audience (critère 1.6) : la projection prend pour hyp
 
 | Par an | Gaz à effet de serre | Énergie primaire | Ressources abiotiques | Eau, électricité seule |
 |---|---:|---:|---:|---:|
-| 10 000 lectures, toutes sur ordinateur portable | 16 kg CO2e | 344 MJ | 731 mg Sb éq. | 11 L |
-| 10 000 lectures, toutes sur smartphone | 14 kg CO2e | 210 MJ | 348 mg Sb éq. | 1,7 L |
-| Construction et publication du site : 113 publications en 12 mois, depuis le 3 juillet 2026 | 0,011 kg CO2e | 0,3 MJ | 0,05 mg Sb éq. | Non évaluée |
+| 10 000 lectures, toutes sur ordinateur portable | 18 kg CO2e | 389 MJ | 826 mg Sb éq. | 13 L |
+| 10 000 lectures, toutes sur smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb éq. | 1,9 L |
+| Construction et publication du site : 147 publications en 12 mois, depuis le 1er juillet 2026 | 0,025 kg CO2e | 0,7 MJ | 0,11 mg Sb éq. | Non évaluée |
 
-Selon la part des smartphones, le site émettrait donc de 14 à 16 kg CO2e par an, environ 6 % de l'empreinte numérique annuelle d'un habitant en France (253 kg CO2e selon l'étude ADEME-Arcep). Les publications en représentent moins de 0,1 %. Une publication sur GitHub Actions dure 244 secondes (31 octobre 2026) et émet 0,37 g CO2e, 10 kJ et 1,6 µg Sb éq. La vérification du budget par page en occupe 199 secondes.
+Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par an, environ 7 % de l'empreinte numérique annuelle d'un habitant en France (253 kg CO2e selon l'étude ADEME-Arcep). Les publications en représentent moins de 0,2 %. Une publication sur GitHub Actions dure 254 secondes et émet 0,38 g CO2e, 10,5 kJ et 1,7 µg Sb éq. La vérification du budget par page en occupe 207 secondes. Cette durée, relevée le 26 décembre 2026, précède les pages en anglais, qui doublent le nombre de pages à vérifier, et la répartition de cette vérification entre plusieurs Chrome (voir les [objectifs](#objectifs)).
 
 ## Hypothèses
 
 | Élément | Hypothèse | Source |
 |---|---|---|
-| Ordinateur portable | 175 kg CO2e à la fabrication, 5 ans de vie, 29,1 kWh par an | Base IMPACTS de l'ADEME via l'API Boavizta, ADEME-Arcep |
+| Ordinateur portable | 181 kg CO2e à la fabrication, 5 ans de vie, 29,1 kWh par an | Base IMPACTS de l'ADEME via l'API Boavizta, ADEME-Arcep |
 | Smartphone | 84 kg CO2e à la fabrication, 2,5 ans de vie, 3,9 kWh par an | Base IMPACTS de l'ADEME via l'API Boavizta, ADEME-Arcep |
 | Utilisation d'un terminal | 7,2 heures par jour. Une lecture reçoit une part de la fabrication et de la consommation au prorata de sa durée. | Boavizta (valeur par défaut), RCP de l'ADEME (critère de temps) |
 | Électricité en France | Par kWh : 46 g CO2e, pour le mix moyen consommé en 2025, que le RCP impose, amont des combustibles et construction des centrales compris ; 11,3 MJ d'énergie primaire ; 0,9 L d'eau, soit l'eau du refroidissement des centrales (12 % des 4,1 milliards de m³ d'eau douce consommés chaque année en France) rapportée aux 542 TWh produits par an de 2010 à 2018 | Base Empreinte de l'ADEME, [reprise par Nos Gestes Climat](https://nosgestesclimat.fr/documentation/commun/mix-%C3%A9lectrique/empreinte-carbone) (GES) ; Boavizta (énergie primaire) ; [SDES](https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-synthese-des-connaissances-en-2021) et RTE (eau) |
@@ -65,8 +65,12 @@ Selon la part des smartphones, le site émettrait donc de 14 à 16 kg CO2e par a
 
 | Objectif | Indicateurs | Départ (novembre 2026) | Cible | Moyens |
 |---|---|---|---|---|
-| Ne pas alourdir la lecture d'une fiche | Les quatre | Tableau [« Par lecture d'une fiche »](#par-lecture-dune-fiche) | Aucune hausse jusqu'en 2030, à hypothèses constantes | Temps de lecture moyen des fiches de 6,7 minutes au plus, 10 minutes au plus pour chacune (page [Contribuer](../contribuer/)) ; budget par page vérifié à chaque publication |
+| Ne pas alourdir la lecture d'une fiche | Les quatre | Ordinateur portable : 1,6 g CO2e, 34 kJ, 73 µg Sb éq., 1,1 mL. Smartphone : 1,4 g CO2e, 21 kJ, 35 µg Sb éq., 0,17 mL | Jusqu'en 2030, à hypothèses constantes, pas plus que les valeurs de décembre 2026 : 1,8 g CO2e sur ordinateur portable et 1,6 g sur smartphone | Temps de lecture moyen des fiches de 7,6 minutes au plus, 10 minutes au plus pour chacune (page [Contribuer](../contribuer/)) ; budget par page vérifié à chaque publication |
 | Réduire l'empreinte d'une publication | Gaz à effet de serre, énergie primaire, ressources abiotiques | 0,37 g CO2e, 10 kJ, 1,6 µg Sb éq. | −50 % d'ici octobre 2027 | Accélérer la vérification du budget par page |
+
+**L'objectif de lecture a été relevé le 26 décembre 2026.** Fixé en novembre, le premier plafond était de 6,7 minutes en moyenne. Il n'a pas été tenu : les contenus ajoutés en décembre, dont un onglet « Mise en œuvre » dans 66 fiches, ont porté la moyenne à 7,6 minutes, et l'empreinte d'une lecture a augmenté d'autant, de 13 %. Ces contenus aident à appliquer les critères : ils sont gardés, et le plafond passe à 7,6 minutes. La limite de 10 minutes par fiche ne change pas, et toutes les fiches la respectent.
+
+**L'empreinte d'une publication n'a pas encore baissé** : 0,38 g CO2e, contre 0,37 g au départ. Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages pendant la vérification du budget. En local, sur 4 processeurs comme chez GitHub, les 276 pages prennent 162 secondes, contre environ 7 minutes l'une après l'autre. La durée d'une publication complète sera relevée après la mise en ligne. L'empreinte baissera moins que la durée, car les processeurs sont alors pleinement occupés.
 
 Pour la lecture, l'objectif est une limitation, pas une réduction. Une baisse de 6 % par an, alignée sur l'ITU-T L.1470, obligerait à raccourcir les fiches chaque année : la fabrication du terminal fait plus de 90 % de l'empreinte et ne dépend pas du site. Le site agit pourtant sur elle en restant utilisable sur des appareils anciens (critères 2.2 et 2.4), ce qui allonge leur durée de vie ; ce calcul ne mesure pas cet effet.
 
@@ -78,16 +82,16 @@ Chaque page du site doit respecter ce budget au premier chargement : cache désa
 
 | | Budget | Maximum mesuré | Page la plus lourde |
 |---|---:|---:|---|
-| Poids transféré | 100 Ko | 73 Ko | Fiche [6.5](../../rgesn/frontend/6-5_chargement-ressources/) |
+| Poids transféré | 100 Ko | 76 Ko | [Déclaration d'écoconception](../declaration-ecoconception/) |
 | Requêtes | 10 | 7 | Toutes les pages, sauf la page d'erreur |
-| Éléments du DOM | 1 500 | 1 389 | Fiche [6.5](../../rgesn/frontend/6-5_chargement-ressources/) |
+| Éléments du DOM | 1 500 | 1 160 | [Tous les outils](../../outils/tous-les-outils/), version anglaise |
 
-Mesuré le 31 octobre 2026 dans Chromium 155 sur les 132 pages du site, page d'erreur comprise, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
+Mesuré le 26 décembre 2026 dans Chromium 159 sur les 276 pages du site, en français et en anglais, pages d'erreur comprises, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
 
 Le budget est vérifié à chaque publication, avant la mise en ligne : le site construit est servi en local, compressé comme par GitHub Pages, et chaque page est chargée dans Chrome aux deux tailles d'écran. Si une page dépasse le budget, la publication échoue. Chaque page affiche en pied de page son propre poids et son nombre de requêtes, issus de cette mesure et arrondis au Ko supérieur.
 
 À 512 kbit/s, le débit testé pour le critère 2.3, 100 Ko se transfèrent en 1,6 seconde environ.
 
-Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 344 Ko, un poids annoncé dès son ouverture (critère 4.12).
+Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 388 Ko (415 Ko en anglais), un poids annoncé dès son ouverture (critère 4.12).
 
-Avec le cache, passer d'une page à l'autre ne télécharge que le HTML : 1 requête et 22 Ko au plus. Une page revue dans les 10 minutes ne demande aucune requête ; au-delà, le navigateur revérifie ses 7 fichiers sans les télécharger de nouveau (critère 6.2).
+Avec le cache, passer d'une page à l'autre ne télécharge que le HTML : 1 requête et 24 Ko au plus. Une page revue dans les 10 minutes ne demande aucune requête ; au-delà, le navigateur revérifie ses 7 fichiers sans les télécharger de nouveau (critère 6.2).

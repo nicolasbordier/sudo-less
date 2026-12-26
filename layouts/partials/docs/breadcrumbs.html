@@ -4,7 +4,7 @@
        Sans la classe text-capitalize du thème, qui mettait une majuscule à chaque mot
        (« Bien Débuter ») : les titres s'affichent tels qu'ils sont écrits. Libellés courts (linkTitle),
        comme dans le menu latéral : « Par métier › Dev Front » plutôt que « Dev Front : critères RGESN ». */ -}}
-<nav aria-label="Fil d'Ariane" class="d-inline-block pb-2 mt-1 mt-sm-0">
+<nav aria-label="{{ i18n "breadcrumb" }}" class="d-inline-block pb-2 mt-1 mt-sm-0">
     <ul id="breadcrumbs" class="breadcrumb bg-transparent mb-0" itemscope itemtype="https://schema.org/BreadcrumbList">
         {{- $data := newScratch }}
         {{ $docRoot := .FirstSection.Title }}
@@ -14,7 +14,7 @@
                     {{- $data.Set "counter" $index }}
                     {{- $data.Add "counter" 1 }}
                     <a itemprop="item" href="{{ .RelPermalink }}">
-                        <i class="material-icons size-20 align-text-bottom" aria-hidden="true">home</i><span class="visually-hidden" itemprop="name">Documentation</span>
+                        <i class="material-icons size-20 align-text-bottom" aria-hidden="true">home</i><span class="visually-hidden" itemprop="name">{{ i18n "documentation" }}</span>
                     </a>
                     <meta itemprop="position" content='{{ $data.Get "counter"}}' />
                 </li>
@@ -31,7 +31,7 @@
         {{ if eq .Title $docRoot }}
             <li class="breadcrumb-item active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                 {{- $data.Add "counter" 1 }}
-                <i class="material-icons size-20 align-text-bottom" aria-hidden="true">home</i><span class="visually-hidden" itemprop="name">Documentation</span>
+                <i class="material-icons size-20 align-text-bottom" aria-hidden="true">home</i><span class="visually-hidden" itemprop="name">{{ i18n "documentation" }}</span>
                 <meta itemprop="position" content='{{ $data.Get "counter"}}' />
             </li>
         {{ else }}

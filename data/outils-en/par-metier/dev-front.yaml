@@ -1,0 +1,148 @@
+# Version anglaise de data/outils/par-metier/dev-front.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool"
+extra: "Can be integrated into CI/CD?"
+prioritaires:
+  - outils: [greenit-analysis]
+    apporte: "Live **EcoIndex** score (DOM complexity, weight transferred, number of requests) + water/GHG estimate, over a complete user journey, even behind authentication"
+    extra: "No (manual use; the same measurement can be automated with EcoIndex CLI)"
+  - outils: [ecoindex-cli]
+    apporte: "Same **EcoIndex** methodology as GreenIT-Analysis, on the command line: one or more URLs, a file of URLs, the sitemap or a recursive crawl of the site, at one or more screen resolutions. Results in CSV or JSON (weight, number of DOM elements, requests, grade, GHG, water) and an HTML report. No built-in blocking threshold: a script has to compare the result with the budget"
+    extra: "Yes (Docker image, `--no-interaction` option)"
+  - outils: [lighthouse, lighthouse-ci]
+    modele: "{lighthouse} / {lighthouse-ci}"
+    categorie: "Integrated audit (DevTools / CLI)"
+    apporte: "Performance, accessibility, best practices, SEO, PWA — with performance budgets in CI"
+    gratuit: "Yes"
+    extra: "Yes"
+  - outils: [outils-de-developpement-des-navigateurs]
+    apporte: "Simulate a poor connection (Network tab: predefined profiles such as GPRS or 3G, or a custom profile with speed and latency) and any screen size (responsive mode), locally and without any hardware. Useful for criteria [2.2](../../../rgesn/specifications/2-2_anciens-terminaux/), [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/) and [2.5](../../../rgesn/specifications/2-5_terminaux-affichage/)"
+    extra: "No (manual use)"
+  - outils: [performancebudget-io]
+    apporte: "Helps to set quantified targets (weight, requests, loading time) before development"
+    extra: "No"
+  - outils: [baseline, can-i-use, mdn]
+    modele: "{baseline} / {can-i-use} / {mdn}"
+    categorie: "Compatibility reference"
+    apporte: "Checks that a web API or feature is standard and widely supported, before adopting it"
+    gratuit: "Yes"
+    extra: "No (reference)"
+  - outils: [browserslist]
+    apporte: "Declares, in a single file shared by the whole JS/CSS ecosystem (Autoprefixer, Babel, ESLint, PostCSS...), the exact range of supported browsers (e.g. `> 0.5%, last 2 versions, not dead`)"
+    extra: "Yes (configuration read by build tools)"
+  - outils: [request-map-generator]
+    apporte: "Interactive map of all the requests of a page, which distinguishes internal domains from third-party domains and shows the requests that the latter trigger in cascade. Useful for criterion [2.10](../../../rgesn/specifications/2-10_services-tiers/)"
+    extra: "No (manual use)"
+  - outils: [plausible, umami, matomo, lite-youtube-embed, cloudflare-turnstile, hcaptcha]
+    modele: "Lightweight alternatives to third-party services: {plausible}, {umami}, {matomo} (audience measurement), {lite-youtube-embed} (video), {cloudflare-turnstile} / {hcaptcha} (captcha)"
+    categorie: "Replacement scripts and services"
+    apporte: "Replace a heavy third-party service with a lighter equivalent: a tracking script of about 2.5 KB gzipped for Plausible compared with 22 KB for Matomo, a clickable thumbnail of around a hundred KB instead of a YouTube player of about 1.3 MB loaded as soon as the page is displayed, a captcha without reCAPTCHA's advertising profiling. Useful for criteria [2.10](../../../rgesn/specifications/2-10_services-tiers/) and [4.4](../../../rgesn/ux-ui/4-4_activation-service-tiers/)"
+    gratuit: "Yes (paid hosted plans for Matomo and Plausible)"
+    extra: "Not applicable (integrated into the service's code)"
+  - outils: [squoosh]
+    apporte: "Converts an image to AVIF, WebP or JPEG XL (MozJPEG and OxiPNG for fallback formats) and adjusts its quality with a live before/after comparison, showing the resulting weight; the “Reduce palette” option reduces the palette of illustrations with flat colours. Images are processed locally in the browser (the site uses Google Analytics). Useful for criteria [5.1](../../../rgesn/contenus/5-1_format-images/) and [5.2](../../../rgesn/contenus/5-2_compression-images/)"
+    extra: "No (image by image; see the command-line tools below for batch processing)"
+  - outils: [ffmpeg]
+    apporte: "Converts an animated GIF to a WebM or MP4 video, reduces the definition of a video, encodes it at a variable bitrate (AV1 with SVT-AV1, H.264 with x264), extracts the soundtrack for an “audio-only” mode and encodes audio in Opus; `ffprobe` then checks the definition, codecs and number of channels. Essential as soon as the service delivers video, sound or animated GIFs: criteria [4.1](../../../rgesn/ux-ui/4-1_lecture-automatique/), [5.3](../../../rgesn/contenus/5-3_definition-videos/), [5.4](../../../rgesn/contenus/5-4_compression-videos/), [5.5](../../../rgesn/contenus/5-5_ecoute-seule/) and [5.6](../../../rgesn/contenus/5-6_compression-audio/)"
+    extra: "Yes (scriptable)"
+complementaires:
+  - outils: [ecoindex-fr]
+    apporte: "Same EcoIndex methodology as GreenIT-Analysis, without installation, for any public URL"
+    extra: "No"
+  - outils: [ecoindex-badge]
+    apporte: "Displays the EcoIndex score of the page on the page itself, with a link to the details of the measurement, in addition to the ecodesign declaration ([criterion 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)). Static version without JavaScript (an SVG image of less than 1 KB) or version with a 569-byte script served by a CDN; score cached for 7 days. The badge adds one request to a third-party service on each display, two with the script: load it lazily (`loading=\"lazy\"`). In the static version, the URL written in the code must be that of the page, otherwise the badge displays the score of another page"
+    extra: "No (display)"
+  - outils: [webpagetest]
+    apporte: "Loading time measured from real servers around the world, on real connection profiles (including 3G)"
+    extra: "Via API"
+  - outils: [sitespeed-io]
+    apporte: "Performance and simulated network speed (`-c 3g`) replayed locally or in a container, to detect a regression before it reaches production"
+    extra: "Yes (dedicated Docker image)"
+  - outils: [core-web-vitals, pagespeed-insights]
+    modele: "{core-web-vitals} ({pagespeed-insights})"
+    categorie: "Google metrics"
+    apporte: "LCP, INP, CLS — lab and field data (Search Console)"
+    gratuit: "Yes"
+    extra: "Via API"
+  - outils: [ecosonar]
+    apporte: "Combines GreenIT-Analysis/EcoIndex, Lighthouse and the W3C validator, with static code analysis"
+    extra: "Yes"
+  - outils: [greenframe]
+    apporte: "Consumption (CPU, memory, network) of a Cypress scenario replayed in a Dockerised stack"
+    extra: "Yes"
+  - outils: [fruggr]
+    apporte: "Multi-criteria digital LCA (beyond EcoIndex alone), budget per functional unit"
+    extra: "Yes"
+  - outils: [http-archive]
+    apporte: "Real statistics (page weight, JS/image use, Core Web Vitals) on millions of sites, analysed each year in the [Web Almanac](https://almanac.httparchive.org/) — to compare your site with the web average rather than an arbitrary target"
+    extra: "No (one-off BigQuery queries)"
+  - outils: [eslint-plugin-compat, doiuse]
+    modele: "{eslint-plugin-compat} / {doiuse}"
+    categorie: "Linters (JS / CSS)"
+    apporte: "Read the project's Browserslist configuration and make the build fail if a JS API or CSS property is not supported by the declared range of browsers"
+    gratuit: "Yes (open source)"
+    extra: "Yes"
+  - outils: [browserstack]
+    apporte: "Catalogue of old and recent versions of real browsers and OSs, to manually validate critical features on the boundary versions of the declared range"
+    extra: "No (manual use), API available"
+  - outils: [playwright]
+    apporte: "Sets a precise window size by script and checks on each pull request that there is no overflow or loss of functionality at the criterion's screen thresholds, rather than repeating this test by hand. Useful for criterion [2.5](../../../rgesn/specifications/2-5_terminaux-affichage/)"
+    extra: "Yes"
+  - outils: [bundlephobia, import-cost]
+    modele: "{bundlephobia} / {import-cost}"
+    categorie: "Online tool / VS Code extension"
+    apporte: "For an npm package, Bundlephobia gives its minified and gzipped size, its sub-dependencies and its compatibility with tree shaking, to compare two libraries before choosing; Import Cost displays the actual weight of each import in the editor. Limited to the JavaScript/npm ecosystem. Useful for criterion [2.9](../../../rgesn/specifications/2-9_composants-interface/)"
+    gratuit: "Yes"
+    extra: "No (reference, editor)"
+  - outils: [tarteaucitron-js]
+    apporte: "By default, blocks more than a hundred third-party services (YouTube, Google Analytics, Facebook Pixel…) until the user explicitly consents: nothing is loaded or processed beforehand. Useful for criterion [4.4](../../../rgesn/ux-ui/4-4_activation-service-tiers/)"
+    extra: "Not applicable (library integrated into the service)"
+  - outils: [esbuild, terser, lightning-css, cssnano, svgo, html-minifier]
+    modele: "{esbuild}, {terser}, {lightning-css}, {cssnano}, {svgo}, {html-minifier}"
+    categorie: "Minifiers (JS, CSS, SVG, HTML)"
+    apporte: "Minify resources at build time; they are often already integrated into build tools. HTMLMinifier, abandoned in 2019, is maintained again since its version 5 (November 2026); its fork html-minifier-terser has not published a version since April 2023. Useful for criterion [6.3](../../../rgesn/frontend/6-3_compression-ressources/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes (build step)"
+  - outils: [hugo, eleventy, astro]
+    modele: "{hugo}, {eleventy}, {astro}"
+    categorie: "Static site generators"
+    apporte: "Produce static pages at build time rather than generating them on each visit, as recommended by the W3C's Web Sustainability Guidelines; Eleventy sends no client-side JavaScript by default, Hugo is the generator used by this site. Useful for criterion [7.1](../../../rgesn/backend/7-1_cache-serveur/), since a static site takes caching to the extreme"
+    gratuit: "Yes (open source)"
+    extra: "Yes"
+  - outils: [systemfontstack-com, pyftsubset, glyphhanger]
+    modele: "{systemfontstack-com} / {pyftsubset} / {glyphhanger}"
+    categorie: "Reference / command-line tools"
+    apporte: "systemfontstack.com lists stacks of fonts already present on devices, with no download; if a custom font is still necessary, pyftsubset (fontTools) reduces it to only the characters used, and glyphhanger detects these characters by analysing the service's pages directly. Useful for criterion [4.8](../../../rgesn/ux-ui/4-8_polices-caracteres/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes (pyftsubset, glyphhanger)"
+  - outils: [cwebp, avifenc, imagemagick]
+    modele: "{cwebp}, {avifenc}, {imagemagick}"
+    categorie: "Command-line tools"
+    apporte: "Convert images in batches to WebP or AVIF, once the right quality has been found on a few images with Squoosh, and resize overly large images on upload (`magick … -resize '1920x1920>'` only reduces those that exceed the limit). Useful for criteria [5.1](../../../rgesn/contenus/5-1_format-images/) and [6.4](../../../rgesn/frontend/6-4_dimensions-images/)"
+    gratuit: "Yes (open source)"
+    extra: "Yes"
+  - outils: [respimagelint]
+    apporte: "Reloads the page at widths from 300 to 3,000 pixels and flags errors in responsive images: a `sizes` attribute that does not match the displayed width, no version suited to some screen widths, `sizes=\"auto\"` without lazy loading. Useful for criterion [6.4](../../../rgesn/frontend/6-4_dimensions-images/)"
+    extra: "No (manual use)"
+  - outils: [hls-js]
+    apporte: "Plays a video with adaptive streaming and makes it possible to cap the definition according to the device: `hls.removeLevel()` removes, as soon as the manifest is read, the definitions that exceed the RGESN's cap. Useful for criterion [5.3](../../../rgesn/contenus/5-3_definition-videos/)"
+    extra: "Not applicable (library integrated into the service)"
+  - outils: [handbrake, mediainfo]
+    modele: "{handbrake} / {mediainfo}"
+    categorie: "Free software with a graphical interface"
+    apporte: "Alternatives to FFmpeg without a command line: HandBrake encodes at constant quality (variable bitrate), in AV1 with SVT-AV1 since its version 1.6.0, with a preview to calibrate quality; MediaInfo displays the definition, codecs and duration of a video. Useful for criteria [5.3](../../../rgesn/contenus/5-3_definition-videos/) and [5.4](../../../rgesn/contenus/5-4_compression-videos/)"
+    gratuit: "Yes"
+    extra: "No (manual use)"
+  - outils: [creedengo]
+    categorie: "Open source static analysis rules (SonarQube, ESLint)"
+    apporte: "Flag costly practices in JavaScript and TypeScript code, at each SonarQube analysis or with the standalone ESLint plugin. Useful for criterion [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)"
+    extra: "Yes — SonarQube or ESLint analysis in CI"
+  - outils: [purgecss]
+    apporte: "Removes, after the build, the CSS selectors that no page uses, for example those of a framework imported in full. Useful for criteria [2.9](../../../rgesn/specifications/2-9_composants-interface/) and [6.5](../../../rgesn/frontend/6-5_chargement-ressources/)"
+    extra: "Yes — build step"
+  - outils: [webpack-bundle-analyzer, rollup-plugin-visualizer]
+    modele: "{webpack-bundle-analyzer} / {rollup-plugin-visualizer}"
+    categorie: "Open source bundle analysis"
+    apporte: "Show the libraries that each JavaScript file contains and their weight, to spot a large block that is useless to all visitors. Useful for criterion [6.5](../../../rgesn/frontend/6-5_chargement-ressources/)"
+    gratuit: "Yes (MIT licence)"
+    extra: "Yes (report generated at build time)"

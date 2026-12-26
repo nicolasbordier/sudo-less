@@ -112,6 +112,11 @@ q {
     quotes: "«\00a0" "\00a0»" "«\00a0" "\00a0»";
 }
 
+// Pages en anglais : guillemets anglais, y compris pour une citation en français
+html:lang(en) q {
+    quotes: "“" "”" "‘" "’";
+}
+
 // Menu de l'en-tête de l'accueil, sur le fond noir du haut de page tant que la page n'a pas
 // défilé (au-delà de 991 px ; en dessous, l'en-tête est blanc) : contour de focus blanc
 @media (min-width: 992px) {

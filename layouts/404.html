@@ -5,13 +5,13 @@
 {{ define "main"}}
       <div class="d-flex flex-column justify-content-center align-items-center four-oh-four">
         <div class="px-1">
-            <h1 class="text-center">Page introuvable</h1>
-            <p class="text-center h4">La page demandée n'existe pas ou a été déplacée.</p>
+            <h1 class="text-center">{{ i18n "page_not_found" }}</h1>
+            <p class="text-center h4">{{ i18n "page_not_found_text" }}</p>
         </div>
         <ul class="list-inline text-center px-1 mt-3">
-            <li class="list-inline-item"><a href="{{ "" | relURL }}">Accueil</a></li>
-            <li class="list-inline-item"><a href="{{ "docs/" | relURL }}">Documentation</a></li>
-            <li class="list-inline-item"><a href="{{ "docs/a-propos/plan-du-site/" | relURL }}">Plan du site</a></li>
+            <li class="list-inline-item"><a href="{{ relLangURL "" }}">{{ i18n "home" }}</a></li>
+            <li class="list-inline-item"><a href="{{ relLangURL "docs/" }}">{{ i18n "documentation" }}</a></li>
+            <li class="list-inline-item"><a href="{{ relLangURL "docs/a-propos/plan-du-site/" }}">{{ i18n "sitemap" }}</a></li>
         </ul>
       </div>
 {{ end }}

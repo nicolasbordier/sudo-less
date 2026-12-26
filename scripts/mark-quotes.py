@@ -1,4 +1,4 @@
-"""Balise en <q> le texte entre guillemets français des pages générées (critère RGAA 9.4).
+"""Balise en <q> le texte entre guillemets des pages générées (critère RGAA 9.4).
 
 Usage : python3 scripts/mark-quotes.py public
 
@@ -7,6 +7,7 @@ si aucune page n'en contenait encore. Les fiches s'écrivent avec des guillemets
 script remplace, dans le corps de chaque page, « texte » par <q>texte</q>. Les guillemets
 et leurs espaces insécables sont retirés : la feuille de style les fait afficher par le
 navigateur autour de chaque <q> (assets/scss/custom/_a11y.scss), comme le prévoit HTML.
+Les pages en anglais s'écrivent avec des guillemets “ ”, traités de la même façon.
 
 Une paire n'est balisée que si les deux guillemets sont dans le même élément et si le texte
 cité ne contient que des balises de texte (lien, gras, code, span…) bien fermées : une
@@ -20,7 +21,9 @@ import os
 import re
 import sys
 
-OPEN, CLOSE = "«", "»"
+# Guillemets de chaque langue, d'après l'attribut lang de la page
+QUOTES = {"fr": "«»", "en": "“”"}
+PAGE_LANG = re.compile(r"<html\b[^>]*\blang=[\"']?([a-z]+)", re.I)
 # Espaces placées par la typographie française entre les guillemets et le texte
 SPACE = r"(?: | |&nbsp;|&#160;|&#xa0;| )"
 # Éléments de texte que peut contenir une citation
@@ -44,8 +47,9 @@ TAG = re.compile(r"<(/?)([a-zA-Z][\w:-]*)")
 LANG_SPAN = re.compile(r'^<span lang=("?)([\w-]+)\1>((?:(?!<span\b).)*)</span>$', re.S)
 
 
-def mark(html):
+def mark(html, quotes):
     """Retourne le HTML balisé et le nombre de citations."""
+    opening, closing = quotes
     body = re.search(r"<body\b", html, re.I)
     start = body.start() if body else 0
     tokens = [(m.start(), m.group()) for m in TOKEN.finditer(html, start)]
@@ -82,9 +86,9 @@ def mark(html):
         if skip:
             continue
         for i, ch in enumerate(tok):
-            if ch == OPEN:
+            if ch == opening:
                 pending.append([pos + i, []])
-            elif ch == CLOSE and pending:
+            elif ch == closing and pending:
                 p = pending.pop()
                 if not p[1]:
                     pairs.append((p[0], pos + i))
@@ -110,7 +114,7 @@ def mark(html):
         if o < last:  # citations imbriquées : seule l'extérieure est balisée
             continue
         inner = html[i_start:i_end]
-        inner, _ = mark_inner(inner)
+        inner, _ = mark_inner(inner, quotes)
         lang = LANG_SPAN.match(inner)
         if lang:
             q = f"<q lang={lang.group(2)}>{lang.group(3)}</q>"
@@ -123,9 +127,9 @@ def mark(html):
     return "".join(out), len(edits)
 
 
-def mark_inner(fragment):
+def mark_inner(fragment, quotes):
     """Balise les citations imbriquées dans une citation."""
-    marked, n = mark("<body>" + fragment)
+    marked, n = mark("<body>" + fragment, quotes)
     return marked[len("<body>"):], n
 
 
@@ -138,7 +142,10 @@ def main(root):
             path = os.path.join(dirpath, name)
             with open(path, encoding="utf-8") as f:
                 html = f.read()
-            marked, n = mark(html)
+            lang = PAGE_LANG.search(html)
+            if not lang or lang.group(1) not in QUOTES:
+                continue
+            marked, n = mark(html, QUOTES[lang.group(1)])
             if n:
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(marked)

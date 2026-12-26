@@ -4,7 +4,7 @@ title: "2.2 - Anciens modèles de terminaux"
 description: "Critère 2.2 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique sur des équipements anciens (7 à 10 ans), pour limiter leur renouvellement prématuré."
 icon: "history"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,35 +38,39 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Selon l'**étude ADEME-Arcep**, les terminaux représentent **65 à 92 % de l'empreinte environnementale du numérique** selon l'indicateur considéré, en particulier du fait de leur fabrication. L'**allongement de la durée de vie** de ces derniers est donc un levier essentiel de réduction des impacts environnementaux du numérique.
+Selon l'[étude ADEME-Arcep](https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/lempreinte-environnementale-du-numerique/etude-ademe-arcep-empreinte-environnemental-numerique-2020-2030-2050.html), les terminaux représentent **65 à 92 % de l'empreinte environnementale du numérique** selon l'indicateur considéré, en particulier leur fabrication. L'**allongement de la durée de vie** de ces derniers est donc un levier essentiel de réduction des impacts environnementaux du numérique.
 
 Le service numérique doit **limiter sa contribution à leur obsolescence** en fonctionnant sur des équipements **aussi anciens que possible**.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Pour chaque fonctionnalité, s'assurer que le service est **compatible avec des équipements anciens** — ce critère peut par exemple être ajouté aux tests ou à la QA (Quality Assurance).
+Pour chaque fonctionnalité, s'assurer que le service numérique est **compatible avec des équipements anciens**. Par exemple, ce critère peut être ajouté dans les tests ou QA (Quality Assurance).
 
-Quelques précisions importantes :
+Quelques précisions concernant le critère :
 
-- Il s'agit de la compatibilité avec un **matériel**, et non avec un système d'exploitation ou un logiciel (navigateur) — il n'est donc pas question de rester compatible avec des logiciels dont les **mises à jour de sécurité** n'ont pas été faites.
-- « **Utilisable** » signifie ici : mode dégradé accepté, mais **sans perte de fonctionnalité critique** ni de contenu.
-- **Application native** : utilisable sur des équipements mis sur le marché il y a **7 ans ou plus**, dans la dernière version d'OS proposée par cet équipement.
-- **Service sur navigateur web** : utilisable sur un microprocesseur mis sur le marché il y a **10 ans ou plus**.
-- **Autres services numériques** (objets connectés…) : utilisation garantie sur des équipements mis sur le marché il y a **7 ans ou plus**.
-- Une durée de compatibilité **plus longue est recommandée** — préciser alors l'objectif visé dans la déclaration d'écoconception.
-- Ce critère n'exclut pas l'usage de fonctionnalités récentes réduisant l'impact à l'usage, tant que le service reste disponible sur les anciennes versions (principe d'**amélioration progressive**).
+- Il s'agit de la compatibilité avec un **matériel** et non avec un système d'exploitation ou tout autre logiciel faisant fonctionner le service numérique (par exemple un navigateur). Il ne s'agit donc pas ici de rendre compatible le service numérique avec des logiciels ou des systèmes d'exploitation dont les **mises à jour de sécurité** n'ont pas été faites.
+- Définition de « **utilisable** » ici : mode dégradé accepté mais **sans perte de fonctionnalité incontournable ou critique** ni de contenu pour le service.
+- Si le service numérique est une **application native** : le service numérique doit être utilisable sur les équipements mis sur le marché il y a **sept ans ou plus**, dans la dernière version du système d'exploitation proposée par cet équipement.
+- Si le service numérique fonctionne sur un **navigateur web** : le service numérique doit être utilisable sur les équipements dotés d'un microprocesseur mis sur le marché il y a **dix ans ou plus**.
+- Pour les **autres services numériques**, leur utilisation doit être garantie sur des équipements ou périphériques mis sur le marché il y a **sept ans ou plus**.
+- Une durée de compatibilité **plus longue est recommandée**. Dans ce cas l'objectif est à préciser, par exemple dans la déclaration d'écoconception.
+- Ce critère n'exclut pas l'usage de fonctionnalités récentes permettant la réduction des impacts environnementaux à l'usage tant que le service reste disponible sur les anciennes versions (principe d'**amélioration progressive**).
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Selon la nature du service :
+Contrôler la mise en œuvre selon la nature du service en vérifiant les points suivants :
 
-- **Application native** : tester les fonctionnalités critiques sur un équipement (smartphone, tablette, TV connectée…) mis sur le marché il y a 7 ans ou plus, dans la dernière version d'OS proposée par cet équipement.
-- **Navigateur web** : tester les fonctionnalités critiques sur un PC portable (ou tout autre terminal cohérent avec les cibles utilisatrices définies au critère 1.2) équipé d'un microprocesseur mis sur le marché il y a 10 ans ou plus.
-- **Autres services** : tester sur un terminal mis sur le marché il y a 7 ans ou plus.
+- Si le service numérique est une **application native** : il convient de tester les fonctionnalités critiques du service numérique sur un équipement ancien (par exemple un smartphone, une tablette ou TV connectée), c'est-à-dire mis sur le marché il y a **sept ans ou plus**, dans la dernière version du système d'exploitation proposé par cet équipement.
+- Si le service numérique fonctionne sur un **navigateur web** : les fonctionnalités critiques doivent fonctionner sur un PC portable – ou un autre terminal, tant que cela est cohérent avec les terminaux qui sont majoritairement utilisés par les cibles utilisatrices du service définies en suivant le critère 1.2 – équipé d'un microprocesseur mis sur le marché il y a **dix ans ou plus**.
+- Pour les **autres services numériques** : tester les fonctionnalités critiques du service sur un terminal (exemple : équipements connectés) mis sur le marché il y a **sept ans ou plus**.
 
-Les **caractéristiques matérielles et logicielles** de l'équipement ancien testé doivent être indiquées dans la **déclaration d'écoconception**. Tenir compte du moment où l'évaluation est réalisée, et non de la date de mise en ligne du service. Le critère est validé si le service est utilisable dans ces conditions.
+Sont à indiquer dans la **déclaration d'écoconception** du service les **caractéristiques matérielles et logicielles** de l'équipement ancien qui permet de faire fonctionner le service.
+
+Tenir compte du moment où l'évaluation est réalisée et non de la date de mise en ligne du service.
+
+Le critère est **validé** si le service est utilisable dans les conditions susmentionnées.
 
 {{% /tab %}}
 {{< /tabs >}}

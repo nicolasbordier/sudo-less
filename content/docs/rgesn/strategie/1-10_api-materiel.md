@@ -4,7 +4,7 @@ title: "1.10 - API ouvertes pour le matériel"
 description: "Critère 1.10 du RGESN : pourquoi documenter et ouvrir les API des objets connectés et périphériques pour éviter qu'un matériel fonctionnel devienne inutilisable en cas d'abandon logiciel."
 icon: "api"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,20 +38,22 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Un objet connecté ou un périphérique interagit avec son environnement via des **API** (interfaces d'accès dédiées aux programmes), généralement appelées via un **pilote** (« driver ») ou une application sur smartphone.
+Un objet connecté ou un périphérique interagit avec son environnement via des **API** (interfaces d'accès dédiées aux programmes), généralement appelées via un programme (« pilote » ou « **driver** »), ou une application sur un smartphone.
 
-- Lorsque ces API ne sont **pas ouvertes**, il est souvent impossible de prolonger la durée de vie de l'objet au-delà de celle de l'application ou du pilote initialement conçu pour lui : si ce logiciel est **abandonné**, un objet ou un périphérique parfaitement fonctionnel devient **inutilisable**.
-- Lorsque les API sont **ouvertes** (documentées et d'usage libre), un développeur tiers peut développer une **application alternative** et prolonger la vie de l'objet ou du périphérique — y compris sur des systèmes d'exploitation non supportés par le concepteur initial du matériel.
+- Lorsque ces API ne sont **pas ouvertes**, il est souvent impossible de prolonger la durée de vie de l'objet au-delà de celle de l'application ou pilote initialement conçu pour l'objet : si ce logiciel est **abandonné**, un objet ou un périphérique parfaitement fonctionnel devient **inutilisable**.
+- Lorsque les API sont **ouvertes** (documentées et d'usage libre), il est possible pour un développeur tiers de développer une **application alternative** et de prolonger la vie de l'objet ou du périphérique.
+
+Le logiciel libre permet de pallier cette obsolescence à condition que les API et formats soient documentés et ouverts, seul moyen pour des développeurs tiers de logiciels de développer des alternatives afin que ces objets ou périphériques restent utilisables dans le temps. Cela permet également de faire fonctionner l'objet connecté ou le périphérique sur des systèmes d'exploitation non supportés par le concepteur du matériel.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-Si le logiciel ou le pilote est associé à un équipement, un terminal ou un périphérique, le concepteur doit fournir des **API ouvertes et documentées**, afin que d'autres services numériques alternatifs puissent être utilisés sur l'appareil en cas de **défaut ou d'abandon du logiciel** d'origine — et ainsi **prolonger la vie** de l'objet ou du périphérique.
+Si le logiciel/pilote est associé à un équipement, terminal ou périphérique, le concepteur doit fournir des **API ouvertes et documentées**, afin de permettre que d'autres services numériques alternatifs puissent être utilisés sur l'appareil en cas de **défaut ou d'abandon du logiciel**, afin de **prolonger la vie** de l'objet ou du périphérique.
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Si le service numérique repose sur l'utilisation d'un terminal, équipement ou appareil, le fournisseur doit rendre disponibles les **API nécessaires à l'exploitation** de l'objet connecté. Ces API doivent être **documentées et d'usage libre**, afin qu'un programme ou pilote alternatif puisse être créé pour prolonger la durée de vie de l'objet ou du périphérique.
+Si le service numérique repose sur l'utilisation d'un terminal, équipement, appareil, le fournisseur doit rendre disponibles les **API nécessaires à l'exploitation** de l'objet connecté. Les API du périphérique doivent être **documentées et d'usage libre**, afin qu'un programme ou pilote alternatif puisse être créé pour prolonger la durée de vie de l'objet ou du périphérique.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -1,0 +1,105 @@
+# Libellés anglais de l'interface (voir fr.toml)
+
+[skip_link]
+    other = "Skip to content"
+[home]
+    other = "Home"
+[home_label]
+    other = "sudo-less, home"
+[documentation]
+    other = "Documentation"
+[sitemap]
+    other = "Sitemap"
+[main_menu]
+    other = "Main menu"
+[docs_menu]
+    other = "Documentation menu"
+[breadcrumb]
+    other = "Breadcrumb"
+[on_this_page]
+    other = "On this page"
+[toc_mobile]
+    other = "Page contents"
+[back_to_top]
+    other = "Back to top"
+[dark_mode]
+    other = "Dark mode"
+[prev_next]
+    other = "Previous and next pages"
+[previous]
+    other = "Previous:"
+[next]
+    other = "Next:"
+[new_tab]
+    other = "(new tab)"
+[page_not_found]
+    other = "Page not found"
+[page_not_found_text]
+    other = "The page you requested does not exist or has been moved."
+
+[language]
+    other = "Language"
+[in_language]
+    other = "(in {{ .langue }})"
+[langue_fr]
+    other = "French"
+[langue_en]
+    other = "English"
+
+# accessibility : la version anglaise n'a pas été auditée, elle n'affiche donc pas l'état de conformité
+[open_source]
+    other = "Open source"
+[accessibility]
+    other = "Accessibility statement"
+[ecodesigned]
+    other = "Ecodesigned"
+
+[reading_time]
+    one = "Reading time: about {{ .Count }} minute"
+    other = "Reading time: about {{ .Count }} minutes"
+[reading_footprint]
+    other = "or about"
+
+[key_down]
+    other = "Down arrow"
+[key_up]
+    other = "Up arrow"
+[key_enter]
+    other = "Enter key"
+[key_escape]
+    other = "Escape key"
+[search_weight]
+    other = "Search downloads the site index, {poids}, when you start typing."
+[search_unit]
+    other = "KB"
+[search_loading]
+    other = "Loading the search index…"
+[search_unavailable]
+    other = "Search is temporarily unavailable."
+[search_result]
+    other = "result, press the down arrow to browse"
+[search_results]
+    other = "results, press the down arrow to browse"
+
+[outils_categorie]
+    other = "Category"
+[outils_critere]
+    other = "RGESN criterion"
+[outils_role]
+    other = "Typical role"
+[outils_apporte]
+    other = "What it provides"
+[outils_gratuit]
+    other = "Free?"
+[outils_statut]
+    other = "{{ .nom }}: {{ .statut }}"
+[outils_lettres]
+    other = "Index letters"
+[outils_metiers]
+    one = "Role:"
+    other = "Roles:"
+[outils_phases]
+    one = "phase:"
+    other = "phases:"
+[outils_separateur]
+    other = ";"

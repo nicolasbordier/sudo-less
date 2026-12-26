@@ -4,7 +4,7 @@ title: "2.3 - Connexion bas débit ou hors connexion"
 description: "Critère 2.3 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique via une connexion bas débit (3G, 512 Kbit/s) ou hors connexion."
 icon: "wifi_off"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,9 +38,9 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Si le service numérique s'adresse à un large public, le **niveau de connectivité n'est pas maîtrisé**. Il est nécessaire de veiller à **ne pas exclure certains publics** qui n'ont pas accès à de hauts débits : en plus de réduire la fracture numérique, il s'agit d'une bonne pratique pour l'environnement.
+Si le service numérique s'adresse à un large public, le **niveau de connectivité n'est pas maîtrisé**. Il est nécessaire de veiller à **ne pas exclure certains publics** qui n'ont pas accès à de hauts débits : en plus de permettre de réduire la fracture numérique, il s'agit d'une bonne pratique pour l'environnement.
 
-Les utilisateurs n'ont pas toujours conscience de ce qui ralentit un service numérique : la connexion réseau, le service lui-même, ou le terminal utilisé ? Un service numérique **plus léger** a beaucoup moins besoin de ressources réseau pour fonctionner.
+En effet, les utilisateurs n'ont pas toujours conscience de ce qui ralentit un service numérique : la connexion réseau, le service numérique ou le terminal utilisé ? Un service numérique **plus léger** a beaucoup moins besoin de ressources réseaux pour fonctionner.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -52,9 +52,9 @@ Il est recommandé aux **applications natives** de prévoir un **mode hors ligne
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-L'utilisabilité du service devra être testée avec des connexions bas débit — **3G en mobilité** et **512 Kbit/s en fixe** — ou hors connexion.
+L'utilisabilité du service devra être testée avec des connexions bas débit (**3G en mobilité** et **512 Kbit/s en fixe**) ou hors connexion.
 
-Le critère est **validé** si le service numérique est utilisable **sans connexion au réseau** ou avec une **connexion bas débit**. Le débit minimum testé sera présenté dans la **déclaration d'écoconception**.
+Le critère est **validé** si le service numérique est utilisable **sans connexion au réseau** ou avec une **connexion bas débit**. Le débit minimum sera présenté dans la **déclaration d'écoconception**.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -4,7 +4,8 @@
        Pour rester sous le budget de 1 500 éléments par page (critère RGESN 2.9), le nom de chaque
        outil est un simple lien vers son site, sans icône « nouvel onglet » : il s'ouvre dans le même
        onglet. */ -}}
-{{- $cat := hugo.Data.outils.catalogue }}
+{{- $donnees := partialCached "outils/donnees.html" site site.Language.Lang }}
+{{- $cat := $donnees.catalogue }}
 {{- if eq (.Get 0) "nombre" }}{{ len $cat }}{{ return }}{{ end }}
 {{- $p := .Page }}
 {{- /* identifiant → pages qui le citent, dans l'ordre du menu */}}
@@ -12,7 +13,7 @@
 {{- range $groupe := slice "par-metier" "par-phase-projet" }}
   {{- range (site.GetPage (printf "/docs/outils/%s" $groupe)).Pages.ByWeight }}
     {{- $page := . }}
-    {{- with index hugo.Data.outils $groupe .File.ContentBaseName }}
+    {{- with index $donnees.pages $groupe .File.ContentBaseName }}
       {{- $d := . }}
       {{- range $liste := slice "prioritaires" "complementaires" }}
         {{- range index $d $liste }}
@@ -31,7 +32,7 @@
 {{- /* tri sur le nom, sans casse, accents ni balisage Markdown */}}
 {{- $tri := slice }}
 {{- range $id, $o := $cat }}
-  {{- $k := $o.nom | lower | replaceRE "[`*/]" "" | strings.TrimSpace }}
+  {{- $k := $o.nom | lower | replaceRE "<[^>]*>|[`*/“”]" "" | strings.TrimSpace }}
   {{- range $a, $b := dict "é" "e" "è" "e" "ê" "e" "à" "a" "â" "a" "ç" "c" "î" "i" "ô" "o" "ü" "u" "û" "u" }}{{ $k = replace $k $a $b }}{{ end }}
   {{- $l := upper (substr $k 0 1) }}{{ if findRE `^\d` $l }}{{ $l = "0–9" }}{{ end }}
   {{- $tri = $tri | append (dict "id" $id "k" $k "l" $l) }}
@@ -39,7 +40,7 @@
 {{- $tri = sort $tri "k" }}
 {{- $lettres := slice }}
 {{- range $tri }}{{ if not (in $lettres .l) }}{{ $lettres = $lettres | append .l }}{{ end }}{{ end }}
-<nav aria-label="Lettres de l'index" class="mb-4">
+<nav aria-label="{{ i18n "outils_lettres" }}" class="mb-4">
   {{- range $i, $l := $lettres }}{{ if $i }} · {{ end }}<a href="#lettre-{{ cond (eq $l "0–9") "0-9" (lower $l) }}">{{ $l }}</a>{{ end -}}
 </nav>
 {{- range $lettres }}
@@ -58,8 +59,8 @@
     {{- with $o.statut }} <em>{{ . | $p.RenderString }}.</em>{{ end }}
     {{- with $c }}
       {{- $m := index . "par-metier" }}{{ $ph := index . "par-phase-projet" }}
-      {{- with $m }} Métier{{ if gt (len .) 1 }}s{{ end }} : {{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ $x.RelPermalink }}">{{ $x.LinkTitle }}</a>{{ end }}{{ if $ph }} ;{{ else }}.{{ end }}{{ end }}
-      {{- with $ph }} {{ if $m }}phase{{ else }}Phase{{ end }}{{ if gt (len .) 1 }}s{{ end }} : {{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ $x.RelPermalink }}">{{ $x.LinkTitle }}</a>{{ end }}.{{ end }}
+      {{- with $m }} {{ i18n "outils_metiers" (len .) }} {{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ $x.RelPermalink }}">{{ $x.LinkTitle }}</a>{{ end }}{{ if $ph }}{{ i18n "outils_separateur" }}{{ else }}.{{ end }}{{ end }}
+      {{- with $ph }} {{ $t := i18n "outils_phases" (len .) }}{{ if $m }}{{ $t }}{{ else }}{{ strings.FirstUpper $t }}{{ end }} {{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ $x.RelPermalink }}">{{ $x.LinkTitle }}</a>{{ end }}.{{ end }}
     {{- end -}}
   </li>
     {{- end }}

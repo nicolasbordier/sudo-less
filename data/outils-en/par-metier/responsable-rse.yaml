@@ -1,0 +1,66 @@
+# Version anglaise de data/outils/par-metier/responsable-rse.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Tool / Method"
+extra: "Format"
+prioritaires:
+  - outils: [outil-de-declaration-d-ecoconception]
+    apporte: "Writes the declaration and calculates a progress score weighted by the priority of the 78 RGESN criteria, with a PDF export ready to publish"
+    extra: "Excel/ODS"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    apporte: "Practical factsheets by segment (office equipment, printing, networks and telecoms, infrastructure and cloud, professional services, software) that can be directly turned into clauses for calls for tenders, with reusable standard questions. Useful for criterion [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Website"
+  - outils: [science-based-targets-initiative, itu-t-l-1470]
+    modele: "{science-based-targets-initiative} + {itu-t-l-1470}"
+    categorie: "Climate trajectory"
+    apporte: "Aligns reduction goals with a recognised scientific trajectory (-45% GHG between 2015 and 2030 for the ICT sector)"
+    gratuit: "Yes (framework)"
+    extra: "Reference documents"
+complementaires:
+  - outils: [exemple-de-declaration-d-ecoconception]
+    apporte: "Sample declaration without score calculation, for those who are only interested in the writing, in Word, [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.html) or [plain text](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.txt). Useful for criterion [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)"
+    extra: "Word, ODT, HTML, text"
+  - outils: [ecoindex-badge]
+    apporte: "Shows visitors the page's EcoIndex score, cached for 7 days, with a link to the details of the measurement: a visible indicator in addition to the ecodesign declaration. It only reflects the page measured and adds one request to a third-party service on each display"
+    extra: "SVG image or script"
+  - outils: [referentiel-de-competences-numerique-eco-responsable]
+    apporte: "9 areas × 5 levels to assess a team's skills objectively and draw up a supervisor's job description"
+    extra: "Excel"
+  - outils: [serie-referents]
+    apporte: "Ministerial supervisors describe their role in practical terms: presentation of the network, challenges of responsible digital technology, actions carried out in the ministries, role of the DINUM — to frame the remit of an ecodesign supervisor ([criterion 1.3](../../../rgesn/strategie/1-3_referent-ecoconception/))"
+    extra: "Videos"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=strategy&num_reco=2) — recommendation 2 (Strategy)"
+    categorie: "Question grid"
+    apporte: "Checks that the human resources and skills for responsible digital technology are identified, communicated and given real decision-making power"
+    gratuit: "Yes"
+    extra: "Website"
+  - outils: [numecoeval]
+    apporte: "Calculates the environmental footprint of a complete information system (equipment, VMs, applications) — better suited to the scale of an information system than to a single service. Useful for criterion [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Application to deploy"
+  - outils: [cahier-ip9]
+    apporte: "Documents the convergences and tensions between data protection and digital sufficiency, to settle ambiguous cases"
+    extra: "PDF"
+  - outils: [guide-des-licences-libres]
+    apporte: "Recommended licences (MIT, Apache 2.0, GPL/AGPL, CeCILL) to frame a policy for opening up code across the organisation"
+    extra: "Web page"
+  - outils: [socle-interministeriel-des-logiciels-libres-sill]
+    apporte: "Lists the free software recommended for the French public administration, to be preferred when choosing third-party components. Useful for criterion [1.8](../../../rgesn/strategie/1-8_efforts-open-source/)"
+    extra: "Online catalogue"
+  - outils: [ecovadis]
+    apporte: "Rates suppliers on 21 criteria divided into 4 themes (environment, social, ethics, sustainable procurement), to compare several candidates for a call for tenders objectively. Useful for criterion [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Web platform"
+  - outils: [epeat, tco-certified, blue-angel, imprim-vert, fsc]
+    modele: "Ecolabels: {epeat}, {tco-certified}, {blue-angel} (hardware), {imprim-vert}, {fsc} (printing and paper)"
+    categorie: "Labels verified by a third party"
+    apporte: "To be required in specifications rather than assessing each supplier case by case: EPEAT and TCO Certified assess the complete life cycle of equipment (energy efficiency, hazardous substances, durability). Useful for criterion [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    gratuit: "Yes (browsing)"
+    extra: "Websites"
+  - outils: [barometre-du-numerique]
+    apporte: "A quantified snapshot of the equipment actually in use in France, published every year since 2007: a basis for defining a realistic hardware profile rather than relying on the latest models. Useful for criterion [2.1](../../../rgesn/specifications/2-1_profils-materiels/)"
+    extra: "Report and open data"
+  - outils: [impact-co2]
+    apporte: "Estimates the impact of digital uses (streaming, videoconferencing, emails) citing its source, ADEME's Base Empreinte, but only displays one indicator, CO2e emissions. Useful for criterion [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/)"
+    extra: "Web tool"
+  - outils: [dcfootprint]
+    apporte: "Estimates the footprint of a data centre on several criteria (climate, mineral and metal resources, fine particles), or that of a rack rented in colocation, according to ADEME's PCR for hosting: a way of completing the declaration when the hosting provider does not publish a life cycle assessment. Beta version, without WUE for now. Useful for criterion [8.1](../../../rgesn/hebergement/8-1_demarche-hebergeur/)"
+    extra: "Web tool"

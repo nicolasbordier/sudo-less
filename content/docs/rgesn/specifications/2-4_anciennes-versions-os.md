@@ -4,7 +4,7 @@ title: "2.4 - Anciennes versions d'OS et de navigateurs"
 description: "Critère 2.4 du RGESN : pourquoi et comment garantir l'utilisabilité d'un service numérique sur d'anciennes versions de systèmes d'exploitation (5 ans) et de navigateurs web (2 ans)."
 icon: "update"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -52,15 +52,15 @@ Si le service numérique fonctionne sur un **navigateur web**, il doit prendre e
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Vérifier la mise en œuvre selon la nature du service :
+Vérifier la mise en œuvre selon la nature du service en vérifiant les points suivants :
 
-- **Application native** : tester les fonctionnalités critiques du service sur les systèmes d'exploitation supportés ayant cinq ans, en prenant en compte la première date de mise à disposition en version stable.
-- **Navigateur web** : s'assurer que les fonctionnalités critiques fonctionnent sur les principaux navigateurs web dans une version datée d'au moins deux ans, en prenant en compte la première date de mise à disposition en version stable.
+- Si le service numérique est une **application native** : tester les fonctionnalités critiques du service numérique sur les systèmes d'exploitation supportés ayant cinq ans, en prenant en compte la première date de mise à disposition en version stable.
+- Si le service numérique fonctionne sur un **navigateur web** : s'assurer que les fonctionnalités critiques fonctionnent sur les principaux navigateurs web dans une version datée d'au moins deux ans, en prenant en compte la première date de mise à disposition en version stable.
 
-La **déclaration d'écoconception** devrait spécifier :
+La **déclaration d'écoconception** du service numérique devrait spécifier :
 
-- **Application native** : les versions minimales des systèmes d'exploitation supportés.
-- **Navigateur web** : les prérequis logiciels et les versions minimales des navigateurs web compatibles, ainsi que leur année de sortie. Il est pertinent de rajouter la cause de l'incompatibilité de la version précédente, s'il est possible d'en diagnostiquer la cause.
+- Si le service numérique est une **application native** : les versions minimales des systèmes d'exploitation supportés.
+- Si le service numérique fonctionne sur un **navigateur web** : lister les prérequis logiciels et les versions minimales des navigateurs web compatibles et leur année de sortie. Il est pertinent de rajouter la cause de l'incompatibilité de la version précédente, s'il est possible d'en diagnostiquer la cause.
 
 Si certaines fonctionnalités requièrent une version plus récente, indiquer les versions minimales avec et sans support de ces fonctionnalités.
 

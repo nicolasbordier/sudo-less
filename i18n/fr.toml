@@ -1,0 +1,109 @@
+# Libellés de l'interface propres à sudo-less ; ceux du thème Lotus Docs (recherche, thème) sont dans son i18n/fr.toml
+
+[skip_link]
+    other = "Aller au contenu"
+[home]
+    other = "Accueil"
+[home_label]
+    other = "sudo-less, accueil"
+[documentation]
+    other = "Documentation"
+[sitemap]
+    other = "Plan du site"
+[main_menu]
+    other = "Menu principal"
+[docs_menu]
+    other = "Menu de la documentation"
+[breadcrumb]
+    other = "Fil d'Ariane"
+[on_this_page]
+    other = "Sur cette page"
+[toc_mobile]
+    other = "Sommaire de la page"
+[back_to_top]
+    other = "Revenir en haut de la page"
+[dark_mode]
+    other = "Mode sombre"
+[prev_next]
+    other = "Pages précédente et suivante"
+[previous]
+    other = "Précédent :"
+[next]
+    other = "Suivant :"
+[new_tab]
+    other = "(nouvel onglet)"
+[page_not_found]
+    other = "Page introuvable"
+[page_not_found_text]
+    other = "La page demandée n'existe pas ou a été déplacée."
+
+# Langues : menu des langues et liens vers une page qui n'existe pas dans la langue affichée
+[language]
+    other = "Langue"
+[in_language]
+    other = "(en {{ .langue }})"
+[langue_fr]
+    other = "français"
+[langue_en]
+    other = "anglais"
+
+# Pied de page. accessibility : mention obligatoire du RGAA, à mettre à jour avec l'état de conformité de la déclaration
+[open_source]
+    other = "Open source"
+[accessibility]
+    other = "Accessibilité : totalement conforme"
+[ecodesigned]
+    other = "Écoconçu"
+
+# Durée de lecture des fiches
+[reading_time]
+    one = "Temps de lecture : environ {{ .Count }} minute"
+    other = "Temps de lecture : environ {{ .Count }} minutes"
+[reading_footprint]
+    other = "soit environ"
+
+# Recherche
+[key_down]
+    other = "Flèche bas"
+[key_up]
+    other = "Flèche haut"
+[key_enter]
+    other = "Touche Entrée"
+[key_escape]
+    other = "Touche Échap"
+[search_weight]
+    other = "La recherche télécharge l'index du site, soit {poids}, à la première saisie."
+[search_unit]
+    other = "Ko"
+[search_loading]
+    other = "Chargement de l'index de recherche…"
+[search_unavailable]
+    other = "La recherche est momentanément indisponible."
+[search_result]
+    other = "résultat, flèche bas pour les parcourir"
+[search_results]
+    other = "résultats, flèche bas pour les parcourir"
+
+# Rubrique Outils : en-têtes des tableaux et index de A à Z
+[outils_categorie]
+    other = "Catégorie"
+[outils_critere]
+    other = "Critère RGESN"
+[outils_role]
+    other = "Rôle typique"
+[outils_apporte]
+    other = "Ce qu'il apporte"
+[outils_gratuit]
+    other = "Gratuit ?"
+[outils_statut]
+    other = "{{ .nom }} : {{ .statut }}"
+[outils_lettres]
+    other = "Lettres de l'index"
+[outils_metiers]
+    one = "Métier :"
+    other = "Métiers :"
+[outils_phases]
+    one = "phase :"
+    other = "phases :"
+[outils_separateur]
+    other = " ;"

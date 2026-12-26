@@ -4,9 +4,9 @@
        leur page de section, qui liste leur contenu. Le menu passe de 332 à une centaine
        d'éléments par page, et les pages de section y ont un lien, ce que les boutons dépliants
        du thème ne permettaient pas. Libellés : linkTitle s'il existe, sinon le titre */}}
-<nav id="sidebar" class="sidebar-wrapper" aria-label="Menu de la documentation">
+<nav id="sidebar" class="sidebar-wrapper" aria-label="{{ i18n "docs_menu" }}">
     <div class="sidebar-brand">
-        <a href='{{ with .Site.Params.docs.logoLinkURL }}{{ . }}{{ else }}{{ relLangURL "" }}{{ end }}' aria-label="sudo-less, accueil">
+        <a href='{{ with .Site.Params.docs.logoLinkURL }}{{ . }}{{ else }}{{ relLangURL "" }}{{ end }}' aria-label="{{ i18n "home_label" }}">
             {{ with resources.Get "images/logos/logo.svg" }}
                 {{ replace .Content "<svg" "<svg aria-hidden=\"true\" focusable=\"false\"" 1 | safeHTML }}
             {{ end }}

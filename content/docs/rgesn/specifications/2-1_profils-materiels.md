@@ -4,7 +4,7 @@ title: "2.1 - Profils de matériels"
 description: "Critère 2.1 du RGESN : pourquoi et comment définir les profils de matériels supportés par un service numérique, en privilégiant la compatibilité avec les équipements anciens."
 icon: "devices"
 date: "2026-07-04T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,21 +38,21 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Un service numérique n'exploitant que des **ressources techniques de toute dernière génération** peut conduire les utilisateurs à **renouveler leurs équipements** afin d'y accéder — c'est l'**obsolescence matérielle** induite par le logiciel. Certaines utilisations peuvent ainsi être contraintes par les terminaux des utilisateurs.
-
-Pour permettre un choix plus large d'équipements, même anciens, et limiter le renouvellement de matériel, il est important de **connaître les profils de matériel** que les utilisateurs vont pouvoir employer, aujourd'hui et demain : débit minimum de connexion, taille d'écran, vitesse du microprocesseur, mémoire vive, écran tactile ou non, smartphone, tablette, ordinateur portable ou de bureau, etc.
+Un service numérique n'exploitant que des **ressources techniques de toute dernière génération** peut conduire les utilisateurs à **renouveler leurs équipements** afin d'y accéder (**obsolescence matérielle**). Ainsi, certaines utilisations peuvent être contraintes par les terminaux des utilisateurs. Pour permettre un choix plus large d'équipements même anciens et limiter le renouvellement de matériel, il est important de **connaître les profils de matériel** que les utilisateurs vont pouvoir employer, aujourd'hui et demain : débit minimum de la connexion internet, taille d'écran, vitesse du microprocesseur, nombre de Go de mémoire vive, écran tactile ou non, smartphone, tablette, ordinateur portable, ordinateur de bureau, etc.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
 
-**Définir le profil des matériels supportés**, en assurant la compatibilité avec les équipements **aussi anciens que possible**, afin d'éviter toute obsolescence matérielle induite par le service.
+**Définir le profil des matériels supportés**, en assurant la compatibilité avec les équipements **aussi anciens que possible**, afin d'éviter toute obsolescence matérielle.
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Le critère est **validé** si le profil des matériels supportés par le service est établi de façon à **privilégier les équipements aussi anciens que possible**, et que ce profil minimum matériel est **affiché dans la déclaration d'écoconception** du service.
+Le critère est **validé** si le profil des matériels supportés par le service est établi de façon à **privilégier les équipements aussi anciens que possible** et le profil minimum matériel est **affiché dans la déclaration d'écoconception** du service.
 
-Si certaines fonctionnalités nécessitent une version plus récente, **indiquer les versions minimales** avec et sans support de ces fonctionnalités. Il convient également d'indiquer les **éventuelles évolutions à venir** sur la configuration matérielle minimum.
+Si certaines fonctionnalités requièrent une version plus récente, **indiquer les versions minimales** avec et sans support de ces fonctionnalités.
+
+Il convient également d'indiquer les **éventuelles évolutions à venir** sur la configuration matérielle minimum.
 
 {{% /tab %}}
 {{< /tabs >}}

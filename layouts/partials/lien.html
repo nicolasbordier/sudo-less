@@ -1,0 +1,27 @@
+{{- /* sudo-less : adresse d'une page du site dans la langue affichée, ou dans la première langue qui a
+       cette page (le français) si elle n'est pas encore traduite.
+       Paramètre : une adresse depuis la racine du site, « docs/rgesn/#ancre ».
+       Retourne href et, pour une page d'une autre langue, lang (attribut hreflang) et note, à écrire
+       après le texte du lien : « (in French) ». Une adresse externe est retournée telle quelle ;
+       href est vide si la page n'existe dans aucune langue. */ -}}
+{{- $u := urls.Parse . }}
+{{- $r := dict "href" "" }}
+{{- if $u.IsAbs }}
+  {{- $r = dict "href" . }}
+{{- else }}
+  {{- $chemin := printf "/%s" (strings.Trim $u.Path "/") }}
+  {{- $ancre := "" }}
+  {{- with $u.Fragment }}{{ $ancre = printf "#%s" . }}{{ end }}
+  {{- with site.GetPage $chemin }}
+    {{- $r = dict "href" (printf "%s%s" .RelPermalink $ancre) }}
+  {{- else }}
+    {{- range site.Home.Translations }}
+      {{- if not $r.href }}
+        {{- with .Site.GetPage $chemin }}
+          {{- $r = dict "href" (printf "%s%s" .RelPermalink $ancre) "lang" .Language.Lang "note" (printf " %s" (i18n "in_language" (dict "langue" (i18n (printf "langue_%s" .Language.Lang))))) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $r }}

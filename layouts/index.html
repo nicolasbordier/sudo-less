@@ -1,5 +1,5 @@
 {{ define "main" }}
-    {{ $landingData := hugo.Data.landing }}
+    {{ $landingData := index hugo.Data.accueil site.Language.Lang }}
     {{ $map := newScratch }}
 
     {{ range $key, $value := $landingData }}

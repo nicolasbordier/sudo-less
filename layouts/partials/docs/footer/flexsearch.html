@@ -193,8 +193,8 @@
     const searchWeight = Number(document.querySelector('script[data-search-weight]').dataset.searchWeight);
     flexsearchContainer.addEventListener('shown.bs.collapse', () => {
         if (!indexLoading && !search.value) {
-            showMessage({{ i18n "search_weight" | default "La recherche télécharge l'index du site, soit {poids}, à la première saisie." }}
-                .replace('{poids}', Math.round(searchWeight / 1024).toLocaleString('fr-FR') + ' Ko'));
+            showMessage({{ i18n "search_weight" }}
+                .replace('{poids}', Math.round(searchWeight / 1024).toLocaleString({{ site.Language.Locale }}) + ' ' + {{ i18n "search_unit" }}));
         }
     });
 
@@ -217,12 +217,12 @@
         // (« é » devenait « &#233; ») et faisait échouer toute recherche en français.
         var searchQuery = this.value;
         if (!indexReady) {
-            showMessage({{ i18n "search_loading" | default "Chargement de l'index de recherche…" }});
+            showMessage({{ i18n "search_loading" }});
         }
         try {
             await loadIndex();
         } catch (error) {
-            showMessage({{ i18n "search_unavailable" | default "La recherche est momentanément indisponible." }});
+            showMessage({{ i18n "search_unavailable" }});
             return;
         }
         // une saisie plus récente a pris le relais pendant le chargement
@@ -282,7 +282,7 @@
             if(suggestions.childElementCount == maxResult) break;
         }
         const count = suggestions.childElementCount;
-        announce(count + (count > 1 ? ' résultats, ' : ' résultat, ') + 'flèche bas pour les parcourir');
+        announce(count + ' ' + (count > 1 ? {{ i18n "search_results" }} : {{ i18n "search_result" }}));
     }
     }());
 </script>

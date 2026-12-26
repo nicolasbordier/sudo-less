@@ -4,7 +4,7 @@ title: "2.5 - Terminaux d'affichage"
 description: "Critère 2.5 du RGESN : pourquoi et comment adapter un service numérique à différents types de terminaux d'affichage (responsive design), pour limiter le renouvellement de matériel."
 icon: "responsive_layout"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-12T00:00:00+01:00"
+lastmod: "2026-12-26T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -38,7 +38,7 @@ Version 2. Dernière mise à jour le 24 septembre 2024
 {{< tabs tabTotal="3" id="rgesn" >}}
 {{% tab tabName="Objectif" %}}
 
-Le service numérique devrait participer à **limiter l'achat de nouveaux terminaux** en fonctionnant sur des équipements aux **dimensions d'écran variées**, dont les plus petites (smartphones anciens par exemple). La possibilité pour un service numérique de s'adapter aux écrans avec une faible définition peut contribuer à lutter contre l'**obsolescence des équipements induite par le logiciel**.
+Le service numérique devrait participer à **limiter l'achat de nouveaux terminaux** en fonctionnant sur des équipements aux **dimensions d'écran variées**, dont les plus petites (smartphones anciens par exemple). La possibilité d'un service numérique de s'adapter aux écrans avec une faible définition peut contribuer à lutter contre l'**obsolescence des équipements induite par le logiciel**.
 
 {{% /tab %}}
 {{% tab tabName="Mise en œuvre" %}}
@@ -47,7 +47,7 @@ Uniquement lorsque cela est applicable, rendre l'interface du service numérique
 
 Dans l'objectif d'éviter la multiplication des terminaux pour accéder à différents services, il est recommandé que les services numériques soient **adaptatifs** et capables de s'afficher parfaitement sur le petit écran d'un mobile comme sur le grand écran d'un PC. Il vaut mieux éviter de **dupliquer le service numérique** avec une version spécifique pour chaque terminal. Il est également préférable que les menus soient **utilisables en mode tactile tout autant que via un clavier**.
 
-Lorsque c'est pertinent, le développement du design de la version mobile en premier (**mobile first**) peut permettre l'adoption d'une interface plus sobre.
+Lorsque c'est pertinent, le développement du design de la version mobile en premier (**mobile first**) peut permettre l'adoption d'interface plus sobre.
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
@@ -57,7 +57,7 @@ Tester les fonctionnalités critiques du service numérique sur différentes tai
 - Le service doit adapter son mode d'affichage de manière dynamique selon la taille de l'écran (« {{< lang en >}}responsive web design{{< /lang >}} »).
 - Vérifier que les différents composants de type menus soient accessibles via tout type d'interface, y compris tactile ou non, avec ou sans souris.
 - S'assurer de l'affichage complet du service dans une zone de visualisation de **1 200 pixels de large** (ce qui correspond à la définition des écrans d'ordinateurs standard de 17 pouces au format 5/4 avec 80 pixels utilisés par une barre de lancement).
-- Pour les interfaces qui ne permettent pas de faire défiler de haut en bas l'affichage, vérifier l'affichage complet du service dans une zone de visualisation de **720 pixels de hauteur** (écrans d'ordinateur de 800 pixels de haut, avec 80 pixels utilisés par une barre de lancement).
+- Pour les interfaces qui ne permettent pas de faire défiler de haut en bas l'affichage, vérifier l'affichage complet du service dans une zone de visualisation de **720 pixels de hauteur** (ce qui correspond à la définition des écrans d'ordinateur de 800 pixels de haut, avec 80 pixels utilisés par une barre de lancement).
 
 Le critère est **validé** si les conditions susmentionnées sont remplies. Les tests effectués sont à documenter dans la **déclaration d'écoconception**.
 

@@ -16,6 +16,7 @@ juin 2026), faute de mesurer le stockage et le calcul mobilisés sur le terminal
 import datetime
 import glob
 import json
+import math
 import os
 import re
 import statistics
@@ -96,6 +97,15 @@ def total(impacts, key):
     return sum(phase.get(key) or 0 for phase in impacts.values())
 
 
+def elapsed(start, end):
+    return (datetime.datetime.fromisoformat(end) - datetime.datetime.fromisoformat(start)).total_seconds()
+
+
+def job_seconds(run):
+    jobs = get(f"{GITHUB}/runs/{run['id']}/jobs")["jobs"]
+    return sum(elapsed(j["started_at"], j["completed_at"]) for j in jobs)
+
+
 def publications():
     since = datetime.date.today() - datetime.timedelta(days=365)
     runs, page = [], 1
@@ -105,12 +115,15 @@ def publications():
         if len(batch) < 100:
             break
         page += 1
-    seconds = sum((datetime.datetime.fromisoformat(r["updated_at"])
-                   - datetime.datetime.fromisoformat(r["run_started_at"])).total_seconds() for r in runs)
+    # Quand GitHub supprime les journaux d'une publication, il modifie aussi sa date de fin : au-delà
+    # d'une heure, la durée est estimée d'après les tâches d'un échantillon de ces publications
+    durations = [elapsed(r["run_started_at"], r["updated_at"]) for r in runs]
+    altered = [r for r, d in zip(runs, durations) if d > 3600]
+    seconds = sum(d for d in durations if d <= 3600)
+    if altered:
+        seconds += len(altered) * statistics.mean(map(job_seconds, altered[::math.ceil(len(altered) / 10)]))
     latest = next(r for r in runs if r["conclusion"] == "success")
-    jobs = get(f"{GITHUB}/runs/{latest['id']}/jobs")["jobs"]
-    last = sum((datetime.datetime.fromisoformat(j["completed_at"])
-                - datetime.datetime.fromisoformat(j["started_at"])).total_seconds() for j in jobs)
+    last = job_seconds(latest)
     return len(runs), seconds, last, latest["created_at"][:10]
 
 
