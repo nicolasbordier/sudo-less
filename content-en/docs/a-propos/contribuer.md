@@ -43,15 +43,15 @@ To add a tool, enter it in the catalogue, then add a row in each page concerned.
 
 ## Translating a page
 
-The French pages are in `content/`, their English translation in `content-en/` and their Spanish translation in `content-es/`. A page that has not been translated yet remains accessible: the links in the translated pages then lead to the French version, with the words “in French” or “{{< lang es >}}en francés{{< /lang >}}”.
+The French pages are in `content/`, their English translation in `content-en/`, their Spanish translation in `content-es/` and their German translation in `content-de/`. A page that has not been translated yet remains accessible: the links in the translated pages then lead to the French version, with the words “in French”, “{{< lang es >}}en francés{{< /lang >}}” or “{{< lang de >}}auf Französisch{{< /lang >}}”.
 
-- **Location**: the translation keeps the path and file name of the French page. The address is therefore the same, preceded by `/en/` or `/es/`.
+- **Location**: the translation keeps the path and file name of the French page. The address is therefore the same, preceded by `/en/`, `/es/` or `/de/`.
 - **Date**: in `source_lastmod`, the header repeats the `lastmod` date of the French version that was translated, for example `source_lastmod: "2026-12-26"`. On each publication, the site build lists the translations whose French page has changed since.
 - **Tabs**: in `id`, each translated tab is given the name of the French tab, for example `{{%/* tab tabName="Implementation" id="Mise en œuvre" */%}}`. A link to a tab therefore works in all languages.
-- **Official text**: the “RGESN factsheet” tabs repeat [Arcep's English translation](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf) word for word. When its meaning departs from the French text, a note beginning with “Editor's note” says so. There is no official Spanish version: these tabs are translated from French, and each factsheet states that this translation is unofficial.
-- **Quotations**: they are written in English quotation marks (“ ”) in English, and in guillemets without spaces («») in Spanish; passages left in French are wrapped in the `{{</* lang fr */>}}…{{</* /lang */>}}` shortcode.
+- **Official text**: the “RGESN factsheet” tabs repeat [Arcep's English translation](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf) word for word. When its meaning departs from the French text, a note beginning with “Editor's note” says so. There is no official Spanish or German version: these tabs are translated from French, and each factsheet states that this translation is unofficial.
+- **Quotations**: they are written in English quotation marks (“ ”) in English, in guillemets without spaces («») in Spanish and in German quotation marks („ “) in German; passages left in French are wrapped in the `{{</* lang fr */>}}…{{</* /lang */>}}` shortcode.
 
-The interface texts are in `i18n/`, those of the home page in `data/accueil/` and those of the tool tables in `data/outils-en/` and `data/outils-es/`. The latter follow the French files: the catalogue only contains the translated fields, and each page keeps the same rows, in the same order. On each publication, the site build flags the tables whose rows have changed in French.
+The interface texts are in `i18n/`, those of the home page in `data/accueil/` and those of the tool tables in `data/outils-en/`, `data/outils-es/` and `data/outils-de/`. The latter follow the French files: the catalogue only contains the translated fields, and each page keeps the same rows, in the same order. On each publication, the site build flags the tables whose rows have changed in French.
 
 ---
 
@@ -81,6 +81,6 @@ This project uses a dual licence:
 | Scope | Licence | File |
 |---|---|---|
 | **Source code** (templates, configuration, technical assets) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Editorial content** (factsheets, texts, analyses in `content/`, `content-en/` and `content-es/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Editorial content** (factsheets, texts, analyses in `content/`, `content-en/`, `content-es/` and `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
 In short: you are free to reuse, modify and redistribute the code and content, including for commercial purposes, provided that you credit sudo-less.dev and share your changes to the editorial content under the same CC BY-SA 4.0 licence.

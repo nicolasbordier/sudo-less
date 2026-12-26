@@ -44,7 +44,7 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 ### 2. Recherche
 
 - **Conséquences directes**
-  - La première saisie télécharge la bibliothèque de recherche, FlexSearch, et l'index : 388 Ko compressés ; tout se passe ensuite dans le navigateur, sans requête au serveur.
+  - La première saisie télécharge la bibliothèque de recherche, FlexSearch, et l'index : 423 Ko compressés ; tout se passe ensuite dans le navigateur, sans requête au serveur.
   - Ouvrir la recherche ne télécharge rien : son poids est annoncé avant la première saisie.
 - **Conséquences indirectes**
   - (+) Trouver directement la bonne fiche évite d'en ouvrir plusieurs.
@@ -114,11 +114,11 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 | Composant | Options comparées | Choix et raison |
 |---|---|---|
 | Thème Lotus Docs 0.3.0, avec Bootstrap 5.3 : mise en page, menu, onglets | Thème écrit sur mesure ; autre thème Hugo de documentation | Gardé, et allégé à la construction (critère [2.9](../../rgesn/specifications/2-9_composants-interface/)) : CSS réduit aux règles utilisées, 15 Ko compressés sur une fiche ; 19 Ko de JavaScript Bootstrap pour cinq composants. Un thème sur mesure serait plus léger, mais le mainteneur devrait l'entretenir seul. Sa dernière version date d'avril 2026 : voir [Maintenance et fin de vie](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
-| Recherche FlexSearch, fournie par le thème | Service tiers, comme Algolia DocSearch ; [Pagefind](https://pagefind.app/) ; pas de recherche | Gardée, chargée à la première saisie : 388 Ko avec l'index. Un service tiers recevrait chaque requête (critère 1.6). Pagefind découpe son index et ne télécharge que les morceaux utiles à la requête ; son site annonce environ 100 Ko pour la plupart des sites. Il pourrait donc réduire ce poids : à mesurer à la prochaine revue. |
+| Recherche FlexSearch, fournie par le thème | Service tiers, comme Algolia DocSearch ; [Pagefind](https://pagefind.app/) ; pas de recherche | Gardée, chargée à la première saisie : 423 Ko avec l'index. Un service tiers recevrait chaque requête (critère 1.6). Pagefind découpe son index et ne télécharge que les morceaux utiles à la requête ; son site annonce environ 100 Ko pour la plupart des sites. Il pourrait donc réduire ce poids : à mesurer à la prochaine revue. |
 | Police d'icônes Material Symbols | Icônes SVG intégrées dans chaque page | Gardée, réduite aux icônes utilisées : 12,8 Ko, mis en cache par le navigateur. Des SVG intégrés ajouteraient des éléments au DOM de chaque page, le point du site le plus proche de son budget. |
 | Polices du texte | Police web | Polices du système : aucune police de texte n'est téléchargée. |
 | Hébergement GitHub Pages, avec le CDN Fastly ; construction sur GitHub Actions | Hébergeur qui publie ses indicateurs environnementaux ; serveur hébergé par le mainteneur | Gardés pour l'instant, mais choisis sans critère environnemental documenté (critères [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) et [2.10](../../rgesn/specifications/2-10_services-tiers/) non validés) : à comparer (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)). |
-| Contrôles à la construction : Dart Sass, scripts Python, Chromium pour vérifier le budget de chaque page | Ne pas vérifier le budget | Gardés. La vérification du budget est l'étape la plus longue de la publication, 207 s sur 254 : la réduire est l'objectif fixé par publication dans la page [Empreinte environnementale](../empreinte-environnementale/#objectifs). Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. |
+| Contrôles à la construction : Dart Sass, scripts Python, Chromium pour vérifier le budget de chaque page | Ne pas vérifier le budget | Gardés. La vérification du budget est l'étape la plus longue de la publication, 102 s sur 161 : la réduire est l'objectif fixé par publication dans la page [Empreinte environnementale](../empreinte-environnementale/#objectifs). Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. |
 
 Le site ne repose sur aucune brique particulièrement énergivore : ni apprentissage automatique, ni chaîne de blocs, ni réalité virtuelle ou augmentée.
 

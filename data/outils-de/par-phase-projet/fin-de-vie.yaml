@@ -1,0 +1,61 @@
+# Version allemande de data/outils/par-phase-projet/fin-de-vie.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug / Praxis"
+prioritaires:
+  - outils: [glpi, itop]
+    modele: "{glpi} / {itop}"
+    critere: "2.7"
+    role: "Architektur / Ops"
+    apporte: "Deklarative Übersicht der Komponenten und ihrer Abhängigkeiten, um keinen Dienst stillzulegen, von dem noch ein anderer abhängt"
+    gratuit: "Ja"
+  - outils: [opentelemetry, grafana-tempo, jaeger]
+    modele: "{opentelemetry} + {grafana-tempo} / {jaeger}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Beobachtet die tatsächlichen Aufrufe zwischen Diensten im Produktivbetrieb, einschließlich nicht dokumentierter Abhängigkeiten: zuverlässiger als eine von Hand gepflegte Bestandsliste"
+    gratuit: "Ja"
+  - outils: [guide-des-licences-libres]
+    critere: "1.8"
+    role: "Leitung CSR"
+    apporte: "Den Quellcode vor der Abschaltung eines Dienstes zu veröffentlichen, ermöglicht es Dritten, ihn über sein offizielles Lebensende hinaus zu pflegen ([Kriterium 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"
+complementaires:
+  - outils: [backstage]
+    critere: "2.7"
+    role: "Architektur / Ops"
+    apporte: "Kombiniert ein deklaratives Verzeichnis der Dienste und ihrer Verantwortlichen mit echten Tracing-Daten, um die Entscheidung über eine Stilllegung abzusichern"
+  - outils: [aws-trusted-advisor, aws-compute-optimizer]
+    modele: "{aws-trusted-advisor} / {aws-compute-optimizer|Compute Optimizer}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Ermitteln zu wenig genutzte Ressourcen (zum Beispiel eine seit mehreren Wochen wenig ausgelastete EC2-Instanz) und können eine Benachrichtigung auslösen: Kandidaten für die Stilllegung werden sichtbar, ohne auf ein manuelles Review zu warten ([Kriterium 2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/))"
+    gratuit: "Ja (bestimmte Prüfungen von Trusted Advisor erfordern einen kostenpflichtigen Supportplan)"
+  - outils: [tasmota, home-assistant, esphome]
+    modele: "{tasmota} / {home-assistant} / {esphome}"
+    critere: "1.10"
+    role: "Backend-Entwicklung / Projektleitung"
+    apporte: "Gewinnt die Kontrolle über ein vernetztes Gerät zurück, dessen Hersteller die API oder den Cloud-Dienst geschlossen hat"
+    gratuit: "Ja"
+  - outils: [murena, e-os]
+    modele: "{murena} / {e-os}"
+    critere: "2.2"
+    role: "Mobile Entwicklung / Leitung CSR"
+    apporte: "Verlängert die Lebensdauer eines Smartphones über das offizielle Supportende des Herstellers hinaus"
+    gratuit: "Ja/kostenpflichtig je nach Modell"
+  - outils: [reglement-europeen-sur-les-donnees-data-act]
+    critere: "1.10"
+    role: "Projektleitung / Leitung CSR"
+    apporte: "Schreibt offene APIs für vernetzte Produkte vor: eine rechtliche Bedingung, um ein erzwungenes Lebensende zu vermeiden"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/crit.php?id=1-hosting-the-treatment-of-waste-generated-by-a-fe84d5) – Hosting Nr. 1"
+    critere: "8.2"
+    role: "Leitung CSR"
+    apporte: "Prüft, dass Hardwareabfälle aus einem Rechenzentrum verwertet oder recycelt statt deponiert werden"
+    gratuit: "Ja"
+  - outils: [ordi3-0]
+    critere: "1.8, 2.2"
+    role: "Leitung CSR"
+    apporte: "300 000 aufbereitete Computer pro Jahr (302 Strukturen mit Label im Jahr 2025), mit freier Software, um ihre Lebensdauer auf bis zu 18 Jahre zu verlängern"
+  - outils: [emmabuntus]
+    critere: "1.8"
+    role: "Leitung CSR"
+    apporte: "Soll Vereinen die Aufbereitung gebrauchter Computer erleichtern und verlängert die Lebensdauer eines Gerätebestands ([Kriterium 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"

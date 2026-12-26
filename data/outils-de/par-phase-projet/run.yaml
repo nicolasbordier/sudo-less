@@ -1,0 +1,111 @@
+# Version allemande de data/outils/par-phase-projet/run.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug"
+prioritaires:
+  - outils: [kepler]
+    critere: "2.7, 3.2"
+    role: "Ops"
+    apporte: "Energieverbrauch pro Container, Pod und Knoten in einem Kubernetes-Cluster"
+  - outils: [scaphandre, powerapi]
+    modele: "{scaphandre} / {powerapi}"
+    critere: "1.4, 3.2"
+    role: "Backend-Entwicklung / Ops"
+    apporte: "Leistung pro Prozess, fortlaufend, exportierbar nach Prometheus/Grafana"
+    gratuit: "Ja"
+  - outils: [cloud-carbon-footprint]
+    critere: "1.4, 2.7"
+    role: "Architektur / Ops"
+    apporte: "Verfolgung der Multi-Cloud-Emissionen über die Zeit anhand der Abrechnungsdaten"
+  - outils: [android-vitals, metrickit]
+    modele: "{android-vitals} / {metrickit}"
+    critere: "1.4"
+    role: "Mobile Entwicklung"
+    apporte: "Übermäßiges Aufwecken, Wake Locks, Energieverbrauch, gemeldet von echten Endgeräten im Produktivbetrieb"
+    gratuit: "Ja"
+  - outils: [outil-de-declaration-d-ecoconception]
+    critere: "1.4"
+    role: "Leitung CSR"
+    apporte: "Verfasst die Erklärung und berechnet einen nach der Priorität der 78 Kriterien gewichteten Fortschrittsgrad, mit veröffentlichungsreifem PDF-Export; die Erklärung wird mindestens bei jeder wesentlichen Änderung des Dienstes aktualisiert ([Kriterium 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [aws-compute-optimizer, aws-trusted-advisor, azure-advisor, gcp-recommender]
+    modele: "Empfehlungen der Cloud-Anbieter zur Dimensionierung: {aws-compute-optimizer} und {aws-trusted-advisor|Trusted Advisor}, {azure-advisor}, {gcp-recommender}"
+    critere: "2.7, 3.2"
+    role: "Ops"
+    apporte: "Melden zu wenig genutzte oder überdimensionierte Ressourcen und schlagen eine Anpassung der Größe oder eine Abschaltung vor ([Kriterien 2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/) und [3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+    gratuit: "Ja (bestimmte Prüfungen von Trusted Advisor erfordern einen kostenpflichtigen Supportplan)"
+  - outils: [instance-scheduler-on-aws, azure-devtest-labs, keda, dailyclean, kube-green]
+    modele: "Geplantes Abschalten außerhalb der Produktion: {instance-scheduler-on-aws}, {azure-devtest-labs}, {keda} (Trigger `cron`), {dailyclean} (AXA France), {kube-green} (Kubernetes)"
+    critere: "3.7"
+    role: "Architektur / Ops"
+    apporte: "Schalten Entwicklungs- und Testumgebungen außerhalb der Arbeitszeiten ab und automatisch wieder ein ([Kriterium 3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+    gratuit: "Ja (Cloud-Dienste nach verbrauchten Ressourcen abgerechnet)"
+complementaires:
+  - outils: [aws, google-cloud, azure]
+    modele: "Native Dashboards: {aws|AWS}, {google-cloud|Google Cloud}, {azure|Azure}"
+    critere: "1.4, 2.7"
+    role: "Architektur / Ops"
+    apporte: "Native monatliche Verfolgung, ohne bereitzustellenden Agenten"
+    gratuit: "Ja"
+  - outils: [ovhcloud-impact-tracker, scaleway-environmental-footprint-calculator]
+    modele: "{ovhcloud-impact-tracker} / {scaleway-environmental-footprint-calculator}"
+    critere: "1.4"
+    role: "Architektur"
+    apporte: "Emissionen (und bei Scaleway Wasserverbrauch) pro Produkt und Region; Methode von OVHcloud unabhängig validiert (GHG Protocol, ISO 14067) ([Kriterium 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+    gratuit: "Ja"
+  - outils: [cloud-scanner]
+    critere: "1.4"
+    role: "Architektur"
+    apporte: "Wendet die Methodik von Boavizta auf bereits bereitgestellte AWS-EC2-Instanzen an, mit einem Export nach Region und Instanztyp ([Kriterium 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=hosting&num_reco=3) – Hosting Nr. 3"
+    critere: "3.2"
+    role: "Ops"
+    apporte: "Prüft, dass die zugewiesenen Ressourcen (CPU, Arbeitsspeicher) dynamisch an die tatsächliche Nutzung angepasst werden"
+    gratuit: "Ja"
+  - outils: [horizontal-pod-autoscaler, keda, aws-auto-scaling]
+    modele: "{horizontal-pod-autoscaler} / {keda} / {aws-auto-scaling}"
+    critere: "3.2"
+    role: "Architektur / Ops"
+    apporte: "Passen die Zahl der Pods oder Instanzen an die tatsächliche Last an, mit KEDA bis auf null Replikate bei einem Dienst ohne Verkehr ([Kriterium 3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+    gratuit: "Ja"
+  - outils: [vcf-operations]
+    critere: "3.2, 3.7"
+    role: "Ops"
+    apporte: "Meldet überdimensionierte oder inaktive VMs einer vSphere-Umgebung im eigenen Haus und beziffert ihre Umweltauswirkungen (Dashboard dokumentiert für Aria Operations 8.x; [Kriterien 3.2](../../../rgesn/architecture/3-2_architecture-elastique/) und [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+  - outils: [ibm-turbonomic]
+    critere: "3.2"
+    role: "Ops"
+    apporte: "Dimensioniert und verteilt laufend VMs, Container und Kubernetes-Replikate in hybriden Umgebungen neu, wobei jede Aktion vor der Ausführung simuliert wird ([Kriterium 3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+  - outils: [review-apps-de-gitlab, terraform, ansible]
+    modele: "{review-apps-de-gitlab} / {terraform} / {ansible}"
+    critere: "3.7"
+    role: "Architektur / Ops"
+    apporte: "Ersetzen dauerhafte Vorproduktionsumgebungen durch Umgebungen, die für einen Bedarf erstellt und dann gelöscht werden ([Kriterium 3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+    gratuit: "Ja"
+  - outils: [matomo, plausible, posthog]
+    modele: "{matomo} / {plausible} / {posthog}"
+    critere: "4.3"
+    role: "Frontend-Entwicklung / UX-Design"
+    apporte: "Messen die tatsächlichen Nutzungswege ohne Drittanbieter-Cookies, um die Schritte zu ermitteln, die die Navigation verlängern ([Kriterium 4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/))"
+    gratuit: "Ja bei Selbsthosting (kostenpflichtige gehostete Angebote)"
+  - outils: [ecoindex-badge]
+    critere: "1.4"
+    role: "Frontend-Entwicklung / Leitung CSR"
+    apporte: "Zeigt im Produktivbetrieb den EcoIndex-Wert der Seite an, 7 Tage im Cache, mit einem Link zu den Einzelheiten der Messung; fügt bei jeder Anzeige eine Anfrage an einen Drittanbieterdienst hinzu"
+  - outils: [core-web-vitals, pagespeed-insights, search-console]
+    modele: "{core-web-vitals} ({pagespeed-insights}, {search-console})"
+    critere: "1.4, 1.5"
+    role: "Frontend-Entwicklung"
+    apporte: "Verfolgen LCP, INP und CLS anhand von Felddaten echter Besuchender, um eine schleichende Verschlechterung zu erkennen ([Kriterien 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) und [1.5](../../../rgesn/strategie/1-5_objectifs-environnementaux/))"
+    gratuit: "Ja"
+  - outils: [fruggr]
+    critere: "1.4, 1.5"
+    role: "Frontend-Entwicklung"
+    apporte: "Multikriterielle Ökobilanz des gesamten Dienstes, umfassender als der EcoIndex, mit einem Budget pro funktioneller Einheit ([Kriterien 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) und [1.5](../../../rgesn/strategie/1-5_objectifs-environnementaux/))"
+  - outils: [exemple-de-declaration-d-ecoconception]
+    critere: "1.4"
+    role: "Leitung CSR"
+    apporte: "Beispiel einer Erklärung ohne Berechnung des Fortschrittsgrads, für alle, die nur am Verfassen interessiert sind, als Word, [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.html) oder [reiner Text](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.txt) ([Kriterium 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [electricity-maps]
+    critere: "8.5, 8.6"
+    role: "Architektur / Ops"
+    apporte: "Verfolgt Stunde für Stunde die CO2-Intensität des Stroms im Hosting-Land, um die Wahl des Hostings über die Zeit zu überprüfen"

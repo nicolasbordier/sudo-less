@@ -1,0 +1,125 @@
+# Deutsche Version von fr.yaml: dieselben Schlüssel in derselben Reihenfolge
+# Note: Template blocks require a 'weight' parameter so they're correctly ordered on the landing page
+
+# Hero
+hero:
+  enable: true
+  weight: 10
+  template: hero
+
+  badge:
+    text: RGESN v2 — 2024
+    color: success
+    pill: false
+    soft: true
+
+  titleLogo:
+    path: "images/logos"
+    filename: "title_logo.svg"
+    alt: "sudo-less"
+
+  title: "sudo less"
+  subtitle: "Der Praxisleitfaden zum **RGESN**, dem französischen Referenzrahmen für das Ökodesign digitaler Dienste, Kriterium für Kriterium. Werkzeuge, Methoden und Praxisbeispiele für das **Ökodesign** Ihrer digitalen Dienste. Denn die beste Codezeile ist die, die man nicht schreibt."
+
+  image:
+    path: "images"
+    filename: "hero_sudo_less.png"
+    alt: "Ökodesign digitaler Dienste"
+    boxShadow: true
+    rounded: true
+
+  ctaButton:
+    icon: eco
+    btnText: "Kriterien erkunden"
+    url: "docs/rgesn/"
+  cta2Button:
+    icon: code
+    btnText: "Mitwirken"
+    url: "https://github.com/nicolasbordier/sudo-less"
+
+  info: "78 Kriterien · 9 Themenbereiche · 100 % praxisnah"
+
+# Feature Grid
+featureGrid:
+  enable: true
+  weight: 20
+  template: feature grid
+
+  title: "Warum sudo-less?"
+  subtitle: Das RGESN ist ein starker Referenzrahmen, der sich aber nicht immer leicht umsetzen lässt. sudo-less übersetzt es in praxistaugliche Merkblätter mit konkreten Werkzeugen und Beispielen aus der Praxis.
+
+  items:
+    - title: Kriterium für Kriterium
+      icon: checklist
+      description: Jedes Kriterium des RGESN wird aufgeschlüsselt, mit seinem Ziel, seiner konkreten Umsetzung, den betroffenen Rollen und den Prüfmethoden.
+      ctaLink:
+        text: loslegen
+        url: docs/rgesn/strategie/
+
+    - title: Kostenlose Werkzeuge
+      icon: build
+      description: NumEcoDiag, Empreinte Projet, monACVnumérique … Zu jedem Kriterium die verfügbaren Werkzeuge, um von der Theorie zur Praxis zu kommen.
+      ctaLink:
+        text: zu den Werkzeugen
+        url: docs/outils/
+
+    - title: Mehrere Referenzrahmen
+      icon: library_books
+      description: RGESN, AFNOR SPEC 2201, GR491, ISO 20125, RWEB … Die Verbindungen zwischen den Referenzrahmen sind aufgezeigt, um Ihren Ansatz zu bereichern.
+      ctaLink:
+        text: mehr erfahren
+        url: docs/autres-referentiels/
+
+    - title: Praxisbeispiele
+      icon: groups
+      description: SPOTE, DiaLog, Orange, Digital4Better … Organisationen, die gehandelt haben, teilen ihre Erfahrungen.
+      ctaLink:
+        text: Praxisbeispiele lesen
+        url: docs/retours-experience/
+
+    - title: Für alle Rollen
+      icon: person
+      description: "Projektleitung, UX-Design, Entwicklung, Leitung CSR: Jedes Merkblatt nennt die betroffenen Rollen, damit klar ist, wer was tut."
+      ctaLink:
+        text: meine Rolle finden
+        url: docs/
+
+    - title: Open Source
+      icon: code
+      description: Code unter der Lizenz MIT, Inhalte unter CC BY-SA 4.0. Wirken Sie mit, verwenden Sie weiter und teilen Sie, im Sinne digitaler Gemeingüter.
+      ctaLink:
+        text: mitwirken
+        url: https://github.com/nicolasbordier/sudo-less
+
+    - title: Ökodesign-Erklärung
+      icon: description
+      description: Erfahren Sie, wie Sie Ihre Ökodesign-Erklärung verfassen und Ihren RGESN-Fortschrittsgrad berechnen.
+      ctaLink:
+        text: zum Leitfaden
+        url: docs/declaration/
+
+    - title: Suffizienz zuerst
+      icon: eco
+      description: "50 bis 80 % der Funktionen werden selten oder nie genutzt. Das erste bewährte Verfahren: den Nutzen hinterfragen, bevor entwickelt wird."
+      ctaLink:
+        text: Kriterium 1.1
+        url: docs/rgesn/strategie/1-1_evaluation-utilite/
+
+    - title: Barrierefrei und nach Ökodesign-Prinzipien
+      icon: accessibility
+      description: Eine leichte, schnelle und barrierefreie Website, gestaltet nach den Empfehlungen, die sie beschreibt. Mit gutem Beispiel voran.
+      ctaLinks:
+        - text: Ökodesign-Erklärung
+          url: docs/a-propos/declaration-ecoconception/
+        - text: Erklärung zur Barrierefreiheit
+          url: docs/a-propos/declaration-accessibilite/
+
+imageText:
+  enable: false
+  weight: 25
+  template: image text
+
+imageCompare:
+  enable: false
+  weight: 30
+  template: image compare

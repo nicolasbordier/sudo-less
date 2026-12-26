@@ -11,7 +11,7 @@ toc: true
 
 **sudo-less.dev** s'engage à rendre son site accessible. Le site n'est pas soumis à l'obligation légale d'accessibilité de l'article 47 de la loi n° 2005-102 du 11 février 2005, qui vise les organismes publics et les grandes entreprises. Il applique volontairement le Référentiel général d'amélioration de l'accessibilité (RGAA) et publie cette déclaration selon le modèle officiel.
 
-Cette déclaration d'accessibilité s'applique au site sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). Cette déclaration porte sur les pages en français ; les pages en anglais et en espagnol n'ont pas encore été auditées.
+Cette déclaration d'accessibilité s'applique au site sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). Cette déclaration porte sur les pages en français ; les pages en anglais, en espagnol et en allemand n'ont pas encore été auditées.
 
 - **État de conformité** : totalement conforme
 - **Taux de conformité** : 100 % des critères du RGAA respectés

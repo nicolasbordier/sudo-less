@@ -48,6 +48,8 @@
     other = "anglais"
 [langue_es]
     other = "espagnol"
+[langue_de]
+    other = "allemand"
 
 # Pied de page. accessibility : mention obligatoire du RGAA, à mettre à jour avec l'état de conformité de la déclaration
 [open_source]

@@ -74,6 +74,7 @@ COST_WORDS = {
     "fr": ("Ko", "requête", "requêtes"),
     "en": ("KB", "request", "requests"),
     "es": ("KB", "petición", "peticiones"),
+    "de": ("KB", "Anfrage", "Anfragen"),
 }
 
 mimetypes.add_type("application/manifest+json", ".webmanifest")

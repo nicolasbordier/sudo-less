@@ -38,7 +38,7 @@ Le site ne mesure pas son audience (critère 1.6) : la projection prend pour hyp
 | 10 000 lectures, toutes sur smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb éq. | 1,9 L |
 | Construction et publication du site : 147 publications en 12 mois, depuis le 1er juillet 2026 | 0,025 kg CO2e | 0,7 MJ | 0,11 mg Sb éq. | Non évaluée |
 
-Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par an, environ 7 % de l'empreinte numérique annuelle d'un habitant en France (253 kg CO2e selon l'étude ADEME-Arcep). Les publications en représentent moins de 0,2 %. Une publication sur GitHub Actions dure 254 secondes et émet 0,38 g CO2e, 10,5 kJ et 1,7 µg Sb éq. La vérification du budget par page en occupe 207 secondes. Cette durée, relevée le 26 décembre 2026, précède les pages en anglais et en espagnol, qui triplent le nombre de pages à vérifier, et l'accélération de cette vérification (voir les [objectifs](#objectifs)).
+Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par an, environ 7 % de l'empreinte numérique annuelle d'un habitant en France (253 kg CO2e selon l'étude ADEME-Arcep). Les publications en représentent moins de 0,2 %. Une publication sur GitHub Actions dure 161 secondes et émet 0,24 g CO2e, 6,7 kJ et 1,1 µg Sb éq. La vérification du budget par page en occupe 102 secondes. Cette durée, relevée le 26 décembre 2026 pour le site en français, en anglais et en espagnol, précède les pages en allemand, qui ajoutent un tiers de pages à vérifier (voir les [objectifs](#objectifs)).
 
 ## Hypothèses
 
@@ -70,7 +70,7 @@ Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par a
 
 **L'objectif de lecture a été relevé le 26 décembre 2026.** Fixé en novembre, le premier plafond était de 6,7 minutes en moyenne. Il n'a pas été tenu : les contenus ajoutés en décembre, dont un onglet « Mise en œuvre » dans 66 fiches, ont porté la moyenne à 7,6 minutes, et l'empreinte d'une lecture a augmenté d'autant, de 13 %. Ces contenus aident à appliquer les critères : ils sont gardés, et le plafond passe à 7,6 minutes. La limite de 10 minutes par fiche ne change pas, et toutes les fiches la respectent.
 
-**L'empreinte d'une publication n'a pas encore baissé** : 0,38 g CO2e, contre 0,37 g au départ. Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages pendant la vérification du budget, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. En local, sur 4 processeurs comme chez GitHub, les 414 pages prennent 112 secondes, contre environ 10 minutes l'une après l'autre aux deux tailles. La durée d'une publication complète sera relevée après la mise en ligne. L'empreinte baissera moins que la durée, car les processeurs sont alors pleinement occupés.
+**L'empreinte d'une publication a commencé à baisser** : 0,24 g CO2e, contre 0,37 g au départ, avec l'hypothèse d'une machine chargée à moitié. Le gain réel est moindre, car les processeurs sont maintenant pleinement occupés pendant la vérification du budget : si l'on en tient compte, l'empreinte est de 0,28 g, soit −24 %. Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages pendant la vérification du budget, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. En local, sur 4 processeurs comme chez GitHub, les 552 pages des quatre langues prennent 141 secondes, contre environ 13 minutes l'une après l'autre aux deux tailles. La durée d'une publication avec les pages en allemand sera relevée après leur mise en ligne.
 
 Pour la lecture, l'objectif est une limitation, pas une réduction. Une baisse de 6 % par an, alignée sur l'ITU-T L.1470, obligerait à raccourcir les fiches chaque année : la fabrication du terminal fait plus de 90 % de l'empreinte et ne dépend pas du site. Le site agit pourtant sur elle en restant utilisable sur des appareils anciens (critères 2.2 et 2.4), ce qui allonge leur durée de vie ; ce calcul ne mesure pas cet effet.
 
@@ -82,16 +82,16 @@ Chaque page du site doit respecter ce budget au premier chargement : cache désa
 
 | | Budget | Maximum mesuré | Page la plus lourde |
 |---|---:|---:|---|
-| Poids transféré | 100 Ko | 77 Ko | [Déclaration d'écoconception](../declaration-ecoconception/), version espagnole |
+| Poids transféré | 100 Ko | 77 Ko | [Déclaration d'écoconception](../declaration-ecoconception/), versions espagnole et allemande |
 | Requêtes | 10 | 7 | Toutes les pages, sauf la page d'erreur |
-| Éléments du DOM | 1 500 | 1 163 | [Tous les outils](../../outils/tous-les-outils/), versions anglaise et espagnole |
+| Éléments du DOM | 1 500 | 1 166 | [Tous les outils](../../outils/tous-les-outils/), version anglaise |
 
-Mesuré le 26 décembre 2026 dans Chromium 159 sur les 414 pages du site, en français, en anglais et en espagnol, pages d'erreur comprises, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
+Mesuré le 26 décembre 2026 dans Chromium 159 sur les 552 pages du site, en français, en anglais, en espagnol et en allemand, pages d'erreur comprises, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
 
 Le budget est vérifié à chaque publication, avant la mise en ligne : le site construit est servi en local, compressé comme par GitHub Pages, et chaque page est chargée dans Chrome à 1 366 × 768 pixels. Les pages d'accueil le sont aussi à 390 × 844 pixels, car leur illustration change avec l'écran ; les autres pages donnent le même résultat aux deux tailles. Toutes sont revérifiées aux deux tailles chaque année en octobre (option `--all-sizes` du script `check-budget.py`). Si une page dépasse le budget, la publication échoue. Chaque page affiche en pied de page son propre poids et son nombre de requêtes, issus de cette mesure et arrondis au Ko supérieur.
 
 À 512 kbit/s, le débit testé pour le critère 2.3, 100 Ko se transfèrent en 1,6 seconde environ.
 
-Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 388 Ko (415 Ko en anglais, 410 Ko en espagnol), un poids annoncé dès son ouverture (critère 4.12).
+Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 423 Ko (392 Ko en anglais, 417 Ko en espagnol, 431 Ko en allemand), un poids annoncé dès son ouverture (critère 4.12).
 
 Avec le cache, passer d'une page à l'autre ne télécharge que le HTML : 1 requête et 24 Ko au plus. Une page revue dans les 10 minutes ne demande aucune requête ; au-delà, le navigateur revérifie ses 7 fichiers sans les télécharger de nouveau (critère 6.2).

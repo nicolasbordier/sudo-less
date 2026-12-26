@@ -32,8 +32,8 @@
 {{- /* tri sur le nom, sans casse, accents ni balisage Markdown */}}
 {{- $tri := slice }}
 {{- range $id, $o := $cat }}
-  {{- $k := $o.nom | lower | replaceRE "<[^>]*>|[`*/“”]" "" | strings.TrimSpace }}
-  {{- range $a, $b := dict "é" "e" "è" "e" "ê" "e" "à" "a" "â" "a" "ç" "c" "î" "i" "ô" "o" "ü" "u" "û" "u" }}{{ $k = replace $k $a $b }}{{ end }}
+  {{- $k := $o.nom | lower | replaceRE "<[^>]*>|[`*/“”„«»]" "" | strings.TrimSpace }}
+  {{- range $a, $b := dict "é" "e" "è" "e" "ê" "e" "à" "a" "â" "a" "á" "a" "ä" "a" "ç" "c" "î" "i" "í" "i" "ñ" "n" "ô" "o" "ó" "o" "ö" "o" "ü" "u" "û" "u" "ú" "u" "ß" "ss" }}{{ $k = replace $k $a $b }}{{ end }}
   {{- $l := upper (substr $k 0 1) }}{{ if findRE `^\d` $l }}{{ $l = "0–9" }}{{ end }}
   {{- $tri = $tri | append (dict "id" $id "k" $k "l" $l) }}
 {{- end }}

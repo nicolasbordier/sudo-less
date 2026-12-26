@@ -1,0 +1,137 @@
+# Libellés allemands de l'interface (voir fr.toml). Ceux du thème Lotus Docs (recherche, thème)
+# sont repris à la fin, car son fichier de.toml contient des fautes
+
+[skip_link]
+    other = "Zum Inhalt springen"
+[home]
+    other = "Startseite"
+[home_label]
+    other = "sudo-less, Startseite"
+[documentation]
+    other = "Dokumentation"
+[sitemap]
+    other = "Sitemap"
+[main_menu]
+    other = "Hauptmenü"
+[docs_menu]
+    other = "Menü der Dokumentation"
+[breadcrumb]
+    other = "Brotkrümelnavigation"
+[on_this_page]
+    other = "Auf dieser Seite"
+[toc_mobile]
+    other = "Inhalt der Seite"
+[back_to_top]
+    other = "Zum Seitenanfang"
+[dark_mode]
+    other = "Dunkelmodus"
+[prev_next]
+    other = "Vorherige und nächste Seite"
+[previous]
+    other = "Zurück:"
+[next]
+    other = "Weiter:"
+[new_tab]
+    other = "(neuer Tab)"
+[page_not_found]
+    other = "Seite nicht gefunden"
+[page_not_found_text]
+    other = "Die angeforderte Seite existiert nicht oder wurde verschoben."
+
+[language]
+    other = "Sprache"
+[in_language]
+    other = "(auf {{ .langue }})"
+[langue_fr]
+    other = "Französisch"
+[langue_en]
+    other = "Englisch"
+[langue_es]
+    other = "Spanisch"
+[langue_de]
+    other = "Deutsch"
+
+# accessibility : la version allemande n'a pas été auditée, elle n'affiche donc pas l'état de conformité
+[open_source]
+    other = "Open Source"
+[accessibility]
+    other = "Erklärung zur Barrierefreiheit"
+[ecodesigned]
+    other = "Ökodesign"
+
+[reading_time]
+    one = "Lesezeit: rund {{ .Count }} Minute"
+    other = "Lesezeit: rund {{ .Count }} Minuten"
+[reading_footprint]
+    other = "das sind rund"
+
+[key_down]
+    other = "Pfeil nach unten"
+[key_up]
+    other = "Pfeil nach oben"
+[key_enter]
+    other = "Eingabetaste"
+[key_escape]
+    other = "Escape-Taste"
+[search_weight]
+    other = "Die Suche lädt bei der ersten Eingabe den Index der Website herunter: {poids}."
+[search_unit]
+    other = "KB"
+[search_loading]
+    other = "Suchindex wird geladen …"
+[search_unavailable]
+    other = "Die Suche ist derzeit nicht verfügbar."
+[search_result]
+    other = "Ergebnis, mit dem Pfeil nach unten durchlaufen"
+[search_results]
+    other = "Ergebnisse, mit dem Pfeil nach unten durchlaufen"
+
+[outils_categorie]
+    other = "Kategorie"
+[outils_critere]
+    other = "Kriterium des RGESN"
+[outils_role]
+    other = "Übliche Rolle"
+[outils_apporte]
+    other = "Was es beiträgt"
+[outils_gratuit]
+    other = "Kostenlos?"
+[outils_statut]
+    other = "{{ .nom }}: {{ .statut }}"
+[outils_lettres]
+    other = "Buchstaben des Index"
+[outils_metiers]
+    one = "Rolle:"
+    other = "Rollen:"
+[outils_phases]
+    one = "Phase:"
+    other = "Phasen:"
+[outils_separateur]
+    other = ";"
+
+[lang_select_title]
+    other = "Sprache auswählen"
+[search_title]
+    other = "Suche"
+[search_navigate]
+    other = "zum Navigieren"
+[search_select]
+    other = "zum Auswählen"
+[search_close]
+    other = "zum Schließen"
+[search_cancel]
+    other = "abbrechen"
+[search_no_results]
+    other = "Keine Ergebnisse für"
+[feedback_yes]
+    other = "Ja"
+[feedback_no]
+    other = "Nein"
+[feedback_helpful]
+    other = "War diese Seite hilfreich?"
+[feedback_submit]
+    other = "Absenden"
+[enable_light_mode]
+    other = "Hellen Modus aktivieren"
+[enable_dark_mode]
+    other = "Dunklen Modus aktivieren"

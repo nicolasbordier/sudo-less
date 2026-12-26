@@ -43,15 +43,15 @@ Para añadir una herramienta, se inscribe en el catálogo y se añade después u
 
 ## Traducir una página {id="traduire-une-page"}
 
-Las páginas en francés están en `content/`, su traducción al inglés en `content-en/` y su traducción al español en `content-es/`. Una página aún no traducida sigue siendo accesible: los enlaces de las páginas traducidas llevan entonces a la versión francesa, con la mención «{{< lang en >}}in French{{< /lang >}}» o «en francés».
+Las páginas en francés están en `content/`, su traducción al inglés en `content-en/`, su traducción al español en `content-es/` y su traducción al alemán en `content-de/`. Una página aún no traducida sigue siendo accesible: los enlaces de las páginas traducidas llevan entonces a la versión francesa, con la mención «{{< lang en >}}in French{{< /lang >}}», «en francés» o «{{< lang de >}}auf Französisch{{< /lang >}}».
 
-- **Ubicación**: la traducción conserva la ruta y el nombre de archivo de la página francesa. La dirección es, por tanto, la misma, precedida de `/en/` o de `/es/`.
+- **Ubicación**: la traducción conserva la ruta y el nombre de archivo de la página francesa. La dirección es, por tanto, la misma, precedida de `/en/`, `/es/` o `/de/`.
 - **Fecha**: el encabezado recoge en `source_lastmod` la fecha `lastmod` de la versión francesa traducida, por ejemplo `source_lastmod: "2026-12-26"`. En cada publicación, la compilación del sitio enumera las traducciones cuya página francesa ha cambiado desde entonces.
 - **Pestañas**: cada pestaña traducida recibe en `id` el nombre de la pestaña francesa, por ejemplo `{{%/* tab tabName="Implementation" id="Mise en œuvre" */%}}`. Un enlace a una pestaña funciona así en todos los idiomas.
-- **Texto oficial**: las pestañas «Ficha RGESN» en inglés reproducen palabra por palabra la [traducción al inglés de la Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf). Cuando su sentido se aparta del texto francés, lo señala una nota que empieza por «{{< lang en >}}Editor's note{{< /lang >}}». No existe una versión oficial en español: estas pestañas se traducen del francés, y cada ficha indica que esa traducción no es oficial.
-- **Citas**: se escriben entre comillas inglesas (“ ”) en inglés y entre comillas sin espacios («») en español; los pasajes que se dejan en francés se rodean con el shortcode `{{</* lang fr */>}}…{{</* /lang */>}}`.
+- **Texto oficial**: las pestañas «Ficha RGESN» en inglés reproducen palabra por palabra la [traducción al inglés de la Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf). Cuando su sentido se aparta del texto francés, lo señala una nota que empieza por «{{< lang en >}}Editor's note{{< /lang >}}». No existe una versión oficial en español ni en alemán: estas pestañas se traducen del francés, y cada ficha indica que esa traducción no es oficial.
+- **Citas**: se escriben entre comillas inglesas (“ ”) en inglés, entre comillas sin espacios («») en español y entre comillas alemanas („ “) en alemán; los pasajes que se dejan en francés se rodean con el shortcode `{{</* lang fr */>}}…{{</* /lang */>}}`.
 
-Los textos de la interfaz están en `i18n/`, los de la página de inicio en `data/accueil/` y los de las tablas de herramientas en `data/outils-en/` y `data/outils-es/`. Estos últimos siguen los archivos franceses: el catálogo solo contiene los campos traducidos, y cada página conserva las mismas líneas, en el mismo orden. En cada publicación, la compilación del sitio señala las tablas cuyas líneas han cambiado en francés.
+Los textos de la interfaz están en `i18n/`, los de la página de inicio en `data/accueil/` y los de las tablas de herramientas en `data/outils-en/`, `data/outils-es/` y `data/outils-de/`. Estos últimos siguen los archivos franceses: el catálogo solo contiene los campos traducidos, y cada página conserva las mismas líneas, en el mismo orden. En cada publicación, la compilación del sitio señala las tablas cuyas líneas han cambiado en francés.
 
 ---
 
@@ -81,6 +81,6 @@ Este proyecto utiliza una doble licencia:
 | Ámbito | Licencia | Archivo |
 |---|---|---|
 | **Código fuente** (plantillas, configuración, recursos técnicos) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Contenido editorial** (fichas, textos, análisis en `content/`, `content-en/` y `content-es/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Contenido editorial** (fichas, textos, análisis en `content/`, `content-en/`, `content-es/` y `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
 En resumen: puede reutilizar, modificar y redistribuir libremente el código y el contenido, incluso con fines comerciales, siempre que cite sudo-less.dev y comparta sus modificaciones del contenido editorial con la misma licencia CC BY-SA 4.0.

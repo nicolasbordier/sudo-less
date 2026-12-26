@@ -1,0 +1,57 @@
+# Version allemande de data/outils/par-metier/ux-designer.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug"
+extra: "In den Arbeitsplatz integriert?"
+prioritaires:
+  - outils: [ecosimulateur]
+    apporte: "Sagt den **EcoIndex**-Wert eines Mockups in Echtzeit direkt in Figma voraus (visuelle Komplexität, Struktur), noch vor jeder Entwicklung"
+    extra: "Ja (Figma-Plugin)"
+  - outils: [guide-d-ecoconception-des-designers-ethiques]
+    apporte: "Hinterfragt die Relevanz des Bedarfs, hilft beim Festlegen des kleinsten Funktionsumfangs und bietet einen [Entscheidungsbaum in Figma](https://www.figma.com/design/f0Rw3DFIYBmXN1DaPDg0In/Arbre-de-d%C3%A9cision?node-id=2-6)"
+    extra: "Ja (Figma-Datei)"
+  - outils: [matrice-de-captologie]
+    apporte: "Bewertet mit Ja/Nein-Fragen, wie ein Dienst Aufmerksamkeit bindet und überredet (Benachrichtigungen, Endlos-Scrollen, Autoplay, Gamification, Dark Patterns, Tracker …), umgerechnet in eine Note von A bis G, mit Anwendungsbeispielen zu bekannten Diensten. Nützlich für die Kriterien [4.1](../../../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../../../rgesn/ux-ui/4-2_defilement-infini/), [4.13](../../../rgesn/ux-ui/4-13_notifications/) und [4.14](../../../rgesn/ux-ui/4-14_dark-patterns/). Arbeitsdokument (Version 0.1)"
+    extra: "Nein (Online-Tabelle)"
+  - outils: [squoosh]
+    apporte: "Wandelt ein Bild in AVIF, WebP oder JPEG XL um (oder in optimiertes JPEG und PNG als Ausweichformat) und stellt seine Qualität anhand eines Vorher-Nachher-Vergleichs in Echtzeit ein, mit Angabe des erreichten Gewichts. Die Komprimierung wird so nach der Darstellung jedes Bildes gewählt statt nach einem festen Wert. Nützlich für Kriterium [5.1](../../../rgesn/contenus/5-1_format-images/). Die Bilder werden lokal im Browser verarbeitet (die Website verwendet Google Analytics)"
+    extra: "Ja (installierbare Webanwendung)"
+  - outils: [formations-designgouv]
+    apporte: "Nutzerforschung, Festlegung von Proto-Personas, Priorisierung der zu untersuchenden Nutzergruppen"
+    extra: "Nein (Schulung)"
+complementaires:
+  - outils: [greenit-analysis]
+    apporte: "Ein bereits veröffentlichtes Mockup oder ein Konkurrenzangebot auditieren, um einen Bestand objektiv zu bewerten, bevor eine sparsamere Alternative entworfen wird"
+    extra: "Ja (Browsererweiterung)"
+  - outils: [numecodiag]
+    apporte: "Selbstbewertung anhand der 79 Kriterien des RGESN (Fassung von 2022): nützlich, um die Verantwortung des Designs im gesamten Ansatz einzuordnen"
+    extra: "Ja (Browsererweiterung)"
+  - outils: [triz-40-principes-d-innovation]
+    apporte: "Raster mit 40 Prinzipien zur Problemlösung (TRIZ-Theorie, Altshuller), um alternative Lösungen zu erkunden (aufteilen, vereinfachen, anders vorgehen), bevor eine technische Entscheidung fällt, die sich nur mit hohem Aufwand rückgängig machen lässt. Nützlich für das Design-Review des Kriteriums [2.6](../../../rgesn/specifications/2-6_revue-conception-code/)"
+    extra: "Nein (Methode)"
+  - outils: [impact-poker, tarot-cards-of-tech]
+    modele: "{impact-poker} (Suricats Consulting) / {tarot-cards-of-tech} (Artefact)"
+    categorie: "Workshops im Team"
+    apporte: "Impact Poker passt Planning Poker an: In einem agilen Ritual bewerten alle die ökologischen und/oder sozialen Auswirkungen einer User Story vor einer gemeinsamen Diskussion. Die Tarot Cards of Tech decken schon in der Rahmensetzung die unbeabsichtigten Folgen eines Produkts auf (Skalierung, Nutzungen, gerechter Zugang). Nützlich für Kriterium [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    gratuit: "Ja (freie Lizenzen)"
+    extra: "Nein (Workshop; Karten als PDF bei Tarot Cards of Tech)"
+  - outils: [commando-ux]
+    apporte: "Kostenlose Begleitung durch Fachleute für Nutzerforschung, die Teams der französischen Verwaltung anfragen können. Nützlich für Kriterium [1.2](../../../rgesn/strategie/1-2_cibles-utilisatrices/)"
+    extra: "Nein (Begleitung)"
+  - outils: [matomo, plausible, posthog]
+    modele: "{matomo} / {plausible} / {posthog}"
+    categorie: "Datenschutzfreundliche Reichweitenmessung"
+    apporte: "Messen besuchte Seiten, Verweildauer und ausgeführte Aktionen ohne Drittanbieter-Cookies: Ein ohne Cookie konfiguriertes Matomo ist laut CNIL von der Einwilligungspflicht ausgenommen, Plausible setzt keinen Cookie. PostHog (Open Source, selbst hostbar) ergänzt die Analyse der Pfade („<span lang=\"en\">user paths</span>“) und die Aufzeichnung von Sitzungen, um zu sehen, an welcher Stelle ein Nutzungsweg länger wird. Nützlich für Kriterium [4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/)"
+    gratuit: "Ja bei Selbsthosting (kostenpflichtige gehostete Angebote)"
+    extra: "Nein (Webwerkzeug)"
+  - outils: [systeme-de-design-de-l-etat-dsfr, gov-uk-design-system]
+    modele: "{systeme-de-design-de-l-etat-dsfr} / {gov-uk-design-system}"
+    categorie: "Öffentliche Designsysteme"
+    apporte: "Fertige Komponenten und Regeln: Das DSFR schreibt vor, Format und Größe jeder herunterzuladenden Datei anzugeben; GOV.UK empfiehlt, ein Formular beim Absenden zu prüfen statt beim Verlassen jedes Feldes und eine Prüfung im Browser nur dann hinzuzufügen, wenn ein Bedarf der Nutzenden sie rechtfertigt. Die Nutzung des DSFR ist der französischen Verwaltung vorbehalten. Nützlich für die Kriterien [2.9](../../../rgesn/specifications/2-9_composants-interface/), [4.10](../../../rgesn/ux-ui/4-10_format-saisie/) und [4.11](../../../rgesn/ux-ui/4-11_poids-formats-fichiers/)"
+    gratuit: "Ja"
+    extra: "Nein (Komponentenbibliotheken)"
+  - outils: [impact-co2]
+    apporte: "Schätzt die Auswirkungen digitaler Nutzungen (Streaming, Videokonferenzen, E-Mails) mit Angabe der Quelle, der Base Empreinte der ADEME, zeigt aber nur einen einzigen Indikator an, die Emissionen in CO2e. Als Widget auf der Website Alt Impact eingebunden, fügt er laut Audit der Website beim Laden 66 Anfragen und 2 MB hinzu. Nützlich für Kriterium [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/)"
+    extra: "Nein (Webwerkzeug)"
+  - outils: [handbrake]
+    apporte: "Verringert das Gewicht eines Videos vor der Veröffentlichung, ohne Kommandozeile: Der Leitfaden von The Shift Project [„Wie man in 5 Minuten das Gewicht eines Videos verringert“](https://theshiftproject.org/app/uploads/2025/05/Guide-Reduire-le-poids-de-vos-videos-en-5-minutes_V6.pdf) beschreibt die Einstellung ausführlich (Modus „<span lang=\"en\">Constant Quality</span>“, Vorschau zur Einstellung der Qualität). AV1-Encoder ab Version 1.6.0 verfügbar. Nützlich für Kriterium [5.4](../../../rgesn/contenus/5-4_compression-videos/)"
+    extra: "Ja (Desktop-Software)"

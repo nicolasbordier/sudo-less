@@ -8,7 +8,8 @@ script remplace, dans le corps de chaque page, « texte » par <q>texte</q>. Les
 et leurs espaces insécables sont retirés : la feuille de style les fait afficher par le
 navigateur autour de chaque <q> (assets/scss/custom/_a11y.scss), comme le prévoit HTML.
 Les pages en anglais s'écrivent avec des guillemets “ ”, celles en espagnol avec des
-guillemets «» sans espace, traités de la même façon.
+guillemets «» sans espace et celles en allemand avec des guillemets „ “, traités de la
+même façon.
 
 Une paire n'est balisée que si les deux guillemets sont dans le même élément et si le texte
 cité ne contient que des balises de texte (lien, gras, code, span…) bien fermées : une
@@ -23,7 +24,7 @@ import re
 import sys
 
 # Guillemets de chaque langue, d'après l'attribut lang de la page
-QUOTES = {"fr": "«»", "en": "“”", "es": "«»"}
+QUOTES = {"fr": "«»", "en": "“”", "es": "«»", "de": "„“"}
 PAGE_LANG = re.compile(r"<html\b[^>]*\blang=[\"']?([a-z]+)", re.I)
 # Espaces placées par la typographie française entre les guillemets et le texte
 SPACE = r"(?: | |&nbsp;|&#160;|&#xa0;| )"

@@ -42,15 +42,15 @@ Pour ajouter un outil, on l'inscrit au catalogue, puis on ajoute une ligne dans 
 
 ## Traduire une page
 
-Les pages en français sont dans `content/`, leur traduction anglaise dans `content-en/` et leur traduction espagnole dans `content-es/`. Une page pas encore traduite reste accessible : les liens des pages traduites mènent alors à la version française, avec la mention « {{< lang en >}}in French{{< /lang >}} » ou « {{< lang es >}}en francés{{< /lang >}} ».
+Les pages en français sont dans `content/`, leur traduction anglaise dans `content-en/`, leur traduction espagnole dans `content-es/` et leur traduction allemande dans `content-de/`. Une page pas encore traduite reste accessible : les liens des pages traduites mènent alors à la version française, avec la mention « {{< lang en >}}in French{{< /lang >}} », « {{< lang es >}}en francés{{< /lang >}} » ou « {{< lang de >}}auf Französisch{{< /lang >}} ».
 
-- **Emplacement** : la traduction garde le chemin et le nom de fichier de la page française. L'adresse est donc la même, précédée de `/en/` ou de `/es/`.
+- **Emplacement** : la traduction garde le chemin et le nom de fichier de la page française. L'adresse est donc la même, précédée de `/en/`, `/es/` ou `/de/`.
 - **Date** : l'en-tête reprend dans `source_lastmod` la date `lastmod` de la version française traduite, par exemple `source_lastmod: "2026-12-26"`. À chaque publication, la construction du site liste les traductions dont la page française a changé depuis.
 - **Onglets** : chaque onglet traduit reçoit dans `id` le nom de l'onglet français, par exemple `{{%/* tab tabName="Implementation" id="Mise en œuvre" */%}}`. Un lien vers un onglet vaut ainsi dans toutes les langues.
-- **Texte officiel** : les onglets « Fiche RGESN » reprennent mot pour mot la [traduction anglaise de l'Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf). Quand son sens s'écarte du texte français, une note commençant par « {{< lang en >}}Editor's note{{< /lang >}} » le signale. Il n'existe pas de version espagnole officielle : ces onglets sont traduits du français, et chaque fiche indique que cette traduction n'est pas officielle.
-- **Citations** : elles sont écrites entre guillemets anglais (“ ”) en anglais, et entre guillemets sans espace («») en espagnol ; les passages laissés en français sont entourés du shortcode `{{</* lang fr */>}}…{{</* /lang */>}}`.
+- **Texte officiel** : les onglets « Fiche RGESN » reprennent mot pour mot la [traduction anglaise de l'Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf). Quand son sens s'écarte du texte français, une note commençant par « {{< lang en >}}Editor's note{{< /lang >}} » le signale. Il n'existe pas de version officielle en espagnol ni en allemand : ces onglets sont traduits du français, et chaque fiche indique que cette traduction n'est pas officielle.
+- **Citations** : elles sont écrites entre guillemets anglais (“ ”) en anglais, entre guillemets sans espace («») en espagnol et entre guillemets allemands („ “) en allemand ; les passages laissés en français sont entourés du shortcode `{{</* lang fr */>}}…{{</* /lang */>}}`.
 
-Les textes de l'interface sont dans `i18n/`, ceux de la page d'accueil dans `data/accueil/` et ceux des tableaux d'outils dans `data/outils-en/` et `data/outils-es/`. Ces derniers suivent les fichiers français : le catalogue ne contient que les champs traduits, et chaque page garde les mêmes lignes, dans le même ordre. À chaque publication, la construction du site signale les tableaux dont les lignes ont changé en français.
+Les textes de l'interface sont dans `i18n/`, ceux de la page d'accueil dans `data/accueil/` et ceux des tableaux d'outils dans `data/outils-en/`, `data/outils-es/` et `data/outils-de/`. Ces derniers suivent les fichiers français : le catalogue ne contient que les champs traduits, et chaque page garde les mêmes lignes, dans le même ordre. À chaque publication, la construction du site signale les tableaux dont les lignes ont changé en français.
 
 ---
 
@@ -80,6 +80,6 @@ Ce projet utilise une double licence :
 | Périmètre | Licence | Fichier |
 |---|---|---|
 | **Code source** (templates, configuration, assets techniques) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Contenu éditorial** (fiches, textes, analyses dans `content/`, `content-en/` et `content-es/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Contenu éditorial** (fiches, textes, analyses dans `content/`, `content-en/`, `content-es/` et `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
 En résumé : vous pouvez librement réutiliser, modifier et redistribuer le code et le contenu, y compris à des fins commerciales, à condition de créditer sudo-less.dev et de partager vos modifications du contenu éditorial sous la même licence CC BY-SA 4.0.

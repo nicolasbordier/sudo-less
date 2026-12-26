@@ -1,0 +1,42 @@
+# Version allemande de data/outils/par-metier/porteur-de-projet.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug / Methode"
+extra: "Format"
+prioritaires:
+  - outils: [arbre-de-decision]
+    modele: "{arbre-de-decision} ([PDF-Version](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf), Designers Éthiques)"
+    categorie: "Fragenkatalog"
+    apporte: "6 Kriterien, um zu beurteilen, ob ein digitaler Dienst einen echten Bedarf deckt und mehr Wert schafft, als er zerstört"
+    gratuit: "Ja"
+    extra: "Figma oder PDF (364 KB)"
+  - outils: [empreinte-projet-niveau-1]
+    apporte: "Erstellt einen Wirkungsbaum, der ein Szenario „mit Projekt“ mit einem Szenario „ohne Projekt“ vergleicht, um die Risiken von Rebound-Effekten objektiv zu erfassen"
+    extra: "Webwerkzeug, ohne Registrierung"
+  - outils: [afnor-spec-2201, regle-des-3u]
+    modele: "3U-Regel ({afnor-spec-2201} / [INR](https://en.wiki.isit-europe.org/nr/Useful_Usable_Used))"
+    categorie: "Fragenkatalog"
+    apporte: "Prüft, dass eine Funktion **nützlich**, **nutzbar** und **genutzt** ist; sonst ist sie ein Kandidat für die Entfernung"
+    gratuit: "Ja"
+    extra: "Übersichtsblatt"
+  - outils: [performancebudget-io]
+    apporte: "Hilft, vor der Entwicklung bezifferte technische Zielwerte festzulegen (Gewicht, Anfragen, Ladezeit), die für das Team verbindlich sind"
+    extra: "Webwerkzeug"
+complementaires:
+  - outils: [guide-de-questionnement]
+    apporte: "Eröffnet im Projektteam, noch vor der technischen Rahmensetzung, einen Raum für die Diskussion über Sinn und Nutzen des Einsatzes digitaler Mittel"
+    extra: "PDF, 23 Seiten"
+  - outils: [numecodiag]
+    apporte: "Selbstbewertung anhand der 79 Kriterien des RGESN (Fassung von 2022), erzeugt ein HTML-Abzeichen und einen CSV-Export für die Ökodesign-Erklärung"
+    extra: "Browsererweiterung"
+  - outils: [impact-poker]
+    apporte: "Passt Planning Poker an die Bewertung von Auswirkungen an: In einem agilen Ritual (Refinement, Planning) bewertet jedes Teammitglied die ökologischen und/oder sozialen Auswirkungen einer User Story vor einer gemeinsamen Diskussion; der Nutzen wird so fortlaufend hinterfragt, Funktion für Funktion. Nützlich für Kriterium [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Workshop"
+  - outils: [tarot-cards-of-tech]
+    apporte: "Deckt die unbeabsichtigten Folgen eines Produkts vor seiner Umsetzung auf, in drei Dimensionen (Skalierung, Nutzungen, gerechter Zugang), um Rebound-Effekte schon in der Rahmensetzung vorwegzunehmen. Nützlich für Kriterium [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Karten als PDF"
+  - outils: [monacvnumerique-fr]
+    apporte: "Vereinfachte Ökobilanz (Screening) eines digitalen Dienstes in wenigen Minuten, anhand von rund zehn Fragen: eine erste Größenordnung der Auswirkungen, um den Nutzen des Dienstes ihnen gegenüber zu begründen. Nützlich für Kriterium [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Webwerkzeug"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    apporte: "Praxisblätter je Segment (Hardware, Cloud, geistige Dienstleistungen, Software …) mit Beispielklauseln und Fragebögen, die sich in Ausschreibungen wiederverwenden lassen; das Blatt „Prestations intellectuelles“ (geistige Dienstleistungen) deckt die Entwicklung und Wartung eines digitalen Dienstes ab. Nützlich für Kriterium [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Website"

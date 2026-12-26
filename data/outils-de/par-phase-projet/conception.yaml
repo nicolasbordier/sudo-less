@@ -1,0 +1,167 @@
+# Version allemande de data/outils/par-phase-projet/conception.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug / Referenzrahmen"
+prioritaires:
+  - outils: [baseline, can-i-use, mdn]
+    modele: "{baseline} / {can-i-use} / {mdn}"
+    critere: "1.9"
+    role: "Frontend-Entwicklung"
+    apporte: "Prüft vor dem Einsatz, dass eine Web-API Standard ist und breit unterstützt wird"
+    gratuit: "Ja"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    critere: "2.8"
+    role: "Leitung CSR / Partnerschaften"
+    apporte: "Blätter je Einkaufssegment mit Beispielklauseln und Fragebögen, die sich in Ausschreibungen wiederverwenden lassen"
+  - outils: [request-map-generator]
+    critere: "2.10"
+    role: "Architektur / Frontend-Entwicklung"
+    apporte: "Karte aller Anfragen einer Seite, die Drittdomains und die von ihnen kaskadenartig ausgelösten Anfragen unterscheidet, um über jeden Drittanbieterdienst zu entscheiden"
+  - outils: [plausible, umami, matomo, lite-youtube-embed, cloudflare-turnstile, hcaptcha]
+    modele: "Leichte Alternativen zu Drittanbieterdiensten: {plausible}, {umami}, {matomo}, {lite-youtube-embed}, {cloudflare-turnstile} / {hcaptcha}"
+    critere: "2.10, 4.4"
+    role: "Frontend-Entwicklung"
+    apporte: "Ersetzen einen schweren Drittanbieterdienst (Reichweitenmessung, Videoplayer, Captcha) durch eine leichtere Entsprechung: zum Beispiel ein anklickbares Vorschaubild von rund hundert KB statt eines YouTube-Players von rund 1,3 MB"
+    gratuit: "Ja (kostenpflichtige gehostete Angebote bei Matomo und Plausible)"
+  - outils: [matrice-de-captologie]
+    critere: "4.1, 4.2, 4.13, 4.14"
+    role: "UX-Design"
+    apporte: "Bewertet mit Ja/Nein-Fragen, wie ein Dienst Aufmerksamkeit bindet (Autoplay, Endlos-Scrollen, Benachrichtigungen, Dark Patterns …), mit einer Note von A bis G"
+  - outils: [hub-de-hugging-face]
+    critere: "9.3, 9.4"
+    role: "Data Science"
+    apporte: "Ermöglicht es, den Stand der Technik je Aufgabe einzusehen und dann ein vortrainiertes Modell oder einen offenen Datensatz wiederzuverwenden, statt zu trainieren oder zu erheben"
+complementaires:
+  - outils: [rweb-0023]
+    critere: "1.6"
+    role: "Backend-Entwicklung"
+    apporte: "Nur die unbedingt nötigen Daten speichern, mit Archivierung auf Cold Storage und Entfernen von Duplikaten"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=backend&num_reco=1) – Backend Nr. 1"
+    critere: "1.6"
+    role: "Architektur"
+    apporte: "Prüft den tatsächlichen Nutzen der erhobenen Daten und ihren Lebenszyklus (Löschtermine, veraltete Daten)"
+    gratuit: "Ja"
+  - outils: [cahier-ip9]
+    critere: "1.6"
+    role: "Leitung CSR"
+    apporte: "Dokumentiert die Spannungen zwischen den Pflichten zu Verschlüsselung/Datenschutz und digitaler Suffizienz"
+  - outils: [guide-anssi-pg-083]
+    critere: "1.7"
+    role: "Architektur"
+    apporte: "Dimensioniert eine Verschlüsselung nach dem tatsächlichen Bedarf (Schlüssellänge, Schutzdauer) statt grundsätzlich maximal"
+  - outils: [7-zip, zed, peazip, veracrypt]
+    modele: "{7-zip} / {zed} / {peazip} / {veracrypt}"
+    critere: "1.7"
+    role: "Architektur"
+    apporte: "Komprimieren und verschlüsseln Dateien gemeinsam in einem Archiv, statt einzelne verschlüsselte Dateien aufzubewahren"
+    gratuit: "Ja (Zed! kostenlos bis 200 MB pro Datei)"
+  - outils: [socle-interministeriel-des-logiciels-libres-sill]
+    critere: "1.8"
+    role: "Architektur / Leitung CSR"
+    apporte: "Für die französische Verwaltung empfohlene freie Software, die bei der Wahl von Drittkomponenten zu bevorzugen ist"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=frontend&num_reco=4) – Frontend Nr. 4"
+    critere: "1.9"
+    role: "Architektur"
+    apporte: "Legt den angestrebten Bereich der Abwärtskompatibilität und die Verfügbarkeit einer schlanken Version für alte Geräte fest"
+    gratuit: "Ja"
+  - outils: [pwabuilder, bubblewrap]
+    modele: "{pwabuilder} / {bubblewrap}"
+    critere: "1.9"
+    role: "Mobile Entwicklung"
+    apporte: "Verpackt eine Progressive Web App als App, die sich aus den Stores installieren lässt, ohne auf eine einzige Web-Codebasis zu verzichten"
+    gratuit: "Ja"
+  - outils: [reglement-europeen-sur-les-donnees-data-act]
+    critere: "1.10"
+    role: "Architektur / Recht"
+    apporte: "Schreibt seit 2025 offene und dokumentierte APIs für die Daten vor, die ein vernetztes Produkt erzeugt"
+  - outils: [tasmota, home-assistant]
+    modele: "{tasmota} / {home-assistant}"
+    critere: "1.10"
+    role: "Backend-Entwicklung"
+    apporte: "Gewinnt über eine freie Firmware die Kontrolle über ein vernetztes Gerät zurück, dessen API geschlossen bleibt"
+    gratuit: "Ja"
+  - outils: [ecovadis, epeat, tco-certified, blue-angel]
+    modele: "{ecovadis} / Umweltzeichen ({epeat}, {tco-certified}, {blue-angel} …)"
+    critere: "2.8"
+    role: "Leitung CSR / Partnerschaften"
+    apporte: "Vergleichen mögliche Anbieter (CSR-Bewertung von EcoVadis, kostenpflichtig) oder liefern ein von Dritten geprüftes Auswahlkriterium (Umweltzeichen)"
+    gratuit: "Nein bei EcoVadis (Abonnement); ja für das Nachschlagen der Umweltzeichen"
+  - outils: [bundlephobia, import-cost, python-package-size, dependency-analysis-gradle-plugin]
+    modele: "{bundlephobia} / {import-cost} (npm), {python-package-size} (Python), {dependency-analysis-gradle-plugin} (Java)"
+    critere: "2.9"
+    role: "Frontend-Entwicklung / Backend-Entwicklung"
+    apporte: "Messen das Gewicht einer Bibliothek oder ihrer Abhängigkeiten vor dem Einsatz oder ermitteln ungenutzte Abhängigkeiten"
+    gratuit: "Ja"
+  - outils: [systeme-de-design-de-l-etat-dsfr, gov-uk-design-system]
+    modele: "{systeme-de-design-de-l-etat-dsfr} / {gov-uk-design-system}"
+    critere: "2.9, 4.10, 4.11"
+    role: "UX-Design"
+    apporte: "Fertige Komponenten und Regeln (Größe und Format herunterzuladender Dateien, Prüfung von Formularen); das DSFR ist der französischen Verwaltung vorbehalten"
+    gratuit: "Ja"
+  - outils: [techempower-framework-benchmarks]
+    critere: "3.1"
+    role: "Architektur / Backend-Entwicklung"
+    apporte: "Vergleicht API-Frameworks desselben Ökosystems"
+  - outils: [endoflife-date]
+    critere: "3.5"
+    role: "Architektur"
+    apporte: "Daten zum Supportende von Betriebssystemen, Programmiersprachen und Software, um Komponenten zu wählen, deren Support die Lebensdauer des Dienstes abdeckt"
+  - outils: [semantic-versioning, keep-a-changelog]
+    modele: "{semantic-versioning} / {keep-a-changelog}"
+    critere: "3.5"
+    role: "Architektur"
+    apporte: "Konventionen für Nummerierung und Änderungsprotokoll, die Korrektur- und Funktionsupdates unterscheiden"
+    gratuit: "Ja"
+  - outils: [hugo, eleventy, astro]
+    modele: "{hugo}, {eleventy}, {astro}"
+    critere: "7.1"
+    role: "Frontend-Entwicklung / Architektur"
+    apporte: "Generatoren für statische Websites: Seiten, die beim Build statt bei jedem Besuch erzeugt werden"
+    gratuit: "Ja"
+  - outils: [impact-co2]
+    critere: "4.12"
+    role: "UX-Design / Leitung CSR"
+    apporte: "Vergleichswerte zu den Auswirkungen digitaler Nutzungen, belegt durch die Base Empreinte der ADEME, beschränkt auf CO2e-Emissionen"
+  - outils: [http-archive, web-almanac]
+    modele: "{http-archive} / {web-almanac}"
+    critere: "5.1, 6.1"
+    role: "Frontend-Entwicklung / Projektleitung"
+    apporte: "Reale Statistiken zu Millionen von Websites (Seitengewicht, Nutzung von Bildern und JavaScript), um ein Gewichtsbudget im Verhältnis zum Median des Webs statt zu einem willkürlichen Zielwert einzuordnen"
+    gratuit: "Ja"
+  - outils: [peertube]
+    critere: "5.5"
+    role: "Architektur"
+    apporte: "Freie Videoplattform, um eigene Videos ohne Abhängigkeit von einer Drittplattform zu hosten; bietet seit Version 6.3.0 einen Modus „nur anhören“, wenn die Administration Audio- und Videostream trennt (Option standardmäßig deaktiviert)"
+  - outils: [dcfootprint]
+    critere: "8.1"
+    role: "Leitung CSR / Architektur"
+    apporte: "Schätzt den multikriteriellen Fußabdruck eines Rechenzentrums oder eines per Colocation gemieteten Racks nach den PCR der ADEME, wenn der Hosting-Anbieter keine Ökobilanz veröffentlicht (Betaversion)"
+  - outils: [dcwatch]
+    modele: "[DCWatch](https://datacenters.hubblo.org/) (Hubblo)"
+    critere: "8.1, 8.6"
+    role: "Architektur"
+    apporte: "Karte und offene Datenbank von mehr als 2200 europäischen Rechenzentren (Betreiber, Koordinaten, geschätzter Fußabdruck), um den Standort einzuordnen, der den Dienst hostet"
+    gratuit: "Ja (Daten unter der Lizenz ODbL)"
+  - outils: [recherche-plein-texte-de-postgresql, meilisearch]
+    modele: "{recherche-plein-texte-de-postgresql} / {meilisearch}"
+    critere: "9.1"
+    role: "Architektur / Data Science"
+    apporte: "Decken einen Bedarf an Dokumentensuche ohne ein zu trainierendes Modell"
+    gratuit: "Ja (Open Source)"
+  - outils: [compar-ia]
+    critere: "9.1, 9.7"
+    role: "Data Science / Projektleitung"
+    apporte: "Vergleicht die Antworten von Dialogmodellen blind und zeigt für jede eine Größenordnung der Energie an, geschätzt mit EcoLogits: So lässt sich prüfen, dass ein kleineres Modell genügt"
+  - outils: [ai-energy-score]
+    critere: "9.7"
+    role: "Data Science / Projektleitung"
+    apporte: "Vergleicht Aufgabe für Aufgabe die gemessene Energie zahlreicher Modelle auf derselben Grafikkarte, mit einer Note von einem bis fünf Sternen, um ein sparsames Modell vorauszuwählen, bevor seine Qualität geprüft wird"
+  - outils: [green-algorithms]
+    critere: "9.3"
+    role: "Data Science"
+    apporte: "Schätzt Energie und Emissionen einer Berechnung vor dem Start, anhand von Hardware, Dauer, Ort und PUE, mit einem Anteil für die Herstellung der Hardware"
+  - outils: [triz-40-principes-d-innovation]
+    critere: "2.6"
+    role: "UX-Design / Architektur"
+    apporte: "Raster mit 40 Prinzipien zur Problemlösung (TRIZ-Theorie, Altshuller), um alternative Lösungen zu erkunden (aufteilen, vereinfachen, anders vorgehen), bevor eine technische Entscheidung fällt, die sich nur mit hohem Aufwand rückgängig machen lässt"

@@ -1,0 +1,66 @@
+# Version allemande de data/outils/par-metier/responsable-rse.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug / Methode"
+extra: "Format"
+prioritaires:
+  - outils: [outil-de-declaration-d-ecoconception]
+    apporte: "Verfasst die Erklärung und berechnet einen nach der Priorität der 78 RGESN-Kriterien gewichteten Fortschrittsgrad, mit veröffentlichungsreifem PDF-Export"
+    extra: "Excel/ODS"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    apporte: "Praxisblätter je Segment (Bürohardware, Druck, Netze und Telekommunikation, Infrastruktur und Cloud, geistige Dienstleistungen, Software), direkt in Ausschreibungsklauseln übertragbar, mit wiederverwendbaren Musterfragen. Nützlich für Kriterium [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Website"
+  - outils: [science-based-targets-initiative, itu-t-l-1470]
+    modele: "{science-based-targets-initiative} + {itu-t-l-1470}"
+    categorie: "Klimapfad"
+    apporte: "Richtet die Minderungsziele an einem anerkannten wissenschaftlichen Pfad aus (-45 % Treibhausgase zwischen 2015 und 2030 für den IKT-Sektor)"
+    gratuit: "Ja (Referenzrahmen)"
+    extra: "Referenzdokumente"
+complementaires:
+  - outils: [exemple-de-declaration-d-ecoconception]
+    apporte: "Beispiel einer Erklärung ohne Berechnung des Fortschrittsgrads, für alle, die nur am Verfassen interessiert sind, als Word, [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.html) oder [reiner Text](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.txt). Nützlich für Kriterium [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)"
+    extra: "Word, ODT, HTML, Text"
+  - outils: [ecoindex-badge]
+    apporte: "Zeigt den Besuchenden den EcoIndex-Wert der Seite, 7 Tage im Cache, mit einem Link zu den Einzelheiten der Messung: ein sichtbarer Indikator ergänzend zur Ökodesign-Erklärung. Er bezieht sich nur auf die gemessene Seite und fügt bei jeder Anzeige eine Anfrage an einen Drittanbieterdienst hinzu"
+    extra: "SVG-Bild oder Skript"
+  - outils: [referentiel-de-competences-numerique-eco-responsable]
+    apporte: "9 Bereiche × 5 Stufen, um die Kompetenzen eines Teams objektiv zu erfassen und eine Stellenbeschreibung für die Ansprechperson zu erstellen"
+    extra: "Excel"
+  - outils: [serie-referents]
+    apporte: "Ansprechpersonen aus französischen Ministerien beschreiben konkret ihre Rolle: Vorstellung des Netzwerks, Herausforderungen der verantwortungsvollen Digitalisierung, Maßnahmen in den Ministerien, Rolle der DINUM. Hilfreich, um den Auftrag einer Ansprechperson für Ökodesign abzustecken ([Kriterium 1.3](../../../rgesn/strategie/1-3_referent-ecoconception/))"
+    extra: "Videos"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=strategy&num_reco=2) – Empfehlung Nr. 2 (Strategie)"
+    categorie: "Fragenkatalog"
+    apporte: "Prüft, dass die personellen Mittel und Kompetenzen für verantwortungsvolle Digitalisierung bestimmt, bekannt gemacht und mit echter Entscheidungsbefugnis ausgestattet sind"
+    gratuit: "Ja"
+    extra: "Website"
+  - outils: [numecoeval]
+    apporte: "Berechnet den ökologischen Fußabdruck eines vollständigen Informationssystems (Geräte, VMs, Anwendungen); besser für den Maßstab eines Informationssystems geeignet als für einen einzelnen Dienst. Nützlich für Kriterium [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Selbst bereitzustellende Anwendung"
+  - outils: [cahier-ip9]
+    apporte: "Dokumentiert Übereinstimmungen und Spannungen zwischen Datenschutz und digitaler Suffizienz, um in uneindeutigen Fällen zu entscheiden"
+    extra: "PDF"
+  - outils: [guide-des-licences-libres]
+    apporte: "Empfohlene Lizenzen (MIT, Apache 2.0, GPL/AGPL, CeCILL), um eine Regelung zur Offenlegung des Codes für die ganze Organisation abzustecken"
+    extra: "Webseite"
+  - outils: [socle-interministeriel-des-logiciels-libres-sill]
+    apporte: "Führt die für die französische Verwaltung empfohlene freie Software auf, die bei der Wahl von Drittkomponenten zu bevorzugen ist. Nützlich für Kriterium [1.8](../../../rgesn/strategie/1-8_efforts-open-source/)"
+    extra: "Online-Katalog"
+  - outils: [ecovadis]
+    apporte: "Bewertet Anbieter nach 21 Kriterien in 4 Themen (Umwelt, Soziales, Ethik, nachhaltige Beschaffung), um mehrere Bewerber einer Ausschreibung objektiv zu vergleichen. Nützlich für Kriterium [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Webplattform"
+  - outils: [epeat, tco-certified, blue-angel, imprim-vert, fsc]
+    modele: "Umweltzeichen: {epeat}, {tco-certified}, {blue-angel} (Hardware), {imprim-vert}, {fsc} (Druck und Papier)"
+    categorie: "Von Dritten geprüfte Labels"
+    apporte: "In einem Lastenheft zu verlangen, statt jeden Anbieter einzeln zu bewerten: EPEAT und TCO Certified bewerten den vollständigen Lebenszyklus der Geräte (Energieeffizienz, gefährliche Stoffe, Langlebigkeit). Nützlich für Kriterium [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    gratuit: "Ja (Nachschlagen)"
+    extra: "Websites"
+  - outils: [barometre-du-numerique]
+    apporte: "Bezifferte Momentaufnahme der tatsächlichen Geräteausstattung in Frankreich, seit 2007 jedes Jahr veröffentlicht: eine Grundlage, um ein realistisches Hardwareprofil festzulegen, statt sich an den neuesten Modellen auszurichten. Nützlich für Kriterium [2.1](../../../rgesn/specifications/2-1_profils-materiels/)"
+    extra: "Bericht und offene Daten"
+  - outils: [impact-co2]
+    apporte: "Schätzt die Auswirkungen digitaler Nutzungen (Streaming, Videokonferenzen, E-Mails) mit Angabe der Quelle, der Base Empreinte der ADEME, zeigt aber nur einen einzigen Indikator an, die Emissionen in CO2e. Nützlich für Kriterium [4.12](../../../rgesn/ux-ui/4-12_impacts-fonctionnalites/)"
+    extra: "Webwerkzeug"
+  - outils: [dcfootprint]
+    apporte: "Schätzt den Fußabdruck eines Rechenzentrums nach mehreren Kriterien (Klima, mineralische und metallische Ressourcen, Feinstaub) oder den eines per Colocation gemieteten Racks, nach den PCR der ADEME für Hosting: So lässt sich die Erklärung ergänzen, wenn der Hosting-Anbieter keine Ökobilanz veröffentlicht. Betaversion, bisher ohne den WUE. Nützlich für Kriterium [8.1](../../../rgesn/hebergement/8-1_demarche-hebergeur/)"
+    extra: "Webwerkzeug"

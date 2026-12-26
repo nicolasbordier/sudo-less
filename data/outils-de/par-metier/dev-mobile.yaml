@@ -1,0 +1,60 @@
+# Version allemande de data/outils/par-metier/dev-mobile.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug"
+extra: "In CI/CD integrierbar?"
+prioritaires:
+  - outils: [maestro]
+    apporte: "Automatisiert einen reproduzierbaren Nutzungsweg auf Emulator oder echtem Endgerät (Android/iOS)"
+    extra: "Ja"
+  - outils: [flashlight]
+    apporte: "Performance-Wert für CPU/RAM/FPS; unterstützt die Flows von Maestro nativ"
+    extra: "Ja"
+  - outils: [android-vitals]
+    apporte: "Übermäßiges Aufwecken, partielle Wake Locks, reale Daten von den Endgeräten im Produktivbetrieb"
+    extra: "Nein (nativ, laufende Beobachtung)"
+  - outils: [rapport-de-pre-lancement]
+    apporte: "Testet jeden importierten Build vor dem Release automatisch auf einer Auswahl echter Geräte"
+    extra: "Ja (bei jedem Build)"
+  - outils: [metrickit]
+    apporte: "CPU, Arbeitsspeicher, Netzwerk und Energieverbrauch, täglich von den echten Endgeräten der Nutzenden zusammengeführt"
+    extra: "Nein (nativ, laufende Beobachtung)"
+  - outils: [profiler-android-studio, power-profiler-xcode]
+    modele: "{profiler-android-studio} / {power-profiler-xcode}"
+    categorie: "Nativer Profiler der IDE"
+    apporte: "Lokale Untersuchung von CPU/Arbeitsspeicher/Energie, um einer einzelnen Verschlechterung nachzugehen"
+    gratuit: "Ja"
+    extra: "Nein (manuell)"
+complementaires:
+  - outils: [greenspector]
+    apporte: "Statisches Audit und dynamische Messsonde auf einem Prüfstand mit über 100 echten Endgeräten (Android/iOS); verfolgt ein Performance-Budget über die Zeit"
+    extra: "Ja (Greenspector Studio)"
+  - outils: [proxyman]
+    apporte: "Zeichnet den HTTP/HTTPS-Verkehr eines Nutzungswegs auf, um sein Datenvolumen zu beziffern"
+    extra: "Nein"
+  - outils: [py-ios-device]
+    apporte: "Skriptfähiger Zugriff auf das Protokoll `instruments` von Apple (CPU, GPU, Arbeitsspeicher) ohne die Oberfläche von Xcode"
+    extra: "Ja"
+  - outils: [pwabuilder, bubblewrap]
+    modele: "{pwabuilder} / {bubblewrap}"
+    categorie: "Open-Source-Werkzeuge (Microsoft / Google Chrome Labs)"
+    apporte: "Verpackt eine vorhandene Progressive Web App als installierbare App für App Store / Play Store; PWABuilder stützt sich beim Play Store auf Bubblewrap"
+    gratuit: "Ja"
+    extra: "Nein"
+  - outils: [room, workmanager, core-data, background-tasks]
+    modele: "{room} / {workmanager} (Android), {core-data} / {background-tasks} (iOS)"
+    categorie: "Native Bibliotheken"
+    apporte: "Halten bereits abgerufene Daten lokal vor, um sie ohne Netz anzuzeigen (Room, Core Data), und führen offline ausgeführte Aktionen bei erneuter Verbindung über eine verzögerte Aufgabe aus (WorkManager, Background Tasks). Nützlich für Kriterium [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/)"
+    gratuit: "Ja"
+    extra: "Entfällt (in die App integriert)"
+  - outils: [android-app-bundle, play-feature-delivery, app-thinning]
+    modele: "{android-app-bundle} / {play-feature-delivery}, {app-thinning} (iOS)"
+    categorie: "Native Verteilmechanismen"
+    apporte: "Google Play liefert pro Gerät optimierte APKs aus, lädt bestimmte Module nur bei Bedarf herunter und überträgt bei jedem Update nur die geänderten Teile (Delta-Patch); App Thinning liefert jedem Gerät nur die Ressourcen seiner Konfiguration (Slicing) und lädt bestimmte Inhalte bei Bedarf (On-Demand Resources). Nützlich für Kriterium [3.6](../../../rgesn/architecture/3-6_mises-a-jour-incrementielles/)"
+    gratuit: "Ja"
+    extra: "Ja (bei der Veröffentlichung)"
+  - outils: [dependency-analysis-gradle-plugin]
+    apporte: "Erkennt ungenutzte, falsch deklarierte oder nicht ausdrücklich angegebene transitive Abhängigkeiten und ermittelt die schwersten mit einem „<span lang=\"en\">dominator tree</span>“. Nützlich für Kriterium [2.9](../../../rgesn/specifications/2-9_composants-interface/)"
+    extra: "Ja"
+  - outils: [creedengo]
+    apporte: "Melden im Android- und iOS-Code einen Sensor oder eine Standortbestimmung, die nie beendet wird, oder eine zu hohe Genauigkeit der Standortbestimmung. Nützlich für die Kriterien [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) und [6.6](../../../rgesn/frontend/6-6_capteurs-terminaux/)"
+    extra: "Ja: über die SonarQube-Analyse der CI"

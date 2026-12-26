@@ -47,6 +47,8 @@
     other = "English"
 [langue_es]
     other = "Spanish"
+[langue_de]
+    other = "German"
 
 # accessibility : la version anglaise n'a pas été auditée, elle n'affiche donc pas l'état de conformité
 [open_source]

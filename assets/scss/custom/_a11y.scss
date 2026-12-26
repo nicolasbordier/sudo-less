@@ -122,6 +122,11 @@ html:lang(es) q {
     quotes: "«" "»" "“" "”";
 }
 
+// Pages en allemand : guillemets „ “, puis ‚ ‘ pour une citation dans une citation
+html:lang(de) q {
+    quotes: "„" "“" "‚" "‘";
+}
+
 // Menu de l'en-tête de l'accueil, sur le fond noir du haut de page tant que la page n'a pas
 // défilé (au-delà de 991 px ; en dessous, l'en-tête est blanc) : contour de focus blanc
 @media (min-width: 992px) {

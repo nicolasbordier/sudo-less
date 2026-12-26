@@ -1,0 +1,79 @@
+# Version allemande de data/outils/par-phase-projet/exploration.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Werkzeug"
+prioritaires:
+  - outils: [guide-d-ecoconception-des-designers-ethiques, arbre-de-decision]
+    modele: "{guide-d-ecoconception-des-designers-ethiques|Ökodesign-Leitfaden} und {arbre-de-decision|Entscheidungsbaum} (Designers Éthiques)"
+    critere: "1.1"
+    role: "Projektleitung / UX-Design"
+    apporte: "Der Leitfaden hinterfragt die Relevanz des Bedarfs und hilft beim Festlegen des kleinsten Funktionsumfangs; der Entscheidungsbaum nennt 6 Kriterien, um zu beurteilen, ob der Dienst einen echten Bedarf deckt und mehr Wert schafft, als er zerstört"
+    gratuit: "Ja"
+  - outils: [ecosimulateur]
+    critere: "1.1"
+    role: "UX-Design"
+    apporte: "Sagt den EcoIndex-Wert eines Figma-Mockups in Echtzeit voraus, noch vor jeder Entwicklung"
+  - outils: [empreinte-projet-niveau-1]
+    critere: "1.1"
+    role: "Projektleitung"
+    apporte: "Wirkungsbaum, der ein Szenario „mit“ und „ohne“ Projekt vergleicht, um die Risiken von Rebound-Effekten objektiv zu erfassen"
+  - outils: [afnor-spec-2201]
+    modele: "3U-Regel ({afnor-spec-2201})"
+    critere: "1.1"
+    role: "Projektleitung"
+    apporte: "Prüft, dass eine Funktion nützlich, nutzbar und genutzt ist"
+    gratuit: "Ja"
+  - outils: [formations-designgouv]
+    critere: "1.2"
+    role: "UX-Design"
+    apporte: "Nutzerforschung, Proto-Personas, Priorisierung der zu untersuchenden Gruppen"
+  - outils: [performancebudget-io]
+    critere: "1.5"
+    role: "Projektleitung"
+    apporte: "Legt vor der Entwicklung bezifferte technische Zielwerte fest, die für das Team verbindlich sind"
+  - outils: [barometre-du-numerique]
+    critere: "2.1"
+    role: "IT-Leitung / Leitung CSR"
+    apporte: "Jährliche Momentaufnahme der tatsächlichen Geräteausstattung in Frankreich, als offene Daten, um ein realistisches Hardwareprofil festzulegen, statt sich an den neuesten Modellen auszurichten"
+complementaires:
+  - outils: [guide-de-questionnement]
+    critere: "1.1"
+    role: "Projektleitung"
+    apporte: "Eröffnet im Team einen Raum für die Diskussion über Sinn und Nutzen des Einsatzes digitaler Mittel"
+  - outils: [numecodiag]
+    critere: "1.1 (transverse)"
+    role: "Projektleitung / CSR"
+    apporte: "Selbstbewertung anhand der 79 RGESN-Kriterien (Fassung von 2022), Abzeichen und Export für die Erklärung"
+  - outils: [impact-poker]
+    critere: "1.1"
+    role: "Projektteam"
+    apporte: "Planning Poker, angewandt auf die ökologischen und sozialen Auswirkungen jeder User Story, in den agilen Ritualen"
+  - outils: [tarot-cards-of-tech]
+    critere: "1.1"
+    role: "Projektteam / UX-Design"
+    apporte: "Kartenspiel, das schon in der Rahmensetzung die unbeabsichtigten Folgen eines Produkts aufdeckt"
+  - outils: [monacvnumerique-fr]
+    critere: "1.1"
+    role: "Projektleitung"
+    apporte: "Vereinfachte Ökobilanz mit rund zehn Fragen, für eine erste Größenordnung der Auswirkungen des Dienstes"
+  - outils: [numecoeval]
+    critere: "1.1"
+    role: "Leitung CSR"
+    apporte: "Ökologischer Fußabdruck eines vollständigen Informationssystems (Geräte, VMs, Anwendungen), besser für ein Informationssystem geeignet als für einen einzelnen Dienst"
+  - outils: [commando-ux]
+    critere: "1.2"
+    role: "UX-Design"
+    apporte: "Kostenlose Begleitung durch Fachleute für Nutzerforschung, für Teams der französischen Verwaltung"
+  - outils: [referentiel-de-competences-numerique-eco-responsable]
+    critere: "1.3"
+    role: "Leitung CSR"
+    apporte: "Raster mit 9 Bereichen und 5 Stufen, um die Kompetenzen eines Teams objektiv zu erfassen und die Stellenbeschreibung einer Ansprechperson zu erstellen"
+  - outils: [serie-referents]
+    critere: "1.3"
+    role: "Leitung CSR"
+    apporte: "Videos, in denen Ansprechpersonen aus französischen Ministerien ihre Rolle und ihre Maßnahmen beschreiben, um den Auftrag einer Ansprechperson für Ökodesign abzustecken"
+  - outils: [science-based-targets-initiative, itu-t-l-1470]
+    modele: "{science-based-targets-initiative} + {itu-t-l-1470}"
+    critere: "1.5"
+    role: "Leitung CSR"
+    apporte: "Richtet die Minderungsziele an einem anerkannten Klimapfad aus"
+    gratuit: "Ja"
