@@ -53,7 +53,7 @@ SCROLL = """(async () => {
   return true;
 })()"""
 # Indicateur du pied de page, masqué tant qu'il n'est pas rempli (voir les partials footer.html)
-PAGE_COST = re.compile(r'<span data-page-cost hidden(?:="")?>(.*?)>Cette page</a></span>', re.S)
+PAGE_COST = re.compile(r'<span data-page-cost hidden(?:="")?></span>')
 
 mimetypes.add_type("application/manifest+json", ".webmanifest")
 mimetypes.add_type("font/woff2", ".woff2")
@@ -245,8 +245,8 @@ def write_cost(root, page, size, requests):
         html = f.read()
     # Arrondi au Ko supérieur : les en-têtes de GitHub Pages ajoutent quelques centaines d'octets
     # au poids mesuré ici
-    text = f"Cette page : {math.ceil(size / 1024)} Ko, {requests} requête{'s' if requests > 1 else ''}"
-    updated = PAGE_COST.sub(lambda m: f"<span data-page-cost>{m.group(1)}>{text}</a></span>", html)
+    text = f" ({math.ceil(size / 1024)} Ko, {requests} requête{'s' if requests > 1 else ''})"
+    updated = PAGE_COST.sub(f"<span data-page-cost>{text}</span>", html)
     if updated != html:
         with open(path, "w", encoding="utf-8") as f:
             f.write(updated)

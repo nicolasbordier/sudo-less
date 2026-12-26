@@ -46,7 +46,7 @@ title = 'Sudo Less'
         sidebarIcons = true
 
     [params.footer]
-        copyright = "© :YEAR: sudo-less.dev · Contenu sous [**CC BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) · Code sous [**MIT**](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE)"
+        copyright = "© :YEAR: sudo-less.dev"
         # version = true # includes git commit info
 
     [params.flexsearch]
