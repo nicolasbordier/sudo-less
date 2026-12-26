@@ -59,6 +59,25 @@ title = 'Sudo Less'
             name = "Sitemap"
             url = "docs/a-propos/plan-du-site/"
             weight = 30
+    [languages.es]
+        label = "Español"
+        locale = "es-ES"
+        weight = 3
+        contentDir = "content-es"
+        [languages.es.params]
+            description = "Guía práctica del RGESN, el marco francés de ecodiseño de servicios digitales, criterio por criterio: herramientas, casos prácticos y métodos."
+        [[languages.es.menus.primary]]
+            name = "Documentación"
+            url = "docs/"
+            weight = 10
+        [[languages.es.menus.primary]]
+            name = "Criterios del RGESN"
+            url = "docs/rgesn/"
+            weight = 20
+        [[languages.es.menus.primary]]
+            name = "Mapa del sitio"
+            url = "docs/a-propos/plan-du-site/"
+            weight = 30
 
 [module]
     [[module.imports]]

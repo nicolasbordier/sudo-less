@@ -1,0 +1,125 @@
+# Versión española de fr.yaml: mismas claves, en el mismo orden
+# Note: Template blocks require a 'weight' parameter so they're correctly ordered on the landing page
+
+# Hero
+hero:
+  enable: true
+  weight: 10
+  template: hero
+
+  badge:
+    text: RGESN v2 — 2024
+    color: success
+    pill: false
+    soft: true
+
+  titleLogo:
+    path: "images/logos"
+    filename: "title_logo.svg"
+    alt: "sudo-less"
+
+  title: "sudo less"
+  subtitle: "La guía práctica del **RGESN**, el marco francés de ecodiseño de servicios digitales, criterio por criterio. Herramientas, métodos y casos prácticos para **ecodiseñar** sus servicios digitales. Porque la mejor línea de código es la que no se escribe."
+
+  image:
+    path: "images"
+    filename: "hero_sudo_less.png"
+    alt: "Ecodiseño de servicios digitales"
+    boxShadow: true
+    rounded: true
+
+  ctaButton:
+    icon: eco
+    btnText: "Explorar los criterios"
+    url: "docs/rgesn/"
+  cta2Button:
+    icon: code
+    btnText: "Contribuir"
+    url: "https://github.com/nicolasbordier/sudo-less"
+
+  info: "78 criterios · 9 temáticas · 100 % práctico"
+
+# Feature Grid
+featureGrid:
+  enable: true
+  weight: 20
+  template: feature grid
+
+  title: "¿Por qué sudo-less?"
+  subtitle: El RGESN es un marco potente, pero a veces difícil de llevar a la práctica. sudo-less lo traduce en fichas prácticas, con herramientas concretas y casos reales.
+
+  items:
+    - title: Criterio por criterio
+      icon: checklist
+      description: Cada criterio del RGESN se analiza con su objetivo, su puesta en práctica, los perfiles implicados y los medios de comprobación.
+      ctaLink:
+        text: empezar
+        url: docs/rgesn/strategie/
+
+    - title: Herramientas gratuitas
+      icon: build
+      description: NumEcoDiag, Empreinte Projet, monACVnumérique… Para cada criterio, las herramientas disponibles para pasar de la teoría a la práctica.
+      ctaLink:
+        text: ver las herramientas
+        url: docs/outils/
+
+    - title: Varios marcos de referencia
+      icon: library_books
+      description: RGESN, AFNOR SPEC 2201, GR491, ISO 20125, RWEB… Se señalan los puentes entre los distintos marcos para enriquecer su enfoque.
+      ctaLink:
+        text: saber más
+        url: docs/autres-referentiels/
+
+    - title: Casos prácticos
+      icon: groups
+      description: SPOTE, DiaLog, Orange, Digital4Better… Organizaciones que han pasado a la acción comparten lo que han aprendido.
+      ctaLink:
+        text: leer los casos prácticos
+        url: docs/retours-experience/
+
+    - title: Para todos los perfiles
+      icon: person
+      description: "Responsable del proyecto, diseñador UX, desarrollador, responsable de RSE: cada ficha identifica los perfiles implicados para saber quién hace qué."
+      ctaLink:
+        text: encontrar mi perfil
+        url: docs/
+
+    - title: Código abierto
+      icon: code
+      description: Código con licencia MIT, contenido con licencia CC BY-SA 4.0. Contribuya, reutilice y comparta, con el espíritu de los comunes digitales.
+      ctaLink:
+        text: contribuir
+        url: https://github.com/nicolasbordier/sudo-less
+
+    - title: Declaración de ecodiseño
+      icon: description
+      description: Aprenda a redactar su declaración de ecodiseño y a calcular su puntuación de avance del RGESN.
+      ctaLink:
+        text: ver la guía
+        url: docs/declaration/
+
+    - title: La sobriedad primero
+      icon: eco
+      description: "Entre el 50 y el 80 % de las funcionalidades se utilizan poco o nunca. La primera buena práctica: cuestionar la utilidad antes de desarrollar."
+      ctaLink:
+        text: criterio 1.1
+        url: docs/rgesn/strategie/1-1_evaluation-utilite/
+
+    - title: Accesible y ecodiseñado
+      icon: accessibility
+      description: Un sitio ligero, rápido y accesible, diseñado aplicando las recomendaciones que describe. Predicar con el ejemplo.
+      ctaLinks:
+        - text: declaración de ecodiseño
+          url: docs/a-propos/declaration-ecoconception/
+        - text: declaración de accesibilidad
+          url: docs/a-propos/declaration-accessibilite/
+
+imageText:
+  enable: false
+  weight: 25
+  template: image text
+
+imageCompare:
+  enable: false
+  weight: 30
+  template: image compare

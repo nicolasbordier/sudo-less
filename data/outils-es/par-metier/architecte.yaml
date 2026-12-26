@@ -1,0 +1,96 @@
+# Version espagnole de data/outils/par-metier/architecte.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta"
+extra: "¿Se puede usar mediante API/código?"
+prioritaires:
+  - outils: [boaviztapi]
+    apporte: "Huella de fabricación **y** de uso (GWP, energía primaria, recursos abióticos) de un servidor o de una instancia en la nube, mediante análisis de ciclo de vida"
+    extra: "Sí"
+  - outils: [datavizta]
+    apporte: "Explora la base de datos bruta de los fabricantes para comparar varios equipos antes de elegir, sin despliegue previo"
+    extra: "No (interfaz web)"
+  - outils: [cloud-carbon-footprint]
+    apporte: "Estimación de emisiones a partir de los datos de facturación, vista unificada **multinube** (AWS, Azure, GCP) con recomendaciones de optimización"
+    extra: "Sí"
+  - outils: [request-map-generator]
+    apporte: "Mapa interactivo de todas las peticiones de una página, que distingue los dominios internos de los dominios de terceros y muestra las peticiones que estos últimos desencadenan a su vez en cascada, para objetivar el peso de los servicios de terceros antes de decidir si se mantienen. Útil para el criterio [2.10](../../../rgesn/specifications/2-10_services-tiers/)"
+    extra: "No (interfaz web)"
+complementaires:
+  - outils: [cloud-scanner]
+    apporte: "Aplica la metodología de Boavizta a las instancias AWS EC2 ya desplegadas, con exportación por región y tipo de instancia"
+    extra: "Sí"
+  - outils: [aws, google-cloud, azure]
+    modele: "Paneles nativos: {aws|AWS}, {google-cloud|Google Cloud}, {azure|Azure}"
+    categorie: "Paneles de los proveedores"
+    apporte: "Emisiones por servicio/región/mes, rápidas de consultar pero menos precisas que Boavizta para decidir entre opciones técnicas"
+    gratuit: "Sí"
+    extra: "Según el proveedor"
+  - outils: [ovhcloud-impact-tracker, scaleway-environmental-footprint-calculator]
+    modele: "{ovhcloud-impact-tracker} / {scaleway-environmental-footprint-calculator}"
+    categorie: "Paneles de proveedores de alojamiento soberanos"
+    apporte: "Emisiones (y agua en el caso de Scaleway) por producto/región, método validado de forma independiente para OVHcloud (GHG Protocol, ISO 14067)"
+    gratuit: "Sí"
+    extra: "Sí (API para OVHcloud)"
+  - outils: [dcfootprint, dcwatch]
+    modele: "{dcfootprint} / {dcwatch} (Hubblo)"
+    categorie: "Calculadora y base de datos abierta"
+    apporte: "DCFootprint estima la huella multicriterio de un centro de datos, o de un rack alquilado en colocación, según las RCP de la ADEME, cuando el proveedor de alojamiento no publica un análisis de ciclo de vida (versión beta). DCWatch recoge más de 2200 centros de datos europeos (operador, coordenadas, estimación de la huella), que se pueden consultar en un [mapa](https://datacenters.hubblo.org/). Útiles para los criterios [8.1](../../../rgesn/hebergement/8-1_demarche-hebergeur/) y [8.6](../../../rgesn/hebergement/8-6_localisation/)"
+    gratuit: "Sí (código abierto, datos con licencia ODbL)"
+    extra: "Sí (datos de DCWatch descargables)"
+  - outils: [guide-anssi-pg-083]
+    apporte: "Dimensiona un cifrado adaptado a la necesidad real (tamaño de clave, duración de la protección) en lugar de uno sistemáticamente máximo"
+    extra: "No (documento)"
+  - outils: [7-zip, zed, peazip, veracrypt]
+    modele: "{7-zip} / {zed} / {peazip} / {veracrypt}"
+    categorie: "Programas de cifrado"
+    apporte: "Comprimen y cifran juntos los archivos en un mismo paquete, en lugar de conservar archivos cifrados aislados (VeraCrypt cifra volúmenes enteros). La CNIL recomienda PeaZip y VeraCrypt en su [guía de cifrado de documentos](https://www.cnil.fr/fr/comment-chiffrer-ses-documents-et-ses-repertoires) (en francés). Útiles para el criterio [1.7](../../../rgesn/strategie/1-7_niveau-chiffrement/)"
+    gratuit: "Sí (Zed! gratuito hasta 200 MB por archivo)"
+    extra: "No (programas de escritorio)"
+  - outils: [socle-interministeriel-des-logiciels-libres-sill]
+    apporte: "Reúne el software libre recomendado para la Administración francesa, que conviene priorizar al elegir componentes de terceros. Útil para el criterio [1.8](../../../rgesn/strategie/1-8_efforts-open-source/)"
+    extra: "No (catálogo en línea)"
+  - outils: [techempower-framework-benchmarks]
+    apporte: "Compara frameworks de API de un mismo ecosistema (texto sin formato, serialización JSON, consultas a la base de datos). Útil para el criterio [3.1](../../../rgesn/architecture/3-1_architecture-composants/)"
+    extra: "No (consulta)"
+  - outils: [codecarbon]
+    apporte: "Mide el consumo de un componente o de un algoritmo en lugar de fiarse de una clasificación genérica: estimación de CPU, GPU y RAM convertida en kg de CO2e según la intensidad de carbono de la red eléctrica local. Limitado al código Python. Útil para el criterio [3.1](../../../rgesn/architecture/3-1_architecture-composants/)"
+    extra: "Sí"
+  - outils: [horizontal-pod-autoscaler, keda, aws-auto-scaling]
+    modele: "{horizontal-pod-autoscaler} / {keda} (CNCF) / {aws-auto-scaling}"
+    categorie: "Escalado automático"
+    apporte: "Ajustan el número de pods o de instancias a la carga real; KEDA permite además el «<span lang=\"en\">scale-to-zero</span>»: un servicio sin tráfico baja a cero réplicas y se reinicia con el primer evento. Útiles para los criterios [3.2](../../../rgesn/architecture/3-2_architecture-elastique/) y [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/)"
+    gratuit: "Sí (AWS Auto Scaling sin coste adicional, aparte de los recursos consumidos)"
+    extra: "Sí"
+  - outils: [review-apps-de-gitlab, terraform, ansible]
+    modele: "{review-apps-de-gitlab} / {terraform} / {ansible}"
+    categorie: "Entornos bajo demanda"
+    apporte: "Sustituyen a los entornos de preproducción permanentes: se despliega una Review App para cada merge request y se detiene al fusionarla (o tras el plazo `auto_stop_in`); Terraform y Ansible describen la infraestructura como código para aprovisionarla mientras se necesita y después eliminarla por completo. Útiles para el criterio [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/)"
+    gratuit: "Sí (Review Apps incluidas en GitLab; Terraform y Ansible en línea de comandos)"
+    extra: "Sí"
+  - outils: [test-ipv6-com, qualys-ssl-labs, testssl-sh, mozilla-ssl-configuration-generator]
+    modele: "{test-ipv6-com} / {qualys-ssl-labs} / {testssl-sh} / {mozilla-ssl-configuration-generator}"
+    categorie: "Herramientas de prueba y de configuración"
+    apporte: "Comprueban la accesibilidad por IPv6 de un servicio y la configuración TLS de un servidor (versiones, conjuntos de cifrado, nota de A a F) y generan después una configuración de Apache o Nginx sin versiones obsoletas de TLS. testssl.sh se ejecuta en línea de comandos, en la CI o en un servidor no público. Útiles para el criterio [3.3](../../../rgesn/architecture/3-3_evolution-protocoles/)"
+    gratuit: "Sí"
+    extra: "Sí (testssl.sh)"
+  - outils: [endoflife-date]
+    apporte: "Recoge las fechas de fin de soporte de los sistemas, lenguajes y programas, incluso cuando el editor no publica ninguna política oficial (macOS, por ejemplo). Útil para el criterio [3.5](../../../rgesn/architecture/3-5_dissociation-mises-a-jour/)"
+    extra: "Sí (API)"
+  - outils: [semantic-versioning, keep-a-changelog]
+    modele: "{semantic-versioning} / {keep-a-changelog}"
+    categorie: "Convenciones"
+    apporte: "Distinguen las actualizaciones correctivas de las evolutivas: numeración `MAJOR.MINOR.PATCH` por un lado, registro de cambios clasificado en categorías fijas (`Agregado`, `Corregido`, `Seguridad`…) por otro. Útiles para el criterio [3.5](../../../rgesn/architecture/3-5_dissociation-mises-a-jour/)"
+    gratuit: "Sí"
+    extra: "No (convenciones)"
+  - outils: [bsdiff, courgette]
+    modele: "{bsdiff} / {courgette}"
+    categorie: "Algoritmos de diferencias binarias"
+    apporte: "Al actualizar un programa, solo transmiten las partes modificadas del binario; en el ejemplo publicado por el blog de Chromium, Courgette reduce el parche del 6,7 % al 0,76 % del tamaño del binario completo. Útiles para el criterio [3.6](../../../rgesn/architecture/3-6_mises-a-jour-incrementielles/)"
+    gratuit: "Sí (código abierto)"
+    extra: "Sí"
+  - outils: [peertube]
+    apporte: "Aloja vídeos sin depender de una plataforma de terceros; desde la versión 6.3.0, hay un modo «solo audio» disponible cuando el administrador separa los flujos de audio y vídeo (opción desactivada por defecto). Útil para el criterio [5.5](../../../rgesn/contenus/5-5_ecoute-seule/)"
+    extra: "Sí (API)"
+  - outils: [electricity-maps]
+    apporte: "Intensidad de carbono y porcentaje renovable de la electricidad por país y por hora, para comparar las regiones candidatas para el alojamiento y distinguir entre electricidad baja en carbono y renovable. Útil para los criterios [8.5](../../../rgesn/hebergement/8-5_electricite-renouvelable/) y [8.6](../../../rgesn/hebergement/8-6_localisation/)"
+    extra: "Sí (API de pago)"

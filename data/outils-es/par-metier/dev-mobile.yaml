@@ -1,0 +1,60 @@
+# Version espagnole de data/outils/par-metier/dev-mobile.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta"
+extra: "¿Se integra en CI/CD?"
+prioritaires:
+  - outils: [maestro]
+    apporte: "Automatiza un recorrido de usuario reproducible en un emulador o en un dispositivo real (Android/iOS)"
+    extra: "Sí"
+  - outils: [flashlight]
+    apporte: "Puntuación de rendimiento CPU/RAM/FPS; admite de forma nativa los flujos de Maestro"
+    extra: "Sí"
+  - outils: [android-vitals]
+    apporte: "Activaciones excesivas, wake locks parciales, datos reales enviados por los dispositivos en producción"
+    extra: "No (nativo, seguimiento continuo)"
+  - outils: [rapport-de-pre-lancement]
+    apporte: "Prueba automáticamente cada compilación importada en un panel de dispositivos reales antes de la puesta en producción"
+    extra: "Sí (en cada compilación)"
+  - outils: [metrickit]
+    apporte: "CPU, memoria, red e impacto energético, agregados a diario desde los dispositivos reales de los usuarios"
+    extra: "No (nativo, seguimiento continuo)"
+  - outils: [profiler-android-studio, power-profiler-xcode]
+    modele: "{profiler-android-studio} / {power-profiler-xcode}"
+    categorie: "Profiler nativo del IDE"
+    apporte: "Inspección de CPU/memoria/energía en local, para investigar una regresión puntual"
+    gratuit: "Sí"
+    extra: "No (manual)"
+complementaires:
+  - outils: [greenspector]
+    apporte: "Auditoría estática y sonda de medición dinámica en un banco de más de 100 dispositivos reales (Android/iOS); sigue un presupuesto de rendimiento a lo largo del tiempo"
+    extra: "Sí (Greenspector Studio)"
+  - outils: [proxyman]
+    apporte: "Captura el tráfico HTTP/HTTPS de un recorrido para cuantificar su volumen de datos"
+    extra: "Non"
+  - outils: [py-ios-device]
+    apporte: "Acceso por script al protocolo `instruments` de Apple (CPU, GPU, memoria) sin pasar por la interfaz de Xcode"
+    extra: "Sí"
+  - outils: [pwabuilder, bubblewrap]
+    modele: "{pwabuilder} / {bubblewrap}"
+    categorie: "Herramientas de código abierto (Microsoft / Google Chrome Labs)"
+    apporte: "Empaqueta una Progressive Web App existente como aplicación instalable en la App Store / Play Store; PWABuilder se apoya en Bubblewrap para la Play Store"
+    gratuit: "Sí"
+    extra: "Non"
+  - outils: [room, workmanager, core-data, background-tasks]
+    modele: "{room} / {workmanager} (Android), {core-data} / {background-tasks} (iOS)"
+    categorie: "Bibliotecas nativas"
+    apporte: "Guardan en local los datos ya consultados para mostrarlos sin red (Room, Core Data) y ejecutan al recuperar la conexión las acciones realizadas sin ella gracias a una tarea diferida (WorkManager, Background Tasks). Útiles para el criterio [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/)"
+    gratuit: "Sí"
+    extra: "No procede (integradas en la aplicación)"
+  - outils: [android-app-bundle, play-feature-delivery, app-thinning]
+    modele: "{android-app-bundle} / {play-feature-delivery}, {app-thinning} (iOS)"
+    categorie: "Mecanismos de distribución nativos"
+    apporte: "Google Play sirve APK optimizados por dispositivo, solo descarga determinados módulos bajo demanda y solo retransmite las partes modificadas en cada actualización (parche delta); App Thinning solo entrega a cada dispositivo los recursos de su configuración (Slicing) y descarga determinados contenidos cuando hacen falta (On-Demand Resources). Útiles para el criterio [3.6](../../../rgesn/architecture/3-6_mises-a-jour-incrementielles/)"
+    gratuit: "Sí"
+    extra: "Sí (en la publicación)"
+  - outils: [dependency-analysis-gradle-plugin]
+    apporte: "Detecta las dependencias no utilizadas, mal declaradas o transitivas no explícitas, y localiza las más pesadas gracias a un «<span lang=\"en\">dominator tree</span>». Útil para el criterio [2.9](../../../rgesn/specifications/2-9_composants-interface/)"
+    extra: "Sí"
+  - outils: [creedengo]
+    apporte: "Señalan en el código Android e iOS un sensor o una localización que nunca se detienen, o una precisión de geolocalización demasiado alta. Útil para los criterios [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) y [6.6](../../../rgesn/frontend/6-6_capteurs-terminaux/)"
+    extra: "Sí: mediante el análisis de SonarQube de la CI"

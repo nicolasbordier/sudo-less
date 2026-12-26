@@ -99,14 +99,14 @@ Teams that are new to ecodesign do not know where to start. The frameworks (RGES
 
 ## Critical paths and functional units assessed
 
-Four user journeys were tested on 26 December 2026 in Chromium 159, in French and English, on three screens: 1,366 × 768, 1,200 × 720 and 390 × 844 pixels. They all work.
+Four user journeys were tested on 26 December 2026 in Chromium 159, in French, English and Spanish, on three screens: 1,366 × 768, 1,200 × 720 and 390 × 844 pixels. They all work.
 
 1. Arriving on the home page.
 2. Opening an RGESN factsheet from the menu, and switching from one tab to another.
 3. Searching for a term, here “cache”, and opening a result.
 4. Viewing the summary pages “Case studies” and “Other frameworks”.
 
-Weight of the French pages, with the cache disabled and the page fully scrolled, rounded up to the nearest KB. The built site was served locally, compressed as by GitHub Pages. The corresponding English pages weigh slightly less.
+Weight of the French pages, with the cache disabled and the page fully scrolled, rounded up to the nearest KB. The built site was served locally, compressed as by GitHub Pages. The corresponding English and Spanish pages weigh the same, to within 1 KB.
 
 | Page | Requests | Weight transferred |
 |---|---:|---:|
@@ -137,7 +137,7 @@ Inventory of the site's features, components and environments as at 31 October 2
 | Item | Usage status | Maintenance |
 |---|---|---|
 | Features in the [design review](../revue-conception/): factsheets, search, summary pages, declaration, home page, dark mode | Used. For lack of audience measurement (criterion 1.6), their use is estimated at each review based on the user tests carried out in training, the issues and the feedback received. | A feature to be removed goes through the design review; its code and files are deleted. |
-| Content | 136 pages in French and as many in English, 24 MB once the site is built | Lifespan described on the [Contribute](../contribuer/#durée-de-vie-des-contenus) page. |
+| Content | 136 pages in each of the three languages, 34 MB once the site is built | Lifespan described on the [Contribute](../contribuer/#durée-de-vie-des-contenus) page. |
 | Production: GitHub Pages | Used | See family 8. Hosting. |
 | Build: GitHub Actions | Used on each publication | The deployment archive expires after 1 day, the cache after 7 days without use, the logs after 30 days. |
 | Development: `hugo server` on the maintainer's computer | Used | No preproduction environment. |
@@ -185,7 +185,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | [2.2](../../rgesn/specifications/2-2_anciens-terminaux/) Older device models | Validated | Tested on 31 October 2026 on a desktop computer with an Intel Core i5 760 processor (2010), running Linux Mint 22.3 with Firefox 158: the essential user journeys work. |
 | [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Low-speed or offline connection | Validated | Measured on 26 December 2026 on the live site, in French, with the speed limited in Chromium. At 512 kbit/s (100 ms latency), a factsheet is displayed in 0.8 s, and search gives its results 7.1 s after being opened. At 400 kbit/s (400 ms latency), 1.3 s and 9.3 s. Minimum speed tested: 400 kbit/s. |
 | [2.4](../../rgesn/specifications/2-4_anciennes-versions-os/) Older OS and browser versions | Validated | Tested on 31 October 2026 on Chrome 120 (December 2023) and Firefox 115 ESR (July 2023), in versions without automatic updates: the essential user journeys work. Safari has not been tested yet. The minimum versions of criterion 2.1 are still estimated by analysing the code. |
-| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Display devices | Validated | Tested on 26 December 2026 on the site's 276 pages, in French and English, at widths of 1,200, 768 and 390 pixels: no page overflows, as wide tables scroll within their own frame. The side menu is opened with a button and its sections are links: it can be used with a keyboard as well as with a mouse or finger. |
+| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Display devices | Validated | Tested on 26 December 2026 on the site's 414 pages, in French, English and Spanish, at widths of 1,200, 768 and 390 pixels: no page overflows, as wide tables scroll within their own frame. The side menu is opened with a button and its sections are links: it can be used with a keyboard as well as with a mouse or finger. |
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Design and code review | Validated | Design review: the [consequence tree](../revue-conception/) of each feature, according to level 1 of ADEME's Empreinte Projet method (31 October 2026). Code review: the maintainer reviews each commit, whether code or content, and each external contribution before merging it, according to the points described on the [Contribute](../contribuer/) page. |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Maintenance and decommissioning | Validated | Inventory and strategy in the [Maintenance and end of life](#maintenance-et-fin-de-vie) section: reviewed every year in October, with an automatic reminder; five unused items removed on 31 October 2026; at end of life, repository archived and site unpublished 12 months later. |
 | [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Suppliers and environmental impacts | Not validated | The only supplier, GitHub (hosting and continuous integration), was chosen without any documented environmental criterion. |
@@ -249,7 +249,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 
 | Criterion | Status | Justification |
 |---|---|---|
-| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Maximum weight and request limit per screen | Validated | Budget per page, detailed on the [Environmental footprint of the site](../empreinte-environnementale/#budget-par-page) page: 100 KB transferred, 10 requests and 1,500 elements at most, when the page loads, not including search. All the pages meet it: 76 KB, 7 requests and 1,160 elements at most. It is checked on each publication: if a page exceeds it, the site is not put online. |
+| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Maximum weight and request limit per screen | Validated | Budget per page, detailed on the [Environmental footprint of the site](../empreinte-environnementale/#budget-par-page) page: 100 KB transferred, 10 requests and 1,500 elements at most, when the page loads, not including search. All the pages meet it: 77 KB, 7 requests and 1,163 elements at most. It is checked on each publication: if a page exceeds it, the site is not put online. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) User-side caching | Validated | On the second visit to a factsheet, the 7 files come from the cache. GitHub Pages sets the cache duration at 10 minutes (`max-age=600`) for all files, with no possible adjustment. Beyond that, the browser revalidates each file, without downloading it again (304 response). The CSS and JavaScript files have a name that changes with their content: they could be kept for much longer. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression of transferred resources | Validated | All text files arrive compressed with gzip. GitHub Pages does not offer Brotli. |
 | [6.4](../../rgesn/frontend/6-4_dimensions-images/) Image dimensions suited to the display | Validated | The home page illustration exists in four widths, from 480 to 1,280 pixels, and the `sizes` attribute states its displayed width at each screen size. Checked in Chromium at widths from 360 to 1,920 pixels: at densities 1 and 2, the browser loads a version at most 1.5 times wider than the display. On a computer with density 1, it weighs 17.6 KB instead of 45 KB. |
@@ -264,7 +264,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | Criterion | Status | Justification |
 |---|---|---|
 | [7.1](../../rgesn/backend/7-1_cache-serveur/) Server cache for the most popular data | Validated | Static site: each page is computed only once, at build time, then served from the GitHub Pages CDN cache, renewed on each publication. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Data retention periods | Validated | The site does not store any visitor data. Content is reviewed no later than 12 months after its last update (criterion 5.8). At GitHub, the archive of each deployment expires after 1 day, the build cache after 7 days without use, and the build logs after 30 days. On 26 December 2026, the built site weighs 24 MB, including 2.5 MB for the search indexes of both languages; this weight is recorded with each update of this declaration. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Data retention periods | Validated | The site does not store any visitor data. Content is reviewed no later than 12 months after its last update (criterion 5.8). At GitHub, the archive of each deployment expires after 1 day, the build cache after 7 days without use, and the build logs after 30 days. On 26 December 2026, the built site weighs 34 MB, including 3.7 MB for the search indexes of the three languages; this weight is recorded with each update of this declaration. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Information about processing in progress | Validated | Only long process: loading the search index. The message “Loading the search index…” is displayed, and typing during loading does not restart the download. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Resource-efficient consensus mechanism | Not applicable | No blockchain. |
 
@@ -283,7 +283,7 @@ The site is hosted by GitHub Pages and served by the Fastly CDN. No information 
 | [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Electricity from renewable sources | Not validated | Information not found for GitHub Pages. |
 | [8.6](../../rgesn/hebergement/8-6_localisation/) Hosting location | Not validated | The site's address is registered by GitHub in the United States. The pages are served by a Fastly cache in Paris, but the location of the origin servers is not published. |
 | [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Management of the heat produced by servers | Not validated | Information not found for GitHub Pages. |
-| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Hot and cold data hosted separately | Not applicable | The built site weighs 24 MB, far below the 10 TB threshold. |
+| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Hot and cold data hosted separately | Not applicable | The built site weighs 34 MB, far below the 10 TB threshold. |
 | [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Data duplication according to need | Not validated | No service level defined: redundancy is GitHub's. The site can be rebuilt at any time from its repository. |
 | [8.10](../../rgesn/hebergement/8-10_decalage-asynchrone/) Asynchronous computing and transfers at the right time | Not applicable | No asynchronous computing or transfer. The site build is launched on each publication. |
 

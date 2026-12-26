@@ -1,0 +1,148 @@
+# Version espagnole de data/outils/par-metier/dev-front.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta"
+extra: "¿Se integra en CI/CD?"
+prioritaires:
+  - outils: [greenit-analysis]
+    apporte: "Puntuación **EcoIndex** en directo (complejidad del DOM, peso transferido, número de peticiones) + estimación de agua/GEI, en un recorrido completo, incluso tras autenticación"
+    extra: "No (uso manual; la misma medición se puede automatizar con EcoIndex CLI)"
+  - outils: [ecoindex-cli]
+    apporte: "La misma metodología **EcoIndex** que GreenIT-Analysis, en línea de comandos: una o varias URL, un archivo de URL, el sitemap o un rastreo recursivo del sitio, con una o varias resoluciones de pantalla. Resultados en CSV o JSON (peso, número de elementos del DOM, peticiones, nota, GEI, agua) e informe HTML. Ningún umbral bloqueante integrado: es un script el que debe comparar el resultado con el presupuesto"
+    extra: "Sí (imagen Docker, opción `--no-interaction`)"
+  - outils: [lighthouse, lighthouse-ci]
+    modele: "{lighthouse} / {lighthouse-ci}"
+    categorie: "Auditoría integrada (DevTools / CLI)"
+    apporte: "Rendimiento, accesibilidad, buenas prácticas, SEO, PWA, con presupuestos de rendimiento en la CI"
+    gratuit: "Sí"
+    extra: "Sí"
+  - outils: [outils-de-developpement-des-navigateurs]
+    apporte: "Simulan una conexión degradada (pestaña Red: perfiles predefinidos como GPRS o 3G, o perfil personalizado con velocidad y latencia) y cualquier tamaño de pantalla (modo adaptable), en local y sin hardware. Útiles para los criterios [2.2](../../../rgesn/specifications/2-2_anciens-terminaux/), [2.3](../../../rgesn/specifications/2-3_connexion-bas-debit/) y [2.5](../../../rgesn/specifications/2-5_terminaux-affichage/)"
+    extra: "No (uso manual)"
+  - outils: [performancebudget-io]
+    apporte: "Ayuda a fijar objetivos cuantificados (peso, peticiones, tiempo de carga) antes del desarrollo"
+    extra: "Non"
+  - outils: [baseline, can-i-use, mdn]
+    modele: "{baseline} / {can-i-use} / {mdn}"
+    categorie: "Referencia de compatibilidad"
+    apporte: "Comprueba que una API o funcionalidad web es estándar y cuenta con un amplio soporte, antes de adoptarla"
+    gratuit: "Sí"
+    extra: "No (consulta)"
+  - outils: [browserslist]
+    apporte: "Declara, en un solo archivo compartido por todo el ecosistema JS/CSS (Autoprefixer, Babel, ESLint, PostCSS...), el rango exacto de navegadores compatibles (p. ej. `> 0.5%, last 2 versions, not dead`)"
+    extra: "Sí (configuración que leen las herramientas de compilación)"
+  - outils: [request-map-generator]
+    apporte: "Mapa interactivo de todas las peticiones de una página, que distingue los dominios internos de los dominios de terceros y muestra las peticiones que estos últimos desencadenan a su vez en cascada. Útil para el criterio [2.10](../../../rgesn/specifications/2-10_services-tiers/)"
+    extra: "No (uso manual)"
+  - outils: [plausible, umami, matomo, lite-youtube-embed, cloudflare-turnstile, hcaptcha]
+    modele: "Alternativas ligeras a los servicios de terceros: {plausible}, {umami}, {matomo} (analítica web), {lite-youtube-embed} (vídeo), {cloudflare-turnstile} / {hcaptcha} (captcha)"
+    categorie: "Scripts y servicios de sustitución"
+    apporte: "Sustituyen un servicio de terceros pesado por un equivalente más ligero: script de seguimiento de unos 2,5 KB comprimido con gzip para Plausible frente a 22 KB para Matomo, miniatura en la que se puede hacer clic de unos cien KB en lugar de un reproductor de YouTube de unos 1,3 MB cargado desde el principio, captcha sin la elaboración de perfiles publicitarios de reCAPTCHA. Útiles para los criterios [2.10](../../../rgesn/specifications/2-10_services-tiers/) y [4.4](../../../rgesn/ux-ui/4-4_activation-service-tiers/)"
+    gratuit: "Sí (ofertas alojadas de pago para Matomo y Plausible)"
+    extra: "No procede (integrados en el código del servicio)"
+  - outils: [squoosh]
+    apporte: "Convierte una imagen a AVIF, WebP o JPEG XL (MozJPEG y OxiPNG para los formatos alternativos) y ajusta su calidad gracias a una comparación antes/después en directo, con el peso obtenido; la opción «<span lang=\"en\">Reduce palette</span>» reduce la paleta de las ilustraciones de colores planos. Las imágenes se procesan localmente en el navegador (el sitio utiliza Google Analytics). Útil para los criterios [5.1](../../../rgesn/contenus/5-1_format-images/) y [5.2](../../../rgesn/contenus/5-2_compression-images/)"
+    extra: "No (imagen por imagen; véanse más abajo las herramientas de línea de comandos para un procesamiento por lotes)"
+  - outils: [ffmpeg]
+    apporte: "Convierte un GIF animado en vídeo WebM o MP4, reduce la definición de un vídeo, lo codifica con tasa de bits variable (AV1 con SVT-AV1, H.264 con x264), extrae la pista de sonido para un modo «solo audio» y codifica el audio en Opus; `ffprobe` comprueba después la definición, los códecs y el número de canales. Indispensable en cuanto el servicio difunde vídeo, sonido o GIF animados: criterios [4.1](../../../rgesn/ux-ui/4-1_lecture-automatique/), [5.3](../../../rgesn/contenus/5-3_definition-videos/), [5.4](../../../rgesn/contenus/5-4_compression-videos/), [5.5](../../../rgesn/contenus/5-5_ecoute-seule/) y [5.6](../../../rgesn/contenus/5-6_compression-audio/)"
+    extra: "Sí (se puede automatizar con scripts)"
+complementaires:
+  - outils: [ecoindex-fr]
+    apporte: "La misma metodología EcoIndex que GreenIT-Analysis, sin instalación, para cualquier URL pública"
+    extra: "Non"
+  - outils: [ecoindex-badge]
+    apporte: "Muestra en la página su puntuación EcoIndex, con un enlace al detalle de la medición, como complemento de la declaración de ecodiseño ([criterio 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)). Versión estática sin JavaScript (una imagen SVG de menos de 1 KB) o versión con un script de 569 bytes servido por una CDN; puntuación en caché durante 7 días. El distintivo añade una petición a un servicio de terceros en cada visualización, dos con el script: cárguelo en diferido (`loading=\"lazy\"`). En la versión estática, la URL escrita en el código debe ser la de la página; de lo contrario, el distintivo muestra la puntuación de otra página"
+    extra: "No (visualización)"
+  - outils: [webpagetest]
+    apporte: "Tiempo de carga medido desde servidores reales repartidos por el mundo, con perfiles de conexión reales (incluida la 3G)"
+    extra: "Mediante API"
+  - outils: [sitespeed-io]
+    apporte: "Rendimiento y velocidad de red simulada (`-c 3g`) reproducidos en local o en un contenedor, para detectar una regresión antes de que llegue a producción"
+    extra: "Sí (imagen Docker específica)"
+  - outils: [core-web-vitals, pagespeed-insights]
+    modele: "{core-web-vitals} ({pagespeed-insights})"
+    categorie: "Métricas de Google"
+    apporte: "LCP, INP, CLS: datos de laboratorio y de campo (Search Console)"
+    gratuit: "Sí"
+    extra: "Mediante API"
+  - outils: [ecosonar]
+    apporte: "Combina GreenIT-Analysis/EcoIndex, Lighthouse y el validador del W3C, con análisis estático del código"
+    extra: "Sí"
+  - outils: [greenframe]
+    apporte: "Consumo (CPU, memoria, red) de un escenario de Cypress reproducido en una pila en Docker"
+    extra: "Sí"
+  - outils: [fruggr]
+    apporte: "ACV digital multicriterio (más allá del EcoIndex), presupuesto por unidad funcional"
+    extra: "Sí"
+  - outils: [http-archive]
+    apporte: "Estadísticas reales (peso de página, uso de JS/imágenes, Core Web Vitals) de millones de sitios, analizadas cada año en el [Web Almanac](https://almanac.httparchive.org/), para comparar su sitio con la media de la web en lugar de con un objetivo arbitrario"
+    extra: "No (consultas puntuales en BigQuery)"
+  - outils: [eslint-plugin-compat, doiuse]
+    modele: "{eslint-plugin-compat} / {doiuse}"
+    categorie: "Linters (JS / CSS)"
+    apporte: "Leen la configuración de Browserslist del proyecto y hacen fallar la compilación si una API de JS o una propiedad CSS no es compatible con el rango de navegadores declarado"
+    gratuit: "Sí (código abierto)"
+    extra: "Sí"
+  - outils: [browserstack]
+    apporte: "Catálogo de versiones antiguas y recientes de navegadores y SO reales, para validar manualmente las funcionalidades críticas en las versiones límite del rango declarado"
+    extra: "No (uso manual), API disponible"
+  - outils: [playwright]
+    apporte: "Fija un tamaño de ventana preciso por script y comprueba en cada pull request la ausencia de desbordamientos o de pérdidas de funcionalidad en los umbrales de pantalla del criterio, en lugar de repetir esa prueba a mano. Útil para el criterio [2.5](../../../rgesn/specifications/2-5_terminaux-affichage/)"
+    extra: "Sí"
+  - outils: [bundlephobia, import-cost]
+    modele: "{bundlephobia} / {import-cost}"
+    categorie: "Herramienta en línea / extensión de VS Code"
+    apporte: "Bundlephobia indica, para un paquete npm, su tamaño minificado y comprimido con gzip, sus subdependencias y su compatibilidad con el tree-shaking, para comparar dos bibliotecas antes de elegir; Import Cost muestra en el editor el peso real de cada importación. Limitadas al ecosistema JavaScript/npm. Útiles para el criterio [2.9](../../../rgesn/specifications/2-9_composants-interface/)"
+    gratuit: "Sí"
+    extra: "No (consulta, editor)"
+  - outils: [tarteaucitron-js]
+    apporte: "Bloquea por defecto más de un centenar de servicios de terceros (YouTube, Google Analytics, Facebook Pixel…) hasta el consentimiento explícito del usuario: nada se carga ni se trata antes. Útil para el criterio [4.4](../../../rgesn/ux-ui/4-4_activation-service-tiers/)"
+    extra: "No procede (biblioteca integrada en el servicio)"
+  - outils: [esbuild, terser, lightning-css, cssnano, svgo, html-minifier]
+    modele: "{esbuild}, {terser}, {lightning-css}, {cssnano}, {svgo}, {html-minifier}"
+    categorie: "Minificadores (JS, CSS, SVG, HTML)"
+    apporte: "Minifican los recursos en el momento de la compilación; a menudo ya están integrados en las herramientas de compilación. HTMLMinifier, abandonado en 2019, vuelve a tener mantenimiento desde su versión 5 (noviembre de 2026); su fork html-minifier-terser no ha publicado ninguna versión desde abril de 2023. Útiles para el criterio [6.3](../../../rgesn/frontend/6-3_compression-ressources/)"
+    gratuit: "Sí (código abierto)"
+    extra: "Sí (etapa de compilación)"
+  - outils: [hugo, eleventy, astro]
+    modele: "{hugo}, {eleventy}, {astro}"
+    categorie: "Generadores de sitios estáticos"
+    apporte: "Producen páginas estáticas en la compilación en lugar de generarlas en cada visita, como recomiendan las Web Sustainability Guidelines del W3C; Eleventy no envía ningún JavaScript al cliente por defecto, Hugo es el generador que utiliza este sitio. Útiles para el criterio [7.1](../../../rgesn/backend/7-1_cache-serveur/), cuya caché lleva al extremo un sitio estático"
+    gratuit: "Sí (código abierto)"
+    extra: "Sí"
+  - outils: [systemfontstack-com, pyftsubset, glyphhanger]
+    modele: "{systemfontstack-com} / {pyftsubset} / {glyphhanger}"
+    categorie: "Referencia / herramientas de línea de comandos"
+    apporte: "systemfontstack.com enumera pilas de fuentes ya presentes en los dispositivos, sin descarga; si sigue siendo necesaria una fuente personalizada, pyftsubset (fontTools) la reduce a los caracteres utilizados y glyphhanger detecta esos caracteres analizando directamente las páginas del servicio. Útiles para el criterio [4.8](../../../rgesn/ux-ui/4-8_polices-caracteres/)"
+    gratuit: "Sí (código abierto)"
+    extra: "Sí (pyftsubset, glyphhanger)"
+  - outils: [cwebp, avifenc, imagemagick]
+    modele: "{cwebp}, {avifenc}, {imagemagick}"
+    categorie: "Herramientas de línea de comandos"
+    apporte: "Convierten imágenes por lotes a WebP o AVIF, una vez encontrada la calidad adecuada en algunas imágenes con Squoosh, y redimensionan al subirlas las imágenes demasiado grandes (`magick … -resize '1920x1920>'` solo reduce las que superan el límite). Útiles para los criterios [5.1](../../../rgesn/contenus/5-1_format-images/) y [6.4](../../../rgesn/frontend/6-4_dimensions-images/)"
+    gratuit: "Sí (código abierto)"
+    extra: "Sí"
+  - outils: [respimagelint]
+    apporte: "Recarga la página con anchuras de 300 a 3000 píxeles y señala los errores de las imágenes adaptables: atributo `sizes` que no corresponde a la anchura mostrada, ausencia de versión adaptada a determinadas anchuras de pantalla, `sizes=\"auto\"` sin carga diferida. Útil para el criterio [6.4](../../../rgesn/frontend/6-4_dimensions-images/)"
+    extra: "No (uso manual)"
+  - outils: [hls-js]
+    apporte: "Reproduce un vídeo en streaming adaptativo y permite limitar la definición según el dispositivo: `hls.removeLevel()` retira, desde la lectura del manifiesto, las definiciones que superan el límite del RGESN. Útil para el criterio [5.3](../../../rgesn/contenus/5-3_definition-videos/)"
+    extra: "No procede (biblioteca integrada en el servicio)"
+  - outils: [handbrake, mediainfo]
+    modele: "{handbrake} / {mediainfo}"
+    categorie: "Software libre con interfaz gráfica"
+    apporte: "Alternativas a FFmpeg sin línea de comandos: HandBrake codifica con calidad constante (tasa de bits variable), en AV1 con SVT-AV1 desde su versión 1.6.0, con una vista previa para calibrar la calidad; MediaInfo muestra la definición, los códecs y la duración de un vídeo. Útiles para los criterios [5.3](../../../rgesn/contenus/5-3_definition-videos/) y [5.4](../../../rgesn/contenus/5-4_compression-videos/)"
+    gratuit: "Sí"
+    extra: "No (uso manual)"
+  - outils: [creedengo]
+    categorie: "Reglas de análisis estático de código abierto (SonarQube, ESLint)"
+    apporte: "Señalan en el código JavaScript y TypeScript prácticas costosas, en cada análisis de SonarQube o con el plugin de ESLint autónomo. Útil para el criterio [1.4](../../../rgesn/strategie/1-4_revue-ecoconception/)"
+    extra: "Sí: análisis de SonarQube o ESLint en la CI"
+  - outils: [purgecss]
+    apporte: "Retira tras la compilación los selectores CSS que ninguna página utiliza, por ejemplo los de un framework importado por completo. Útil para los criterios [2.9](../../../rgesn/specifications/2-9_composants-interface/) y [6.5](../../../rgesn/frontend/6-5_chargement-ressources/)"
+    extra: "Sí: etapa de compilación"
+  - outils: [webpack-bundle-analyzer, rollup-plugin-visualizer]
+    modele: "{webpack-bundle-analyzer} / {rollup-plugin-visualizer}"
+    categorie: "Análisis de bundle de código abierto"
+    apporte: "Muestran las bibliotecas que contiene cada archivo JavaScript y su peso, para detectar un gran bloque inútil para todos los visitantes. Útil para el criterio [6.5](../../../rgesn/frontend/6-5_chargement-ressources/)"
+    gratuit: "Sí (licencia MIT)"
+    extra: "Sí (informe generado en la compilación)"

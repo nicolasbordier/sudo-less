@@ -1,0 +1,111 @@
+# Version espagnole de data/outils/par-phase-projet/run.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta"
+prioritaires:
+  - outils: [kepler]
+    critere: "2.7, 3.2"
+    role: "Ops"
+    apporte: "Consumo energético por contenedor, pod y nodo en un clúster de Kubernetes"
+  - outils: [scaphandre, powerapi]
+    modele: "{scaphandre} / {powerapi}"
+    critere: "1.4, 3.2"
+    role: "Desarrollador backend / Ops"
+    apporte: "Potencia por proceso, de forma continua, exportable a Prometheus/Grafana"
+    gratuit: "Sí"
+  - outils: [cloud-carbon-footprint]
+    critere: "1.4, 2.7"
+    role: "Arquitecto / Ops"
+    apporte: "Seguimiento en el tiempo de las emisiones multinube a partir de los datos de facturación"
+  - outils: [android-vitals, metrickit]
+    modele: "{android-vitals} / {metrickit}"
+    critere: "1.4"
+    role: "Desarrollador móvil"
+    apporte: "Activaciones excesivas, wake locks, impacto energético, enviados por los dispositivos reales en producción"
+    gratuit: "Sí"
+  - outils: [outil-de-declaration-d-ecoconception]
+    critere: "1.4"
+    role: "Responsable de RSE"
+    apporte: "Redacta la declaración y calcula una puntuación de avance ponderada según la prioridad de los 78 criterios, con una exportación en PDF lista para publicar; la declaración se actualiza al menos con cada cambio significativo del servicio ([criterio 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [aws-compute-optimizer, aws-trusted-advisor, azure-advisor, gcp-recommender]
+    modele: "Recomendaciones de redimensionamiento de las nubes: {aws-compute-optimizer} y {aws-trusted-advisor|Trusted Advisor}, {azure-advisor}, {gcp-recommender}"
+    critere: "2.7, 3.2"
+    role: "Ops"
+    apporte: "Señalan los recursos infrautilizados o sobredimensionados y proponen redimensionarlos o apagarlos ([criterios 2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/) y [3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+    gratuit: "Sí (algunos controles de Trusted Advisor requieren un plan de soporte de pago)"
+  - outils: [instance-scheduler-on-aws, azure-devtest-labs, keda, dailyclean, kube-green]
+    modele: "Apagado programado fuera de producción: {instance-scheduler-on-aws}, {azure-devtest-labs}, {keda} (activador `cron`), {dailyclean} (AXA France), {kube-green} (Kubernetes)"
+    critere: "3.7"
+    role: "Arquitecto / Ops"
+    apporte: "Apagan los entornos de desarrollo y de prueba fuera del horario laboral y los vuelven a encender automáticamente ([criterio 3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+    gratuit: "Sí (servicios en la nube facturados según los recursos consumidos)"
+complementaires:
+  - outils: [aws, google-cloud, azure]
+    modele: "Paneles nativos: {aws|AWS}, {google-cloud|Google Cloud}, {azure|Azure}"
+    critere: "1.4, 2.7"
+    role: "Arquitecto / Ops"
+    apporte: "Seguimiento mensual nativo, sin agente que desplegar"
+    gratuit: "Sí"
+  - outils: [ovhcloud-impact-tracker, scaleway-environmental-footprint-calculator]
+    modele: "{ovhcloud-impact-tracker} / {scaleway-environmental-footprint-calculator}"
+    critere: "1.4"
+    role: "Arquitecto"
+    apporte: "Emisiones (y consumo de agua en el caso de Scaleway) por producto y por región; método de OVHcloud validado de forma independiente (GHG Protocol, ISO 14067) ([criterio 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+    gratuit: "Sí"
+  - outils: [cloud-scanner]
+    critere: "1.4"
+    role: "Arquitecto"
+    apporte: "Aplica la metodología de Boavizta a las instancias AWS EC2 ya desplegadas, con una exportación por región y por tipo de instancia ([criterio 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=hosting&num_reco=3): Alojamiento n.º 3"
+    critere: "3.2"
+    role: "Ops"
+    apporte: "Comprueba que los recursos asignados (CPU, memoria) se ajustan de forma dinámica al uso real"
+    gratuit: "Sí"
+  - outils: [horizontal-pod-autoscaler, keda, aws-auto-scaling]
+    modele: "{horizontal-pod-autoscaler} / {keda} / {aws-auto-scaling}"
+    critere: "3.2"
+    role: "Arquitecto / Ops"
+    apporte: "Ajustan el número de pods o de instancias a la carga real, hasta cero réplicas para un servicio sin tráfico con KEDA ([criterio 3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+    gratuit: "Sí"
+  - outils: [vcf-operations]
+    critere: "3.2, 3.7"
+    role: "Ops"
+    apporte: "Señala las VM sobredimensionadas o inactivas de un parque vSphere en instalaciones propias y cuantifica su impacto ambiental (panel documentado para Aria Operations 8.x; [criterios 3.2](../../../rgesn/architecture/3-2_architecture-elastique/) y [3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+  - outils: [ibm-turbonomic]
+    critere: "3.2"
+    role: "Ops"
+    apporte: "Redimensiona y reubica de forma continua VM, contenedores y réplicas de Kubernetes en un perímetro híbrido, simulando cada acción antes de ejecutarla ([criterio 3.2](../../../rgesn/architecture/3-2_architecture-elastique/))"
+  - outils: [review-apps-de-gitlab, terraform, ansible]
+    modele: "{review-apps-de-gitlab} / {terraform} / {ansible}"
+    critere: "3.7"
+    role: "Arquitecto / Ops"
+    apporte: "Sustituyen los entornos de preproducción permanentes por entornos creados para una necesidad y eliminados después ([criterio 3.7](../../../rgesn/architecture/3-7_environnements-developpement-test/))"
+    gratuit: "Sí"
+  - outils: [matomo, plausible, posthog]
+    modele: "{matomo} / {plausible} / {posthog}"
+    critere: "4.3"
+    role: "Desarrollador frontend / Diseñador UX"
+    apporte: "Miden los recorridos reales sin cookies de terceros, para detectar las etapas que alargan la navegación ([criterio 4.3](../../../rgesn/ux-ui/4-3_parcours-navigation/))"
+    gratuit: "Sí con autoalojamiento (ofertas alojadas de pago)"
+  - outils: [ecoindex-badge]
+    critere: "1.4"
+    role: "Desarrollador frontend / Responsable de RSE"
+    apporte: "Muestra en producción la puntuación EcoIndex de la página, en caché durante 7 días, con un enlace al detalle de la medición; añade una petición a un servicio de terceros en cada visualización"
+  - outils: [core-web-vitals, pagespeed-insights, search-console]
+    modele: "{core-web-vitals} ({pagespeed-insights}, {search-console})"
+    critere: "1.4, 1.5"
+    role: "Desarrollador frontend"
+    apporte: "Siguen el LCP, el INP y el CLS con datos de campo, procedentes de los visitantes reales, para detectar una deriva progresiva ([criterios 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) y [1.5](../../../rgesn/strategie/1-5_objectifs-environnementaux/))"
+    gratuit: "Sí"
+  - outils: [fruggr]
+    critere: "1.4, 1.5"
+    role: "Desarrollador frontend"
+    apporte: "Análisis de ciclo de vida multicriterio de todo el servicio, más amplio que el EcoIndex, con un presupuesto por unidad funcional ([criterios 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/) y [1.5](../../../rgesn/strategie/1-5_objectifs-environnementaux/))"
+  - outils: [exemple-de-declaration-d-ecoconception]
+    critere: "1.4"
+    role: "Responsable de RSE"
+    apporte: "Ejemplo de declaración sin cálculo de la puntuación, para quien solo se interesa por la redacción, en Word, [OpenDocument](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.odt), [HTML](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.html) o [texto sin formato](https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.txt) ([criterio 1.4](../../../rgesn/strategie/1-4_revue-ecoconception/))"
+  - outils: [electricity-maps]
+    critere: "8.5, 8.6"
+    role: "Arquitecto / Ops"
+    apporte: "Sigue la intensidad de carbono de la electricidad del país de alojamiento, hora a hora, para comprobar a lo largo del tiempo la elección del alojamiento"

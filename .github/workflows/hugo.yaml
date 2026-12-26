@@ -73,7 +73,7 @@ jobs:
           python3 scripts/check-freshness.py content
       - name: Check translations
         run: |
-          python3 scripts/check-translations.py content content-en
+          python3 scripts/check-translations.py content content-en content-es
       - name: Build the site
         run: |
           hugo build \

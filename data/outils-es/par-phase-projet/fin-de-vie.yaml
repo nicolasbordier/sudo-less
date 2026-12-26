@@ -1,0 +1,61 @@
+# Version espagnole de data/outils/par-phase-projet/fin-de-vie.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta / Práctica"
+prioritaires:
+  - outils: [glpi, itop]
+    modele: "{glpi} / {itop}"
+    critere: "2.7"
+    role: "Arquitecto / Ops"
+    apporte: "Cartografía declarativa de los componentes y de sus dependencias, para no retirar un servicio del que aún depende otro"
+    gratuit: "Sí"
+  - outils: [opentelemetry, grafana-tempo, jaeger]
+    modele: "{opentelemetry} + {grafana-tempo} / {jaeger}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Observa las llamadas realmente efectuadas entre servicios en producción, incluidas las dependencias no documentadas; más fiable que un inventario actualizado a mano"
+    gratuit: "Sí"
+  - outils: [guide-des-licences-libres]
+    critere: "1.8"
+    role: "Responsable de RSE"
+    apporte: "Publicar el código fuente antes de la parada de un servicio permite que terceros lo mantengan más allá de su fin de vida oficial ([criterio 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"
+complementaires:
+  - outils: [backstage]
+    critere: "2.7"
+    role: "Arquitecto / Ops"
+    apporte: "Combina un registro declarativo de los servicios/propietarios y datos de trazado reales para hacer más fiable la decisión de retirada"
+  - outils: [aws-trusted-advisor, aws-compute-optimizer]
+    modele: "{aws-trusted-advisor} / {aws-compute-optimizer|Compute Optimizer}"
+    critere: "2.7"
+    role: "Ops"
+    apporte: "Identifican los recursos infrautilizados (por ejemplo, una instancia EC2 con poca carga desde hace varias semanas) y pueden enviar una notificación: los candidatos a la retirada salen a la luz sin esperar a una revisión manual ([criterio 2.7](../../../rgesn/specifications/2-7_maintenance-decommissionnement/))"
+    gratuit: "Sí (algunos controles de Trusted Advisor requieren un plan de soporte de pago)"
+  - outils: [tasmota, home-assistant, esphome]
+    modele: "{tasmota} / {home-assistant} / {esphome}"
+    critere: "1.10"
+    role: "Desarrollador backend / Responsable del proyecto"
+    apporte: "Recupera el control de un objeto conectado cuyo fabricante ha cerrado la API o el servicio en la nube"
+    gratuit: "Sí"
+  - outils: [murena, e-os]
+    modele: "{murena} / {e-os}"
+    critere: "2.2"
+    role: "Desarrollador móvil / Responsable de RSE"
+    apporte: "Prolonga la vida útil de un smartphone más allá del fin del soporte oficial del fabricante"
+    gratuit: "Sí/De pago según el modelo"
+  - outils: [reglement-europeen-sur-les-donnees-data-act]
+    critere: "1.10"
+    role: "Responsable del proyecto / Responsable de RSE"
+    apporte: "Impone API abiertas para los objetos conectados, condición legal para evitar un fin de vida forzado"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/crit.php?id=1-hosting-the-treatment-of-waste-generated-by-a-fe84d5): Alojamiento n.º 1"
+    critere: "8.2"
+    role: "Responsable de RSE"
+    apporte: "Comprueba que los residuos de hardware procedentes de un centro de datos se valorizan o se reciclan en lugar de acabar en un vertedero"
+    gratuit: "Sí"
+  - outils: [ordi3-0]
+    critere: "1.8, 2.2"
+    role: "Responsable de RSE"
+    apporte: "300 000 ordenadores reacondicionados al año (302 estructuras certificadas en 2025), con software libre para prolongar su vida útil hasta 18 años"
+  - outils: [emmabuntus]
+    critere: "1.8"
+    role: "Responsable de RSE"
+    apporte: "Creada para simplificar el reacondicionamiento de ordenadores usados por parte de asociaciones, prolonga la vida útil de un parque de equipos ([criterio 1.8](../../../rgesn/strategie/1-8_efforts-open-source/))"

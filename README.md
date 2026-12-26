@@ -43,6 +43,6 @@ Ce projet utilise une double licence :
 | Périmètre | Licence | Fichier |
 |---|---|---|
 | **Code source** (templates, configuration, assets techniques) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](./LICENSE) |
-| **Contenu éditorial** (fiches, textes, analyses dans `content/` et `content-en/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](./LICENSE-CONTENT) |
+| **Contenu éditorial** (fiches, textes, analyses dans `content/`, `content-en/` et `content-es/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](./LICENSE-CONTENT) |
 
 En résumé : vous pouvez librement réutiliser, modifier et redistribuer le code et le contenu, y compris à des fins commerciales, à condition de créditer sudo-less.dev et de partager vos modifications du contenu éditorial sous la même licence CC BY-SA 4.0.

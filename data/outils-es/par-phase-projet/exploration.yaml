@@ -1,0 +1,79 @@
+# Version espagnole de data/outils/par-phase-projet/exploration.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta"
+prioritaires:
+  - outils: [guide-d-ecoconception-des-designers-ethiques, arbre-de-decision]
+    modele: "{guide-d-ecoconception-des-designers-ethiques|Guía de ecodiseño} y {arbre-de-decision|árbol de decisión} (Designers Éthiques)"
+    critere: "1.1"
+    role: "Responsable del proyecto / Diseñador UX"
+    apporte: "La guía cuestiona la pertinencia de la necesidad y ayuda a definir el perímetro funcional mínimo; el árbol de decisión da 6 criterios para juzgar si el servicio responde a una necesidad real y crea más valor del que destruye"
+    gratuit: "Sí"
+  - outils: [ecosimulateur]
+    critere: "1.1"
+    role: "Diseñador UX"
+    apporte: "Predice la puntuación EcoIndex de una maqueta de Figma en tiempo real, antes de cualquier desarrollo"
+  - outils: [empreinte-projet-niveau-1]
+    critere: "1.1"
+    role: "Responsable del proyecto"
+    apporte: "Árbol de consecuencias que compara un escenario «con» proyecto y otro «sin» él, para objetivar los riesgos de efecto rebote"
+  - outils: [afnor-spec-2201]
+    modele: "Regla de las 3U ({afnor-spec-2201})"
+    critere: "1.1"
+    role: "Responsable del proyecto"
+    apporte: "Comprueba que una funcionalidad es Útil, Utilizable y Utilizada"
+    gratuit: "Sí"
+  - outils: [formations-designgouv]
+    critere: "1.2"
+    role: "Diseñador UX"
+    apporte: "Investigación de usuarios, proto-personas, priorización de los segmentos que hay que estudiar"
+  - outils: [performancebudget-io]
+    critere: "1.5"
+    role: "Responsable del proyecto"
+    apporte: "Fija objetivos técnicos cuantificados antes del desarrollo, vinculantes para el equipo"
+  - outils: [barometre-du-numerique]
+    critere: "2.1"
+    role: "Responsable de TI / Responsable de RSE"
+    apporte: "Fotografía anual del parque real de equipos en Francia, en datos abiertos, para definir un perfil de hardware realista en lugar de tomar como referencia los últimos modelos"
+complementaires:
+  - outils: [guide-de-questionnement]
+    critere: "1.1"
+    role: "Responsable del proyecto"
+    apporte: "Abre un espacio de debate en equipo sobre el sentido y la utilidad de recurrir a lo digital"
+  - outils: [numecodiag]
+    critere: "1.1 (transverse)"
+    role: "Responsable del proyecto / Responsable de RSE"
+    apporte: "Autoevaluación sobre los 79 criterios del RGESN (versión de 2022), distintivo y exportación para la declaración"
+  - outils: [impact-poker]
+    critere: "1.1"
+    role: "Equipo de proyecto"
+    apporte: "Planning poker aplicado al impacto ambiental y social de cada historia de usuario, durante los rituales ágiles"
+  - outils: [tarot-cards-of-tech]
+    critere: "1.1"
+    role: "Equipo de proyecto / Diseñador UX"
+    apporte: "Juego de cartas que revela, desde el encuadre, las consecuencias involuntarias de un producto"
+  - outils: [monacvnumerique-fr]
+    critere: "1.1"
+    role: "Responsable del proyecto"
+    apporte: "ACV simplificado en unas diez preguntas, para un primer orden de magnitud de los impactos del servicio"
+  - outils: [numecoeval]
+    critere: "1.1"
+    role: "Responsable de RSE"
+    apporte: "Huella ambiental de un sistema de información completo (equipos, VM, aplicaciones), más adecuada a un SI que a un solo servicio"
+  - outils: [commando-ux]
+    critere: "1.2"
+    role: "Diseñador UX"
+    apporte: "Acompañamiento gratuito de expertos en investigación de usuarios, para los equipos de la Administración francesa"
+  - outils: [referentiel-de-competences-numerique-eco-responsable]
+    critere: "1.3"
+    role: "Responsable de RSE"
+    apporte: "Cuadrícula de 9 ámbitos en 5 niveles para objetivar las competencias de un equipo y elaborar la descripción de puesto de un referente"
+  - outils: [serie-referents]
+    critere: "1.3"
+    role: "Responsable de RSE"
+    apporte: "Vídeos en los que referentes de los ministerios franceses describen su función y las acciones realizadas, para definir la misión de un referente de ecodiseño"
+  - outils: [science-based-targets-initiative, itu-t-l-1470]
+    modele: "{science-based-targets-initiative} + {itu-t-l-1470}"
+    critere: "1.5"
+    role: "Responsable de RSE"
+    apporte: "Alinea los objetivos de reducción con una trayectoria climática reconocida"
+    gratuit: "Sí"

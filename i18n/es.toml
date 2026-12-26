@@ -1,0 +1,135 @@
+# Libellés espagnols de l'interface (voir fr.toml). Le thème Lotus Docs n'a pas de fichier espagnol :
+# ses libellés (recherche, thème) sont traduits à la fin
+
+[skip_link]
+    other = "Ir al contenido"
+[home]
+    other = "Inicio"
+[home_label]
+    other = "sudo-less, inicio"
+[documentation]
+    other = "Documentación"
+[sitemap]
+    other = "Mapa del sitio"
+[main_menu]
+    other = "Menú principal"
+[docs_menu]
+    other = "Menú de la documentación"
+[breadcrumb]
+    other = "Ruta de navegación"
+[on_this_page]
+    other = "En esta página"
+[toc_mobile]
+    other = "Contenido de la página"
+[back_to_top]
+    other = "Volver arriba"
+[dark_mode]
+    other = "Modo oscuro"
+[prev_next]
+    other = "Páginas anterior y siguiente"
+[previous]
+    other = "Anterior:"
+[next]
+    other = "Siguiente:"
+[new_tab]
+    other = "(pestaña nueva)"
+[page_not_found]
+    other = "Página no encontrada"
+[page_not_found_text]
+    other = "La página solicitada no existe o se ha movido."
+
+[language]
+    other = "Idioma"
+[in_language]
+    other = "(en {{ .langue }})"
+[langue_fr]
+    other = "francés"
+[langue_en]
+    other = "inglés"
+[langue_es]
+    other = "español"
+
+# accessibility : la version espagnole n'a pas été auditée, elle n'affiche donc pas l'état de conformité
+[open_source]
+    other = "Código abierto"
+[accessibility]
+    other = "Declaración de accesibilidad"
+[ecodesigned]
+    other = "Ecodiseñado"
+
+[reading_time]
+    one = "Tiempo de lectura: alrededor de {{ .Count }} minuto"
+    other = "Tiempo de lectura: unos {{ .Count }} minutos"
+[reading_footprint]
+    other = "es decir, alrededor de"
+
+[key_down]
+    other = "Flecha abajo"
+[key_up]
+    other = "Flecha arriba"
+[key_enter]
+    other = "Tecla Intro"
+[key_escape]
+    other = "Tecla Escape"
+[search_weight]
+    other = "La búsqueda descarga el índice del sitio, {poids}, al empezar a escribir."
+[search_unit]
+    other = "KB"
+[search_loading]
+    other = "Cargando el índice de búsqueda…"
+[search_unavailable]
+    other = "La búsqueda no está disponible en este momento."
+[search_result]
+    other = "resultado, pulse la flecha abajo para recorrerlos"
+[search_results]
+    other = "resultados, pulse la flecha abajo para recorrerlos"
+
+[outils_categorie]
+    other = "Categoría"
+[outils_critere]
+    other = "Criterio del RGESN"
+[outils_role]
+    other = "Perfil habitual"
+[outils_apporte]
+    other = "Qué aporta"
+[outils_gratuit]
+    other = "¿Gratuita?"
+[outils_statut]
+    other = "{{ .nom }}: {{ .statut }}"
+[outils_lettres]
+    other = "Letras del índice"
+[outils_metiers]
+    one = "Perfil:"
+    other = "Perfiles:"
+[outils_phases]
+    one = "fase:"
+    other = "fases:"
+[outils_separateur]
+    other = ";"
+
+[lang_select_title]
+    other = "Seleccione su idioma"
+[search_title]
+    other = "Buscar"
+[search_navigate]
+    other = "para navegar"
+[search_select]
+    other = "para seleccionar"
+[search_close]
+    other = "para cerrar"
+[search_cancel]
+    other = "cancelar"
+[search_no_results]
+    other = "Ningún resultado para"
+[feedback_yes]
+    other = "Sí"
+[feedback_no]
+    other = "No"
+[feedback_helpful]
+    other = "¿Le ha resultado útil esta página?"
+[feedback_submit]
+    other = "Enviar"
+[enable_light_mode]
+    other = "Activar el modo claro"
+[enable_dark_mode]
+    other = "Activar el modo oscuro"

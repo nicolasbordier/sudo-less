@@ -1,0 +1,551 @@
+# Version espagnole du catalogue data/outils/catalogue.yaml : seulement les champs qui diffèrent
+# (nom, precision, url, categorie, gratuit, statut). Le reste est repris du catalogue français.
+
+7-zip:
+  categorie: "Programas de cifrado"
+afnor-spec-2201:
+  url: "https://www.boutique.afnor.org/en-gb/standard/afnor-spec-2201/ecoresponsible-digital-services/fa203506/323315"
+  categorie: "Cuestionario de reflexión"
+ai-energy-score:
+  categorie: "Clasificación en línea y banco de medición de código abierto"
+  gratuit: "Sí"
+android-app-bundle:
+  categorie: "Mecanismos de distribución nativos"
+android-vitals:
+  categorie: "Integrado en Play Console"
+  gratuit: "Sí"
+ansible:
+  categorie: "Entornos bajo demanda"
+app-thinning:
+  categorie: "Mecanismos de distribución nativos"
+arbre-de-decision:
+  nom: "Árbol de decisión"
+  categorie: "Cuestionario de reflexión"
+astro:
+  categorie: "Generadores de sitios estáticos"
+avifenc:
+  categorie: "Herramientas de línea de comandos"
+aws:
+  categorie: "Paneles de los proveedores"
+aws-auto-scaling:
+  categorie: "Escalado automático"
+aws-compute-optimizer:
+  categorie: "Recomendaciones nativas de los proveedores"
+aws-trusted-advisor:
+  categorie: "Recomendaciones nativas de los proveedores"
+azure:
+  url: "https://learn.microsoft.com/es-es/azure/carbon-optimization/overview"
+  categorie: "Paneles de los proveedores"
+azure-advisor:
+  url: "https://learn.microsoft.com/es-es/azure/advisor/advisor-cost-recommendations"
+  categorie: "Recomendaciones nativas de los proveedores"
+azure-devtest-labs:
+  url: "https://learn.microsoft.com/es-es/azure/devtest-labs/devtest-lab-auto-shutdown"
+  categorie: "Programación del apagado y del reinicio"
+background-tasks:
+  categorie: "Bibliotecas nativas"
+backstage:
+  categorie: "Catálogo de servicios (CNCF)"
+  gratuit: "Sí"
+barometre-du-numerique:
+  nom: "Barómetro digital francés"
+  precision: "Arcep, CRÉDOC, ANCT, Arcom; en francés"
+  categorie: "Encuesta anual, datos abiertos"
+  gratuit: "Sí"
+baseline:
+  categorie: "Referencia de compatibilidad"
+blue-angel:
+  categorie: "Etiquetas verificadas por un tercero"
+boaviztapi:
+  categorie: "API abierta"
+  gratuit: "Sí"
+browserslist:
+  categorie: "Archivo de configuración"
+  gratuit: "Sí (código abierto)"
+browserstack:
+  categorie: "Acceso remoto a dispositivos reales"
+  gratuit: "No (de pago)"
+bsdiff:
+  categorie: "Algoritmos de diferencias binarias"
+bubblewrap:
+  categorie: "Herramientas de código abierto (Microsoft / Google Chrome Labs)"
+bundlephobia:
+  categorie: "Herramienta en línea / extensión de VS Code"
+cahier-ip9:
+  nom: "Cahier IP n.º 9 «<span lang=\"fr\">Données, empreinte et libertés</span>»"
+  precision: "LINC, CNIL; en francés"
+  categorie: "Guía de síntesis"
+  gratuit: "Sí"
+can-i-use:
+  categorie: "Referencia de compatibilidad"
+cloud-carbon-footprint:
+  categorie: "Panel de código abierto"
+  gratuit: "Sí"
+cloud-scanner:
+  categorie: "Herramienta de código abierto"
+  gratuit: "Sí"
+cloudflare-turnstile:
+  categorie: "Scripts y servicios de sustitución"
+codecarbon:
+  categorie: "Paquete Python de código abierto"
+  gratuit: "Sí"
+commando-ux:
+  categorie: "Acompañamiento"
+  gratuit: "Sí"
+compar-ia:
+  precision: "Ministerio de Cultura francés"
+  categorie: "Comparador en línea"
+  gratuit: "Sí"
+core-data:
+  categorie: "Bibliotecas nativas"
+core-web-vitals:
+  categorie: "Métricas de Google"
+courgette:
+  categorie: "Algoritmos de diferencias binarias"
+creedengo:
+  categorie: "Reglas de análisis estático de código abierto (SonarQube)"
+  gratuit: "Sí (licencia GPL v3)"
+cssnano:
+  categorie: "Minificadores (JS, CSS, SVG, HTML)"
+cwebp:
+  categorie: "Herramientas de línea de comandos"
+dailyclean:
+  categorie: "Programación del apagado y del reinicio"
+datavizta:
+  categorie: "Panel de exploración"
+  gratuit: "Sí"
+dcfootprint:
+  categorie: "Calculadora de código abierto"
+  gratuit: "Sí (licencia AGPL)"
+dcwatch:
+  categorie: "Calculadora y base de datos abierta"
+dependency-analysis-gradle-plugin:
+  categorie: "Plugin de Gradle de código abierto"
+  gratuit: "Sí"
+e-os:
+  categorie: "SO móvil de código abierto"
+ecoindex-badge:
+  categorie: "Distintivo que se integra en las páginas"
+  gratuit: "Sí (licencia CC BY-NC-ND 3.0, uso no comercial)"
+ecoindex-cli:
+  gratuit: "Sí (licencia CC BY-NC-ND 3.0, uso no comercial)"
+ecoindex-fr:
+  categorie: "Herramienta en línea"
+  gratuit: "Sí"
+ecologits:
+  categorie: "Biblioteca Python de código abierto"
+  gratuit: "Sí"
+ecosimulateur:
+  categorie: "Plugin de Figma"
+  gratuit: "Sí"
+ecosonar:
+  categorie: "Plugin de SonarQube"
+  gratuit: "Sí (código abierto)"
+ecovadis:
+  categorie: "Plataforma de calificación de RSE (comercial)"
+electricity-maps:
+  categorie: "Datos de intensidad de carbono de la electricidad"
+  gratuit: "Mapa gratuito; API de pago (desde 2 500 € al año y por país)"
+eleventy:
+  categorie: "Generadores de sitios estáticos"
+emmabuntus:
+  categorie: "Distribución GNU/Linux libre"
+  gratuit: "Sí"
+empreinte-projet-niveau-1:
+  nom: "Empreinte Projet nivel 1"
+  precision: "ADEME, en francés"
+  categorie: "Herramienta en línea"
+  gratuit: "Sí"
+encode:
+  categorie: "Módulos de servidor / herramientas de precompresión"
+endoflife-date:
+  categorie: "Base de datos comunitaria"
+  gratuit: "Sí"
+epeat:
+  categorie: "Etiquetas verificadas por un tercero"
+esbuild:
+  categorie: "Minificadores (JS, CSS, SVG, HTML)"
+esphome:
+  categorie: "Firmware y hub libres"
+exemple-de-declaration-d-ecoconception:
+  nom: "Ejemplo de declaración de ecodiseño"
+  url: "https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_example.docx"
+  categorie: "Modelo redactado"
+  gratuit: "Sí"
+ffmpeg:
+  precision: "con `ffprobe`"
+  categorie: "Herramienta de línea de comandos"
+  gratuit: "Sí (código abierto)"
+flashlight:
+  categorie: "CLI de código abierto (BAM.tech)"
+  gratuit: "Sí"
+formations-designgouv:
+  nom: "Formaciones de DesignGouv"
+  categorie: "Formaciones gratuitas"
+  gratuit: "Sí"
+fruggr:
+  url: "https://www.fruggr.io/en/"
+  categorie: "Plataforma SaaS"
+  gratuit: "No (prueba limitada)"
+fsc:
+  categorie: "Etiquetas verificadas por un tercero"
+gcp-recommender:
+  categorie: "Recomendaciones nativas de los proveedores"
+glpi:
+  categorie: "CMDB de código abierto"
+glyphhanger:
+  categorie: "Referencia / herramientas de línea de comandos"
+google-cloud:
+  categorie: "Paneles de los proveedores"
+gov-uk-design-system:
+  categorie: "Sistemas de diseño públicos"
+gr491:
+  url: "https://gr491.isit-europe.org/en/"
+  categorie: "Cuestionario de reflexión"
+grafana-tempo:
+  categorie: "Trazado distribuido"
+green-algorithms:
+  precision: "Universidad de Cambridge"
+  categorie: "Calculadora en línea"
+  gratuit: "Sí"
+greenframe:
+  categorie: "CLI de código abierto"
+  gratuit: "Sí (CLI)"
+  statut: "Proyecto parado: ningún cambio en su código desde agosto de 2024, compruébelo antes de integrarlo en una CI"
+greenit-analysis:
+  categorie: "Extensión de navegador"
+  gratuit: "Sí"
+greenspector:
+  categorie: "Solución comercial (laboratorio + Studio)"
+guide-anssi-pg-083:
+  nom: "Guía ANSSI-PG-083"
+  categorie: "Marco oficial"
+  gratuit: "Sí"
+guide-d-ecoconception-des-designers-ethiques:
+  nom: "Guía de ecodiseño de Designers Éthiques"
+  url: "https://designersethiques.org/en/topics/eco-design/eco-design-guide-for-digital-services"
+  categorie: "Metodología + árbol de decisión"
+  gratuit: "Sí"
+guide-de-questionnement:
+  nom: "Guía de reflexión"
+  precision: "ADEME / Ouishare, en francés"
+  categorie: "Guía de taller"
+  gratuit: "Sí (previo registro)"
+guide-des-licences-libres:
+  nom: "Guía de las licencias libres"
+  precision: "DINUM, en francés"
+  categorie: "Guía de referencia"
+  gratuit: "Sí"
+guide-pratique-pour-des-achats-numeriques-responsables:
+  nom: "Guía práctica para unas compras digitales responsables"
+  precision: "Dirección de Compras del Estado francés, INR, DINUM…; en francés"
+  categorie: "Guía con fichas por segmento de compra"
+  gratuit: "Sí"
+handbrake:
+  categorie: "Software libre de codificación de vídeo"
+  gratuit: "Sí"
+hcaptcha:
+  categorie: "Scripts y servicios de sustitución"
+hls-js:
+  categorie: "Biblioteca JavaScript de reproducción de vídeo (HLS)"
+  gratuit: "Sí (código abierto)"
+home-assistant:
+  categorie: "Firmware y hub libres"
+horizontal-pod-autoscaler:
+  categorie: "Escalado automático"
+html-minifier:
+  categorie: "Minificación"
+  gratuit: "Sí (licencia MIT)"
+http-archive:
+  categorie: "Conjunto de datos / informes"
+  gratuit: "Sí"
+hub-de-hugging-face:
+  categorie: "Catálogo de modelos y de conjuntos de datos"
+  gratuit: "Sí (consulta y descarga)"
+hugo:
+  categorie: "Generadores de sitios estáticos"
+ibm-turbonomic:
+  categorie: "Plataforma comercial"
+imagemagick:
+  categorie: "Herramienta de línea de comandos"
+  gratuit: "Sí (código abierto)"
+impact-co2:
+  precision: "ADEME, en francés"
+  categorie: "Calculadora en línea"
+  gratuit: "Sí"
+impact-poker:
+  categorie: "Taller ágil"
+  gratuit: "Sí (CC BY-SA)"
+import-cost:
+  categorie: "Herramienta en línea / extensión de VS Code"
+imprim-vert:
+  categorie: "Etiquetas verificadas por un tercero"
+instance-scheduler-on-aws:
+  categorie: "Programación del apagado y del reinicio"
+itop:
+  categorie: "CMDB de código abierto"
+itu-t-l-1470:
+  categorie: "Trayectoria climática"
+jaeger:
+  categorie: "Trazado distribuido"
+keda:
+  categorie: "Escalado automático"
+keep-a-changelog:
+  url: "https://keepachangelog.com/es-ES/1.1.0/"
+  categorie: "Convenciones"
+kepler:
+  categorie: "Exportador para Prometheus"
+  gratuit: "Sí"
+kube-green:
+  categorie: "Operador de Kubernetes de código abierto"
+  gratuit: "Sí (licencia MIT)"
+libreoffice:
+  categorie: "Herramientas de línea de comandos"
+lighthouse:
+  categorie: "Auditoría integrada (DevTools / CLI)"
+lighthouse-ci:
+  categorie: "Auditoría integrada en la CI"
+  gratuit: "Sí"
+lightning-css:
+  categorie: "Minificadores (JS, CSS, SVG, HTML)"
+lite-youtube-embed:
+  categorie: "Scripts y servicios de sustitución"
+llama-cpp:
+  categorie: "Herramientas de despliegue"
+lora:
+  categorie: "Método de ajuste parcial"
+maestro:
+  categorie: "CLI de código abierto"
+  gratuit: "Sí"
+matomo:
+  categorie: "Scripts y servicios de sustitución"
+matrice-de-captologie:
+  nom: "Matriz de captología"
+  categorie: "Cuadrícula de evaluación"
+  gratuit: "Sí (CC-BY)"
+mdn:
+  categorie: "Referencia de compatibilidad"
+mediainfo:
+  url: "https://mediaarea.net/en/MediaInfo"
+  categorie: "Software libre con interfaz gráfica"
+meilisearch:
+  categorie: "Alternativas sin aprendizaje"
+metrickit:
+  categorie: "Framework nativo de iOS"
+  gratuit: "Sí"
+mod-brotli:
+  categorie: "Módulos de servidor / herramientas de precompresión"
+monacvnumerique-fr:
+  categorie: "Herramienta en línea"
+  gratuit: "No precisado por el editor"
+mozilla-ssl-configuration-generator:
+  categorie: "Herramientas de prueba y de configuración"
+murena:
+  categorie: "SO móvil de código abierto"
+ngx-brotli:
+  categorie: "Módulos de servidor / herramientas de precompresión"
+numecodiag:
+  precision: "MiNumEco / DINUM, en francés"
+  categorie: "Extensión de navegador"
+  gratuit: "Sí"
+numecoeval:
+  categorie: "Solución de código abierto"
+  gratuit: "Sí (código abierto)"
+onnx-runtime:
+  categorie: "Herramientas de despliegue"
+opentelemetry:
+  categorie: "Trazado distribuido"
+ordi3-0:
+  categorie: "Red de reutilización"
+  gratuit: "Sí (red asociativa)"
+outil-de-declaration-d-ecoconception:
+  nom: "Herramienta de declaración de ecodiseño"
+  url: "https://www.arcep.fr/fileadmin/user_upload/nos-sujets/environnement/rgesn_2024_ecodesign_declaration_tool.xlsx"
+  categorie: "Hoja de cálculo con puntuación automatizada"
+  gratuit: "Sí"
+outils-de-developpement-des-navigateurs:
+  nom: "Herramientas de desarrollo de los navegadores"
+  precision: "DevTools de Chrome, Edge y Firefox"
+  categorie: "Herramientas integradas en el navegador"
+  gratuit: "Sí"
+ovhcloud-impact-tracker:
+  url: "https://www.ovhcloud.com/es-es/about-us/environmental-impact-tracker/"
+  categorie: "Paneles de proveedores de alojamiento soberanos"
+pagespeed-insights:
+  categorie: "Métricas de Google"
+peazip:
+  categorie: "Programas de cifrado"
+peertube:
+  categorie: "Plataforma de vídeo libre"
+  gratuit: "Sí (software libre)"
+peft:
+  categorie: "Método de ajuste parcial"
+performancebudget-io:
+  categorie: "Definición del presupuesto"
+  gratuit: "Sí"
+plausible:
+  categorie: "Scripts y servicios de sustitución"
+play-feature-delivery:
+  categorie: "Mecanismos de distribución nativos"
+playwright:
+  categorie: "Framework de pruebas de código abierto"
+  gratuit: "Sí (código abierto)"
+poppler:
+  categorie: "Herramientas de línea de comandos"
+posthog:
+  categorie: "Analítica web respetuosa con la privacidad"
+power-profiler-xcode:
+  nom: "Power Profiler de Xcode"
+  categorie: "Profiler nativo del IDE"
+powerapi:
+  precision: "Inria, Universidad de Lille"
+  categorie: "Framework Python de código abierto"
+  gratuit: "Sí"
+profiler-android-studio:
+  nom: "Profiler de Android Studio"
+  categorie: "Profiler nativo del IDE"
+proxyman:
+  categorie: "Proxy de depuración de red"
+  gratuit: "Versión básica gratuita, licencia de pago para las funciones avanzadas"
+purgecss:
+  categorie: "Herramienta de compilación de código abierto"
+  gratuit: "Sí (licencia MIT)"
+pwabuilder:
+  categorie: "Herramientas de código abierto (Microsoft / Google Chrome Labs)"
+py-ios-device:
+  categorie: "CLI Python comunitaria"
+  gratuit: "Sí"
+pyftsubset:
+  categorie: "Referencia / herramientas de línea de comandos"
+python-package-size:
+  categorie: "Herramientas de línea de comandos"
+  statut: "Última versión publicada en noviembre de 2023"
+pytorch:
+  categorie: "Herramientas de despliegue"
+qpdf:
+  categorie: "Herramientas de línea de comandos"
+qualys-ssl-labs:
+  categorie: "Herramientas de prueba y de configuración"
+rapport-de-pre-lancement:
+  nom: "Informe previo al lanzamiento"
+  categorie: "Integrado en Play Console"
+  gratuit: "Sí"
+recherche-plein-texte-de-postgresql:
+  nom: "Búsqueda de texto completo de PostgreSQL"
+  categorie: "Alternativas sin aprendizaje"
+referentiel-de-competences-numerique-eco-responsable:
+  nom: "Marco de competencias digitales ecorresponsables"
+  precision: "DINUM, en francés"
+  categorie: "Cuadrícula de competencias"
+  gratuit: "Sí"
+regle-des-3u:
+  nom: "Regla de las 3U"
+  categorie: "Cuestionario de reflexión"
+reglement-europeen-sur-les-donnees-data-act:
+  nom: "Reglamento europeo de Datos (Data Act)"
+  url: "https://digital-strategy.ec.europa.eu/es/policies/data-act"
+  categorie: "Marco legal"
+  gratuit: "Sí (marco de referencia)"
+request-map-generator:
+  categorie: "Herramienta en línea (Simon Hearne, basada en la API de WebPageTest)"
+  gratuit: "Sí"
+respimagelint:
+  categorie: "Bookmarklet de código abierto"
+  gratuit: "Sí (licencia MIT)"
+review-apps-de-gitlab:
+  categorie: "Entornos bajo demanda"
+rollup-plugin-visualizer:
+  categorie: "Análisis de bundle de código abierto"
+  gratuit: "Sí (licencia MIT)"
+room:
+  categorie: "Bibliotecas nativas"
+rweb-0023:
+  url: "https://rweb.greenit.fr/es/fiches/RWEB_0023-reducir-el-volumen-de-datos-almacenados-a-lo-estrictamente-necesario"
+  categorie: "Ficha de buenas prácticas"
+  gratuit: "Sí"
+scaleway-environmental-footprint-calculator:
+  categorie: "Paneles de proveedores de alojamiento soberanos"
+scaphandre:
+  categorie: "Agente de metrología de código abierto"
+  gratuit: "Sí"
+science-based-targets-initiative:
+  categorie: "Trayectoria climática"
+scikit-learn:
+  categorie: "Biblioteca Python de código abierto"
+  gratuit: "Sí"
+search-console:
+  categorie: "Métricas de Google"
+semantic-versioning:
+  url: "https://semver.org/lang/es/"
+  categorie: "Convenciones"
+serie-referents:
+  nom: "Serie «<span lang=\"fr\">Référents</span>»"
+  precision: "MiNumEco, en francés"
+  categorie: "Vídeos de testimonios"
+  gratuit: "Sí"
+sitespeed-io:
+  categorie: "CLI / Docker de código abierto"
+  gratuit: "Sí"
+socle-interministeriel-des-logiciels-libres-sill:
+  nom: "Catálogo interministerial francés de software libre (SILL)"
+  categorie: "Catálogo"
+  gratuit: "Sí"
+squoosh:
+  categorie: "Aplicación web de compresión de imágenes"
+  gratuit: "Sí (código abierto)"
+svgo:
+  categorie: "Minificadores (JS, CSS, SVG, HTML)"
+systeme-de-design-de-l-etat-dsfr:
+  nom: "Sistema de diseño del Estado francés (DSFR)"
+  categorie: "Sistemas de diseño públicos"
+systemfontstack-com:
+  categorie: "Referencia / herramientas de línea de comandos"
+tarot-cards-of-tech:
+  categorie: "Juego de cartas"
+  gratuit: "Sí (licencia libre)"
+tarteaucitron-js:
+  url: "https://tarteaucitron.io/en/"
+  categorie: "Gestor de consentimiento de código abierto (licencia MIT)"
+  gratuit: "Sí"
+tasmota:
+  categorie: "Firmware y hub libres"
+tco-certified:
+  categorie: "Etiquetas verificadas por un tercero"
+techempower-framework-benchmarks:
+  categorie: "Benchmark de código abierto"
+  gratuit: "Sí"
+  statut: "Proyecto archivado en marzo de 2026: sus últimos resultados dan un orden de magnitud, pero ya no se actualizan"
+terraform:
+  categorie: "Entornos bajo demanda"
+terser:
+  categorie: "Minificadores (JS, CSS, SVG, HTML)"
+test-ipv6-com:
+  categorie: "Herramientas de prueba y de configuración"
+testssl-sh:
+  categorie: "Herramientas de prueba y de configuración"
+triz-40-principes-d-innovation:
+  nom: "TRIZ: 40 principios de invención"
+  categorie: "Metodología de creatividad"
+  gratuit: "Sí"
+umami:
+  categorie: "Scripts y servicios de sustitución"
+vcf-operations:
+  precision: "antes VMware Aria Operations"
+  categorie: "Supervisión de la virtualización (comercial)"
+  gratuit: "No (licencia de VMware)"
+veracrypt:
+  categorie: "Programas de cifrado"
+vllm:
+  categorie: "Herramientas de despliegue"
+web-almanac:
+  categorie: "Informe anual sobre el estado de la web"
+webpack-bundle-analyzer:
+  categorie: "Análisis de bundle de código abierto"
+  gratuit: "Sí (licencia MIT)"
+webpagetest:
+  categorie: "Herramienta en línea"
+  gratuit: "Sí"
+workmanager:
+  categorie: "Bibliotecas nativas"
+zed:
+  categorie: "Programas de cifrado"

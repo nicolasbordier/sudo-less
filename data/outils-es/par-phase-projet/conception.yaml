@@ -1,0 +1,167 @@
+# Version espagnole de data/outils/par-phase-projet/conception.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta / Marco"
+prioritaires:
+  - outils: [baseline, can-i-use, mdn]
+    modele: "{baseline} / {can-i-use} / {mdn}"
+    critere: "1.9"
+    role: "Desarrollador frontend"
+    apporte: "Comprueba que una API web es estándar y cuenta con un amplio soporte antes de adoptarla"
+    gratuit: "Sí"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    critere: "2.8"
+    role: "Responsable de RSE / Alianzas"
+    apporte: "Fichas por segmento de compra con ejemplos de cláusulas y cuestionarios reutilizables en licitaciones"
+  - outils: [request-map-generator]
+    critere: "2.10"
+    role: "Arquitecto / Desarrollador frontend"
+    apporte: "Mapa de todas las peticiones de una página, que distingue los dominios de terceros y las peticiones que desencadenan en cascada, para decidir sobre cada servicio de terceros"
+  - outils: [plausible, umami, matomo, lite-youtube-embed, cloudflare-turnstile, hcaptcha]
+    modele: "Alternativas ligeras a los servicios de terceros: {plausible}, {umami}, {matomo}, {lite-youtube-embed}, {cloudflare-turnstile} / {hcaptcha}"
+    critere: "2.10, 4.4"
+    role: "Desarrollador frontend"
+    apporte: "Sustituyen un servicio de terceros pesado (analítica web, reproductor de vídeo, captcha) por un equivalente más ligero: por ejemplo, una miniatura en la que se puede hacer clic de unos cien KB en lugar de un reproductor de YouTube de unos 1,3 MB"
+    gratuit: "Sí (ofertas alojadas de pago para Matomo y Plausible)"
+  - outils: [matrice-de-captologie]
+    critere: "4.1, 4.2, 4.13, 4.14"
+    role: "Diseñador UX"
+    apporte: "Evalúa mediante preguntas de sí o no la captación de la atención de un servicio (reproducción automática, desplazamiento infinito, notificaciones, dark patterns…), con una puntuación de A a G"
+  - outils: [hub-de-hugging-face]
+    critere: "9.3, 9.4"
+    role: "Data Scientist"
+    apporte: "Permite consultar el estado de la técnica por tarea y reutilizar un modelo preentrenado o un conjunto de datos abierto antes de entrenar o de recoger datos"
+complementaires:
+  - outils: [rweb-0023]
+    critere: "1.6"
+    role: "Desarrollador backend"
+    apporte: "Almacenar solo los datos estrictamente necesarios, con archivo en frío y supresión de los duplicados"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=backend&num_reco=1): Backend n.º 1"
+    critere: "1.6"
+    role: "Arquitecto"
+    apporte: "Comprueba la utilidad real de los datos recogidos y su ciclo de vida (fechas de supresión, datos obsoletos)"
+    gratuit: "Sí"
+  - outils: [cahier-ip9]
+    critere: "1.6"
+    role: "Responsable de RSE"
+    apporte: "Documenta las tensiones entre las obligaciones de cifrado/protección de datos y la sobriedad digital"
+  - outils: [guide-anssi-pg-083]
+    critere: "1.7"
+    role: "Arquitecto"
+    apporte: "Dimensiona un cifrado adaptado a la necesidad real (tamaño de clave, duración de la protección) en lugar de uno sistemáticamente máximo"
+  - outils: [7-zip, zed, peazip, veracrypt]
+    modele: "{7-zip} / {zed} / {peazip} / {veracrypt}"
+    critere: "1.7"
+    role: "Arquitecto"
+    apporte: "Comprimen y cifran juntos los archivos en un mismo paquete en lugar de conservar archivos cifrados aislados"
+    gratuit: "Sí (Zed! gratuito hasta 200 MB por archivo)"
+  - outils: [socle-interministeriel-des-logiciels-libres-sill]
+    critere: "1.8"
+    role: "Arquitecto / Responsable de RSE"
+    apporte: "Software libre recomendado para la Administración francesa, que conviene priorizar al elegir componentes de terceros"
+  - outils: [gr491]
+    modele: "[GR491](https://gr491.isit-europe.org/en/?famille=frontend&num_reco=4): Frontend n.º 4"
+    critere: "1.9"
+    role: "Arquitecto"
+    apporte: "Define el rango de retrocompatibilidad previsto y la disponibilidad de una versión aligerada para equipos antiguos"
+    gratuit: "Sí"
+  - outils: [pwabuilder, bubblewrap]
+    modele: "{pwabuilder} / {bubblewrap}"
+    critere: "1.9"
+    role: "Desarrollador móvil"
+    apporte: "Empaqueta una Progressive Web App como aplicación instalable desde las tiendas, sin renunciar a una base de código web única"
+    gratuit: "Sí"
+  - outils: [reglement-europeen-sur-les-donnees-data-act]
+    critere: "1.10"
+    role: "Arquitecto / Jurídico"
+    apporte: "Impone desde 2025 API abiertas y documentadas para los datos generados por un objeto conectado"
+  - outils: [tasmota, home-assistant]
+    modele: "{tasmota} / {home-assistant}"
+    critere: "1.10"
+    role: "Desarrollador backend"
+    apporte: "Recupera el control de un objeto conectado cuya API sigue cerrada, mediante un firmware libre"
+    gratuit: "Sí"
+  - outils: [ecovadis, epeat, tco-certified, blue-angel]
+    modele: "{ecovadis} / ecoetiquetas ({epeat}, {tco-certified}, {blue-angel}…)"
+    critere: "2.8"
+    role: "Responsable de RSE / Alianzas"
+    apporte: "Comparan a los proveedores candidatos (calificación de RSE de EcoVadis, de pago) o aportan un criterio de selección verificado por un tercero (ecoetiquetas)"
+    gratuit: "No para EcoVadis (suscripción); sí para consultar las ecoetiquetas"
+  - outils: [bundlephobia, import-cost, python-package-size, dependency-analysis-gradle-plugin]
+    modele: "{bundlephobia} / {import-cost} (npm), {python-package-size} (Python), {dependency-analysis-gradle-plugin} (Java)"
+    critere: "2.9"
+    role: "Desarrollador frontend / Desarrollador backend"
+    apporte: "Miden el peso de una biblioteca o de sus dependencias antes de adoptarla, o detectan las dependencias no utilizadas"
+    gratuit: "Sí"
+  - outils: [systeme-de-design-de-l-etat-dsfr, gov-uk-design-system]
+    modele: "{systeme-de-design-de-l-etat-dsfr} / {gov-uk-design-system}"
+    critere: "2.9, 4.10, 4.11"
+    role: "Diseñador UX"
+    apporte: "Componentes y reglas listos para usar (peso y formato de los archivos que se descargan, validación de los formularios); el DSFR está reservado a la Administración francesa"
+    gratuit: "Sí"
+  - outils: [techempower-framework-benchmarks]
+    critere: "3.1"
+    role: "Arquitecto / Desarrollador backend"
+    apporte: "Compara frameworks de API de un mismo ecosistema"
+  - outils: [endoflife-date]
+    critere: "3.5"
+    role: "Arquitecto"
+    apporte: "Fechas de fin de soporte de los sistemas, lenguajes y programas, para elegir componentes cuyo soporte cubra la vida útil del servicio"
+  - outils: [semantic-versioning, keep-a-changelog]
+    modele: "{semantic-versioning} / {keep-a-changelog}"
+    critere: "3.5"
+    role: "Arquitecto"
+    apporte: "Convenciones de numeración y de registro de cambios que distinguen las actualizaciones correctivas de las evolutivas"
+    gratuit: "Sí"
+  - outils: [hugo, eleventy, astro]
+    modele: "{hugo}, {eleventy}, {astro}"
+    critere: "7.1"
+    role: "Desarrollador frontend / Arquitecto"
+    apporte: "Generadores de sitios estáticos: páginas producidas en la compilación en lugar de en cada visita"
+    gratuit: "Sí"
+  - outils: [impact-co2]
+    critere: "4.12"
+    role: "Diseñador UX / Responsable de RSE"
+    apporte: "Equivalencias de impacto de los usos digitales, con la Base Empreinte de la ADEME como fuente, limitadas a las emisiones de CO2e"
+  - outils: [http-archive, web-almanac]
+    modele: "{http-archive} / {web-almanac}"
+    critere: "5.1, 6.1"
+    role: "Desarrollador frontend / Responsable del proyecto"
+    apporte: "Estadísticas reales de millones de sitios (peso de las páginas, uso de las imágenes y del JavaScript), para situar un presupuesto de peso con respecto a la mediana de la web en lugar de a un objetivo arbitrario"
+    gratuit: "Sí"
+  - outils: [peertube]
+    critere: "5.5"
+    role: "Arquitecto"
+    apporte: "Plataforma de vídeo libre, para alojar sus vídeos sin depender de una plataforma de terceros; desde la versión 6.3.0, ofrece un modo «solo audio» cuando el administrador separa los flujos de audio y vídeo (opción desactivada por defecto)"
+  - outils: [dcfootprint]
+    critere: "8.1"
+    role: "Responsable de RSE / Arquitecto"
+    apporte: "Estima la huella multicriterio de un centro de datos, o de un rack alquilado en colocación, según las RCP de la ADEME, cuando el proveedor de alojamiento no publica un análisis de ciclo de vida (versión beta)"
+  - outils: [dcwatch]
+    modele: "[DCWatch](https://datacenters.hubblo.org/) (Hubblo)"
+    critere: "8.1, 8.6"
+    role: "Arquitecto"
+    apporte: "Mapa y base abierta de más de 2200 centros de datos europeos (operador, coordenadas, estimación de la huella), para situar el centro que aloja el servicio"
+    gratuit: "Sí (datos con licencia ODbL)"
+  - outils: [recherche-plein-texte-de-postgresql, meilisearch]
+    modele: "{recherche-plein-texte-de-postgresql} / {meilisearch}"
+    critere: "9.1"
+    role: "Arquitecto / Data Scientist"
+    apporte: "Responden a una necesidad de búsqueda de documentos sin ningún modelo que entrenar"
+    gratuit: "Sí (código abierto)"
+  - outils: [compar-ia]
+    critere: "9.1, 9.7"
+    role: "Data Scientist / Responsable del proyecto"
+    apporte: "Compara a ciegas las respuestas de modelos conversacionales y muestra un orden de magnitud de la energía de cada una, estimada con EcoLogits: permite comprobar si basta con un modelo más pequeño"
+  - outils: [ai-energy-score]
+    critere: "9.7"
+    role: "Data Scientist / Responsable del proyecto"
+    apporte: "Compara, tarea por tarea, la energía medida de numerosos modelos en una misma tarjeta gráfica, con una nota de una a cinco estrellas, para preseleccionar un modelo sobrio antes de comprobar su calidad"
+  - outils: [green-algorithms]
+    critere: "9.3"
+    role: "Data Scientist"
+    apporte: "Estima la energía y las emisiones de un cálculo antes de ejecutarlo, a partir del hardware, la duración, el lugar y el PUE, con una parte de la fabricación del hardware"
+  - outils: [triz-40-principes-d-innovation]
+    critere: "2.6"
+    role: "Diseñador UX / Arquitecto"
+    apporte: "Cuadrícula de 40 principios de resolución de problemas (teoría TRIZ, Altshuller) para explorar soluciones alternativas (segmentar, simplificar, hacerlo de otro modo) antes de fijar una decisión técnica costosa de revertir"

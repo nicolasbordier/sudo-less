@@ -1,0 +1,42 @@
+# Version espagnole de data/outils/par-metier/porteur-de-projet.yaml : mêmes lignes, dans le même ordre.
+
+entete: "Herramienta / Método"
+extra: "Formato"
+prioritaires:
+  - outils: [arbre-de-decision]
+    modele: "{arbre-de-decision} ([versión en PDF](https://designersethiques.org/designersethiques.org/media/pages/thematiques/ecoconception/quand-faut-il-numeriser/88d898ec0e-1684838988/arbre-decisionnel_compressed.pdf), Designers Éthiques)"
+    categorie: "Cuestionario de reflexión"
+    apporte: "6 criterios para juzgar si un servicio digital responde a una necesidad real y crea más valor del que destruye"
+    gratuit: "Sí"
+    extra: "Figma o PDF (364 KB)"
+  - outils: [empreinte-projet-niveau-1]
+    apporte: "Construye un árbol de consecuencias que compara un escenario «con proyecto» con un escenario «sin proyecto», para objetivar los riesgos de efecto rebote"
+    extra: "Herramienta web, sin registro"
+  - outils: [afnor-spec-2201, regle-des-3u]
+    modele: "Regla de las 3U ({afnor-spec-2201} / [INR](https://en.wiki.isit-europe.org/nr/Useful_Usable_Used))"
+    categorie: "Cuestionario de reflexión"
+    apporte: "Comprueba que una funcionalidad es **Útil**, **Utilizable** y **Utilizada**; si no, es candidata a la supresión"
+    gratuit: "Sí"
+    extra: "Ficha de síntesis"
+  - outils: [performancebudget-io]
+    apporte: "Ayuda a fijar, antes del desarrollo, objetivos técnicos cuantificados (peso, peticiones, tiempo de carga) vinculantes para el equipo"
+    extra: "Herramienta web"
+complementaires:
+  - outils: [guide-de-questionnement]
+    apporte: "Abre un espacio de debate en el equipo de proyecto, incluso antes del encuadre técnico, sobre el sentido y la utilidad de recurrir a lo digital"
+    extra: "PDF, 23 páginas"
+  - outils: [numecodiag]
+    apporte: "Autoevaluación sobre los 79 criterios del RGESN (versión de 2022), genera un distintivo HTML y una exportación CSV para la declaración de ecodiseño"
+    extra: "Extensión de navegador"
+  - outils: [impact-poker]
+    apporte: "Adapta el planning poker a la evaluación del impacto: en un ritual ágil (refinement, planning), cada miembro del equipo evalúa el impacto ambiental y/o social de una historia de usuario antes de un debate colectivo; la utilidad se cuestiona así sobre la marcha, funcionalidad por funcionalidad. Útil para el criterio [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Taller"
+  - outils: [tarot-cards-of-tech]
+    apporte: "Revela las consecuencias involuntarias de un producto antes de su puesta en marcha, en tres dimensiones (cambio de escala, usos, equidad de acceso), para anticipar los efectos rebote desde el encuadre. Útil para el criterio [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Cartas en PDF"
+  - outils: [monacvnumerique-fr]
+    apporte: "ACV simplificado (screening) de un servicio digital en unos minutos, a partir de unas diez preguntas: un primer orden de magnitud de los impactos, para argumentar la utilidad del servicio frente a esos impactos. Útil para el criterio [1.1](../../../rgesn/strategie/1-1_evaluation-utilite/)"
+    extra: "Herramienta web"
+  - outils: [guide-pratique-pour-des-achats-numeriques-responsables]
+    apporte: "Fichas prácticas por segmento (hardware, nube, servicios intelectuales, software…) con ejemplos de cláusulas y cuestionarios reutilizables en licitaciones; la ficha «<span lang=\"fr\">Prestations intellectuelles</span>» abarca el desarrollo y el mantenimiento de un servicio digital. Útil para el criterio [2.8](../../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/)"
+    extra: "Sitio web"
