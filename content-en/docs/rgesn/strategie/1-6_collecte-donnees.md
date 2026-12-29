@@ -41,7 +41,7 @@ Version 2. Last updated 24 September 2024. Official text: [English translation b
 
 The purpose of this practice is to encourage responsible and judicious data collection to complement the legal obligation to comply with the principle of “data minimisation” set forth in the General Data Protection Regulation (GDPR) with respect to personal data.
 
-As underscored by the CNIL report “[Données, empreinte et libertés/Data, footprint and freedoms](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf)” (2023), some data privacy imperatives and ecodesign goals overlap.
+As underscored by the CNIL report “[{{< lang fr >}}Données, empreinte et libertés{{< /lang >}}/Data, footprint and freedoms](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf)” (2023), some data privacy imperatives and ecodesign goals overlap.
 
 The aim, then, is to work on **decreasing the amount of data that are collected**, processed and stored by the service, including **non-personal data and metadata**, to optimise the use of IT resources. To limit resource-hungry user profiling, the criterion also seeks to **restrict the collection and processing of metadata used for tracking**.
 

@@ -51,7 +51,7 @@ Optar por la frugalidad dando preferencia a métodos simples, como una regresió
 
 Comprobar el consumo energético y de recursos materiales del método de entrenamiento que utiliza el servicio digital: este último debe haberse probado o estar reconocido como de bajo consumo de energía y de recursos.
 
-Si el servicio no se basa en métodos de regresión u otros métodos poco costosos (low-complex, low-cost), justificar en la declaración de ecodiseño del servicio la necesidad de métodos de mayor consumo con una referencia a un estado de la técnica que precise la necesidad de métodos más complejos para el caso de uso previsto.
+Si el servicio no se basa en métodos de regresión u otros métodos poco costosos ({{< lang en >}}low-complex, low-cost{{< /lang >}}), justificar en la declaración de ecodiseño del servicio la necesidad de métodos de mayor consumo con una referencia a un estado de la técnica que precise la necesidad de métodos más complejos para el caso de uso previsto.
 
 El criterio se valida si la elección del método de aprendizaje es la alternativa más sobria disponible según el estado de la técnica y las características del servicio, y si estas elecciones están documentadas en la declaración de ecodiseño asociada y pueden ser auditadas por un tercero.
 

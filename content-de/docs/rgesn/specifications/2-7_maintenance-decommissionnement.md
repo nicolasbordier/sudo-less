@@ -103,7 +103,7 @@ Bei nicht personenbezogenen Daten entspricht die Veröffentlichung als **Open Da
 
 Für die frei gewordene **Hardware** (Wiederverwendung, Aufbereitung, Recycling) nennt die Seite [Werkzeuge > Lebensende](../../../outils/par-phase-projet/fin-de-vie/) die Wege, darunter das Netzwerk [Ordi3.0](https://www.ordi3-0.fr/) (auf Französisch) und freie mobile Betriebssysteme.
 
-Für die Abschaltung selbst schlägt die Broschüre [„Je code : les bonnes pratiques en écoconception de service numérique à destination des développeurs de logiciels“](https://hal.science/hal-03009741) (EcoInfo und Netzwerk DevLOG, Version 6, Februar 2026, CC BY-SA 4.0) eine Checkliste vor, damit weder Software noch Daten als „Zombies“ zurückbleiben. Hier eine Bearbeitung davon:
+Für die Abschaltung selbst schlägt die Broschüre [„{{< lang fr >}}Je code : les bonnes pratiques en écoconception de service numérique à destination des développeurs de logiciels{{< /lang >}}“](https://hal.science/hal-03009741) (EcoInfo und Netzwerk DevLOG, Version 6, Februar 2026, CC BY-SA 4.0) eine Checkliste vor, damit weder Software noch Daten als „Zombies“ zurückbleiben. Hier eine Bearbeitung davon:
 
 1. **Die Nutzenden informieren** und prüfen, dass die Abschaltung sie nicht zu einer energieintensiveren Lösung drängt.
 2. **Archivieren, was zu archivieren ist**: den Code in [Software Heritage](https://www.softwareheritage.org/) und im Cold Storage die Daten, die wertvoll oder gesetzlich aufzubewahren sind.

@@ -50,9 +50,9 @@ NB : Actuellement, il y a peu ou pas de données ouvertes sur le sujet du stress
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Le critère est validé si l'hébergeur du service numérique démontre une démarche de minimisation de sa consommation d'eau en suivant les indicateurs pertinents, en particulier son WUE. L'objectif d'un WUE inférieur ou égal à 0,4 L/kWh peut être visé (calculer en réel si possible et sinon, considérer le WUE by design, en particulier pour les centres de données qui sont en activité depuis moins de deux ans – le critère est donc à réévaluer passé ce délai de deux ans d'activité des installations).
+Le critère est validé si l'hébergeur du service numérique démontre une démarche de minimisation de sa consommation d'eau en suivant les indicateurs pertinents, en particulier son WUE. L'objectif d'un WUE inférieur ou égal à 0,4 L/kWh peut être visé (calculer en réel si possible et sinon, considérer le WUE {{< lang en >}}by design{{< /lang >}}, en particulier pour les centres de données qui sont en activité depuis moins de deux ans – le critère est donc à réévaluer passé ce délai de deux ans d'activité des installations).
 
-La méthodologie de calcul et le type de WUE – réel ou by design – calculé sont précisés avec la valeur communiquée. Si possible, il faut fournir un lien ou justificatif incluant le WUE de l'hébergement dans la déclaration d'écoconception du service.
+La méthodologie de calcul et le type de WUE – réel ou {{< lang en >}}by design{{< /lang >}} – calculé sont précisés avec la valeur communiquée. Si possible, il faut fournir un lien ou justificatif incluant le WUE de l'hébergement dans la déclaration d'écoconception du service.
 
 - La consommation en eau est encore relativement peu documentée au moment de la rédaction du présent référentiel. Il conviendra donc de prendre en compte les spécificités techniques et les possibles évolutions réglementaires en cours dans l'appréciation de ce critère, en particulier concernant l'objectif chiffré du WUE.
 

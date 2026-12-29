@@ -50,12 +50,12 @@ Seleccionar un proveedor de alojamiento que indique su PUE y la estrategia aplic
 
 El PUE es un indicador de eficiencia energética que consiste en un ratio entre la energía total consumida por el conjunto del centro de explotación (con, entre otros, la refrigeración, el tratamiento de aire, los SAI...) y la parte que consumen efectivamente los sistemas informáticos que explota este centro (servidores, almacenamiento, red). Un PUE cercano a 1 indica un excelente desempeño energético del centro de datos. Por lo general, se constata un PUE de 1,1 en los hyperscalers y de 2 en los centros de datos más antiguos. Sin embargo, mejorar este indicador puede degradar otros indicadores, sin que ello reduzca ni el impacto global ni el consumo de energía; de ahí el interés de seguir varios indicadores (consumo de energía, consumo de agua, política de gestión del hardware, etc. Véase el criterio 8.1).
 
-Nota: Los centros de datos más recientes todavía no tienen la tasa de ocupación suficiente para que el PUE real sea el indicador apropiado. Así, por debajo de dos años de actividad, el PUE by design es un mejor indicador de referencia, pero en ese caso únicamente para evitar los riesgos de obsolescencia.
+Nota: Los centros de datos más recientes todavía no tienen la tasa de ocupación suficiente para que el PUE real sea el indicador apropiado. Así, por debajo de dos años de actividad, el PUE {{< lang en >}}by design{{< /lang >}} es un mejor indicador de referencia, pero en ese caso únicamente para evitar los riesgos de obsolescencia.
 
 {{% /tab %}}
 {{% tab tabName="Medios de prueba o control" id="Moyen de test ou de contrôle" %}}
 
-¿Cuál es el PUE del proveedor de alojamiento del servicio digital? Comprobar que el proveedor de alojamiento del servicio digital publica este indicador de desempeño energético. Para validar el criterio, hay que elegir un proveedor de alojamiento con un PUE inferior a 1,5 en valor real (o un PUE by design inferior o igual a 1,3 si las instalaciones del proveedor de alojamiento entraron en actividad hace menos de dos años; en consecuencia, el criterio deberá volver a evaluarse pasado este plazo de dos años de actividad de las instalaciones).
+¿Cuál es el PUE del proveedor de alojamiento del servicio digital? Comprobar que el proveedor de alojamiento del servicio digital publica este indicador de desempeño energético. Para validar el criterio, hay que elegir un proveedor de alojamiento con un PUE inferior a 1,5 en valor real (o un PUE {{< lang en >}}by design{{< /lang >}} inferior o igual a 1,3 si las instalaciones del proveedor de alojamiento entraron en actividad hace menos de dos años; en consecuencia, el criterio deberá volver a evaluarse pasado este plazo de dos años de actividad de las instalaciones).
 
 Si es posible, facilitar un enlace o justificante que incluya el PUE del alojamiento en la declaración de ecodiseño del servicio.
 

@@ -57,7 +57,7 @@ Do not include a training phase until there is proven need for one, and prefer c
 
 Substantiate the link with the service’s features and the reasons for the need (if applicable) to include a training phase in the digital service in the Ecodesign declaration of conformity. If the needs are clearly established, define a sufficient level of satisfaction and choose a proportionate training frequency. Substantiate the addition of a training phase in the service in terms of the added value for the service’s users. The criterion is validated if the service does not include unwarranted learning and therefore follows, in the event of the implementation of a learning phase, the above-mentioned documentation criteria demonstrating the utility of the training phase and that it is proportionate to the needs of these targets and the features concerned.
 
-*Editor's note: the French original asks for a proportionate amount of training (“quantité d'entraînement”), not a proportionate training frequency.*
+*Editor's note: the French original asks for a proportionate amount of training (“{{< lang fr >}}quantité d'entraînement{{< /lang >}}”), not a proportionate training frequency.*
 
 {{% /tab %}}
 {{< /tabs >}}

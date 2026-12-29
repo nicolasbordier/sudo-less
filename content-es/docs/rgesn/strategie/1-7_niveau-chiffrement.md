@@ -153,7 +153,7 @@ En un servicio digital se combinan tres familias de algoritmos, cada una con un 
 
 Perfiles implicados: Experto en seguridad informática
 
-Para dimensionar un cifrado «adaptado a las necesidades» en lugar de sistemáticamente máximo, la referencia francesa es la guía [«Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques» (ANSSI-PG-083)](https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf), en francés, publicada por la **ANSSI** (la agencia nacional francesa de seguridad de los sistemas de información). Su versión vigente (3.00, 2026) ya integra la amenaza poscuántica.
+Para dimensionar un cifrado «adaptado a las necesidades» en lugar de sistemáticamente máximo, la referencia francesa es la guía [«{{< lang fr >}}Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques{{< /lang >}}» (ANSSI-PG-083)](https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf), en francés, publicada por la **ANSSI** (la agencia nacional francesa de seguridad de los sistemas de información). Su versión vigente (3.00, 2026) ya integra la amenaza poscuántica.
 
 Esta guía fija, para cada familia de mecanismos (cifrado simétrico, asimétrico, funciones hash…), el **tamaño de clave mínimo recomendado según el periodo durante el que se quieren proteger los datos**, lo que se puede trasladar directamente a la lógica del criterio 1.7: un cifrado sobredimensionado respecto a la vida real del dato consume recursos sin un beneficio de seguridad proporcionado. Publicada con la Licence Ouverte (licencia abierta del Estado francés), se puede reutilizar libremente.
 

@@ -1,21 +1,21 @@
 ---
 weight: 200
 title: "Déclaration d'accessibilité"
-description: "Déclaration d'accessibilité de sudo-less.dev : totalement conforme au RGAA 4.1.2, avec 100 % des critères respectés lors de l'audit interne du 19 décembre 2026."
+description: "Déclaration d'accessibilité de sudo-less.dev : totalement conforme au RGAA 4.1.2, avec 100 % des critères respectés dans les quatre langues du site lors de l'audit interne du 29 décembre 2026."
 icon: "accessibility"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
+lastmod: "2026-12-29T00:00:00+01:00"
 draft: false
 toc: true
 ---
 
 **sudo-less.dev** s'engage à rendre son site accessible. Le site n'est pas soumis à l'obligation légale d'accessibilité de l'article 47 de la loi n° 2005-102 du 11 février 2005, qui vise les organismes publics et les grandes entreprises. Il applique volontairement le Référentiel général d'amélioration de l'accessibilité (RGAA) et publie cette déclaration selon le modèle officiel.
 
-Cette déclaration d'accessibilité s'applique au site sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). Cette déclaration porte sur les pages en français ; les pages en anglais, en espagnol et en allemand n'ont pas encore été auditées.
+Cette déclaration d'accessibilité s'applique au site sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). Elle porte sur les quatre langues du site : français, anglais, espagnol et allemand.
 
 - **État de conformité** : totalement conforme
 - **Taux de conformité** : 100 % des critères du RGAA respectés
-- **Date de l'audit** : 19 décembre 2026
+- **Date de l'audit** : 29 décembre 2026
 - **Référentiel appliqué** : RGAA, version 4.1.2
 
 ---
@@ -26,11 +26,17 @@ sudo-less.dev est **totalement conforme** avec le référentiel général d'amé
 
 ## Résultats des tests
 
-L'audit de conformité réalisé en interne le 19 décembre 2026 révèle que **100 % des [critères du RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) sont respectés** : les 60 critères qui s'appliquent au site sont conformes. Toutes les pages de l'échantillon atteignent 100 %.
+L'audit de conformité réalisé en interne le 29 décembre 2026 révèle que **100 % des [critères du RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) sont respectés** : les 60 critères qui s'appliquent au site sont conformes. Toutes les pages de l'échantillon atteignent 100 %, dans les quatre langues, après correction des défauts trouvés pendant l'audit.
 
-Cet audit fait suite à celui du 16 décembre 2026, qui donnait 75 %. Les 14 non-conformités relevées alors ont été corrigées : alternatives des icônes, contrastes des blocs de code, titres, listes, zones de la page, citations, langue des passages en anglais, page d'erreur 404, menu et plan du site.
+Sans ces corrections, le taux aurait été de 92 %, avec cinq critères non conformes :
 
-Le 19 décembre 2026, après cet audit, le menu latéral a été refait : seule la rubrique de la page affichée y est dépliée, les rubriques sont des liens vers leur page, et la page affichée y est signalée aux aides techniques. Des pages ont aussi été renommées, pour que deux pages n'aient plus le même titre. Les 18 pages de l'échantillon ont été vérifiées à nouveau : analyse automatisée, navigation au clavier, redisposition à 320 pixels et espacement du texte. Le résultat est inchangé. Le même jour, les tableaux de la rubrique Outils ont été réécrits à partir d'un catalogue unique, et une page « Tous les outils, de A à Z » a été ajoutée. Ces pages ont été vérifiées de la même façon. Un seul défaut a été trouvé et corrigé : en mode sombre, le code placé dans un lien n'avait qu'un contraste de 4,4:1 (critère 3.2).
+- **5.6, en-têtes de tableau** : dans de nombreux tableaux, la première colonne n'était pas déclarée comme en-tête de ligne ;
+- **8.7, changements de langue** : la langue de plusieurs titres en français, dans les pages traduites, et de quelques expressions en anglais n'était pas indiquée ;
+- **9.3, listes** : les étapes numérotées des 78 fiches n'étaient pas balisées en liste ;
+- **10.6, liens dans le texte** : seule leur couleur les distinguait des passages en gras. Ils sont maintenant soulignés ;
+- **10.7, visibilité du focus** : au clavier, rien ne montrait quelle carte était sélectionnée dans les sommaires et dans les liens vers les pages précédente et suivante. Le contour des blocs de code était trop peu contrasté.
+
+Ces défauts existaient déjà dans les pages en français lors de l'audit du 19 décembre 2026, qui ne les avait pas vus : le taux de 100 % annoncé alors était trop élevé. Le premier audit, le 16 décembre 2026, donnait 75 %. Ses 14 non-conformités ont été corrigées.
 
 Ce résultat vient d'une auto-évaluation, sans test avec un lecteur d'écran : ses limites sont détaillées dans la section [« Établissement de cette déclaration »](#établissement-de-cette-déclaration).
 
@@ -57,7 +63,7 @@ Aucune.
 
 ## Établissement de cette déclaration
 
-Cette déclaration a été établie le 16 décembre 2026 et mise à jour le 19 décembre 2026, après un nouvel audit. Comme le prévoit le RGAA, elle sera mise à jour à chaque refonte du site, et au plus tard 18 mois après la publication de la prochaine version du référentiel. Le RGAA 5, annoncé pour la fin de 2026, n'était pas publié à la date de l'audit.
+Cette déclaration a été établie le 16 décembre 2026. Elle a été mise à jour le 19 décembre, puis le 29 décembre 2026, après un audit étendu aux pages en anglais, en espagnol et en allemand. Comme le prévoit le RGAA, elle sera mise à jour à chaque refonte du site, et au plus tard 18 mois après la publication de la prochaine version du référentiel. Le RGAA 5, annoncé pour la fin de 2026, n'était pas publié à la date de l'audit.
 
 ### Technologies utilisées pour la réalisation du site
 
@@ -67,19 +73,20 @@ Cette déclaration a été établie le 16 décembre 2026 et mise à jour le 19 d
 
 ### Environnement de test
 
-Les vérifications ont été faites avec le navigateur Chromium 159 sous Fedora Linux 45, sans interface graphique et piloté à distance. Elles ont porté sur l'arbre d'accessibilité calculé par le navigateur et sur la navigation au clavier. Elles ont couvert des largeurs d'écran de 1 366, 390 et 320 pixels, ainsi que les modes clair et sombre.
+Les vérifications ont été faites avec le navigateur Chromium 159 sous Fedora Linux 45, sans interface graphique et piloté à distance. Dans chaque langue, elles ont porté sur l'arbre d'accessibilité calculé par le navigateur, sur la navigation au clavier, sur la recherche, le menu des langues et les onglets. Elles ont couvert des largeurs d'écran de 1 366, 390 et 320 pixels, ainsi que les modes clair et sombre.
 
 **Limite** : les tests de restitution avec un lecteur d'écran n'ont pas été réalisés. Le RGAA les prévoit sur ses combinaisons de référence, comme NVDA avec Firefox ou VoiceOver avec Safari. Les critères qui en dépendent, notamment ceux de la thématique Scripts, ont été évalués sur le code et sur l'arbre d'accessibilité.
 
 ### Outils pour évaluer l'accessibilité
 
 - L'inspecteur de code et l'arbre d'accessibilité de Chromium ;
-- des scripts d'analyse automatisée : contrastes selon la formule des WCAG, ordre et visibilité du focus, redisposition à 320 pixels de large, espacement du texte, validité du code HTML avec l'analyseur html5lib ;
-- les dictionnaires orthographiques Hunspell français et anglais, pour repérer les passages en anglais dont la langue n'est pas indiquée. Les passages repérés ont ensuite été vérifiés un par un.
+- des scripts d'analyse automatisée : contrastes selon la formule des WCAG, ordre et visibilité du focus, redisposition à 320 pixels de large, espacement du texte, texte agrandi à 200 %, validité du code HTML avec l'analyseur html5lib ;
+- la comparaison d'images de chaque type d'élément interactif, avec et sans le focus ;
+- les dictionnaires orthographiques Hunspell des quatre langues, pour repérer les passages dont la langue n'est pas indiquée. Les passages repérés ont ensuite été vérifiés un par un.
 
 ### Pages du site ayant fait l'objet de la vérification de conformité
 
-L'échantillon compte 18 pages. Les fiches 1.3 et 4.3 ont été tirées au hasard lors du premier audit et conservées pour celui-ci.
+L'échantillon compte 72 pages : les 18 pages ci-dessous, dans chacune des quatre langues. Le code HTML des 552 pages du site a aussi été analysé automatiquement. Les fiches 1.3 et 4.3 ont été tirées au hasard lors du premier audit et conservées pour celui-ci.
 
 1. Page d’accueil
 2. [Sommaire de la documentation](../../../docs/), avec le moteur de recherche

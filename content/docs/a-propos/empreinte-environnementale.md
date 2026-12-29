@@ -82,9 +82,9 @@ Chaque page du site doit respecter ce budget au premier chargement : cache désa
 
 | | Budget | Maximum mesuré | Page la plus lourde |
 |---|---:|---:|---|
-| Poids transféré | 100 Ko | 77 Ko | [Déclaration d'écoconception](../declaration-ecoconception/), versions espagnole et allemande |
+| Poids transféré | 100 Ko | 78 Ko | [Déclaration d'écoconception](../declaration-ecoconception/), version allemande |
 | Requêtes | 10 | 7 | Toutes les pages, sauf la page d'erreur |
-| Éléments du DOM | 1 500 | 1 170 | [Tous les outils](../../outils/tous-les-outils/), version anglaise |
+| Éléments du DOM | 1 500 | 1 178 | [Fiche 6.5](../../rgesn/frontend/6-5_chargement-ressources/), version allemande |
 
 Mesuré le 29 décembre 2026 dans Chromium 159 sur les 552 pages du site, en français, en anglais, en espagnol et en allemand, pages d'erreur comprises, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
 
@@ -92,6 +92,6 @@ Le budget est vérifié à chaque publication, avant la mise en ligne : le site 
 
 À 512 kbit/s, le débit testé pour le critère 2.3, 100 Ko se transfèrent en 1,6 seconde environ.
 
-Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 423 Ko (392 Ko en anglais, 417 Ko en espagnol, 431 Ko en allemand), un poids annoncé dès son ouverture (critère 4.12).
+Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 423 Ko (392 Ko en anglais, 418 Ko en espagnol, 431 Ko en allemand), un poids annoncé dès son ouverture (critère 4.12).
 
 Avec le cache, passer d'une page à l'autre ne télécharge que le HTML : 1 requête et 24 Ko au plus. Une page revue dans les 10 minutes ne demande aucune requête ; au-delà, le navigateur revérifie ses 7 fichiers sans les télécharger de nouveau (critère 6.2).

@@ -108,7 +108,7 @@ La condition `(min-resolution: 3dppx) 67vw` plafonne les écrans de densité 3 �
 **5. Redimensionner à l'envoi les images des contributeurs**, en **remplaçant l'original** : sinon, il reste la plus grande version du `srcset`, et les écrans les plus denses le reçoivent.
 
 - **WordPress** ne réduit que les images de plus de 2 560 pixels ([filtre `big_image_size_threshold`](https://developer.wordpress.org/reference/hooks/big_image_size_threshold/)). Le seuil s'abaisse dans le thème : `add_filter( 'big_image_size_threshold', fn() => 1920 );`
-- **Drupal** propose des « Maximum image dimensions » dans les réglages de chaque champ image, vides par défaut.
+- **Drupal** propose des « {{< lang en >}}Maximum image dimensions{{< /lang >}} » dans les réglages de chaque champ image, vides par défaut.
 - **Sans CMS**, ImageMagick à l'enregistrement : `magick envoi.jpg -auto-orient -resize '1920x1920>' -quality 82 image.jpg` (le suffixe `>` ne réduit que les images plus grandes).
 
 **6. Contrôler sur trois contextes d'affichage** avec l'émulation des outils de développement : ordinateur de densité 1 (1 366 × 768), ordinateur de densité 2 (1 440 × 900) et smartphone de densité 3 (390 × 844). Faire défiler toute la page, puis coller ce script dans la console. Il recharge chaque image pour lire la largeur réelle du fichier et la compare à sa largeur utile :

@@ -237,7 +237,7 @@ Drei öffentliche Audiodateien aus zwei Diensten, am 20. Oktober 2026 mit `ffpro
 
 | Datei | Codec | Kanäle | Bitrate | Gewicht pro Minute |
 |---|---|---|---:|---:|
-| Kolumne aus dem Podcast [{{< lang fr >}}« Signé Anne Rosencher »{{< /lang >}}](https://radiofrance-podcast.net/podcast09/podcast_34fde451-ca3d-463e-b8b3-fe132776cd78.xml) von France Inter (3 Min. 01, Folge vom 3. Juli 2026) | AAC | Stereo | 192 kbit/s | 1,46 MB |
+| Kolumne aus dem Podcast [„{{< lang fr >}}Signé Anne Rosencher{{< /lang >}}“](https://radiofrance-podcast.net/podcast09/podcast_34fde451-ca3d-463e-b8b3-fe132776cd78.xml) von France Inter (3 Min. 01, Folge vom 3. Juli 2026) | AAC | Stereo | 192 kbit/s | 1,46 MB |
 | Audioversion eines Gesprächs von 56 Min. auf [Framatube](https://framatube.org/) (PeerTube), Datei für Podcasts | AAC | Stereo | 109 kbit/s | 0,83 MB |
 | Dasselbe Gespräch, Audioversion des HLS-Players | AAC | Stereo | 129 kbit/s | 0,98 MB |
 

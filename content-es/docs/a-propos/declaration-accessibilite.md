@@ -1,39 +1,43 @@
 ---
 weight: 200
 title: "Declaración de accesibilidad"
-description: "Declaración de accesibilidad de sudo-less.dev: páginas en francés totalmente conformes con el RGAA 4.1.2, con el 100 % de los criterios cumplidos en la auditoría interna del 19 de diciembre de 2026."
+description: "Declaración de accesibilidad de sudo-less.dev: totalmente conforme con el RGAA 4.1.2, con el 100 % de los criterios cumplidos en los cuatro idiomas del sitio en la auditoría interna del 29 de diciembre de 2026."
 icon: "accessibility"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
 
 **sudo-less.dev** se compromete a que su sitio sea accesible. El sitio no está sujeto a la obligación legal de accesibilidad del artículo 47 de la ley francesa n.º 2005-102, de 11 de febrero de 2005, dirigida a los organismos públicos y a las grandes empresas. Aplica voluntariamente el marco general francés de mejora de la accesibilidad (RGAA) y publica esta declaración según el modelo oficial.
 
-Esta declaración de accesibilidad se aplica al sitio sudo-less.dev, publicado en la dirección [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/).
+Esta declaración de accesibilidad se aplica al sitio sudo-less.dev, publicado en la dirección [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). Abarca los cuatro idiomas del sitio: francés, inglés, español y alemán.
 
-**Las páginas en español aún no se han auditado.** El estado de conformidad y los resultados siguientes, traducidos del francés, solo abarcan las páginas en francés. Las páginas en español utilizan las mismas plantillas y los mismos componentes, pero su contenido no se ha comprobado con arreglo al RGAA.
-
-- **Estado de conformidad**: totalmente conforme (páginas en francés)
-- **Porcentaje de conformidad**: 100 % de los criterios del RGAA cumplidos (páginas en francés)
-- **Fecha de la auditoría**: 19 de diciembre de 2026
+- **Estado de conformidad**: totalmente conforme
+- **Porcentaje de conformidad**: 100 % de los criterios del RGAA cumplidos
+- **Fecha de la auditoría**: 29 de diciembre de 2026
 - **Marco aplicado**: RGAA, versión 4.1.2
 
 ---
 
 ## Estado de conformidad {id="état-de-conformité"}
 
-Las páginas en francés de sudo-less.dev son **totalmente conformes** con el marco general francés de mejora de la accesibilidad (RGAA), versión 4.1.2.
+sudo-less.dev es **totalmente conforme** con el marco general francés de mejora de la accesibilidad (RGAA), versión 4.1.2.
 
 ## Resultados de las pruebas {id="résultats-des-tests"}
 
-La auditoría de conformidad realizada internamente el 19 de diciembre de 2026 revela que **se cumple el 100 % de los [criterios del RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/)** (en francés): los 60 criterios que se aplican al sitio son conformes. Todas las páginas de la muestra alcanzan el 100 %.
+La auditoría de conformidad realizada internamente el 29 de diciembre de 2026 revela que **se cumple el 100 % de los [criterios del RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/)** (en francés): los 60 criterios que se aplican al sitio son conformes. Todas las páginas de la muestra alcanzan el 100 %, en los cuatro idiomas, una vez corregidos los defectos encontrados durante la auditoría.
 
-Esta auditoría es posterior a la del 16 de diciembre de 2026, que daba un 75 %. Las 14 no conformidades detectadas entonces se han corregido: alternativas de los iconos, contrastes de los bloques de código, títulos, listas, zonas de la página, citas, idioma de los pasajes en inglés, página de error 404, menú y mapa del sitio.
+Sin estas correcciones, el porcentaje habría sido del 92 %, con cinco criterios no conformes:
 
-El 19 de diciembre de 2026, después de esta auditoría, se rehízo el menú lateral: solo se despliega la sección de la página mostrada, las secciones son enlaces a su página, y la página mostrada se indica a las ayudas técnicas. También se cambió el nombre de algunas páginas, para que no haya dos con el mismo título. Las 18 páginas de la muestra se comprobaron de nuevo: análisis automatizado, navegación con el teclado, reajuste a 320 píxeles y espaciado del texto. El resultado no ha cambiado. El mismo día, las tablas de la sección Herramientas se reescribieron a partir de un catálogo único y se añadió una página «Todas las herramientas, de la A a la Z». Estas páginas se comprobaron de la misma manera. Solo se encontró un defecto, que se corrigió: en modo oscuro, el código situado en un enlace solo tenía un contraste de 4,4:1 (criterio 3.2).
+- **5.6, encabezados de tabla**: en muchas tablas, la primera columna no estaba declarada como encabezado de fila;
+- **8.7, cambios de idioma**: no se indicaba el idioma de varios títulos en francés, en las páginas traducidas, ni el de algunas expresiones en inglés;
+- **9.3, listas**: los pasos numerados de las 78 fichas no estaban marcados como lista;
+- **10.6, enlaces en el texto**: solo el color los distinguía de los pasajes en negrita. Ahora están subrayados;
+- **10.7, visibilidad del foco**: con el teclado, nada mostraba qué tarjeta estaba seleccionada en los índices y en los enlaces a las páginas anterior y siguiente. El contorno de los bloques de código tenía muy poco contraste.
+
+Estos defectos ya existían en las páginas en francés en la auditoría del 19 de diciembre de 2026, que no los había detectado: el 100 % anunciado entonces era demasiado alto. La primera auditoría, el 16 de diciembre de 2026, daba un 75 %. Sus 14 no conformidades se han corregido.
 
 Este resultado procede de una autoevaluación, sin pruebas con un lector de pantalla: sus límites se detallan en la sección [«Elaboración de esta declaración»](#établissement-de-cette-déclaration).
 
@@ -60,7 +64,7 @@ Ninguna.
 
 ## Elaboración de esta declaración {id="établissement-de-cette-déclaration"}
 
-Esta declaración se elaboró el 16 de diciembre de 2026 y se actualizó el 19 de diciembre de 2026, tras una nueva auditoría. Como prevé el RGAA, se actualizará con cada rediseño del sitio y, a más tardar, 18 meses después de la publicación de la próxima versión del marco. El RGAA 5, anunciado para finales de 2026, no se había publicado en la fecha de la auditoría.
+Esta declaración se elaboró el 16 de diciembre de 2026. Se actualizó el 19 de diciembre y después el 29 de diciembre de 2026, tras una auditoría ampliada a las páginas en inglés, español y alemán. Como prevé el RGAA, se actualizará con cada rediseño del sitio y, a más tardar, 18 meses después de la publicación de la próxima versión del marco. El RGAA 5, anunciado para finales de 2026, no se había publicado en la fecha de la auditoría.
 
 ### Tecnologías utilizadas para la realización del sitio {id="technologies-utilisées-pour-la-réalisation-du-site"}
 
@@ -70,19 +74,20 @@ Esta declaración se elaboró el 16 de diciembre de 2026 y se actualizó el 19 d
 
 ### Entorno de pruebas {id="environnement-de-test"}
 
-Las comprobaciones se realizaron con el navegador Chromium 159 en Fedora Linux 45, sin interfaz gráfica y controlado a distancia. Se centraron en el árbol de accesibilidad calculado por el navegador y en la navegación con el teclado. Abarcaron anchuras de pantalla de 1366, 390 y 320 píxeles, así como los modos claro y oscuro.
+Las comprobaciones se realizaron con el navegador Chromium 159 en Fedora Linux 45, sin interfaz gráfica y controlado a distancia. En cada idioma, se centraron en el árbol de accesibilidad calculado por el navegador, la navegación con el teclado, el buscador, el menú de idiomas y las pestañas. Abarcaron anchuras de pantalla de 1366, 390 y 320 píxeles, así como los modos claro y oscuro.
 
 **Límite**: no se han realizado las pruebas de restitución con un lector de pantalla. El RGAA las prevé en sus combinaciones de referencia, como NVDA con Firefox o VoiceOver con Safari. Los criterios que dependen de ellas, en particular los de la temática Scripts, se evaluaron a partir del código y del árbol de accesibilidad.
 
 ### Herramientas para evaluar la accesibilidad {id="outils-pour-évaluer-laccessibilité"}
 
 - El inspector de código y el árbol de accesibilidad de Chromium;
-- scripts de análisis automatizado: contrastes según la fórmula de las WCAG, orden y visibilidad del foco, reajuste a 320 píxeles de ancho, espaciado del texto, validez del código HTML con el analizador html5lib;
-- los diccionarios ortográficos Hunspell de francés e inglés, para localizar los pasajes en inglés cuyo idioma no está indicado. Los pasajes localizados se comprobaron después uno a uno.
+- scripts de análisis automatizado: contrastes según la fórmula de las WCAG, orden y visibilidad del foco, reajuste a 320 píxeles de ancho, espaciado del texto, texto ampliado al 200 %, validez del código HTML con el analizador html5lib;
+- la comparación de imágenes de cada tipo de elemento interactivo, con el foco y sin él;
+- los diccionarios ortográficos Hunspell de los cuatro idiomas, para localizar los pasajes cuyo idioma no está indicado. Los pasajes localizados se comprobaron después uno a uno.
 
 ### Páginas del sitio en las que se ha comprobado la conformidad {id="pages-du-site-ayant-fait-lobjet-de-la-vérification-de-conformité"}
 
-La muestra consta de 18 páginas, en su versión francesa. Las fichas 1.3 y 4.3 se eligieron al azar en la primera auditoría y se conservaron para esta.
+La muestra consta de 72 páginas: las 18 siguientes, en cada uno de los cuatro idiomas. También se analizó automáticamente el código HTML de las 552 páginas del sitio. Las fichas 1.3 y 4.3 se eligieron al azar en la primera auditoría y se conservaron para esta.
 
 1. Página de inicio
 2. [Índice de la documentación](../../../docs/), con el buscador
@@ -123,4 +128,4 @@ Puede:
 
 - Escribir un mensaje al [Défenseur des droits](https://www.defenseurdesdroits.fr/) (la institución francesa de defensa de los derechos, en francés)
 - Contactar con el [delegado del Défenseur des droits en su región](https://www.defenseurdesdroits.fr/carte-des-delegues) (en francés)
-- Enviar una carta por correo postal *(gratuito, sin sello)*: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07
+- Enviar una carta por correo postal *(gratuito, sin sello)*: {{< lang fr >}}Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07{{< /lang >}}

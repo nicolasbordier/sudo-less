@@ -50,7 +50,7 @@ Procurar limitar la captación de nuevos datos para la fase de aprendizaje.
 
 Aplicar los criterios 7.1 y 7.2 para la implantación de caché, de compresión y de política de gestión para los datos de la fase de aprendizaje.
 
-Como subraya el informe de la CNIL «Données, Empreinte et Libertés» (2023), ciertos imperativos de respeto de la vida privada y objetivos de ecodiseño coinciden.
+Como subraya el informe de la CNIL «{{< lang fr >}}Données, Empreinte et Libertés{{< /lang >}}» (2023), ciertos imperativos de respeto de la vida privada y objetivos de ecodiseño coinciden.
 
 {{% /tab %}}
 {{% tab tabName="Medios de prueba o control" id="Moyen de test ou de contrôle" %}}
@@ -125,7 +125,7 @@ El [RIA](https://ria.greenit.fr/) del Collectif GreenIT (en francés), en su fic
 
 Perfiles implicados: Responsable de protección de datos, Data Scientist
 
-El informe que cita el RGESN es el noveno cuaderno «Innovation et prospective» de la CNIL, [**«Données, empreinte et libertés»**](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) (junio de 2023, en francés). Muestra que varios principios del RGPD reducen también la huella: la **minimización** de los datos, la limitación de los **periodos de conservación** y la limitación de las **finalidades**. El **responsable de protección de datos** y el data scientist persiguen aquí, por tanto, el mismo objetivo.
+El informe que cita el RGESN es el noveno cuaderno «Innovation et prospective» de la CNIL, [**«{{< lang fr >}}Données, empreinte et libertés{{< /lang >}}»**](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf) (junio de 2023, en francés). Muestra que varios principios del RGPD reducen también la huella: la **minimización** de los datos, la limitación de los **periodos de conservación** y la limitación de las **finalidades**. El **responsable de protección de datos** y el data scientist persiguen aquí, por tanto, el mismo objetivo.
 
 {{% /tab %}}
 

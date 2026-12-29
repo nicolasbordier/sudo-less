@@ -235,7 +235,7 @@ Three public audio files, from two services, analysed with `ffprobe` on 20 Octob
 
 | File | Codec | Channels | Bitrate | Weight per minute |
 |---|---|---|---:|---:|
-| Column from the France Inter podcast [“Signé Anne Rosencher”](https://radiofrance-podcast.net/podcast09/podcast_34fde451-ca3d-463e-b8b3-fe132776cd78.xml) (3 min 01, episode of 3 July 2026) | AAC | Stereo | 192 kbit/s | 1.46 MB |
+| Column from the France Inter podcast [“{{< lang fr >}}Signé Anne Rosencher{{< /lang >}}”](https://radiofrance-podcast.net/podcast09/podcast_34fde451-ca3d-463e-b8b3-fe132776cd78.xml) (3 min 01, episode of 3 July 2026) | AAC | Stereo | 192 kbit/s | 1.46 MB |
 | Audio version of a 56-min interview on [Framatube](https://framatube.org/) (PeerTube), file for podcasts | AAC | Stereo | 109 kbit/s | 0.83 MB |
 | Same interview, audio version from the HLS player | AAC | Stereo | 129 kbit/s | 0.98 MB |
 

@@ -170,3 +170,49 @@ html {
 [data-dark-mode] .docs-content .main-content a code {
     color: var(--primary-200);
 }
+
+// Cartes entières en lien (critère 10.7) : le lien, en ligne autour d'un bloc, n'avait pas de
+// contour de focus visible. En bloc, il prend la taille de la carte et son contour l'entoure
+.docs-content .liste-cartes > li > a,
+#doc-nav .row > div > a {
+    display: block;
+    height: 100%;
+    border-radius: 0.25rem;
+}
+
+// Blocs de code (critère 10.7) : les navigateurs donnent le focus à ceux qui défilent. Contour
+// blanc à l'intérieur du bloc, car le contour bleu n'avait que 2,1:1 sur son fond bleu nuit
+.highlight pre:focus-visible,
+.highlight pre code:focus-visible {
+    outline-color: #fff !important;
+    outline-offset: -2px;
+}
+
+// Liens du texte (critère 10.6) : soulignés, car leur bleu n'a que 1,6:1 avec le texte voisin et
+// leur graisse est aussi celle des passages en gras. Les cartes et les boutons gardent leur forme
+.docs-content .main-content a:not(.btn, .text-reset, .nav-link):not(:hover) {
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+}
+
+// Étapes numérotées des fiches (critère 9.3), mises en liste ordonnée par le shortcode tab : le
+// numéro est déjà dans le texte, sans la pastille ni le retrait des listes du thème
+.docs-content .main-content ol.etapes {
+    padding-left: 0;
+    line-height: inherit;
+
+    > li {
+        padding-left: 0;
+        margin-bottom: 0;
+
+        &::before {
+            content: none;
+        }
+    }
+}
+
+// Première colonne des tableaux, déclarée en en-têtes de ligne (critère 5.6) : même bordure que
+// les autres cellules
+table tbody th.fw-normal {
+    border-top: 1px solid var(--card-border-color);
+}

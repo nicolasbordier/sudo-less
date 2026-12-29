@@ -85,9 +85,9 @@ Cada página del sitio debe respetar este presupuesto en la primera carga: cach�
 
 | | Presupuesto | Máximo medido | Página más pesada |
 |---|---:|---:|---|
-| Peso transferido | 100 KB | 77 KB | [Declaración de ecodiseño](../declaration-ecoconception/), versiones española y alemana |
+| Peso transferido | 100 KB | 78 KB | [Declaración de ecodiseño](../declaration-ecoconception/), versión alemana |
 | Peticiones | 10 | 7 | Todas las páginas, salvo la página de error |
-| Elementos del DOM | 1500 | 1170 | [Todas las herramientas](../../outils/tous-les-outils/), versión inglesa |
+| Elementos del DOM | 1500 | 1178 | [Ficha 6.5](../../rgesn/frontend/6-5_chargement-ressources/), versión alemana |
 
 Medido el 29 de diciembre de 2026 en Chromium 159 en las 552 páginas del sitio, en francés, inglés, español y alemán, páginas de error incluidas, a 1366 × 768 y 390 × 844 píxeles: todas respetan el presupuesto. El DOM cuenta todas las etiquetas de la página, incluidas las de las imágenes SVG.
 
@@ -95,6 +95,6 @@ El presupuesto se comprueba en cada publicación, antes de la puesta en línea: 
 
 A 512 kbit/s, la velocidad probada para el criterio 2.3, 100 KB se transfieren en 1,6 segundos aproximadamente.
 
-El presupuesto se refiere a la carga de la página. No incluye la búsqueda: al empezar a escribir, esta descarga su biblioteca y su índice, en 2 peticiones y 417 KB (423 KB en francés), un peso que se anuncia en cuanto se abre (criterio 4.12).
+El presupuesto se refiere a la carga de la página. No incluye la búsqueda: al empezar a escribir, esta descarga su biblioteca y su índice, en 2 peticiones y 418 KB (423 KB en francés), un peso que se anuncia en cuanto se abre (criterio 4.12).
 
 Con la caché, pasar de una página a otra solo descarga el HTML: 1 petición y 24 KB como máximo. Una página que se vuelve a ver antes de 10 minutos no requiere ninguna petición; pasado ese plazo, el navegador vuelve a validar sus 7 archivos sin descargarlos de nuevo (criterio 6.2).

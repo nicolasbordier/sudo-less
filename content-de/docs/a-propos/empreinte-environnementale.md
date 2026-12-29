@@ -83,9 +83,9 @@ Jede Seite der Website muss dieses Budget beim ersten Laden einhalten: Cache dea
 
 | | Budget | Gemessenes Maximum | Schwerste Seite |
 |---|---:|---:|---|
-| Übertragenes Gewicht | 100 KB | 77 KB | [Ökodesign-Erklärung](../declaration-ecoconception/), spanische und deutsche Version |
+| Übertragenes Gewicht | 100 KB | 78 KB | [Ökodesign-Erklärung](../declaration-ecoconception/), deutsche Version |
 | Anfragen | 10 | 7 | Alle Seiten außer der Fehlerseite |
-| DOM-Elemente | 1500 | 1170 | [Alle Werkzeuge](../../outils/tous-les-outils/), englische Version |
+| DOM-Elemente | 1500 | 1178 | [Merkblatt 6.5](../../rgesn/frontend/6-5_chargement-ressources/), deutsche Version |
 
 Gemessen am 29. Dezember 2026 in Chromium 159 auf den 552 Seiten der Website, auf Französisch, Englisch, Spanisch und Deutsch, einschließlich der Fehlerseiten, bei 1366 × 768 und 390 × 844 Pixeln: Alle halten das Budget ein. Das DOM zählt alle Tags der Seite, einschließlich derer der SVG-Bilder.
 

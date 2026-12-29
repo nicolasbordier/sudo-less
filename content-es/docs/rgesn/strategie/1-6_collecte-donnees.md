@@ -41,7 +41,7 @@ Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no ofi
 
 Esta práctica busca fomentar una recogida de datos responsable y razonada, como complemento de las obligaciones legales de minimización previstas por el Reglamento General de Protección de Datos (RGPD) en lo que respecta a los datos personales.
 
-Como subraya el informe de la CNIL «[Données, Empreinte et Libertés](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf)» (2023, en francés), algunos imperativos de respeto de la privacidad y los objetivos de ecodiseño coinciden.
+Como subraya el informe de la CNIL «[{{< lang fr >}}Données, Empreinte et Libertés{{< /lang >}}](https://www.cnil.fr/sites/cnil/files/2023-07/cnil_cahier_ip9_0.pdf)» (2023, en francés), algunos imperativos de respeto de la privacidad y los objetivos de ecodiseño coinciden.
 
 Se tratará, por tanto, de **reducir la cantidad de datos recopilados**, tratados y almacenados por el servicio, incluidos los **datos no personales y los metadatos**, para optimizar el uso de los recursos informáticos. Para limitar la elaboración de perfiles de los usuarios, que consume recursos, el criterio busca también **restringir la recogida y el tratamiento de metadatos con fines de rastreo**.
 
@@ -164,12 +164,12 @@ El criterio 1.6 del RGESN se hace eco de la [recomendación n.º 1 de la familia
 
 Perfiles implicados: Responsable jurídico
 
-El [Cahier IP n.º 9 «Données, empreinte et libertés»](https://linc.cnil.fr/cahier-ip9-donnees-empreinte-et-libertes) (LINC - CNIL, 2023, en francés), ya citado en la ficha RGESN de este criterio, documenta en detalle dónde coinciden —y dónde **se oponen**— la protección de datos y la sobriedad digital:
+El [Cahier IP n.º 9 «{{< lang fr >}}Données, empreinte et libertés{{< /lang >}}»](https://linc.cnil.fr/cahier-ip9-donnees-empreinte-et-libertes) (LINC - CNIL, 2023, en francés), ya citado en la ficha RGESN de este criterio, documenta en detalle dónde coinciden —y dónde **se oponen**— la protección de datos y la sobriedad digital:
 
 - **Convergencias**: la minimización de los datos, la limitación del periodo de conservación y la limitación de las finalidades (ya impuestas por el RGPD) coinciden directamente con los objetivos de sobriedad digital: es una forma de «higiene digital» común a ambos retos.
 - **Tensiones**: por el contrario, algunas obligaciones de protección de datos **aumentan** la huella ambiental de los tratamientos; el recurso a la criptografía para proteger los datos personales es el ejemplo mejor documentado en el cuaderno. La protección de datos y el ecodiseño no siempre van, por tanto, en la misma dirección, y puede ser necesario un arbitraje explícito.
 
-La guía práctica de la CNIL [Minimiser les données collectées](https://www.cnil.fr/fr/minimiser-les-donnees-collectees) (en francés) completa este marco con preguntas operativas directamente aplicables a este criterio: ¿es necesario este dato para *todas* las categorías de usuarios o solo para algunas? ¿Se puede reducir su granularidad (p. ej., año de nacimiento en lugar de fecha completa) sin perjudicar la funcionalidad? ¿Existe un sistema de eliminación automática al final del periodo de conservación?
+La guía práctica de la CNIL [{{< lang fr >}}Minimiser les données collectées{{< /lang >}}](https://www.cnil.fr/fr/minimiser-les-donnees-collectees) (en francés) completa este marco con preguntas operativas directamente aplicables a este criterio: ¿es necesario este dato para *todas* las categorías de usuarios o solo para algunas? ¿Se puede reducir su granularidad (p. ej., año de nacimiento en lugar de fecha completa) sin perjudicar la funcionalidad? ¿Existe un sistema de eliminación automática al final del periodo de conservación?
 
 {{% /tab %}}
 

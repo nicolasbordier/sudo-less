@@ -11,6 +11,8 @@
     other = "Documentación"
 [sitemap]
     other = "Mapa del sitio"
+[menu]
+    other = "Menú"
 [main_menu]
     other = "Menú principal"
 [docs_menu]
@@ -51,11 +53,11 @@
 [langue_de]
     other = "alemán"
 
-# accessibility : la version espagnole n'a pas été auditée, elle n'affiche donc pas l'état de conformité
+# accessibility : mention obligatoire du RGAA, à mettre à jour avec l'état de conformité de la déclaration
 [open_source]
     other = "Código abierto"
 [accessibility]
-    other = "Declaración de accesibilidad"
+    other = "Accesibilidad: totalmente conforme"
 [ecodesigned]
     other = "Ecodiseñado"
 

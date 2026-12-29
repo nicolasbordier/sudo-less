@@ -50,7 +50,7 @@ Faire le choix de la frugalité en privilégiant des méthodes simples, comme un
 
 Vérifier la consommation énergétique et en ressources matérielles de la méthode d'entraînement utilisée par le service numérique : cette dernière doit être testée ou reconnue comme pauvre en consommation d'énergie et de ressources.
 
-Si le service ne repose pas sur des méthodes de régression ou autres méthodes peu coûteuses (low-complex, low-cost), justifier dans la déclaration d'écoconception du service le besoin de méthodes plus consommatrices par une référence à un état de l'art précisant la nécessité de méthodes plus complexes pour le cas d'usage cible.
+Si le service ne repose pas sur des méthodes de régression ou autres méthodes peu coûteuses ({{< lang en >}}low-complex, low-cost{{< /lang >}}), justifier dans la déclaration d'écoconception du service le besoin de méthodes plus consommatrices par une référence à un état de l'art précisant la nécessité de méthodes plus complexes pour le cas d'usage cible.
 
 Le critère est validé si le choix de la méthode d'apprentissage est l'alternative la plus sobre disponible selon l'état de l'art et les caractéristiques du service, et que ces choix sont documentés dans la déclaration d'écoconception associée ainsi qu'auditables par un tiers.
 

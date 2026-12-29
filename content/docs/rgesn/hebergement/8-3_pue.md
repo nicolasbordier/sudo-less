@@ -49,12 +49,12 @@ Sélectionner un hébergeur qui indique son PUE et la stratégie mise en œuvre 
 
 Le PUE est un indicateur d'efficacité énergétique qui consiste en un ratio entre l'énergie totale consommée par l'ensemble du centre d'exploitation (avec entre autres, le refroidissement, le traitement d'air, les onduleurs...) et la partie qui est effectivement consommée par les systèmes informatiques que ce centre exploite (serveurs, stockage, réseau). Un PUE proche de 1 indique une excellente performance énergétique du centre de données. Généralement, il est constaté un PUE à 1,1 pour les hyperscalers et de 2 pour les plus anciens centres de données. Cependant, améliorer cet indicateur peut dégrader d'autres indicateurs, sans que cela ne réduise ni l'impact global, ni la consommation d'énergie ; d'où l'intérêt de suivre plusieurs indicateurs (consommation d'énergie, consommation d'eau, politique de gestion du matériel, etc. Voir critère 8.1.).
 
-À noter : Les centres de données les plus récents n'ont pas encore le taux de remplissage suffisant pour que le PUE réel soit l'indicateur approprié. Ainsi, en dessous de deux ans d'activité, le PUE by design est un meilleur indicateur auquel se référer, mais dans ce cas uniquement pour éviter les risques d'obsolescence.
+À noter : Les centres de données les plus récents n'ont pas encore le taux de remplissage suffisant pour que le PUE réel soit l'indicateur approprié. Ainsi, en dessous de deux ans d'activité, le PUE {{< lang en >}}by design{{< /lang >}} est un meilleur indicateur auquel se référer, mais dans ce cas uniquement pour éviter les risques d'obsolescence.
 
 {{% /tab %}}
 {{% tab tabName="Moyen de test ou de contrôle" %}}
 
-Quel est le PUE de l'hébergeur du service numérique ? Vérifier la publication de cet indicateur de performance énergétique par l'hébergeur du service numérique. Pour valider le critère, il faut choisir un hébergeur avec un PUE inférieur à 1,5 en réel (ou un PUE by design inférieur ou égal à 1,3 si les installations de l'hébergeur sont entrées en activité depuis moins de deux ans – en conséquence, le critère devra être réévalué passé ce délai de deux ans d'activité des installations).
+Quel est le PUE de l'hébergeur du service numérique ? Vérifier la publication de cet indicateur de performance énergétique par l'hébergeur du service numérique. Pour valider le critère, il faut choisir un hébergeur avec un PUE inférieur à 1,5 en réel (ou un PUE {{< lang en >}}by design{{< /lang >}} inférieur ou égal à 1,3 si les installations de l'hébergeur sont entrées en activité depuis moins de deux ans – en conséquence, le critère devra être réévalué passé ce délai de deux ans d'activité des installations).
 
 Si possible, fournir un lien ou justificatif incluant le PUE de l'hébergement dans la déclaration d'écoconception du service.
 

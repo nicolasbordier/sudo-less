@@ -50,12 +50,12 @@ Einen Hosting-Anbieter auswählen, der seinen PUE und die Strategie zu dessen Ve
 
 Der PUE ist ein Indikator für Energieeffizienz, der aus dem Verhältnis zwischen der vom gesamten Betriebszentrum verbrauchten Energie (unter anderem mit Kühlung, Luftaufbereitung, USV-Anlagen …) und dem Teil besteht, den die von diesem Zentrum betriebenen IT-Systeme tatsächlich verbrauchen (Server, Speicher, Netz). Ein PUE nahe 1 zeigt eine ausgezeichnete Energieeffizienz des Rechenzentrums an. Im Allgemeinen wird bei Hyperscalern ein PUE von 1,1 und bei den ältesten Rechenzentren von 2 festgestellt. Die Verbesserung dieses Indikators kann jedoch andere Indikatoren verschlechtern, ohne dass dies die Gesamtauswirkungen oder den Energieverbrauch verringert; daher ist es sinnvoll, mehrere Indikatoren zu verfolgen (Energieverbrauch, Wasserverbrauch, Regeln für die Verwaltung der Hardware usw. Siehe Kriterium 8.1.).
 
-Hinweis: Die neuesten Rechenzentren sind noch nicht ausreichend ausgelastet, damit der tatsächliche PUE der geeignete Indikator ist. Bei einer Betriebsdauer von weniger als zwei Jahren ist der PUE by design daher ein besserer Bezugsindikator, aber in diesem Fall nur, um Obsoleszenzrisiken zu vermeiden.
+Hinweis: Die neuesten Rechenzentren sind noch nicht ausreichend ausgelastet, damit der tatsächliche PUE der geeignete Indikator ist. Bei einer Betriebsdauer von weniger als zwei Jahren ist der PUE {{< lang en >}}by design{{< /lang >}} daher ein besserer Bezugsindikator, aber in diesem Fall nur, um Obsoleszenzrisiken zu vermeiden.
 
 {{% /tab %}}
 {{% tab tabName="Prüfung oder Kontrolle" id="Moyen de test ou de contrôle" %}}
 
-Wie hoch ist der PUE des Hosting-Anbieters des digitalen Dienstes? Prüfen, ob der Hosting-Anbieter des digitalen Dienstes diesen Indikator der Energieeffizienz veröffentlicht. Um das Kriterium zu erfüllen, muss ein Hosting-Anbieter mit einem tatsächlichen PUE unter 1,5 gewählt werden (oder mit einem PUE by design von höchstens 1,3, wenn die Anlagen des Hosting-Anbieters seit weniger als zwei Jahren in Betrieb sind – folglich ist das Kriterium nach Ablauf dieser zwei Betriebsjahre der Anlagen neu zu bewerten).
+Wie hoch ist der PUE des Hosting-Anbieters des digitalen Dienstes? Prüfen, ob der Hosting-Anbieter des digitalen Dienstes diesen Indikator der Energieeffizienz veröffentlicht. Um das Kriterium zu erfüllen, muss ein Hosting-Anbieter mit einem tatsächlichen PUE unter 1,5 gewählt werden (oder mit einem PUE {{< lang en >}}by design{{< /lang >}} von höchstens 1,3, wenn die Anlagen des Hosting-Anbieters seit weniger als zwei Jahren in Betrieb sind – folglich ist das Kriterium nach Ablauf dieser zwei Betriebsjahre der Anlagen neu zu bewerten).
 
 Wenn möglich, in der Ökodesign-Erklärung des Dienstes einen Link oder Nachweis mit dem PUE des Hostings angeben.
 

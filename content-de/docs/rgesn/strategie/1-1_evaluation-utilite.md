@@ -175,7 +175,7 @@ Betroffene Rollen: Projektleitung, Leitung CSR/digitale Nachhaltigkeit
 
 Der Wirkungsbaum muss auch drei indirekte Effekte zeigen, die Gauthier Roussilhe von den Rebound-Effekten unterscheidet ([„Die indirekten Umweltauswirkungen der Digitalisierung“](https://gauthierroussilhe.com/en/articles/comprendre-et-estimer-les-effets-indirects-de-la-numerisation), 2022): die **Effizienz** (der Dienst optimiert einen bestehenden Prozess), die **Substitution** (er ersetzt ein aufwendigeres Produkt oder einen aufwendigeren Dienst) und die **Induktion** (er zieht weiteren Verbrauch nach sich, wie ein Drucker den von Papier und Tinte).
 
-Um Rebound-Effekte zu erkennen, unterscheidet der Bericht [„Au-delà des chiffres“ von GreenIT.fr (auf Französisch, PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) drei Ebenen:
+Um Rebound-Effekte zu erkennen, unterscheidet der Bericht [„{{< lang fr >}}Au-delà des chiffres{{< /lang >}}“ von GreenIT.fr (auf Französisch, PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) drei Ebenen:
 
 - **direkt**: Der Dienst kostet weniger Geld oder Zeit und wird deshalb häufiger genutzt; so hat der Anstieg des Mobilfunkverkehrs die Effizienzgewinne von 3G gegenüber 2G zunichtegemacht;
 - **indirekt**: Die gesparte Zeit oder das gesparte Geld fließt in einen anderen, umweltschädlicheren Konsum;

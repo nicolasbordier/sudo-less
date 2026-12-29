@@ -1,0 +1,4 @@
+{{- /* sudo-less : copie de partials/docs/toc-mobile.html du thème Lotus Docs v0.3.0 (licence MIT).
+       Zone de navigation nommée, comme celle du sommaire de côté (critère RGAA 12.6). */ -}}
+{{ $toc := .TableOfContents }}
+{{ replaceRE "<ul>" "<ul class=\"dropdown-menu\">" (replaceRE "<nav id=\"TableOfContents\">" (printf "<nav id=\"toc-mobile\" aria-label=\"%s\">" (i18n "on_this_page")) $toc) 1 | safeHTML }}

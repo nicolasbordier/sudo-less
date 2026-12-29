@@ -4,8 +4,8 @@ title: "Contribuir"
 description: "Cómo contribuir a sudo-less.dev: informar de un error, proponer un caso práctico o una herramienta, mejorar una ficha."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -24,7 +24,7 @@ La persona que mantiene el proyecto revisa cada contribución antes de integrarl
 
 - **el contenido**: las fuentes se citan y se fechan; cada medición indica su fecha, su herramienta y sus condiciones; los ejemplos medidos se refieren a servicios externos, no a este sitio; una ficha se lee en 10 minutos como máximo;
 - **el código**: ningún servicio de terceros, fuente tipográfica ni biblioteca nuevos sin justificación; se comparan el peso y el número de peticiones de las páginas afectadas antes y después del cambio; un recurso solo se carga si sirve para algo;
-- **la accesibilidad**: las citas se escriben entre comillas «», que la publicación convierte en citas HTML; en las páginas en francés, los pasajes en inglés, citas incluidas, se rodean con el shortcode `{{</* lang en */>}}…{{</* /lang */>}}`, para que un lector de pantalla los pronuncie en inglés; los nombres propios, como los de las herramientas, no lo necesitan.
+- **la accesibilidad**: las citas se escriben entre comillas «», que la publicación convierte en citas HTML; en las páginas en francés, los pasajes en inglés, citas incluidas, se rodean con el shortcode `{{</* lang en */>}}…{{</* /lang */>}}`, para que un lector de pantalla los pronuncie en inglés; los nombres propios, como los de las herramientas, no lo necesitan. En una página traducida, los títulos que se dejan en francés se rodean con `{{</* lang fr */>}}…{{</* /lang */>}}`. Los pasos numerados de una ficha empiezan por `**1. …**`, `**2. …**`: la publicación los convierte en una lista. La primera columna de una tabla nombra lo que describe cada fila, porque sirve de encabezado de fila.
 
 Una funcionalidad nueva pasa también por la [revisión de diseño](../revue-conception/), que describe sus consecuencias ambientales antes de desarrollarla.
 

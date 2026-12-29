@@ -11,6 +11,8 @@
     other = "Dokumentation"
 [sitemap]
     other = "Sitemap"
+[menu]
+    other = "Menü"
 [main_menu]
     other = "Hauptmenü"
 [docs_menu]
@@ -51,11 +53,11 @@
 [langue_de]
     other = "Deutsch"
 
-# accessibility : la version allemande n'a pas été auditée, elle n'affiche donc pas l'état de conformité
+# accessibility : mention obligatoire du RGAA, à mettre à jour avec l'état de conformité de la déclaration
 [open_source]
     other = "Open Source"
 [accessibility]
-    other = "Erklärung zur Barrierefreiheit"
+    other = "Barrierefreiheit: vollständig konform"
 [ecodesigned]
     other = "Ökodesign"
 

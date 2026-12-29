@@ -51,7 +51,7 @@ Seleccionar un proveedor de alojamiento que haya asumido compromisos de recupera
 
 El criterio se valida si el proveedor de alojamiento ha implantado iniciativas que garantizan la recuperación y la reutilización del calor residual que genera su instalación, y estas se documentan en la declaración de ecodiseño del servicio digital. Para la validación del criterio, es necesario que el balance ambiental global de la reutilización del calor producido sea positivo, teniendo en cuenta la inversión inicial para la construcción o la adaptación de las instalaciones.
 
-De forma alternativa, el criterio puede validarse si el centro de datos utilizado para el servicio tiene un PUE inferior a 1,3 en valor real (o un PUE by design inferior o igual a 1,2 si las instalaciones del proveedor de alojamiento entraron en actividad hace menos de dos años; el criterio debe, por tanto, volver a evaluarse pasado este plazo de dos años de actividad de las instalaciones). Un centro de datos con un PUE bajo, aunque energéticamente eficiente, puede hacer imposible o complicada esta reutilización del calor residual.
+De forma alternativa, el criterio puede validarse si el centro de datos utilizado para el servicio tiene un PUE inferior a 1,3 en valor real (o un PUE {{< lang en >}}by design{{< /lang >}} inferior o igual a 1,2 si las instalaciones del proveedor de alojamiento entraron en actividad hace menos de dos años; el criterio debe, por tanto, volver a evaluarse pasado este plazo de dos años de actividad de las instalaciones). Un centro de datos con un PUE bajo, aunque energéticamente eficiente, puede hacer imposible o complicada esta reutilización del calor residual.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -48,7 +48,7 @@ Identificar los recursos necesarios y asociarles exigencias ambientales. El alca
 
 Consultar los siguientes documentos:
 
-- Guide pratique pour des achats numériques responsables (guía práctica francesa de compras digitales responsables, PDF, 2 MB);
+- {{< lang fr >}}Guide pratique pour des achats numériques responsables{{< /lang >}} (guía práctica francesa de compras digitales responsables, PDF, 2 MB);
 - ISO 20400, Compras sostenibles. Directrices, norma internacional publicada en abril de 2017 por la ISO, que da recomendaciones para alcanzar objetivos de responsabilidad social a lo largo de toda la cadena de suministro.
 
 {{% /tab %}}
@@ -56,7 +56,7 @@ Consultar los siguientes documentos:
 
 El criterio se valida si las características ambientales de los proveedores para el diseño del servicio digital se tienen en cuenta en la política de compras o de colaboración del servicio, con vistas a los impactos ambientales asociados, y se documentan en la declaración de ecodiseño.
 
-Podrán considerarse, en particular, las recomendaciones de la Guide pratique pour des achats numériques responsables y/o la norma ISO 20400.
+Podrán considerarse, en particular, las recomendaciones de la {{< lang fr >}}Guide pratique pour des achats numériques responsables{{< /lang >}} y/o la norma ISO 20400.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -113,10 +113,10 @@ Perfiles implicados: Responsable de alianzas, Responsable del proyecto
 
 El texto del criterio remite explícitamente a dos recursos:
 
-- la [Guide pratique pour des achats numériques responsables](https://ecoresponsable.numerique.gouv.fr/publications/guide-pratique-achats-numeriques-responsables/) (en francés; Dirección de Compras del Estado, INR, Ministerio de Transición Ecológica, DINUM), que ofrece fichas prácticas por segmento de compra (material ofimático, soluciones de impresión, redes y telecomunicaciones, infraestructuras y nube, servicios intelectuales, software) directamente trasladables a cláusulas de licitación;
+- la [{{< lang fr >}}Guide pratique pour des achats numériques responsables{{< /lang >}}](https://ecoresponsable.numerique.gouv.fr/publications/guide-pratique-achats-numeriques-responsables/) (en francés; Dirección de Compras del Estado, INR, Ministerio de Transición Ecológica, DINUM), que ofrece fichas prácticas por segmento de compra (material ofimático, soluciones de impresión, redes y telecomunicaciones, infraestructuras y nube, servicios intelectuales, software) directamente trasladables a cláusulas de licitación;
 - la norma [ISO 20400 «Compras sostenibles. Directrices»](https://www.iso.org/standard/63026.html) (2017), norma de referencia no certificable que estructura una política de compras que integra las cuestiones ambientales, sociales y económicas a lo largo de toda la cadena de suministro.
 
-**Para un comprador público francés, ya no es opcional.** El artículo 35 de la ley francesa Climat et résilience se aplica desde el 21 de agosto de 2026 (decreto n.º 2022-767 del 2 de mayo de 2022). Impone al menos un criterio de adjudicación que tenga en cuenta las características ambientales de la oferta (artículo L2152-7 del código francés de contratación pública). Solo quedan excluidos los contratos de defensa o de seguridad. La [ficha de la dirección de asuntos jurídicos del Ministerio de Economía francés](https://www.economie.gouv.fr/files/files/directions_services/daj/media-document/Fiches_oui_non_article_35_loi_climat_resilience.pdf) (en francés) pide «vincular las exigencias a las prestaciones o a sus condiciones de ejecución, y no a la política general de la empresa». El tribunal administrativo de Caen lo recordó respecto a un criterio ambiental (3 de agosto de 2026, n.º 2602552). Las preguntas de la ficha P2i que se presenta a continuación se prestan a ello.
+**Para un comprador público francés, ya no es opcional.** El artículo 35 de la ley francesa {{< lang fr >}}Climat et résilience{{< /lang >}} se aplica desde el 21 de agosto de 2026 (decreto n.º 2022-767 del 2 de mayo de 2022). Impone al menos un criterio de adjudicación que tenga en cuenta las características ambientales de la oferta (artículo L2152-7 del código francés de contratación pública). Solo quedan excluidos los contratos de defensa o de seguridad. La [ficha de la dirección de asuntos jurídicos del Ministerio de Economía francés](https://www.economie.gouv.fr/files/files/directions_services/daj/media-document/Fiches_oui_non_article_35_loi_climat_resilience.pdf) (en francés) pide «vincular las exigencias a las prestaciones o a sus condiciones de ejecución, y no a la política general de la empresa». El tribunal administrativo de Caen lo recordó respecto a un criterio ambiental (3 de agosto de 2026, n.º 2602552). Las preguntas de la ficha P2i que se presenta a continuación se prestan a ello.
 
 Para un servicio digital, la ficha [«Prestations Intellectuelles (P2i)»](https://ecoresponsable.numerique.gouv.fr/publications/guide-pratique-achats-numeriques-responsables/fiches-pratiques/prestations-intellectuelles/) (en francés, servicios intelectuales) es la más directamente aplicable: cubre las prestaciones de desarrollo y de TMA (mantenimiento externalizado de aplicaciones), exactamente el tipo de proveedor al que se refiere el [caso práctico de FACE](#plus-loin-retours-dexperience). Propone un método en cuatro tiempos (normativa existente, consulta previa a los operadores económicos, ejemplos de cláusulas adaptables, ejemplo de cuestionario) y aporta preguntas tipo directamente reutilizables en una licitación, por ejemplo: «¿Están formados en las buenas prácticas de diseño responsable de servicios digitales los empleados asignados a la realización de las prestaciones?» o «¿Aplica buenas prácticas que permitan garantizar un diseño responsable de los servicios digitales objeto del proyecto de compra?».
 

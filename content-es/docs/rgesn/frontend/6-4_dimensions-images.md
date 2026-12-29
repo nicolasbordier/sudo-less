@@ -109,7 +109,7 @@ La condición `(min-resolution: 3dppx) 67vw` limita las pantallas de densidad 3 
 **5. Redimensionar al subirlas las imágenes de los colaboradores**, **sustituyendo el original**: si no, sigue siendo la versión más grande del `srcset`, y las pantallas más densas lo reciben.
 
 - **WordPress** solo reduce las imágenes de más de 2560 píxeles ([filtro `big_image_size_threshold`](https://developer.wordpress.org/reference/hooks/big_image_size_threshold/)). El umbral se baja en el tema: `add_filter( 'big_image_size_threshold', fn() => 1920 );`
-- **Drupal** ofrece unas «Maximum image dimensions» en los ajustes de cada campo de imagen, vacías por defecto.
+- **Drupal** ofrece unas «{{< lang en >}}Maximum image dimensions{{< /lang >}}» en los ajustes de cada campo de imagen, vacías por defecto.
 - **Sin CMS**, ImageMagick al guardar la imagen: `magick envio.jpg -auto-orient -resize '1920x1920>' -quality 82 imagen.jpg` (el sufijo `>` solo reduce las imágenes más grandes).
 
 **6. Controlar en tres contextos de visualización** con la emulación de las herramientas de desarrollo: ordenador de densidad 1 (1366 × 768), ordenador de densidad 2 (1440 × 900) y smartphone de densidad 3 (390 × 844). Desplazar toda la página y pegar después este script en la consola. Vuelve a cargar cada imagen para leer el ancho real del archivo y lo compara con su ancho útil:
@@ -219,7 +219,7 @@ La [Guía de ecodiseño de servicios digitales](https://designersethiques.org/en
 - **la versión móvil depende de la densidad de la pantalla.** Un smartphone de 375 píxeles de ancho y densidad 3 muestra 1125 píxeles físicos: una versión móvil de 375 píxeles se vería borrosa;
 - **el ejemplo de código es de dirección artística.** `<picture>` con condiciones `media` impone una versión según el ancho de la pantalla, sin tener en cuenta su densidad. Es la técnica para un **encuadre** diferente; para la misma imagen en varios tamaños, `srcset` y `sizes` dejan elegir al navegador.
 
-La guía remite también a [«La petite clinique des images responsives»](https://nicolas-hoizey.com/talks/2018/10/06/la-petite-clinique-des-images-responsives/) (en francés), de Nicolas Hoizey, que pasa revista a los errores habituales.
+La guía remite también a [«{{< lang fr >}}La petite clinique des images responsives{{< /lang >}}»](https://nicolas-hoizey.com/talks/2018/10/06/la-petite-clinique-des-images-responsives/) (en francés), de Nicolas Hoizey, que pasa revista a los errores habituales.
 
 {{% /tab %}}
 

@@ -85,9 +85,9 @@ Each page of the site must meet this budget on first load: cache disabled, page 
 
 | | Budget | Maximum measured | Heaviest page |
 |---|---:|---:|---|
-| Weight transferred | 100 KB | 77 KB | [Ecodesign declaration](../declaration-ecoconception/), Spanish and German versions |
+| Weight transferred | 100 KB | 78 KB | [Ecodesign declaration](../declaration-ecoconception/), German version |
 | Requests | 10 | 7 | All pages, except the error page |
-| DOM elements | 1,500 | 1,170 | [All tools](../../outils/tous-les-outils/), English version |
+| DOM elements | 1,500 | 1,178 | [Factsheet 6.5](../../rgesn/frontend/6-5_chargement-ressources/), German version |
 
 Measured on 29 December 2026 in Chromium 159 on the site's 552 pages, in French, English, Spanish and German, including the error pages, at 1,366 × 768 and 390 × 844 pixels: all of them meet the budget. The DOM counts all the tags on the page, including those of SVG images.
 

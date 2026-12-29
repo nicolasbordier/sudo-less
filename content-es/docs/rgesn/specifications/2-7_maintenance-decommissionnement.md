@@ -103,7 +103,7 @@ Para los datos no personales, la publicación en **open data** coincide con la l
 
 Para el **hardware** liberado (reutilización, reacondicionamiento, reciclaje), la página [Herramientas > Fin de vida](../../../outils/par-phase-projet/fin-de-vie/) da los canales, entre ellos la red francesa [Ordi3.0](https://www.ordi3-0.fr/) y los sistemas operativos móviles libres.
 
-Para el cierre en sí, el folleto [«Je code : les bonnes pratiques en écoconception de service numérique à destination des développeurs de logiciels»](https://hal.science/hal-03009741) (en francés; EcoInfo y red DevLOG, versión 6, febrero de 2026, CC BY-SA 4.0) propone una lista de control para no dejar ni software ni datos «zombis». Esta es una adaptación:
+Para el cierre en sí, el folleto [«{{< lang fr >}}Je code : les bonnes pratiques en écoconception de service numérique à destination des développeurs de logiciels{{< /lang >}}»](https://hal.science/hal-03009741) (en francés; EcoInfo y red DevLOG, versión 6, febrero de 2026, CC BY-SA 4.0) propone una lista de control para no dejar ni software ni datos «zombis». Esta es una adaptación:
 
 1. **Avisar a los usuarios** y comprobar que el cierre no los empuja hacia una solución que consuma más energía.
 2. **Archivar lo que deba archivarse**: el código en [Software Heritage](https://www.softwareheritage.org/), y en un almacenamiento en frío los datos que tengan un valor o una obligación legal.

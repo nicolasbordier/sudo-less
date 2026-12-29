@@ -3,12 +3,14 @@
        La balise <table> reste nue quand le tableau n'a pas d'attribut : le shortcode « table »
        du thème la remplace telle quelle pour y ajouter ses classes.
 
-       En-têtes (critère RGAA 5.6) : la première colonne est déclarée comme en-têtes de ligne
-       (<th scope="row">) dans trois cas :
+       En-têtes (critère RGAA 5.6) : la première colonne nomme ce que décrit chaque ligne, elle est
+       donc toujours déclarée comme en-têtes de ligne (<th scope="row">), sauf ses cellules vides et
+       les tableaux d'une seule colonne. Ces en-têtes sont en gras dans trois cas :
        - la ligne d'en-tête est vide (tableau clé/valeur, comme le tableau du critère des fiches) :
          elle n'est alors pas rendue ;
        - seule sa première cellule est vide (tableau à double entrée) ;
-       - toutes les cellules de la première colonne commencent par du gras, sur au moins deux lignes. */ -}}
+       - toutes les cellules de la première colonne commencent par du gras, sur au moins deux lignes.
+       Dans les autres tableaux, la classe fw-normal leur garde l'apparence d'une cellule simple. */ -}}
 {{- $headTexts := slice }}
 {{- range .THead }}{{ range . }}{{ $headTexts = $headTexts | append (trim .Text " ") }}{{ end }}{{ end }}
 {{- $emptyHead := true }}
@@ -19,7 +21,8 @@
   {{- $first := index . 0 }}
   {{- if not (hasPrefix (trim $first.Text " ") "<strong>") }}{{ $boldFirst = false }}{{ end }}
 {{- end }}
-{{- $rowHeaders := or $emptyHead $cornerEmpty $boldFirst }}
+{{- $boldHeaders := or $emptyHead $cornerEmpty $boldFirst }}
+{{- $rowHeaders := or $boldHeaders (gt (len $headTexts) 1) }}
 <div style="overflow-x: auto">
 <table
   {{- range $k, $v := .Attributes }}
@@ -55,8 +58,8 @@
         {{- range $i, $c := . }}
           {{- $style := "" }}
           {{- with $c.Alignment }}{{ $style = printf " style=%q" (printf "text-align: %s" .) }}{{ end }}
-          {{- if and $rowHeaders (eq $i 0) }}
-          <th scope="row"{{ $style | safeHTMLAttr }}>{{- $c.Text -}}</th>
+          {{- if and $rowHeaders (eq $i 0) (or $boldHeaders (trim $c.Text " ")) }}
+          <th scope="row"{{ if not $boldHeaders }} class="fw-normal"{{ end }}{{ $style | safeHTMLAttr }}>{{- $c.Text -}}</th>
           {{- else }}
           <td{{ $style | safeHTMLAttr }}>{{- $c.Text -}}</td>
           {{- end }}

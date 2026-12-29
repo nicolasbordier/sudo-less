@@ -10,6 +10,8 @@
     other = "Documentation"
 [sitemap]
     other = "Plan du site"
+[menu]
+    other = "Menu"
 [main_menu]
     other = "Menu principal"
 [docs_menu]

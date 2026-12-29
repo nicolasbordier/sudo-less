@@ -109,7 +109,7 @@ Die Bedingung `(min-resolution: 3dppx) 67vw` begrenzt Bildschirme mit Dichte 3 a
 **5. Die Bilder der Beitragenden beim Hochladen verkleinern** und dabei **das Original ersetzen**: Sonst bleibt es die größte Version im `srcset`, und die dichtesten Bildschirme erhalten es.
 
 - **WordPress** verkleinert nur Bilder über 2560 Pixel ([Filter `big_image_size_threshold`](https://developer.wordpress.org/reference/hooks/big_image_size_threshold/)). Der Schwellenwert lässt sich im Theme senken: `add_filter( 'big_image_size_threshold', fn() => 1920 );`
-- **Drupal** bietet in den Einstellungen jedes Bildfelds „Maximum image dimensions“ an, standardmäßig leer.
+- **Drupal** bietet in den Einstellungen jedes Bildfelds „{{< lang en >}}Maximum image dimensions{{< /lang >}}“ an, standardmäßig leer.
 - **Ohne CMS** ImageMagick beim Speichern: `magick upload.jpg -auto-orient -resize '1920x1920>' -quality 82 image.jpg` (das Suffix `>` verkleinert nur größere Bilder).
 
 **6. In drei Anzeigekontexten kontrollieren**, mit der Emulation der Entwicklerwerkzeuge: Computer mit Dichte 1 (1366 × 768), Computer mit Dichte 2 (1440 × 900) und Smartphone mit Dichte 3 (390 × 844). Die ganze Seite scrollen und dann dieses Skript in die Konsole einfügen. Es lädt jedes Bild neu, um die tatsächliche Breite der Datei zu lesen, und vergleicht sie mit seiner Nutzbreite:

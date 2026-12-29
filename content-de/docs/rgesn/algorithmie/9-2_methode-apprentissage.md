@@ -51,7 +51,7 @@ Sich für Sparsamkeit entscheiden und einfache Methoden wie eine Regression oder
 
 Den Verbrauch an Energie und Hardwareressourcen der vom digitalen Dienst verwendeten Trainingsmethode prüfen: Diese muss getestet oder als arm an Energie- und Ressourcenverbrauch anerkannt sein.
 
-Beruht der Dienst nicht auf Regressionsmethoden oder anderen wenig aufwendigen Methoden (low-complex, low-cost), in der Ökodesign-Erklärung des Dienstes den Bedarf an verbrauchsintensiveren Methoden begründen, mit einem Verweis auf einen Stand der Technik, der die Notwendigkeit komplexerer Methoden für den Anwendungsfall darlegt.
+Beruht der Dienst nicht auf Regressionsmethoden oder anderen wenig aufwendigen Methoden ({{< lang en >}}low-complex, low-cost{{< /lang >}}), in der Ökodesign-Erklärung des Dienstes den Bedarf an verbrauchsintensiveren Methoden begründen, mit einem Verweis auf einen Stand der Technik, der die Notwendigkeit komplexerer Methoden für den Anwendungsfall darlegt.
 
 Das Kriterium ist erfüllt, wenn die gewählte Lernmethode nach dem Stand der Technik und den Eigenschaften des Dienstes die sparsamste verfügbare Alternative ist und wenn diese Entscheidungen in der zugehörigen Ökodesign-Erklärung dokumentiert und von einem Dritten überprüfbar sind.
 

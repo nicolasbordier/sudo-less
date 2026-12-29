@@ -50,7 +50,7 @@ Sélectionner un hébergeur ayant pris des engagements de récupération ou réu
 
 Le critère est validé si l'hébergeur a mis en place des initiatives assurant la récupération et la réutilisation de la chaleur fatale générée par son installation, et que celles-ci sont documentées dans la déclaration d'écoconception du service numérique. Il est nécessaire que le bilan environnemental global de la réutilisation de la chaleur produite soit positif, en tenant compte de l'investissement initial pour la construction ou de l'adaptation des installations pour la validation du critère.
 
-De façon alternative, le critère peut être validé si le centre de données utilisé pour le service a un PUE inférieur à 1,3 en réel (ou un PUE by design inférieur ou égal à 1,2 si les installations de l'hébergeur sont entrées en activité depuis moins de deux ans – le critère est donc à réévaluer passé ce délai de deux ans d'activité des installations). Un centre de données avec un PUE faible – bien qu'efficient énergétiquement – peut rendre impossible ou compliquée cette réutilisation de la chaleur fatale.
+De façon alternative, le critère peut être validé si le centre de données utilisé pour le service a un PUE inférieur à 1,3 en réel (ou un PUE {{< lang en >}}by design{{< /lang >}} inférieur ou égal à 1,2 si les installations de l'hébergeur sont entrées en activité depuis moins de deux ans – le critère est donc à réévaluer passé ce délai de deux ans d'activité des installations). Un centre de données avec un PUE faible – bien qu'efficient énergétiquement – peut rendre impossible ou compliquée cette réutilisation de la chaleur fatale.
 
 {{% /tab %}}
 {{< /tabs >}}

@@ -4,7 +4,12 @@
        plus de six lettres mélangées au hasard, qui se répétaient parfois sur une même page.
        Le lien de l'onglet porte cet identifiant ; son contenu, le même suivi de -contenu.
        Dans les autres langues, id donne le nom français, pour garder les mêmes ancres partout :
-       {{% tab tabName="Implementation" id="Mise en œuvre" %}}. */ -}}
+       {{% tab tabName="Implementation" id="Mise en œuvre" %}}.
+       Étapes numérotées (critère RGAA 9.3) : une suite de paragraphes commençant par « **1. …** »,
+       « **2. …** » devient une liste ordonnée. Chaque étape va jusqu'à la suivante, la dernière
+       jusqu'à la fin de l'onglet, avec ses paragraphes, tableaux et blocs de code. Hugo a déjà
+       converti le Markdown de l'onglet en HTML quand ce gabarit le reçoit. Le numéro reste
+       dans le texte ; la classe etapes (assets/scss/custom/_a11y.scss) retire celui de la liste. */ -}}
 {{- $tabName := .Get "tabName" -}}
 {{- $prefix := .Parent.Get "id" | default (printf "onglets-%d" .Parent.Ordinal) -}}
 {{- $slug := lower (.Get "id" | default $tabName) -}}
@@ -13,10 +18,16 @@
 {{- end -}}
 {{- $slug = strings.Trim (anchorize $slug | replaceRE "-{2,}" "-") "-" -}}
 {{- $tabID := printf "%s-%s" $prefix $slug -}}
+{{- $contenu := $.Inner -}}
+{{- if findRE `(?m)^<p><strong>1\. ` $contenu 1 -}}
+    {{- $contenu = $contenu | replaceRE `(?m)^(<p><strong>1\. )` "<ol class=\"etapes\">\n<li>\n$1" -}}
+    {{- $contenu = $contenu | replaceRE `(?m)^(<p><strong>(?:[2-9]|[1-9][0-9])\. )` "</li>\n<li>\n$1" -}}
+    {{- $contenu = printf "%s\n</li>\n</ol>" $contenu | safeHTML -}}
+{{- end -}}
 {{- .Parent.Store.Add "tabName" (slice $tabName) -}}
 {{- .Parent.Store.Add "tabID" (slice $tabID) -}}
 <div class="tab-pane fade{{ if eq .Ordinal 0 }} show active{{ end }}" id="{{ $tabID }}-contenu" role="tabpanel" aria-labelledby="{{ $tabID }}">
 
-	{{ $.Inner }}
+	{{ $contenu }}
 
 </div>

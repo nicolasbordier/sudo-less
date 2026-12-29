@@ -51,9 +51,9 @@ Nota: Actualmente hay pocos o ningún dato abierto sobre el estrés hídrico loc
 {{% /tab %}}
 {{% tab tabName="Medios de prueba o control" id="Moyen de test ou de contrôle" %}}
 
-El criterio se valida si el proveedor de alojamiento del servicio digital demuestra que aplica un enfoque de minimización de su consumo de agua siguiendo los indicadores pertinentes, en particular su WUE. Puede fijarse como objetivo un WUE inferior o igual a 0,4 L/kWh (calcular en valor real si es posible y, si no, considerar el WUE by design, en particular en los centros de datos que llevan en actividad menos de dos años; el criterio debe, por tanto, volver a evaluarse pasado este plazo de dos años de actividad de las instalaciones).
+El criterio se valida si el proveedor de alojamiento del servicio digital demuestra que aplica un enfoque de minimización de su consumo de agua siguiendo los indicadores pertinentes, en particular su WUE. Puede fijarse como objetivo un WUE inferior o igual a 0,4 L/kWh (calcular en valor real si es posible y, si no, considerar el WUE {{< lang en >}}by design{{< /lang >}}, en particular en los centros de datos que llevan en actividad menos de dos años; el criterio debe, por tanto, volver a evaluarse pasado este plazo de dos años de actividad de las instalaciones).
 
-La metodología de cálculo y el tipo de WUE calculado, real o by design, se precisan junto con el valor comunicado. Si es posible, hay que facilitar un enlace o justificante que incluya el WUE del alojamiento en la declaración de ecodiseño del servicio.
+La metodología de cálculo y el tipo de WUE calculado, real o {{< lang en >}}by design{{< /lang >}}, se precisan junto con el valor comunicado. Si es posible, hay que facilitar un enlace o justificante que incluya el WUE del alojamiento en la declaración de ecodiseño del servicio.
 
 - El consumo de agua está todavía relativamente poco documentado en el momento de la redacción del presente marco. Convendrá, por tanto, tener en cuenta las especificidades técnicas y las posibles evoluciones reglamentarias en curso en la apreciación de este criterio, en particular en lo relativo al objetivo cuantificado del WUE.
 

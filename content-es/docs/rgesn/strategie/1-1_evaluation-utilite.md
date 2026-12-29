@@ -175,7 +175,7 @@ Perfiles implicados: Responsable del proyecto, Responsable de RSE/sostenibilidad
 
 El árbol de consecuencias también debe mostrar tres efectos indirectos que Gauthier Roussilhe distingue de los efectos rebote ([«Los efectos ambientales indirectos de la digitalización»](https://gauthierroussilhe.com/en/articles/comprendre-et-estimer-les-effets-indirects-de-la-numerisation), 2022): la **eficiencia** (el servicio optimiza un proceso existente), la **sustitución** (reemplaza un producto o un servicio más pesado) y la **inducción** (genera otros consumos, como una impresora el de papel y tinta).
 
-Para detectar los efectos rebote, el informe [«Au-delà des chiffres» de GreenIT.fr (en francés, PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) distingue tres niveles:
+Para detectar los efectos rebote, el informe [«{{< lang fr >}}Au-delà des chiffres{{< /lang >}}» de GreenIT.fr (en francés, PDF, 2021)](https://www.greenit.fr/wp-content/uploads/2021/12/EU-Study-Final-Au-dela-des-chiffres-FR_compressed.pdf) distingue tres niveles:
 
 - **directo**: el servicio, al costar menos dinero o tiempo, se utiliza más; el aumento del tráfico móvil anuló así las ganancias de eficiencia de la 3G frente a la 2G;
 - **indirecto**: el tiempo o el dinero ahorrado se destina a otro consumo, más contaminante;

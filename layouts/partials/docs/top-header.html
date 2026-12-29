@@ -17,7 +17,7 @@
                     {{ end }}
                 </div>
             </a>
-            <button id="close-sidebar" class="btn btn-icon btn-soft" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="true">
+            <button id="close-sidebar" class="btn btn-icon btn-soft" type="button" aria-label="{{ i18n "menu" }}" aria-controls="sidebar" aria-expanded="true">
                 <span class="material-icons size-20 menu-icon align-middle" aria-hidden="true">menu</span>
             </button>
             {{ if and (.Site.Params.docsearch.appID) (.Site.Params.docsearch.apiKey) -}}

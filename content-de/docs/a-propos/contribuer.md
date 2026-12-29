@@ -4,8 +4,8 @@ title: "Mitwirken"
 description: "So tragen Sie zu sudo-less.dev bei: einen Fehler melden, ein Praxisbeispiel oder ein Werkzeug vorschlagen, ein Merkblatt verbessern."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -24,7 +24,7 @@ Jeder Beitrag wird von der für die Pflege zuständigen Person geprüft, bevor e
 
 - **der Inhalt**: Die Quellen sind genannt und datiert; jede Messung gibt Datum, Werkzeug und Bedingungen an; die gemessenen Beispiele betreffen externe Dienste, nicht diese Website; ein Merkblatt lässt sich in höchstens 10 Minuten lesen;
 - **der Code**: kein neuer Drittanbieterdienst, keine neue Schrift und keine neue Bibliothek ohne Begründung; Gewicht und Zahl der Anfragen der betroffenen Seiten werden vor und nach der Änderung verglichen; eine Ressource wird nur geladen, wenn sie gebraucht wird;
-- **die Barrierefreiheit**: Zitate stehen in Anführungszeichen, die bei der Veröffentlichung als HTML-Zitate ausgezeichnet werden; auf den französischen Seiten werden englische Passagen, Zitate eingeschlossen, mit dem Shortcode `{{</* lang en */>}}…{{</* /lang */>}}` umschlossen, damit ein Screenreader sie englisch ausspricht; Eigennamen, etwa die von Werkzeugen, brauchen ihn nicht.
+- **die Barrierefreiheit**: Zitate stehen in Anführungszeichen, die bei der Veröffentlichung als HTML-Zitate ausgezeichnet werden; auf den französischen Seiten werden englische Passagen, Zitate eingeschlossen, mit dem Shortcode `{{</* lang en */>}}…{{</* /lang */>}}` umschlossen, damit ein Screenreader sie englisch ausspricht; Eigennamen, etwa die von Werkzeugen, brauchen ihn nicht. In einer übersetzten Seite werden Titel, die auf Französisch bleiben, mit `{{</* lang fr */>}}…{{</* /lang */>}}` umschlossen. Die nummerierten Schritte eines Merkblatts beginnen mit `**1. …**`, `**2. …**`: Bei der Veröffentlichung wird daraus eine Liste. Die erste Spalte einer Tabelle benennt, was jede Zeile beschreibt, denn sie dient als Zeilenüberschrift.
 
 Eine neue Funktion durchläuft auch das [Design-Review](../revue-conception/), das ihre Folgen für die Umwelt vor ihrer Entwicklung beschreibt.
 

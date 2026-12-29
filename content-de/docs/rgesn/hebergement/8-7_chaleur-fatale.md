@@ -51,7 +51,7 @@ Einen Hosting-Anbieter auswählen, der Verpflichtungen zur Rückgewinnung oder W
 
 Das Kriterium ist erfüllt, wenn der Hosting-Anbieter Initiativen eingeführt hat, die die Rückgewinnung und Wiederverwendung der von seiner Anlage erzeugten Abwärme gewährleisten, und wenn diese in der Ökodesign-Erklärung des digitalen Dienstes dokumentiert sind. Damit das Kriterium erfüllt ist, muss die gesamte Umweltbilanz der Wiederverwendung der erzeugten Wärme positiv sein, unter Berücksichtigung der Anfangsinvestition für den Bau oder die Anpassung der Anlagen.
 
-Alternativ kann das Kriterium erfüllt werden, wenn das für den Dienst genutzte Rechenzentrum einen tatsächlichen PUE unter 1,3 hat (oder einen PUE by design von höchstens 1,2, wenn die Anlagen des Hosting-Anbieters seit weniger als zwei Jahren in Betrieb sind – das Kriterium ist daher nach Ablauf dieser zwei Betriebsjahre der Anlagen neu zu bewerten). Ein Rechenzentrum mit niedrigem PUE kann – obwohl es energieeffizient ist – diese Wiederverwendung der Abwärme unmöglich oder schwierig machen.
+Alternativ kann das Kriterium erfüllt werden, wenn das für den Dienst genutzte Rechenzentrum einen tatsächlichen PUE unter 1,3 hat (oder einen PUE {{< lang en >}}by design{{< /lang >}} von höchstens 1,2, wenn die Anlagen des Hosting-Anbieters seit weniger als zwei Jahren in Betrieb sind – das Kriterium ist daher nach Ablauf dieser zwei Betriebsjahre der Anlagen neu zu bewerten). Ein Rechenzentrum mit niedrigem PUE kann – obwohl es energieeffizient ist – diese Wiederverwendung der Abwärme unmöglich oder schwierig machen.
 
 {{% /tab %}}
 {{< /tabs >}}

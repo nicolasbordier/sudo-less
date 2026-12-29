@@ -237,7 +237,7 @@ Tres archivos de audio públicos, procedentes de dos servicios, analizados con `
 
 | Archivo | Códec | Canales | Tasa de bits | Peso por minuto |
 |---|---|---|---:|---:|
-| Crónica del pódcast de France Inter [«Signé Anne Rosencher»](https://radiofrance-podcast.net/podcast09/podcast_34fde451-ca3d-463e-b8b3-fe132776cd78.xml) (3 min 1 s, episodio del 3 de julio de 2026) | AAC | Estéreo | 192 kbit/s | 1,46 MB |
+| Crónica del pódcast de France Inter [«{{< lang fr >}}Signé Anne Rosencher{{< /lang >}}»](https://radiofrance-podcast.net/podcast09/podcast_34fde451-ca3d-463e-b8b3-fe132776cd78.xml) (3 min 1 s, episodio del 3 de julio de 2026) | AAC | Estéreo | 192 kbit/s | 1,46 MB |
 | Versión de audio de una entrevista de 56 min en [Framatube](https://framatube.org/) (PeerTube), archivo para los pódcast | AAC | Estéreo | 109 kbit/s | 0,83 MB |
 | La misma entrevista, versión de audio del reproductor HLS | AAC | Estéreo | 129 kbit/s | 0,98 MB |
 

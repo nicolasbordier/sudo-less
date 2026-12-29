@@ -4,8 +4,8 @@ title: "Contribute"
 description: "How to contribute to sudo-less.dev: report an error, suggest a case study or a tool, improve a factsheet."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -24,7 +24,7 @@ Each contribution is reviewed by the project's maintainer before being merged, a
 
 - **the content**: sources are cited and dated; each measurement states its date, tool and conditions; the measured examples concern external services, not this site; a factsheet can be read in 10 minutes at most;
 - **the code**: no new third-party service, font or library without justification; the weight and number of requests of the pages concerned are compared before and after the change; a resource is only loaded if it is used.
-- **accessibility**: quotations are written in quotation marks, which the publishing process marks up as HTML quotations; in the French pages, passages in English, including quotations, are wrapped in the `{{</* lang en */>}}…{{</* /lang */>}}` shortcode, so that a screen reader pronounces them in English; proper nouns, such as the names of tools, do not need it.
+- **accessibility**: quotations are written in quotation marks, which the publishing process marks up as HTML quotations; in the French pages, passages in English, including quotations, are wrapped in the `{{</* lang en */>}}…{{</* /lang */>}}` shortcode, so that a screen reader pronounces them in English; proper nouns, such as the names of tools, do not need it. In a translated page, titles left in French are wrapped in `{{</* lang fr */>}}…{{</* /lang */>}}`. The numbered steps of a factsheet start with `**1. …**`, `**2. …**`: the publishing process turns them into a list. The first column of a table names what each row describes, because it is used as the row header.
 
 A new feature also goes through the [design review](../revue-conception/), which describes its environmental consequences before it is developed.
 

@@ -116,7 +116,7 @@ On obtient une **politique de qualité** propre au service, qui répond directem
 
 La qualité (`q72` ici) est celle issue du calibrage. Grâce à `srcset` et `sizes`, le navigateur choisit lui-même la version adaptée à la largeur d'affichage et à la densité de l'écran. L'image reste fluide : le responsive design n'est pas remis en cause.
 
-**5. Contrôler sur différents terminaux**, comme le demande le moyen de test. Dans les outils de développement, le mode d'émulation des terminaux permet de simuler un mobile. En survolant une image dans l'onglet **Éléments**, on compare sa taille affichée (*rendered size*) à sa taille réelle (*intrinsic size*) : un écart important signale une image trop grande pour son affichage. Un contrôle final sur un vrai smartphone reste utile pour juger le rendu.
+**5. Contrôler sur différents terminaux**, comme le demande le moyen de test. Dans les outils de développement, le mode d'émulation des terminaux permet de simuler un mobile. En survolant une image dans l'onglet **Éléments**, on compare sa taille affichée (*{{< lang en >}}rendered size{{< /lang >}}*) à sa taille réelle (*{{< lang en >}}intrinsic size{{< /lang >}}*) : un écart important signale une image trop grande pour son affichage. Un contrôle final sur un vrai smartphone reste utile pour juger le rendu.
 
 **6. Documenter dans la déclaration** la politique de qualité de l'étape 3, comme l'exige le moyen de test. Par exemple : « Photos en AVIF qualité 52 (repli WebP 70), 1 200 pixels de large au plus, déclinées en 480 et 960 pixels ; captures d'écran en WebP sans perte. Rendu contrôlé sur mobile et sur ordinateur le 13 décembre 2026. »
 

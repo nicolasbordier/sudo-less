@@ -51,9 +51,9 @@ NB: Derzeit gibt es wenige oder keine offenen Daten zum lokalen Wasserstress. Wi
 {{% /tab %}}
 {{% tab tabName="Prüfung oder Kontrolle" id="Moyen de test ou de contrôle" %}}
 
-Das Kriterium ist erfüllt, wenn der Hosting-Anbieter des digitalen Dienstes nachweist, dass er seinen Wasserverbrauch minimiert, indem er die relevanten Indikatoren verfolgt, insbesondere seinen WUE. Angestrebt werden kann ein WUE von höchstens 0,4 L/kWh (wenn möglich tatsächlich berechnen, andernfalls den WUE by design heranziehen, insbesondere bei Rechenzentren, die seit weniger als zwei Jahren in Betrieb sind – das Kriterium ist daher nach Ablauf dieser zwei Betriebsjahre der Anlagen neu zu bewerten).
+Das Kriterium ist erfüllt, wenn der Hosting-Anbieter des digitalen Dienstes nachweist, dass er seinen Wasserverbrauch minimiert, indem er die relevanten Indikatoren verfolgt, insbesondere seinen WUE. Angestrebt werden kann ein WUE von höchstens 0,4 L/kWh (wenn möglich tatsächlich berechnen, andernfalls den WUE {{< lang en >}}by design{{< /lang >}} heranziehen, insbesondere bei Rechenzentren, die seit weniger als zwei Jahren in Betrieb sind – das Kriterium ist daher nach Ablauf dieser zwei Betriebsjahre der Anlagen neu zu bewerten).
 
-Die Berechnungsmethode und die Art des berechneten WUE – tatsächlich oder by design – werden zusammen mit dem mitgeteilten Wert angegeben. Wenn möglich, ist in der Ökodesign-Erklärung des Dienstes ein Link oder Nachweis mit dem WUE des Hostings anzugeben.
+Die Berechnungsmethode und die Art des berechneten WUE – tatsächlich oder {{< lang en >}}by design{{< /lang >}} – werden zusammen mit dem mitgeteilten Wert angegeben. Wenn möglich, ist in der Ökodesign-Erklärung des Dienstes ein Link oder Nachweis mit dem WUE des Hostings anzugeben.
 
 - Der Wasserverbrauch ist zum Zeitpunkt der Erstellung dieses Referenzrahmens noch relativ wenig dokumentiert. Bei der Beurteilung dieses Kriteriums, insbesondere hinsichtlich des bezifferten WUE-Ziels, sind daher die technischen Besonderheiten und die möglichen laufenden Entwicklungen der Vorschriften zu berücksichtigen.
 

@@ -10,6 +10,8 @@
     other = "Documentation"
 [sitemap]
     other = "Sitemap"
+[menu]
+    other = "Menu"
 [main_menu]
     other = "Main menu"
 [docs_menu]
@@ -50,11 +52,11 @@
 [langue_de]
     other = "German"
 
-# accessibility : la version anglaise n'a pas été auditée, elle n'affiche donc pas l'état de conformité
+# accessibility : mention obligatoire du RGAA, à mettre à jour avec l'état de conformité de la déclaration
 [open_source]
     other = "Open source"
 [accessibility]
-    other = "Accessibility statement"
+    other = "Accessibility: fully compliant"
 [ecodesigned]
     other = "Ecodesigned"
 

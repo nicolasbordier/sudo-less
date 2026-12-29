@@ -1,39 +1,43 @@
 ---
 weight: 200
 title: "Accessibility statement"
-description: "Accessibility statement for sudo-less.dev: the French pages fully comply with the RGAA 4.1.2 (internal audit of 19 December 2026); the English pages have not been audited yet."
+description: "Accessibility statement for sudo-less.dev: fully compliant with the RGAA 4.1.2, with 100% of the criteria met in the site's four languages in the internal audit of 29 December 2026."
 icon: "accessibility"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
 
 **sudo-less.dev** is committed to making its website accessible. The site is not subject to the legal accessibility obligation in article 47 of French Act no. 2005-102 of 11 February 2005, which covers public bodies and large companies. It voluntarily applies the French general accessibility improvement framework (RGAA) and publishes this statement according to the official template.
 
-This accessibility statement applies to the sudo-less.dev website, published at [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/).
+This accessibility statement applies to the sudo-less.dev website, published at [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). It covers the site's four languages: French, English, Spanish and German.
 
-**The English pages have not been audited yet.** The compliance status and results below, translated from French, only cover the French pages. The English pages use the same templates and components, but their content has not been checked against the RGAA.
-
-- **Compliance status**: fully compliant (French pages)
-- **Compliance rate**: 100% of the RGAA criteria met (French pages)
-- **Date of the audit**: 19 December 2026
+- **Compliance status**: fully compliant
+- **Compliance rate**: 100% of the RGAA criteria met
+- **Date of the audit**: 29 December 2026
 - **Framework applied**: RGAA, version 4.1.2
 
 ---
 
 ## Compliance status
 
-The French pages of sudo-less.dev are **fully compliant** with the French general accessibility improvement framework (RGAA), version 4.1.2.
+sudo-less.dev is **fully compliant** with the French general accessibility improvement framework (RGAA), version 4.1.2.
 
 ## Test results
 
-The compliance audit carried out internally on 19 December 2026 shows that **100% of the [RGAA criteria](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) are met**: the 60 criteria that apply to the site are compliant. All the pages in the sample reach 100%.
+The compliance audit carried out internally on 29 December 2026 shows that **100% of the [RGAA criteria](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) are met**: the 60 criteria that apply to the site are compliant. All the pages in the sample reach 100%, in all four languages, once the defects found during the audit had been corrected.
 
-This audit follows the one of 16 December 2026, which gave 75%. The 14 cases of non-compliance found then have been corrected: alternatives for icons, contrast in code blocks, headings, lists, page landmarks, quotations, language of passages in English, 404 error page, menu and sitemap.
+Without these corrections, the rate would have been 92%, with five non-compliant criteria:
 
-On 19 December 2026, after this audit, the side menu was redesigned: only the section of the page displayed is expanded, the sections are links to their page, and the page displayed is indicated to assistive technologies. Some pages were also renamed, so that no two pages have the same title. The 18 pages in the sample were checked again: automated analysis, keyboard navigation, reflow at 320 pixels and text spacing. The result is unchanged. On the same day, the tables in the Tools section were rewritten from a single catalogue, and an “All tools, from A to Z” page was added. These pages were checked in the same way. Only one defect was found and corrected: in dark mode, code placed in a link had a contrast of only 4.4:1 (criterion 3.2).
+- **5.6, table headers**: in many tables, the first column was not declared as row headers;
+- **8.7, changes of language**: the language of several French titles, in the translated pages, and of a few English expressions was not indicated;
+- **9.3, lists**: the numbered steps in the 78 factsheets were not marked up as lists;
+- **10.6, links in the text**: only their colour set them apart from bold text. They are now underlined;
+- **10.7, visibility of the focus**: with the keyboard, nothing showed which card was selected on the contents pages and in the links to the previous and next pages. The outline of code blocks did not have enough contrast.
+
+These defects were already present in the French pages at the time of the audit of 19 December 2026, which had missed them: the rate of 100% announced then was too high. The first audit, on 16 December 2026, gave 75%. The 14 cases of non-compliance it found have been corrected.
 
 This result comes from a self-assessment, without a test with a screen reader: its limitations are detailed in the [“How this statement was drawn up”](#établissement-de-cette-déclaration) section.
 
@@ -60,7 +64,7 @@ None.
 
 ## How this statement was drawn up {id="établissement-de-cette-déclaration"}
 
-This statement was drawn up on 16 December 2026 and updated on 19 December 2026, after a new audit. As the RGAA provides, it will be updated with each redesign of the site, and no later than 18 months after the publication of the next version of the framework. RGAA 5, announced for the end of 2026, had not been published at the date of the audit.
+This statement was drawn up on 16 December 2026. It was updated on 19 December, then on 29 December 2026, after an audit extended to the English, Spanish and German pages. As the RGAA provides, it will be updated with each redesign of the site, and no later than 18 months after the publication of the next version of the framework. RGAA 5, announced for the end of 2026, had not been published at the date of the audit.
 
 ### Technologies used to build the site
 
@@ -70,19 +74,20 @@ This statement was drawn up on 16 December 2026 and updated on 19 December 2026,
 
 ### Test environment
 
-The checks were carried out with the Chromium 159 browser on Fedora Linux 45, without a graphical interface and controlled remotely. They covered the accessibility tree computed by the browser and keyboard navigation. They covered screen widths of 1,366, 390 and 320 pixels, as well as light and dark modes.
+The checks were carried out with the Chromium 159 browser on Fedora Linux 45, without a graphical interface and controlled remotely. In each language, they covered the accessibility tree computed by the browser, keyboard navigation, the search engine, the language menu and the tabs. They covered screen widths of 1,366, 390 and 320 pixels, as well as light and dark modes.
 
 **Limitation**: no tests were carried out with a screen reader. The RGAA provides for them on its reference combinations, such as NVDA with Firefox or VoiceOver with Safari. The criteria that depend on them, in particular those in the Scripts topic, were assessed on the code and the accessibility tree.
 
 ### Tools for assessing accessibility
 
 - Chromium's code inspector and accessibility tree;
-- automated analysis scripts: contrast according to the WCAG formula, order and visibility of the focus, reflow at a width of 320 pixels, text spacing, validity of the HTML code with the html5lib parser;
-- the French and English Hunspell spelling dictionaries, to spot passages in English whose language is not indicated. The passages found were then checked one by one.
+- automated analysis scripts: contrast according to the WCAG formula, order and visibility of the focus, reflow at a width of 320 pixels, text spacing, text enlarged to 200%, validity of the HTML code with the html5lib parser;
+- a comparison of images of each type of interactive element, with and without the focus;
+- the Hunspell spelling dictionaries for the four languages, to spot passages whose language is not indicated. The passages found were then checked one by one.
 
 ### Pages of the site checked for compliance
 
-The sample contains 18 pages, all in French. Factsheets 1.3 and 4.3 were drawn at random during the first audit and kept for this one. The links below lead to their English version.
+The sample contains 72 pages: the 18 pages below, in each of the four languages. The HTML code of the site's 552 pages was also analysed automatically. Factsheets 1.3 and 4.3 were drawn at random during the first audit and kept for this one.
 
 1. Home page
 2. [Documentation contents](../../../docs/), with the search engine
@@ -123,4 +128,4 @@ You can:
 
 - Write a message to the [Defender of Rights](https://www.defenseurdesdroits.fr/) (Défenseur des droits, the French equality and rights ombudsman)
 - Contact the [Defender of Rights' delegate in your region](https://www.defenseurdesdroits.fr/carte-des-delegues) (in French)
-- Send a letter by post *(free of charge, do not affix a stamp)*: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07
+- Send a letter by post *(free of charge, do not affix a stamp)*: {{< lang fr >}}Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07{{< /lang >}}
