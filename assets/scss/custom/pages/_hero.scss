@@ -33,6 +33,41 @@
         margin-right: 0.2em;
         vertical-align: -0.12em;
     }
+
+    // Marge sous le texte quand il est plus haut que l'illustration, à côté de lui
+    @media (min-width: 768px) {
+        .title-heading {
+            padding-bottom: 1rem;
+        }
+    }
+
+    // Langues du site : icône et liste sur une ligne, langue affichée en gras et sans lien
+    .langues {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        color: $white;
+
+        // Le thème retire le soulignement des liens avec !important
+        a {
+            color: $white;
+            text-decoration: underline !important;
+            text-underline-offset: 0.2em;
+
+            &:hover {
+                text-decoration-thickness: 2px;
+            }
+        }
+
+        [aria-current] {
+            font-weight: 700;
+        }
+
+        .list-inline-item:not(:last-child) {
+            margin-right: 0.75rem;
+        }
+    }
 }
 
 // Contraint l'image du hero pour qu'elle reste intégralement visible

@@ -1,0 +1,24 @@
+//
+// _language-menu.scss
+// sudo-less : menu des langues de l'en-tête (layouts/partials/docs/top-header.html), avec la même
+// bordure et la même hauteur que les boutons du menu et de la recherche
+//
+
+.langues {
+    .btn {
+        height: 36px;
+        padding: 0 0.5rem;
+        white-space: nowrap;
+    }
+
+    // Liste collée au bas de l'en-tête : le thème fixe ce décalage pour un bouton plus haut
+    .dropdown-menu {
+        transform: translate(0, 54px) !important;
+    }
+
+    // Langue affichée, sans lien : en gras, sur la même grille que les liens
+    .dropdown-item-text {
+        color: var(--text-default);
+        font-weight: 700;
+    }
+}
