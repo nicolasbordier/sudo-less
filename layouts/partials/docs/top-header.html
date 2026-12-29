@@ -79,12 +79,11 @@
                 </span>
             </button>
             {{ end -}}
-            {{- /* sudo-less : menu des langues, seulement sur les pages traduites. Icône et nom de la langue
-                   plutôt qu'un drapeau, qui désigne un pays ; code de la langue seul sous 576 px */}}
+            {{- /* sudo-less : menu des langues, seulement sur les pages traduites : drapeau (décoratif,
+                   assets/scss/custom/_flags.scss) et nom de la langue ; son code seul sous 576 px */}}
             {{ if .IsTranslated }}
                 <div class="dropdown langues ms-2">
-                    <button class="btn btn-soft dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="material-icons size-20 align-middle" aria-hidden="true">translate</span>
+                    <button class="btn btn-soft dropdown-toggle drapeau drapeau-{{ site.Language.Lang }}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <span class="visually-hidden">{{ i18n "language" }}</span>
                         <span class="d-none d-sm-inline">{{ site.Language.Label }}</span>
                         <span class="d-sm-none">{{ site.Language.Lang | upper }}</span>

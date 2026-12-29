@@ -1,6 +1,6 @@
-// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec trois ajouts à la fin :
-// custom/sidebar-menu (menu latéral contextuel), custom/language-menu (menu des langues) et
-// custom/a11y (corrections d'accessibilité).
+// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec quatre ajouts à la fin :
+// custom/sidebar-menu (menu latéral contextuel), custom/language-menu (menu des langues),
+// custom/flags (drapeaux des langues) et custom/a11y (corrections d'accessibilité).
 // À resynchroniser si le thème change.
 /* Template Name: Lotus Docs
    Author: Colin Wilson
@@ -80,5 +80,7 @@ $code-block-padding-top: {{ if eq .Site.Params.docs.prism true -}}0{{ else }}1.2
 @import "custom/sidebar-menu";
 // sudo-less : menu des langues de l'en-tête
 @import "custom/language-menu";
+// sudo-less : drapeaux des langues, communs à la documentation et à l'accueil
+@import "../../scss/custom/flags";
 // sudo-less : corrections d'accessibilité (RGAA), communes à la documentation et à l'accueil
 @import "../../scss/custom/a11y";

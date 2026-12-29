@@ -4,8 +4,8 @@ title: "Environmental footprint of the site"
 description: "Environmental footprint of sudo-less.dev: method, results per read and per year, assumptions, limitations, reduction goals and budget per page."
 icon: "footprint"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -16,7 +16,7 @@ This page details the environmental footprint of **sudo-less.dev**, its goals an
 
 ## Method
 
-Assessed on 1 November 2026 and updated on 26 December 2026, for criterion 1.5. This is a simplified assessment, not a full life cycle assessment: it is based on generic data, and GitHub does not publish anything about its hosting. It follows ADEME's [PCR for digital services](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) (in French, version 2, June 2026), reread on 12 December 2026 without changing the calculations. The share of a device is allocated by usage time, that of the network by volume of data transferred: these are second-choice rules in the PCR, justified in the [limitations](#limites). The manufacturing impacts of devices come from ADEME's Base IMPACTS, through the [Boavizta API](https://api.boavizta.org/) 3.0.0, and not from manufacturers' declarations, whose scopes differ. Lifespans, consumption and the network come from the 2022 [ADEME-Arcep study](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) (in French). The [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) script repeats the whole calculation.
+Assessed on 1 November 2026 and updated on 29 December 2026, for criterion 1.5. This is a simplified assessment, not a full life cycle assessment: it is based on generic data, and GitHub does not publish anything about its hosting. It follows ADEME's [PCR for digital services](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) (in French, version 2, June 2026), reread on 12 December 2026 without changing the calculations. The share of a device is allocated by usage time, that of the network by volume of data transferred: these are second-choice rules in the PCR, justified in the [limitations](#limites). The manufacturing impacts of devices come from ADEME's Base IMPACTS, through the [Boavizta API](https://api.boavizta.org/) 3.0.0, and not from manufacturers' declarations, whose scopes differ. Lifespans, consumption and the network come from the 2022 [ADEME-Arcep study](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) (in French). The [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) script repeats the whole calculation.
 
 **Functional unit: reading an entire RGESN factsheet**, in France, on a laptop connected to a home router or on a smartphone over 4G. A factsheet takes 7.6 minutes to read on average (78 factsheets in French, reading time displayed under their title). The calculation counts 100 KB transferred: the [budget per page](#budget-par-page).
 
@@ -39,9 +39,9 @@ The site does not measure its audience (criterion 1.6): the projection assumes 1
 |---|---:|---:|---:|---:|
 | 10,000 reads, all on a laptop | 18 kg CO2e | 389 MJ | 826 mg Sb eq. | 13 L |
 | 10,000 reads, all on a smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb eq. | 1.9 L |
-| Building and publishing the site: 147 publications in 12 months, since 1 July 2026 | 0.025 kg CO2e | 0.7 MJ | 0.11 mg Sb eq. | Not assessed |
+| Building and publishing the site: 151 publications in 12 months, since 1 July 2026 | 0.026 kg CO2e | 0.7 MJ | 0.11 mg Sb eq. | Not assessed |
 
-Depending on the share of smartphones, the site would therefore emit 16 to 18 kg CO2e per year, around 7% of the annual digital footprint of a person living in France (253 kg CO2e according to the ADEME-Arcep study). Publications account for less than 0.2% of this. A publication on GitHub Actions lasts 161 seconds and emits 0.24 g CO2e, 6.7 kJ and 1.1 µg Sb eq. Checking the budget per page takes up 102 seconds of it. This duration, recorded on 26 December 2026 for the site in French, English and Spanish, predates the German pages, which add a third more pages to check (see the [goals](#objectifs)).
+Depending on the share of smartphones, the site would therefore emit 16 to 18 kg CO2e per year, around 7% of the annual digital footprint of a person living in France (253 kg CO2e according to the ADEME-Arcep study). Publications account for less than 0.2% of this. A publication on GitHub Actions lasts 207 seconds and emits 0.31 g CO2e, 8.6 kJ and 1.4 µg Sb eq. Checking the budget per page takes up 152 seconds of it. This duration was recorded on 29 December 2026, for the site in its four languages (see the [goals](#objectifs)).
 
 ## Assumptions
 
@@ -73,7 +73,7 @@ Depending on the share of smartphones, the site would therefore emit 16 to 18 kg
 
 **The reading goal was raised on 26 December 2026.** Set in November, the first ceiling was an average of 6.7 minutes. It was not met: the content added in December, including an “Implementation” tab in 66 factsheets, raised the average to 7.6 minutes, and the footprint of a read rose accordingly, by 13%. This content helps readers apply the criteria: it is kept, and the ceiling becomes 7.6 minutes. The limit of 10 minutes per factsheet does not change, and all the factsheets meet it.
 
-**The footprint of a publication has started to fall**: 0.24 g CO2e, compared with 0.37 g at the start, assuming a half-loaded machine. The real gain is smaller, because the processors are now fully busy during the budget check: taking this into account, the footprint is 0.28 g, i.e. −24%. Since 26 December 2026, several instances of Chrome have shared the pages during the budget check, and only the home pages are measured at both screen sizes. Locally, on 4 processors as at GitHub, the 552 pages in the four languages take 141 seconds, compared with around 13 minutes one after the other at both sizes. The duration of a publication with the German pages will be recorded once they are online.
+**The footprint of a publication has not fallen yet.** Assuming a half-loaded machine, it is 0.31 g CO2e, compared with 0.37 g at the start. But the processors are now fully busy during the budget check: taking this into account, it is 0.37 g, the same as at the start. Since 26 December 2026, several instances of Chrome have shared the pages during this check, and only the home pages are measured at both screen sizes. The translations have absorbed this gain: the site has around four times as many pages as in November, and each one is checked. Before the German pages, a publication lasted 161 seconds and emitted 0.28 g with the same calculation. Locally, on 4 processors as at GitHub, the 552 pages in the four languages take 141 seconds, compared with around 13 minutes one after the other at both sizes.
 
 For reading, the goal is a cap, not a reduction. A fall of 6% per year, in line with ITU-T L.1470, would mean shortening the factsheets every year: the manufacture of the device accounts for more than 90% of the footprint and does not depend on the site. The site does have an effect on it, however, by remaining usable on old devices (criteria 2.2 and 2.4), which extends their lifespan; this calculation does not measure that effect.
 
@@ -87,9 +87,9 @@ Each page of the site must meet this budget on first load: cache disabled, page 
 |---|---:|---:|---|
 | Weight transferred | 100 KB | 77 KB | [Ecodesign declaration](../declaration-ecoconception/), Spanish and German versions |
 | Requests | 10 | 7 | All pages, except the error page |
-| DOM elements | 1,500 | 1,166 | [All tools](../../outils/tous-les-outils/), English version |
+| DOM elements | 1,500 | 1,170 | [All tools](../../outils/tous-les-outils/), English version |
 
-Measured on 26 December 2026 in Chromium 159 on the site's 552 pages, in French, English, Spanish and German, including the error pages, at 1,366 × 768 and 390 × 844 pixels: all of them meet the budget. The DOM counts all the tags on the page, including those of SVG images.
+Measured on 29 December 2026 in Chromium 159 on the site's 552 pages, in French, English, Spanish and German, including the error pages, at 1,366 × 768 and 390 × 844 pixels: all of them meet the budget. The DOM counts all the tags on the page, including those of SVG images.
 
 The budget is checked on each publication, before going online: the built site is served locally, compressed as by GitHub Pages, and each page is loaded in Chrome at 1,366 × 768 pixels. The home pages are also loaded at 390 × 844 pixels, because their illustration changes with the screen; the other pages give the same result at both sizes. All of them are checked again at both sizes every year in October (`--all-sizes` option of the `check-budget.py` script). If a page exceeds the budget, the publication fails. Each page displays its own weight and number of requests in the footer, taken from this measurement and rounded up to the nearest KB.
 

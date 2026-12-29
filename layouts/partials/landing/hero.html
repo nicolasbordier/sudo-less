@@ -29,18 +29,17 @@
         <div class="row mt-5 align-items-center">
 
             <div class="col-lg-6 col-md-6">
-                {{- /* sudo-less : langues du site, visibles dès le premier écran. Icône et nom de chaque
-                       langue plutôt que des drapeaux, qui désignent des pays */}}
+                {{- /* sudo-less : langues du site, visibles dès le premier écran : drapeau (décoratif,
+                       assets/scss/custom/_flags.scss) et nom de chaque langue */}}
                 {{- if $.IsTranslated }}
                 <nav class="langues" aria-label="{{ i18n "language" }}">
-                    <span class="material-icons" aria-hidden="true">translate</span>
                     <ul class="list-inline mb-0">
                         {{- range $.AllTranslations }}
                         <li class="list-inline-item">
                             {{- if eq .Language.Lang site.Language.Lang -}}
-                            <span aria-current="true">{{ .Language.Label }}</span>
+                            <span class="drapeau drapeau-{{ .Language.Lang }}" aria-current="true">{{ .Language.Label }}</span>
                             {{- else -}}
-                            <a href="{{ .RelPermalink }}" rel="alternate" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+                            <a class="drapeau drapeau-{{ .Language.Lang }}" href="{{ .RelPermalink }}" rel="alternate" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
                             {{- end -}}
                         </li>
                         {{- end }}

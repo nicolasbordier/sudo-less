@@ -4,7 +4,7 @@ title: "Déclaration d'écoconception"
 description: "Déclaration d'écoconception de sudo-less.dev selon le RGESN 2024 : score d'avancement, résultat de chaque critère et plan d'avancement."
 icon: "fact_check"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
+lastmod: "2026-12-29T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -15,7 +15,7 @@ Cette page est la déclaration d'écoconception propre à **sudo-less.dev**, ré
 |---|---|
 | **Service évalué** | sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
 | **Date de rédaction** | 31 octobre 2026 |
-| **Dernière mise à jour** | 26 décembre 2026 |
+| **Dernière mise à jour** | 29 décembre 2026 |
 | **Référentiel appliqué** | RGESN, version 2024 |
 | **Méthode** | Auto-évaluation par le mainteneur du site, avec des mesures dans Chromium 155 et 159 et une évaluation d'empreinte avec l'API Boavizta |
 | **Contact écoconception** | Le mainteneur du site, par les [issues du dépôt GitHub](https://github.com/nicolasbordier/sudo-less/issues) |
@@ -119,7 +119,7 @@ Sur une fiche, ce poids se répartit en 21 Ko de HTML, 15 Ko de CSS, 24 Ko de Ja
 
 ## Empreinte environnementale et budget par page
 
-Détaillés dans la page [Empreinte environnementale du site](../empreinte-environnementale/), évaluée le 1er novembre 2026 et mise à jour le 26 décembre 2026 :
+Détaillés dans la page [Empreinte environnementale du site](../empreinte-environnementale/), évaluée le 1er novembre 2026 et mise à jour le 29 décembre 2026 :
 
 - **Empreinte** : lire une fiche émet 1,6 à 1,8 g CO2e, à plus de 95 % pour la fabrication du terminal du lecteur ; 16 à 18 kg CO2e par an pour une hypothèse de 10 000 lectures.
 - **Objectifs** : 1,8 g CO2e au plus par lecture jusqu'en 2030 ; −50 % par publication d'ici octobre 2027. Le premier a été relevé de 13 % le 26 décembre 2026, car les fiches se sont allongées. L'empreinte d'une publication n'a pas encore baissé ([détail](../empreinte-environnementale/#objectifs)).
@@ -134,7 +134,7 @@ Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements
 | Élément | État d'utilisation | Maintenance |
 |---|---|---|
 | Fonctionnalités de la [revue de conception](../revue-conception/) : fiches, recherche, pages de synthèse, déclaration, page d'accueil, mode sombre | Utilisées. Faute de mesure d'audience (critère 1.6), leur usage est estimé à chaque revue d'après les tests utilisateurs menés en formation, les issues et les retours reçus. | Une fonctionnalité retirée passe par la revue de conception ; son code et ses fichiers sont supprimés. |
-| Contenus | 136 pages dans chacune des quatre langues, 44 Mo une fois le site construit | Durée de vie décrite dans la page [Contribuer](../contribuer/#durée-de-vie-des-contenus). |
+| Contenus | 136 pages dans chacune des quatre langues, 45 Mo une fois le site construit | Durée de vie décrite dans la page [Contribuer](../contribuer/#durée-de-vie-des-contenus). |
 | Production : GitHub Pages | Utilisé | Voir la famille 8. Hébergement. |
 | Construction : GitHub Actions | Utilisé à chaque publication | L'archive de déploiement expire après 1 jour, le cache après 7 jours sans usage, les journaux après 30 jours. |
 | Développement : `hugo server` sur le poste du mainteneur | Utilisé | Pas d'environnement de préproduction. |
@@ -246,7 +246,7 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 
 | Critère | Statut | Justification |
 |---|---|---|
-| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Poids et requêtes par écran | Validé | Budget par page, détaillé dans la page [Empreinte environnementale du site](../empreinte-environnementale/#budget-par-page) : 100 Ko transférés, 10 requêtes et 1 500 éléments au plus, au chargement de la page, recherche non comprise. Toutes les pages le respectent : 77 Ko, 7 requêtes et 1 171 éléments au plus. Il est vérifié à chaque publication : si une page le dépasse, le site n'est pas mis en ligne. |
+| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Poids et requêtes par écran | Validé | Budget par page, détaillé dans la page [Empreinte environnementale du site](../empreinte-environnementale/#budget-par-page) : 100 Ko transférés, 10 requêtes et 1 500 éléments au plus, au chargement de la page, recherche non comprise. Toutes les pages le respectent : 77 Ko, 7 requêtes et 1 170 éléments au plus. Il est vérifié à chaque publication : si une page le dépasse, le site n'est pas mis en ligne. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Cache côté utilisateur | Validé | À la deuxième visite d'une fiche, les 7 fichiers viennent du cache. GitHub Pages fixe la durée de cache à 10 minutes (`max-age=600`) pour tous les fichiers, sans réglage possible. Au-delà, le navigateur revalide chaque fichier, sans le télécharger de nouveau (réponse 304). Les CSS et JavaScript ont un nom qui change avec leur contenu : ils pourraient être gardés bien plus longtemps. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression des ressources | Validé | Tous les fichiers texte arrivent compressés en gzip. GitHub Pages ne propose pas Brotli. |
 | [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensions des images | Validé | L'illustration d'accueil existe en quatre largeurs, de 480 à 1 280 pixels, et l'attribut `sizes` indique sa largeur affichée à chaque taille d'écran. Vérifié dans Chromium de 360 à 1 920 pixels de large : en densité 1 et 2, le navigateur charge une version au plus 1,5 fois plus large que l'affichage. Sur un ordinateur de densité 1, elle pèse 17,6 Ko au lieu de 45 Ko. |
@@ -261,7 +261,7 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 | Critère | Statut | Justification |
 |---|---|---|
 | [7.1](../../rgesn/backend/7-1_cache-serveur/) Cache serveur | Validé | Site statique : chaque page est calculée une seule fois, à la construction, puis servie depuis le cache du CDN de GitHub Pages, renouvelé à chaque publication. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Durées de conservation | Validé | Le site ne stocke aucune donnée de visiteur. Les contenus sont relus au plus tard 12 mois après leur dernière mise à jour (critère 5.8). Chez GitHub, l'archive de chaque déploiement expire après 1 jour, le cache de construction après 7 jours sans usage, et les journaux de construction après 30 jours. Le 26 décembre 2026, le site construit pèse 44 Mo, dont 5,0 Mo pour les index de recherche des quatre langues ; ce poids est relevé à chaque mise à jour de cette déclaration. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Durées de conservation | Validé | Le site ne stocke aucune donnée de visiteur. Les contenus sont relus au plus tard 12 mois après leur dernière mise à jour (critère 5.8). Chez GitHub, l'archive de chaque déploiement expire après 1 jour, le cache de construction après 7 jours sans usage, et les journaux de construction après 30 jours. Le 29 décembre 2026, le site construit pèse 45 Mo, dont 5,0 Mo pour les index de recherche des quatre langues ; ce poids est relevé à chaque mise à jour de cette déclaration. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Information sur un traitement en cours | Validé | Seul traitement long : le chargement de l'index de recherche. Le message « Chargement de l'index de recherche… » s'affiche, et une saisie pendant le chargement ne relance pas le téléchargement. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Mécanisme de consensus | Non applicable | Aucune blockchain. |
 
@@ -280,7 +280,7 @@ Le site est hébergé par GitHub Pages et servi par le CDN Fastly. Aucune inform
 | [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Électricité renouvelable | Non validé | Information non trouvée pour GitHub Pages. |
 | [8.6](../../rgesn/hebergement/8-6_localisation/) Localisation | Non validé | L'adresse du site est enregistrée par GitHub aux États-Unis. Les pages sont servies par un cache Fastly à Paris, mais l'emplacement des serveurs d'origine n'est pas publié. |
 | [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Chaleur fatale | Non validé | Information non trouvée pour GitHub Pages. |
-| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Données chaudes et froides | Non applicable | Le site construit pèse 44 Mo, loin du seuil de 10 To. |
+| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Données chaudes et froides | Non applicable | Le site construit pèse 45 Mo, loin du seuil de 10 To. |
 | [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Duplication des données | Non validé | Aucun niveau de service défini : la redondance est celle de GitHub. Le site peut être reconstruit à tout moment depuis son dépôt. |
 | [8.10](../../rgesn/hebergement/8-10_decalage-asynchrone/) Calculs asynchrones | Non applicable | Aucun calcul ni transfert asynchrone. La construction du site se lance à chaque publication. |
 

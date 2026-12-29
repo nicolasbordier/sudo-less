@@ -4,8 +4,8 @@ title: "Design review of the site"
 description: "Design review of sudo-less.dev: the consequence tree of each feature, according to level 1 of ADEME's Empreinte Projet method (RGESN criterion 2.6), the comparison of its architecture with the other possible options (criterion 3.1) and the user testing protocol for its user journeys (criterion 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -121,7 +121,7 @@ Written on 1 November 2026, after the site went online in July 2026: it sets the
 | Material Symbols icon font | SVG icons embedded in each page | Kept, reduced to the icons used: 12.8 KB, cached by the browser. Embedded SVGs would add elements to the DOM of each page, the aspect of the site closest to its budget. |
 | Text fonts | Web font | System fonts: no text font is downloaded. |
 | GitHub Pages hosting, with the Fastly CDN; built on GitHub Actions | Hosting provider that publishes its environmental indicators; server hosted by the maintainer | Kept for now, but chosen without any documented environmental criterion (criteria [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) and [2.10](../../rgesn/specifications/2-10_services-tiers/) not validated): to be compared (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)). |
-| Checks at build time: Dart Sass, Python scripts, Chromium to check the budget of each page | Not checking the budget | Kept. Checking the budget is the longest step of the publication, 102 s out of 161: reducing it is the goal set per publication on the [Environmental footprint](../empreinte-environnementale/#objectifs) page. Since 26 December 2026, several instances of Chrome have shared the pages, and only the home pages are measured at both screen sizes. |
+| Checks at build time: Dart Sass, Python scripts, Chromium to check the budget of each page | Not checking the budget | Kept. Checking the budget is the longest step of the publication, 152 s out of 207: reducing it is the goal set per publication on the [Environmental footprint](../empreinte-environnementale/#objectifs) page. Since 26 December 2026, several instances of Chrome have shared the pages, and only the home pages are measured at both screen sizes. |
 
 The site does not rely on any particularly energy-intensive building block: no machine learning, blockchain, or virtual or augmented reality.
 

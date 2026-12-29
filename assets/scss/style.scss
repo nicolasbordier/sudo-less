@@ -1,5 +1,5 @@
-// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec un seul ajout :
-// l'import final de custom/a11y (corrections d'accessibilité). À resynchroniser si le thème change.
+// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec deux ajouts à la fin :
+// custom/flags (drapeaux des langues) et custom/a11y (corrections d'accessibilité). À resynchroniser si le thème change.
 /* Template Name: LotusLabs Docs
    Author: Colin Wilson
    E-mail: colin.wilson@proton.me
@@ -52,5 +52,7 @@ $font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Me
 
 // @import "custom/pages/simplebar";
 
+// sudo-less : drapeaux des langues, communs à la documentation et à l'accueil
+@import "custom/flags";
 // sudo-less : corrections d'accessibilité (RGAA), communes à la documentation et à l'accueil
 @import "custom/a11y";

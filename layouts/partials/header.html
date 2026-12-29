@@ -51,7 +51,7 @@
                     {{- /* sudo-less : l'accueil dans les autres langues, sur la page 404 ; sur l'accueil, les
                            langues sont en haut du contenu (landing/hero.html), visibles sans ouvrir de menu */}}
                     {{- if not $.IsHome }}{{ range $.Site.Home.Translations }}
-                    <li><a href="{{ .RelPermalink }}" rel="alternate" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
+                    <li><a class="drapeau drapeau-{{ .Language.Lang }}" href="{{ .RelPermalink }}" rel="alternate" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
                     {{ end }}{{ end }}
                 </ul><!--end navigation menu-->
             </nav><!--end navigation-->

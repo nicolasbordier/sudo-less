@@ -4,8 +4,8 @@ title: "Revisión de diseño del sitio"
 description: "Revisión de diseño de sudo-less.dev: el árbol de consecuencias de cada funcionalidad, según el nivel 1 del método Empreinte Projet de la ADEME (criterio 2.6 del RGESN), la comparación de su arquitectura con las demás opciones posibles (criterio 3.1) y el protocolo de las pruebas de sus recorridos con usuarios (criterio 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -121,7 +121,7 @@ Escrita el 1 de noviembre de 2026, después de la puesta en línea del sitio en 
 | Fuente de iconos Material Symbols | Iconos SVG integrados en cada página | Se mantiene, reducida a los iconos utilizados: 12,8 KB, guardados en caché por el navegador. Unos SVG integrados añadirían elementos al DOM de cada página, el punto del sitio más cercano a su presupuesto. |
 | Fuentes del texto | Fuente web | Fuentes del sistema: no se descarga ninguna fuente de texto. |
 | Alojamiento en GitHub Pages, con la CDN Fastly; compilación en GitHub Actions | Proveedor de alojamiento que publique sus indicadores ambientales; servidor alojado por la persona que mantiene el sitio | Se mantienen por ahora, pero se eligieron sin un criterio ambiental documentado (criterios [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) y [2.10](../../rgesn/specifications/2-10_services-tiers/) no validados): pendiente de comparar (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)). |
-| Controles en la compilación: Dart Sass, scripts Python, Chromium para comprobar el presupuesto de cada página | No comprobar el presupuesto | Se mantienen. La comprobación del presupuesto es la etapa más larga de la publicación, 102 s de 161: reducirla es el objetivo fijado por publicación en la página [Huella ambiental](../empreinte-environnementale/#objectifs). Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas, y solo las páginas de inicio se miden con los dos tamaños de pantalla. |
+| Controles en la compilación: Dart Sass, scripts Python, Chromium para comprobar el presupuesto de cada página | No comprobar el presupuesto | Se mantienen. La comprobación del presupuesto es la etapa más larga de la publicación, 152 s de 207: reducirla es el objetivo fijado por publicación en la página [Huella ambiental](../empreinte-environnementale/#objectifs). Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas, y solo las páginas de inicio se miden con los dos tamaños de pantalla. |
 
 El sitio no se basa en ningún componente especialmente voraz en energía: ni aprendizaje automático, ni cadena de bloques, ni realidad virtual o aumentada.
 

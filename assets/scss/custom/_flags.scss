@@ -1,0 +1,37 @@
+//
+// _flags.scss
+// sudo-less : drapeaux des langues, communs à la documentation et à l'accueil. Décoratifs, le nom de
+// la langue est toujours écrit à côté : ils sont donc en CSS (critère RGAA 1.2), sans requête ni
+// élément de DOM en plus. Pas d'émojis : Windows n'affiche pas les drapeaux. Chaque langue porte le
+// drapeau du pays de sa locale dans hugo.toml ; une nouvelle langue demande une règle .drapeau-<code>
+//
+
+.drapeau::before {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.3em;
+    height: 0.87em;
+    margin-right: 0.4em;
+    vertical-align: -0.08em;
+    border-radius: 2px;
+    background-size: 100% 100%;
+    // Contour : le blanc et le noir des drapeaux restent visibles sur un fond de même couleur
+    box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.7);
+}
+
+.drapeau-fr::before {
+    background-image: linear-gradient(90deg, #000091 33.3%, #fff 33.3% 66.7%, #e1000f 66.7%);
+}
+
+.drapeau-en::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' preserveAspectRatio='none'%3E%3CclipPath id='a'%3E%3Cpath d='M30 15h30v15zv15H0zH0V0zV0h30z'/%3E%3C/clipPath%3E%3Cpath fill='%23012169' d='M0 0h60v30H0z'/%3E%3Cpath stroke='%23fff' stroke-width='6' d='m0 0 60 30m0-30L0 30'/%3E%3Cpath stroke='%23c8102e' stroke-width='4' d='m0 0 60 30m0-30L0 30' clip-path='url(%23a)'/%3E%3Cpath stroke='%23fff' stroke-width='10' d='M30 0v30M0 15h60'/%3E%3Cpath stroke='%23c8102e' stroke-width='6' d='M30 0v30M0 15h60'/%3E%3C/svg%3E");
+}
+
+.drapeau-es::before {
+    background-image: linear-gradient(#aa151b 25%, #f1bf00 25% 75%, #aa151b 75%);
+}
+
+.drapeau-de::before {
+    background-image: linear-gradient(#000 33.3%, #d00 33.3% 66.7%, #fc0 66.7%);
+}

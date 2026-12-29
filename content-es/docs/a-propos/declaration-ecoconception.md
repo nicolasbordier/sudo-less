@@ -4,8 +4,8 @@ title: "Declaración de ecodiseño"
 description: "Declaración de ecodiseño de sudo-less.dev según el RGESN 2024: puntuación de avance, resultado de cada criterio y plan de avance."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -18,7 +18,7 @@ Esta página es la declaración de ecodiseño del propio **sudo-less.dev**, reda
 |---|---|
 | **Servicio evaluado** | sudo-less.dev, publicado en la dirección [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
 | **Fecha de redacción** | 31 de octubre de 2026 |
-| **Última actualización** | 26 de diciembre de 2026 |
+| **Última actualización** | 29 de diciembre de 2026 |
 | **Marco aplicado** | RGESN, versión de 2024 |
 | **Método** | Autoevaluación de la persona que mantiene el sitio, con mediciones en Chromium 155 y 159 y una evaluación de la huella con la API de Boavizta |
 | **Contacto de ecodiseño** | La persona que mantiene el sitio, mediante las [issues del repositorio de GitHub](https://github.com/nicolasbordier/sudo-less/issues) |
@@ -122,7 +122,7 @@ En una ficha, este peso se reparte en 21 KB de HTML, 15 KB de CSS, 24 KB de J
 
 ## Huella ambiental y presupuesto por página {id="empreinte-environnementale-et-budget-par-page"}
 
-Se detallan en la página [Huella ambiental del sitio](../empreinte-environnementale/), evaluada el 1 de noviembre de 2026 y actualizada el 26 de diciembre de 2026:
+Se detallan en la página [Huella ambiental del sitio](../empreinte-environnementale/), evaluada el 1 de noviembre de 2026 y actualizada el 29 de diciembre de 2026:
 
 - **Huella**: leer una ficha emite entre 1,6 y 1,8 g CO2e, más del 95 % por la fabricación del dispositivo del lector; entre 16 y 18 kg CO2e al año para una hipótesis de 10 000 lecturas.
 - **Objetivos**: 1,8 g CO2e como máximo por lectura hasta 2030; −50 % por publicación de aquí a octubre de 2027. El primero se elevó un 13 % el 26 de diciembre de 2026, porque las fichas se han alargado. La huella de una publicación aún no ha bajado ([detalle](../empreinte-environnementale/#objectifs)).
@@ -137,7 +137,7 @@ Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los
 | Elemento | Estado de uso | Mantenimiento |
 |---|---|---|
 | Funcionalidades de la [revisión de diseño](../revue-conception/): fichas, búsqueda, páginas de síntesis, declaración, página de inicio, modo oscuro | Utilizadas. A falta de analítica web (criterio 1.6), su uso se estima en cada revisión a partir de las pruebas con usuarios realizadas en las formaciones, las issues y los comentarios recibidos. | Una funcionalidad retirada pasa por la revisión de diseño; su código y sus archivos se eliminan. |
-| Contenidos | 136 páginas en cada uno de los cuatro idiomas, 44 MB una vez compilado el sitio | Vida útil descrita en la página [Contribuir](../contribuer/#durée-de-vie-des-contenus). |
+| Contenidos | 136 páginas en cada uno de los cuatro idiomas, 45 MB una vez compilado el sitio | Vida útil descrita en la página [Contribuir](../contribuer/#durée-de-vie-des-contenus). |
 | Producción: GitHub Pages | Utilizado | Véase la familia 8. Alojamiento. |
 | Compilación: GitHub Actions | Utilizado en cada publicación | El archivo de despliegue caduca al cabo de 1 día, la caché tras 7 días sin uso, los registros tras 30 días. |
 | Desarrollo: `hugo server` en el equipo de la persona que mantiene el sitio | Utilizado | Sin entorno de preproducción. |
@@ -249,7 +249,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 
 | Criterio | Estado | Justificación |
 |---|---|---|
-| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Peso y peticiones por pantalla | Validado | Presupuesto por página, detallado en la página [Huella ambiental del sitio](../empreinte-environnementale/#budget-par-page): 100 KB transferidos, 10 peticiones y 1500 elementos como máximo, en la carga de la página, sin incluir la búsqueda. Todas las páginas lo respetan: 77 KB, 7 peticiones y 1171 elementos como máximo. Se comprueba en cada publicación: si una página lo supera, el sitio no se pone en línea. |
+| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Peso y peticiones por pantalla | Validado | Presupuesto por página, detallado en la página [Huella ambiental del sitio](../empreinte-environnementale/#budget-par-page): 100 KB transferidos, 10 peticiones y 1500 elementos como máximo, en la carga de la página, sin incluir la búsqueda. Todas las páginas lo respetan: 77 KB, 7 peticiones y 1170 elementos como máximo. Se comprueba en cada publicación: si una página lo supera, el sitio no se pone en línea. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Caché del navegador | Validado | En la segunda visita a una ficha, los 7 archivos proceden de la caché. GitHub Pages fija la duración de la caché en 10 minutos (`max-age=600`) para todos los archivos, sin posibilidad de ajuste. Pasado ese plazo, el navegador vuelve a validar cada archivo, sin descargarlo de nuevo (respuesta 304). Los CSS y JavaScript tienen un nombre que cambia con su contenido: podrían conservarse mucho más tiempo. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compresión de los recursos | Validado | Todos los archivos de texto llegan comprimidos con gzip. GitHub Pages no ofrece Brotli. |
 | [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensiones de las imágenes | Validado | La ilustración de la página de inicio existe en cuatro anchuras, desde 480 hasta 1280 píxeles, y el atributo `sizes` indica la anchura mostrada en cada tamaño de pantalla. Comprobado en Chromium desde 360 hasta 1920 píxeles de ancho: con densidades 1 y 2, el navegador carga una versión como máximo 1,5 veces más ancha que la visualización. En un ordenador con densidad 1, pesa 17,6 KB en lugar de 45 KB. |
@@ -264,7 +264,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | Criterio | Estado | Justificación |
 |---|---|---|
 | [7.1](../../rgesn/backend/7-1_cache-serveur/) Caché de servidor | Validado | Sitio estático: cada página se calcula una sola vez, en la compilación, y después se sirve desde la caché de la CDN de GitHub Pages, renovada en cada publicación. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Periodos de conservación | Validado | El sitio no almacena ningún dato de los visitantes. Los contenidos se revisan a más tardar 12 meses después de su última actualización (criterio 5.8). En GitHub, el archivo de cada despliegue caduca al cabo de 1 día, la caché de compilación tras 7 días sin uso, y los registros de compilación tras 30 días. El 26 de diciembre de 2026, el sitio compilado pesa 44 MB, de los que 5,0 MB corresponden a los índices de búsqueda de los cuatro idiomas; este peso se anota en cada actualización de esta declaración. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Periodos de conservación | Validado | El sitio no almacena ningún dato de los visitantes. Los contenidos se revisan a más tardar 12 meses después de su última actualización (criterio 5.8). En GitHub, el archivo de cada despliegue caduca al cabo de 1 día, la caché de compilación tras 7 días sin uso, y los registros de compilación tras 30 días. El 29 de diciembre de 2026, el sitio compilado pesa 45 MB, de los que 5,0 MB corresponden a los índices de búsqueda de los cuatro idiomas; este peso se anota en cada actualización de esta declaración. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Información sobre un procesamiento en curso | Validado | Único procesamiento largo: la carga del índice de búsqueda. Se muestra el mensaje «Cargando el índice de búsqueda…», y escribir durante la carga no vuelve a iniciar la descarga. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Mecanismo de consenso | No aplicable | Ninguna blockchain. |
 
@@ -283,7 +283,7 @@ El sitio está alojado en GitHub Pages y servido por la CDN Fastly. No se ha enc
 | [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Electricidad renovable | No validado | Información no encontrada para GitHub Pages. |
 | [8.6](../../rgesn/hebergement/8-6_localisation/) Localización | No validado | La dirección del sitio está registrada por GitHub en Estados Unidos. Las páginas se sirven desde una caché de Fastly en París, pero no se publica la ubicación de los servidores de origen. |
 | [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Calor residual | No validado | Información no encontrada para GitHub Pages. |
-| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Datos calientes y fríos | No aplicable | El sitio compilado pesa 44 MB, lejos del umbral de 10 TB. |
+| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Datos calientes y fríos | No aplicable | El sitio compilado pesa 45 MB, lejos del umbral de 10 TB. |
 | [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Duplicación de los datos | No validado | Ningún nivel de servicio definido: la redundancia es la de GitHub. El sitio puede volver a compilarse en cualquier momento a partir de su repositorio. |
 | [8.10](../../rgesn/hebergement/8-10_decalage-asynchrone/) Procesamientos diferidos | No aplicable | Ningún cálculo ni transferencia asíncronos. La compilación del sitio se inicia en cada publicación. |
 

@@ -4,8 +4,8 @@ title: "Ökodesign-Erklärung"
 description: "Ökodesign-Erklärung von sudo-less.dev nach dem RGESN 2024: Fortschrittsgrad, Ergebnis jedes Kriteriums und Fortschrittsplan."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -18,7 +18,7 @@ Diese Seite ist die eigene Ökodesign-Erklärung von **sudo-less.dev**, verfasst
 |---|---|
 | **Bewerteter Dienst** | sudo-less.dev, veröffentlicht unter der Adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
 | **Datum der Abfassung** | 31. Oktober 2026 |
-| **Letzte Aktualisierung** | 26. Dezember 2026 |
+| **Letzte Aktualisierung** | 29. Dezember 2026 |
 | **Angewandter Referenzrahmen** | RGESN, Fassung von 2024 |
 | **Methode** | Selbstbewertung durch die für die Pflege der Website zuständige Person, mit Messungen in Chromium 155 und 159 und einer Bewertung des Fußabdrucks mit der API von Boavizta |
 | **Kontakt für Ökodesign** | Die für die Pflege der Website zuständige Person, über die [Issues des GitHub-Repositorys](https://github.com/nicolasbordier/sudo-less/issues) |
@@ -122,7 +122,7 @@ Bei einem Merkblatt verteilt sich dieses Gewicht auf 21 KB HTML, 15 KB CSS, 24
 
 ## Ökologischer Fußabdruck und Budget pro Seite {id="empreinte-environnementale-et-budget-par-page"}
 
-Im Einzelnen beschrieben auf der Seite [Ökologischer Fußabdruck der Website](../empreinte-environnementale/), bewertet am 1. November 2026 und aktualisiert am 26. Dezember 2026:
+Im Einzelnen beschrieben auf der Seite [Ökologischer Fußabdruck der Website](../empreinte-environnementale/), bewertet am 1. November 2026 und aktualisiert am 29. Dezember 2026:
 
 - **Fußabdruck**: Ein Merkblatt zu lesen verursacht 1,6 bis 1,8 g CO2e, zu mehr als 95 % durch die Herstellung des Endgeräts der lesenden Person; 16 bis 18 kg CO2e pro Jahr bei angenommenen 10 000 Lektüren.
 - **Ziele**: höchstens 1,8 g CO2e pro Lektüre bis 2030; −50 % pro Veröffentlichung bis Oktober 2027. Das erste wurde am 26. Dezember 2026 um 13 % angehoben, weil die Merkblätter länger geworden sind. Der Fußabdruck einer Veröffentlichung ist noch nicht gesunken ([Einzelheiten](../empreinte-environnementale/#objectifs)).
@@ -137,7 +137,7 @@ Bestandsliste der Funktionen, Komponenten und Umgebungen der Website zum 31. Okt
 | Element | Nutzungsstand | Wartung |
 |---|---|---|
 | Funktionen des [Design-Reviews](../revue-conception/): Merkblätter, Suche, Übersichtsseiten, Erklärung, Startseite, Dunkelmodus | Genutzt. Mangels Reichweitenmessung (Kriterium 1.6) wird ihre Nutzung bei jedem Review anhand der Nutzertests in Schulungen, der Issues und der eingegangenen Rückmeldungen geschätzt. | Eine entfernte Funktion durchläuft das Design-Review; ihr Code und ihre Dateien werden gelöscht. |
-| Inhalte | 136 Seiten in jeder der vier Sprachen, 44 MB nach dem Build der Website | Lebensdauer beschrieben auf der Seite [Mitwirken](../contribuer/#durée-de-vie-des-contenus). |
+| Inhalte | 136 Seiten in jeder der vier Sprachen, 45 MB nach dem Build der Website | Lebensdauer beschrieben auf der Seite [Mitwirken](../contribuer/#durée-de-vie-des-contenus). |
 | Produktion: GitHub Pages | Genutzt | Siehe Themenbereich 8. Hosting. |
 | Build: GitHub Actions | Bei jeder Veröffentlichung genutzt | Das Deployment-Archiv läuft nach 1 Tag ab, der Cache nach 7 Tagen ohne Nutzung, die Protokolle nach 30 Tagen. |
 | Entwicklung: `hugo server` auf dem Rechner der für die Pflege zuständigen Person | Genutzt | Keine Vorproduktionsumgebung. |
@@ -249,7 +249,7 @@ Code (MIT) und Inhalte (CC BY-SA 4.0) bleiben so wiederverwendbar, auch um das P
 
 | Kriterium | Status | Begründung |
 |---|---|---|
-| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Gewicht und Anfragen pro Bildschirm | Erfüllt | Budget pro Seite, im Einzelnen beschrieben auf der Seite [Ökologischer Fußabdruck der Website](../empreinte-environnementale/#budget-par-page): höchstens 100 KB Übertragung, 10 Anfragen und 1500 Elemente beim Laden der Seite, ohne die Suche. Alle Seiten halten es ein: höchstens 77 KB, 7 Anfragen und 1171 Elemente. Es wird bei jeder Veröffentlichung geprüft: Überschreitet eine Seite das Budget, geht die Website nicht online. |
+| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Gewicht und Anfragen pro Bildschirm | Erfüllt | Budget pro Seite, im Einzelnen beschrieben auf der Seite [Ökologischer Fußabdruck der Website](../empreinte-environnementale/#budget-par-page): höchstens 100 KB Übertragung, 10 Anfragen und 1500 Elemente beim Laden der Seite, ohne die Suche. Alle Seiten halten es ein: höchstens 77 KB, 7 Anfragen und 1170 Elemente. Es wird bei jeder Veröffentlichung geprüft: Überschreitet eine Seite das Budget, geht die Website nicht online. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Caching auf Seiten der Nutzenden | Erfüllt | Beim zweiten Besuch eines Merkblatts kommen die 7 Dateien aus dem Cache. GitHub Pages legt die Cache-Dauer für alle Dateien auf 10 Minuten fest (`max-age=600`), ohne Einstellmöglichkeit. Danach validiert der Browser jede Datei erneut, ohne sie noch einmal herunterzuladen (Antwort 304). CSS und JavaScript haben einen Namen, der sich mit ihrem Inhalt ändert: Sie könnten viel länger aufbewahrt werden. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Komprimierung der Ressourcen | Erfüllt | Alle Textdateien kommen mit gzip komprimiert an. GitHub Pages bietet Brotli nicht an. |
 | [6.4](../../rgesn/frontend/6-4_dimensions-images/) Bildabmessungen | Erfüllt | Die Illustration der Startseite gibt es in vier Breiten, von 480 bis 1280 Pixeln, und das Attribut `sizes` gibt ihre Anzeigebreite für jede Bildschirmgröße an. Geprüft in Chromium von 360 bis 1920 Pixeln Breite: Bei Pixeldichte 1 und 2 lädt der Browser eine Version, die höchstens 1,5-mal breiter ist als die Anzeige. Auf einem Computer mit Dichte 1 wiegt sie 17,6 KB statt 45 KB. |
@@ -264,7 +264,7 @@ Code (MIT) und Inhalte (CC BY-SA 4.0) bleiben so wiederverwendbar, auch um das P
 | Kriterium | Status | Begründung |
 |---|---|---|
 | [7.1](../../rgesn/backend/7-1_cache-serveur/) Server-Cache | Erfüllt | Statische Website: Jede Seite wird nur einmal beim Build berechnet und dann aus dem CDN-Cache von GitHub Pages ausgeliefert, der bei jeder Veröffentlichung erneuert wird. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Aufbewahrungsfristen | Erfüllt | Die Website speichert keine Daten von Besuchenden. Die Inhalte werden spätestens 12 Monate nach ihrer letzten Aktualisierung überprüft (Kriterium 5.8). Bei GitHub läuft das Archiv jedes Deployments nach 1 Tag ab, der Build-Cache nach 7 Tagen ohne Nutzung und die Build-Protokolle nach 30 Tagen. Am 26. Dezember 2026 wiegt die erzeugte Website 44 MB, davon 5,0 MB für die Suchindizes der vier Sprachen; dieses Gewicht wird bei jeder Aktualisierung dieser Erklärung erfasst. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Aufbewahrungsfristen | Erfüllt | Die Website speichert keine Daten von Besuchenden. Die Inhalte werden spätestens 12 Monate nach ihrer letzten Aktualisierung überprüft (Kriterium 5.8). Bei GitHub läuft das Archiv jedes Deployments nach 1 Tag ab, der Build-Cache nach 7 Tagen ohne Nutzung und die Build-Protokolle nach 30 Tagen. Am 29. Dezember 2026 wiegt die erzeugte Website 45 MB, davon 5,0 MB für die Suchindizes der vier Sprachen; dieses Gewicht wird bei jeder Aktualisierung dieser Erklärung erfasst. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Information über eine laufende Verarbeitung | Erfüllt | Einzige lange Verarbeitung: das Laden des Suchindex. Die Meldung „Suchindex wird geladen …“ erscheint, und eine Eingabe während des Ladens startet den Download nicht erneut. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Konsensmechanismus | Nicht anwendbar | Keine Blockchain. |
 
@@ -283,7 +283,7 @@ Die Website wird von GitHub Pages gehostet und vom CDN Fastly ausgeliefert. Zu d
 | [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Strom aus erneuerbaren Quellen | Nicht erfüllt | Keine Angaben zu GitHub Pages gefunden. |
 | [8.6](../../rgesn/hebergement/8-6_localisation/) Standort | Nicht erfüllt | Die Adresse der Website ist von GitHub in den USA registriert. Die Seiten werden von einem Fastly-Cache in Paris ausgeliefert, aber der Standort der Ursprungsserver ist nicht veröffentlicht. |
 | [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Abwärme | Nicht erfüllt | Keine Angaben zu GitHub Pages gefunden. |
-| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Heiße und kalte Daten | Nicht anwendbar | Die erzeugte Website wiegt 44 MB, weit unter dem Schwellenwert von 10 TB. |
+| [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Heiße und kalte Daten | Nicht anwendbar | Die erzeugte Website wiegt 45 MB, weit unter dem Schwellenwert von 10 TB. |
 | [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Duplizierung der Daten | Nicht erfüllt | Kein Service-Level festgelegt: Die Redundanz ist die von GitHub. Die Website lässt sich jederzeit aus ihrem Repository neu erzeugen. |
 | [8.10](../../rgesn/hebergement/8-10_decalage-asynchrone/) Asynchrone Berechnungen | Nicht anwendbar | Keine asynchrone Berechnung oder Übertragung. Der Build der Website startet bei jeder Veröffentlichung. |
 

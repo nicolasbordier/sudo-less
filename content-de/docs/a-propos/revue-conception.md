@@ -4,8 +4,8 @@ title: "Design-Review der Website"
 description: "Design-Review von sudo-less.dev: der Wirkungsbaum jeder Funktion nach Stufe 1 der Methode Empreinte Projet der ADEME (RGESN-Kriterium 2.6), der Vergleich der Architektur mit den anderen möglichen Optionen (Kriterium 3.1) und das Protokoll der Nutzertests zu den Nutzungswegen (Kriterium 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-26"
+lastmod: "2026-12-29T00:00:00+01:00"
+source_lastmod: "2026-12-29"
 draft: false
 toc: true
 ---
@@ -119,7 +119,7 @@ Verfasst am 1. November 2026, nach der Onlinestellung der Website im Juli 2026: 
 | Icon-Schrift Material Symbols | In jede Seite eingebettete SVG-Icons | Behalten, auf die verwendeten Icons beschränkt: 12,8 KB, vom Browser in den Cache gelegt. Eingebettete SVGs würden dem DOM jeder Seite Elemente hinzufügen, dem Punkt, an dem die Website ihrem Budget am nächsten kommt. |
 | Textschriften | Webschrift | Systemschriften: Es wird keine Textschrift heruntergeladen. |
 | Hosting mit GitHub Pages und dem CDN Fastly; Build auf GitHub Actions | Hosting-Anbieter, der seine Umweltkennzahlen veröffentlicht; selbst gehosteter Server | Vorerst behalten, aber ohne dokumentiertes Umweltkriterium gewählt (Kriterien [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) und [2.10](../../rgesn/specifications/2-10_services-tiers/) nicht erfüllt): zu vergleichen (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)). |
-| Kontrollen beim Build: Dart Sass, Python-Skripte, Chromium zur Prüfung des Budgets jeder Seite | Das Budget nicht prüfen | Behalten. Die Budgetprüfung ist der längste Schritt der Veröffentlichung, 102 von 161 s: Sie zu verkürzen, ist das Ziel pro Veröffentlichung auf der Seite [Ökologischer Fußabdruck](../empreinte-environnementale/#objectifs). Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten, und nur die Startseiten werden in beiden Bildschirmgrößen gemessen. |
+| Kontrollen beim Build: Dart Sass, Python-Skripte, Chromium zur Prüfung des Budgets jeder Seite | Das Budget nicht prüfen | Behalten. Die Budgetprüfung ist der längste Schritt der Veröffentlichung, 152 von 207 s: Sie zu verkürzen, ist das Ziel pro Veröffentlichung auf der Seite [Ökologischer Fußabdruck](../empreinte-environnementale/#objectifs). Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten, und nur die Startseiten werden in beiden Bildschirmgrößen gemessen. |
 
 Die Website stützt sich auf keinen besonders energieintensiven Baustein: weder maschinelles Lernen noch Blockchain, virtuelle oder erweiterte Realität.
 
