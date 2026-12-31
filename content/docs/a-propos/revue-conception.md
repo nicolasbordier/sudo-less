@@ -104,8 +104,8 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 ### 8. Version Markdown des fiches et index pour les agents IA
 
 - **Conséquences directes**
-  - 312 fichiers Markdown et 4 index JSON, soit 5,1 Mo ajoutés à un site construit de 45 Mo. Les pages ne s'alourdissent que d'une ligne d'en-tête.
-  - Une fiche en Markdown pèse environ 6 Ko compressés et l'index 12 Ko, contre 73 Ko pour la page d'une fiche à la première visite.
+  - 312 fichiers Markdown et 4 index JSON, soit 4,9 Mo ajoutés à un site construit de 45 Mo. Les pages ne s'alourdissent que d'une ligne d'en-tête.
+  - Une fiche en Markdown pèse environ 6 Ko compressés et l'index 7 Ko, contre 73 Ko pour la page d'une fiche à la première visite.
 - **Conséquences indirectes**
   - (+) Un agent IA qui part de l'index ne lit que les fiches utiles, et s'appuie sur un texte daté dont les sources sont citées.
   - (−) Effet rebond possible : poser la question à une IA peut remplacer la lecture d'une fiche, avec des calculs en plus. Cet effet n'est pas mesuré.

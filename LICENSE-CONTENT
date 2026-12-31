@@ -7,6 +7,10 @@ guides et tout autre contenu rédactionnel situé dans les répertoires content/
 content-en/, content-es/ et content-de/) est mis à disposition selon les termes de la
 licence Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International.
 
+Exception : les exemples de code écrits pour ce projet dans ces contenus sont sous licence
+MIT (voir le fichier LICENSE). Les textes et le code cités d'autres sources gardent leur
+licence d'origine.
+
 Vous êtes autorisé à :
 
   - Partager — copier, distribuer et communiquer le matériel par tous moyens

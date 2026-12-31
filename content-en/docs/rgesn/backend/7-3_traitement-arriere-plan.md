@@ -4,8 +4,8 @@ title: "7.3 - Information about processing in progress"
 description: "RGESN criterion 7.3: block the second submission of a form, display an accessible status message, process long tasks in the background and ignore duplicates on the server side."
 icon: "hourglass_top"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -82,6 +82,7 @@ const status = document.querySelector('#status');
 const label = button.textContent;
 
 form.addEventListener('submit', (e) => {
+  if (e.defaultPrevented) return; // input rejected by validation: do not lock
   if (form.dataset.sending) { e.preventDefault(); return; }
   form.dataset.sending = 'yes';
   button.setAttribute('aria-disabled', 'true');
@@ -99,7 +100,7 @@ window.addEventListener('pageshow', (e) => {
 });
 ```
 
-The `role="status"` area exists, empty, as soon as the page loads: a screen reader announces the text that is added to it. A `button[aria-disabled="true"]` style makes the state visible.
+The `role="status"` area exists, empty, as soon as the page loads: a screen reader announces the text that is added to it. A `button[aria-disabled="true"]` style makes the state visible. If a script validates the input (criterion [4.10](../../ux-ui/4-10_format-saisie/#complement-mise-en-oeuvre)), place it before this one: a rejected submission then does not lock the form.
 
 **3. Process long tasks in the background.** For an export or import that takes several seconds, record the request and respond straight away. The work then goes into a task queue (Symfony Messenger, Celery, Sidekiq…). The waiting page gives an approximate duration, for example “Generation in progress, about 30 seconds”. For processing that takes several minutes, an email notifies the user at the end, as RWEB 0007 suggests.
 

@@ -4,8 +4,8 @@ title: "7.3 - Information über eine laufende Verarbeitung"
 description: "Kriterium 7.3 des RGESN: das zweite Absenden eines Formulars blockieren, eine barrierefreie Statusmeldung anzeigen, Langes im Hintergrund verarbeiten und Duplikate serverseitig ignorieren."
 icon: "hourglass_top"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -82,6 +82,7 @@ const status = document.querySelector('#status');
 const beschriftung = button.textContent;
 
 form.addEventListener('submit', (e) => {
+  if (e.defaultPrevented) return; // Eingabe von der Validierung abgelehnt: nicht sperren
   if (form.dataset.gesendet) { e.preventDefault(); return; }
   form.dataset.gesendet = 'ja';
   button.setAttribute('aria-disabled', 'true');
@@ -99,7 +100,7 @@ window.addEventListener('pageshow', (e) => {
 });
 ```
 
-Der Bereich `role="status"` ist schon beim Laden der Seite vorhanden, leer: Ein Screenreader liest den dort eingefügten Text vor. Ein Stil `button[aria-disabled="true"]` macht den Zustand sichtbar.
+Der Bereich `role="status"` ist schon beim Laden der Seite vorhanden, leer: Ein Screenreader liest den dort eingefügten Text vor. Ein Stil `button[aria-disabled="true"]` macht den Zustand sichtbar. Prüft ein Skript die Eingabe (Kriterium [4.10](../../ux-ui/4-10_format-saisie/#complement-mise-en-oeuvre)), muss es vor diesem stehen: Ein abgelehntes Absenden sperrt das Formular dann nicht.
 
 **3. Langes im Hintergrund verarbeiten.** Bei einem Export oder Import von mehreren Sekunden den Auftrag speichern und sofort antworten. Die Arbeit kommt dann in eine Aufgabenwarteschlange (Symfony Messenger, Celery, Sidekiq …). Die Warteseite nennt eine ungefähre Dauer, zum Beispiel „Wird erzeugt, etwa 30 Sekunden“. Bei einer Verarbeitung von mehreren Minuten informiert am Ende eine E-Mail, wie es RWEB 0007 vorschlägt.
 

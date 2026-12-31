@@ -4,8 +4,8 @@ title: "4.9 - Limiting server requests during user input"
 description: "RGESN criterion 4.9: why and how to limit the requests sent to the server during input, by setting rules for autocomplete (3 characters, 500 ms, enabled at the user's choice)."
 icon: "keyboard"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -101,12 +101,12 @@ let controller;
 
 field.addEventListener('input', () => {
   clearTimeout(timer);
+  controller?.abort(); // a response to the previous input must no longer be displayed
   const input = field.value.trim().toLowerCase();
   if (!optIn.checked || input.length < MIN_CHARACTERS) return;
 
   timer = setTimeout(async () => {
     if (cache.has(input)) return display(cache.get(input));
-    controller?.abort();
     controller = new AbortController();
     try {
       const response = await fetch(
@@ -127,7 +127,7 @@ field.addEventListener('input', () => {
 - **`MIN_CHARACTERS = 3`**: no request as long as the input is shorter than three characters.
 - **`clearTimeout` + `setTimeout(…, DELAY_MS)`**: the technique known as *debounce*. Each keystroke cancels the previous timer, so the request is only sent **500 ms after the last keystroke**, the RGESN's “500 ms after each input”. A user who types “montpellier” in one go triggers a single request, instead of nine with the three-character threshold alone (one per keystroke from the third).
 - **`cache`**: an input that has already been queried (for example after a backspace) is served from memory, which meets the testing method “Periodically check for identical and redundant queries”.
-- **`AbortController`**: if a new request is sent before the response to the previous one, the browser abandons the latter. The server may have started to process it: it is the *debounce* that reduces the load on the server side.
+- **`AbortController`**: at each keystroke, the browser abandons the request that is still unanswered: its suggestions, now outdated, are not displayed. The server may have started to process it: it is the *debounce* that reduces the load on the server side.
 - **`limit=5`**: the limit on the number of results recommended by RWEB, and the [W3C](#sources-w3c-web-sustainability-guidelines)'s instruction to transfer only the necessary data.
 
 **3. Check with the developer tools**:

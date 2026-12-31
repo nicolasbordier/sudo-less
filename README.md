@@ -42,7 +42,7 @@ Ce projet utilise une double licence :
 
 | Périmètre | Licence | Fichier |
 |---|---|---|
-| **Code source** (templates, configuration, assets techniques) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](./LICENSE) |
-| **Contenu éditorial** (fiches, textes, analyses dans `content/`, `content-en/`, `content-es/` et `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](./LICENSE-CONTENT) |
+| **Code** (templates, configuration, assets techniques, et exemples de code écrits pour les fiches) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](./LICENSE) |
+| **Contenu éditorial** (fiches, textes, analyses dans `content/`, `content-en/`, `content-es/` et `content-de/`, hors exemples de code) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](./LICENSE-CONTENT) |
 
-En résumé : vous pouvez librement réutiliser, modifier et redistribuer le code et le contenu, y compris à des fins commerciales, à condition de créditer sudo-less.dev et de partager vos modifications du contenu éditorial sous la même licence CC BY-SA 4.0.
+En résumé : vous pouvez librement réutiliser, modifier et redistribuer le code et le contenu, y compris à des fins commerciales, à condition de créditer sudo-less.dev et de partager vos modifications du contenu éditorial sous la même licence CC BY-SA 4.0. Vous pouvez copier un exemple de code dans un logiciel, même propriétaire, sans avoir à en publier le code.

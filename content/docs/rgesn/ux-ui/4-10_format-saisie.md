@@ -4,7 +4,7 @@ title: "4.10 - Information sur le format de saisie attendu"
 description: "Critère 4.10 du RGESN : pourquoi et comment indiquer le format de saisie attendu et valider les formulaires côté client, pour éviter les soumissions en erreur et les allers-retours inutiles avec le serveur."
 icon: "fact_check"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-31T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -111,11 +111,13 @@ const formulaire = document.querySelector('#inscription');
 formulaire.addEventListener('submit', (evenement) => {
   let premierChampInvalide = null;
 
-  for (const champ of formulaire.querySelectorAll('input')) {
+  for (const champ of formulaire.querySelectorAll('input, select, textarea')) {
     const valide = champ.checkValidity();
     champ.setAttribute('aria-invalid', String(!valide));
-    document.getElementById(`${champ.id}-erreur`).textContent =
-      valide ? '' : champ.dataset.erreur;
+    const zone = document.getElementById(`${champ.id}-erreur`);
+    // message du champ, sinon celui du navigateur ou de setCustomValidity()
+    const message = valide ? '' : champ.dataset.erreur ?? champ.validationMessage;
+    if (zone) zone.textContent = message;
     if (!valide && !premierChampInvalide) premierChampInvalide = champ;
   }
 

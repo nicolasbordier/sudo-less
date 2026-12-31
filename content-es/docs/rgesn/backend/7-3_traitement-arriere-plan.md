@@ -4,8 +4,8 @@ title: "7.3 - Información sobre un procesamiento en curso"
 description: "Criterio 7.3 del RGESN: bloquear el segundo envío de un formulario, mostrar un mensaje de estado accesible, procesar en segundo plano lo que es largo e ignorar los duplicados en el servidor."
 icon: "hourglass_top"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -82,6 +82,7 @@ const estado = document.querySelector('#estado');
 const etiqueta = boton.textContent;
 
 form.addEventListener('submit', (e) => {
+  if (e.defaultPrevented) return; // datos rechazados por la validación: no bloquear
   if (form.dataset.envio) { e.preventDefault(); return; }
   form.dataset.envio = 'si';
   boton.setAttribute('aria-disabled', 'true');
@@ -99,7 +100,7 @@ window.addEventListener('pageshow', (e) => {
 });
 ```
 
-La zona `role="status"` existe, vacía, desde la carga de la página: un lector de pantalla anuncia el texto que se añade en ella. Un estilo `button[aria-disabled="true"]` hace visible el estado.
+La zona `role="status"` existe, vacía, desde la carga de la página: un lector de pantalla anuncia el texto que se añade en ella. Un estilo `button[aria-disabled="true"]` hace visible el estado. Si un script valida los datos (criterio [4.10](../../ux-ui/4-10_format-saisie/#complement-mise-en-oeuvre)), debe colocarse antes de este: así, un envío rechazado no bloquea el formulario.
 
 **3. Procesar en segundo plano lo que es largo.** Para una exportación o una importación de varios segundos, registrar la solicitud y responder de inmediato. El trabajo pasa después a una cola de tareas (Symfony Messenger, Celery, Sidekiq…). La página de espera da una duración aproximada, por ejemplo, «Generación en curso, unos 30 segundos». Para un procesamiento de varios minutos, un correo electrónico avisa al final, como propone RWEB 0007.
 

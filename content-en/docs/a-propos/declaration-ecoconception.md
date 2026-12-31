@@ -85,7 +85,7 @@ Teams that are new to ecodesign do not know where to start. The frameworks (RGES
 **Target audiences:**
 
 - **primary**: teams that are new to ecodesign, i.e. project leaders, UX designers, frontend, backend and mobile developers, ops and architects. They make up most of the participants in the training courses. The [Getting started](../../getting-started/) section guides them by role;
-- **secondary**: CSR or digital sustainability managers, who steer the approach, and trainers and consultants, who can reuse the content under the CC BY-SA licence.
+- **secondary**: CSR or digital sustainability managers, who steer the approach, trainers and consultants, who can reuse the content under the CC BY-SA licence, and teams building an AI agent for ecodesign, based on the [Markdown version of the factsheets](../contribuer/#agents-ia). This last audience is an assumption made by the maintainer, to be checked during training courses.
 
 **Needs expressed and choices made by the site:**
 
@@ -266,7 +266,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | Criterion | Status | Justification |
 |---|---|---|
 | [7.1](../../rgesn/backend/7-1_cache-serveur/) Server cache for the most popular data | Validated | Static site: each page is computed only once, at build time, then served from the GitHub Pages CDN cache, renewed on each publication. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Data retention periods | Validated | The site does not store any visitor data. Content is reviewed no later than 12 months after its last update (criterion 5.8). At GitHub, the archive of each deployment expires after 1 day, the build cache after 7 days without use, and the build logs after 30 days. On 31 December 2026, the built site weighs 50 MB, including 5.0 MB for the search indexes of the four languages and 5.1 MB for the Markdown version of the factsheets and its index; this weight is recorded with each update of this declaration. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Data retention periods | Validated | The site does not store any visitor data. Content is reviewed no later than 12 months after its last update (criterion 5.8). At GitHub, the archive of each deployment expires after 1 day, the build cache after 7 days without use, and the build logs after 30 days. On 31 December 2026, the built site weighs 50 MB, including 5.0 MB for the search indexes of the four languages and 4.9 MB for the Markdown version of the factsheets and its index; this weight is recorded with each update of this declaration. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Information about processing in progress | Validated | Only long process: loading the search index. The message “Loading the search index…” is displayed, and typing during loading does not restart the download. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Resource-efficient consensus mechanism | Not applicable | No blockchain. |
 

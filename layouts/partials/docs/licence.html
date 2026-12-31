@@ -1,0 +1,8 @@
+{{- /* sudo-less : licence de la version Markdown des fiches et de l'index JSON, lisible par un programme
+       (identifiants SPDX) puis par une personne. */ -}}
+{{- return slice
+    (dict "cle" "license" "valeur" "CC-BY-SA-4.0")
+    (dict "cle" "license_code" "valeur" "MIT")
+    (dict "cle" "license_note" "valeur" (i18n "fiche_licence"))
+    (dict "cle" "license_url" "valeur" (absLangURL "docs/a-propos/contribuer/#licences"))
+-}}

@@ -79,8 +79,8 @@ Les 78 fiches RGESN existent aussi dans des formats faits pour les programmes : 
 
 | Fichier | Adresse | Contenu |
 |---|---|---|
-| **Index des critères** | <a href="../../rgesn/index.json">docs/rgesn/index.json</a> | Pour chaque critère : question, thématique, phase, priorité, difficulté, métiers, date de mise à jour, adresse de la fiche et de sa version Markdown |
-| **Fiche en Markdown** | Celle de la fiche, suivie de `index.md`, par exemple pour la <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">fiche 4.1</a> | Le texte complet, onglets compris, précédé des mêmes données |
+| **Index des critères** | <a href="../../rgesn/index.json">docs/rgesn/index.json</a> | Pour chaque critère : question, thématique, phase, priorité, difficulté, métiers, date de mise à jour et adresse de la version Markdown de la fiche. Un critère par ligne, pour le lire par morceaux |
+| **Fiche en Markdown** | Celle de la fiche, suivie de `index.md`, par exemple pour la <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">fiche 4.1</a> | Le texte complet, onglets compris, précédé des mêmes données, de l'adresse de la fiche et de la licence |
 
 - **Avec un agent IA** : donnez-lui l'adresse de l'index. Il y choisit les critères utiles, puis ne lit que les fiches concernées. Par exemple : « Lis l'index des critères RGESN [adresse de l'index]. Choisis ceux qui servent à relire un formulaire, dix au plus, et lis la version Markdown de leurs fiches. Relis ensuite le code de mon formulaire. Pour chaque remarque, donne le numéro du critère et l'adresse de la fiche. »
 - **Dans une base documentaire** : copiez les fichiers une fois, puis ne reprenez que ceux dont la date `updated` a changé, plutôt que de les télécharger à chaque question.
@@ -94,12 +94,12 @@ Ce projet utilise une double licence :
 
 | Périmètre | Licence | Fichier |
 |---|---|---|
-| **Code source** (templates, configuration, assets techniques) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Contenu éditorial** (fiches, textes, analyses dans `content/`, `content-en/`, `content-es/` et `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Code** (templates, configuration, assets techniques, et exemples de code écrits pour les fiches) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
+| **Contenu éditorial** (fiches, textes, analyses dans `content/`, `content-en/`, `content-es/` et `content-de/`, hors exemples de code) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
-En résumé : vous pouvez librement réutiliser, modifier et redistribuer le code et le contenu, y compris à des fins commerciales, à condition de créditer sudo-less.dev et de partager vos modifications du contenu éditorial sous la même licence CC BY-SA 4.0.
+En résumé : vous pouvez librement réutiliser, modifier et redistribuer le code et le contenu, y compris à des fins commerciales, à condition de créditer sudo-less.dev et de partager vos modifications du contenu éditorial sous la même licence CC BY-SA 4.0. Vous pouvez copier un exemple de code dans un logiciel, même propriétaire, sans avoir à en publier le code.
 
-**Textes cités.** Les extraits d'autres sources gardent leur licence d'origine, dans les pages comme dans les versions Markdown. Licences relevées le 31 décembre 2026 :
+**Textes cités.** Les extraits d'autres sources, code compris, gardent leur licence d'origine, dans les pages comme dans les versions Markdown. Licences relevées le 31 décembre 2026 :
 
 | Source | Licence |
 |---|---|

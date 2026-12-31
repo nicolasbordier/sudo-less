@@ -4,8 +4,8 @@ title: "4.11 - Información sobre los pesos y formatos de archivo esperados"
 description: "Criterio 4.11 del RGESN: por qué y cómo mostrar el peso y el formato de los archivos que se pueden descargar, y limitar de forma proporcionada los archivos que se suben, antes de cualquier transferencia."
 icon: "upload_file"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -131,7 +131,7 @@ campo.addEventListener('change', () => {
 - El texto de ayuda es visible antes de elegir el archivo, como piden los [«Medios de prueba o control»](#rgesn-moyen-de-test-ou-de-controle) («se muestran con claridad al usuario»), y está vinculado al campo con `aria-describedby`, como en el [criterio 4.10](../4-10_format-saisie/).
 - `accept` solo filtra el selector de archivos: el usuario puede elegir «Todos los archivos». Sigue siendo necesaria la comprobación con JavaScript.
 - `archivo.size` se conoce desde la selección: un archivo demasiado pesado se señala **antes** de enviarse.
-- `setCustomValidity()` hace que el campo no sea válido, de modo que el navegador bloquea el envío: «no es posible enviar el formulario si no se respetan los requisitos [...]».
+- `setCustomValidity()` hace que el campo no sea válido, de modo que el navegador bloquea el envío: «no es posible enviar el formulario si no se respetan los requisitos [...]». Con `novalidate`, como en la ficha [4.10](../4-10_format-saisie/#complement-mise-en-oeuvre), ya no bloquea nada: hay que añadir el script de esa ficha, que comprueba cada campo en el envío y muestra este mensaje.
 - WebP y AVIF figuran en la lista: es la admisión de los «nuevos formatos» que pide el RGESN.
 
 **4. Elegir un límite proporcionado y aplicarlo también en el servidor.** Una foto hecha con un smartphone pesa a menudo varios megabytes: un límite de 1 MB obligaría a muchos usuarios a reducir su foto, la etapa «contraproducente» que el RGESN pide evitar. Si la imagen se muestra después en pequeño, es mejor reducirla automáticamente que rechazarla. El servidor aplica el mismo límite, ya que la comprobación del navegador puede eludirse, por ejemplo con Nginx:

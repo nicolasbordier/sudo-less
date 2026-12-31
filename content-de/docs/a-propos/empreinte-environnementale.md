@@ -93,6 +93,6 @@ Das Budget wird bei jeder Veröffentlichung vor der Onlinestellung geprüft: Die
 
 Bei 512 kbit/s, der für Kriterium 2.3 getesteten Datenrate, werden 100 KB in rund 1,6 Sekunden übertragen.
 
-Das Budget betrifft das Laden der Seite. Die Suche ist darin nicht enthalten: Bei der ersten Eingabe lädt sie ihre Bibliothek und ihren Index herunter, mit 2 Anfragen und 433 KB (425 KB auf Französisch); dieses Gewicht wird schon beim Öffnen angekündigt (Kriterium 4.12).
+Das Budget betrifft das Laden der Seite. Die Suche ist darin nicht enthalten: Bei der ersten Eingabe lädt sie ihre Bibliothek und ihren Index herunter, mit 2 Anfragen und 434 KB (425 KB auf Französisch); dieses Gewicht wird schon beim Öffnen angekündigt (Kriterium 4.12).
 
 Mit dem Cache lädt der Wechsel von einer Seite zur nächsten nur das HTML herunter: 1 Anfrage und höchstens 24 KB. Eine innerhalb von 10 Minuten erneut aufgerufene Seite erfordert keine Anfrage; danach überprüft der Browser ihre 7 Dateien erneut, ohne sie noch einmal herunterzuladen (Kriterium 6.2).

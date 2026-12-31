@@ -4,8 +4,8 @@ title: "4.11 - Information on expected file size and formats"
 description: "RGESN criterion 4.11: why and how to display the size and format of files to download, and set proportionate limits on uploaded files, before any transfer."
 icon: "upload_file"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -124,7 +124,7 @@ field.addEventListener('change', () => {
 - The help text is visible before the file is chosen, as the [“Testing and monitoring methods”](#rgesn-moyen-de-test-ou-de-controle) require (“clearly displayed to the digital service’s users”), and linked to the field by `aria-describedby`, as under [criterion 4.10](../4-10_format-saisie/).
 - `accept` only filters the file picker: the user can choose “All files”. The JavaScript check is still necessary.
 - `file.size` is known as soon as the file is selected: a file that is too large is flagged **before** being sent.
-- `setCustomValidity()` makes the field invalid, so the browser blocks submission: “A form cannot be submitted if the indicated requirements of file size and format are not met”.
+- `setCustomValidity()` makes the field invalid, so the browser blocks submission: “A form cannot be submitted if the indicated requirements of file size and format are not met”. With `novalidate`, as in factsheet [4.10](../4-10_format-saisie/#complement-mise-en-oeuvre), it no longer blocks anything: add the script from that factsheet, which checks each field on submission and displays this message.
 - WebP and AVIF are in the list: this is the support for “new file formats” requested by the RGESN.
 
 **4. Choose a proportionate limit, and also apply it on the server.** A photo taken with a smartphone often weighs several megabytes: a limit of 1 MB would force many users to reduce their photo, the “counterproductive” step that the RGESN asks to avoid. If the image is then displayed at a small size, it is better to reduce it automatically than to refuse it. The server applies the same limit, because the browser check can be bypassed, for example with Nginx:

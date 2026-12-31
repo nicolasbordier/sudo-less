@@ -80,8 +80,8 @@ Die 78 RGESN-Merkblätter gibt es auch in Formaten für Programme: KI-Agent, int
 
 | Datei | Adresse | Inhalt |
 |---|---|---|
-| **Index der Kriterien** | <a href="../../rgesn/index.json">de/docs/rgesn/index.json</a> | Für jedes Kriterium: Frage, Themenbereich, Phase, Priorität, Schwierigkeit, Rollen, Datum der letzten Aktualisierung, Adresse des Merkblatts und seiner Markdown-Fassung |
-| **Merkblatt in Markdown** | Die des Merkblatts, gefolgt von `index.md`, zum Beispiel für das <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">Merkblatt 4.1</a> | Der vollständige Text einschließlich der Tabs, davor dieselben Daten |
+| **Index der Kriterien** | <a href="../../rgesn/index.json">de/docs/rgesn/index.json</a> | Für jedes Kriterium: Frage, Themenbereich, Phase, Priorität, Schwierigkeit, Rollen, Datum der letzten Aktualisierung und Adresse der Markdown-Fassung des Merkblatts. Ein Kriterium pro Zeile, damit sich der Index in Teilen lesen lässt |
+| **Merkblatt in Markdown** | Die des Merkblatts, gefolgt von `index.md`, zum Beispiel für das <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">Merkblatt 4.1</a> | Der vollständige Text einschließlich der Tabs, davor dieselben Daten, die Adresse des Merkblatts und die Lizenz |
 
 - **Mit einem KI-Agenten**: Geben Sie ihm die Adresse des Index. Er wählt dort die passenden Kriterien aus und liest dann nur die betreffenden Merkblätter. Zum Beispiel: „Lies den Index der RGESN-Kriterien [Adresse des Index]. Wähle diejenigen aus, die bei der Prüfung eines Formulars helfen, höchstens zehn, und lies die Markdown-Fassung ihrer Merkblätter. Prüfe dann den Code meines Formulars. Nenne zu jeder Anmerkung die Nummer des Kriteriums und die Adresse des Merkblatts.“
 - **In einer Wissensdatenbank**: Kopieren Sie die Dateien einmal und rufen Sie danach nur diejenigen ab, deren Datum `updated` sich geändert hat, statt sie bei jeder Frage herunterzuladen.
@@ -95,12 +95,12 @@ Dieses Projekt verwendet eine doppelte Lizenz:
 
 | Geltungsbereich | Lizenz | Datei |
 |---|---|---|
-| **Quellcode** (Templates, Konfiguration, technische Assets) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Redaktionelle Inhalte** (Merkblätter, Texte, Analysen in `content/`, `content-en/`, `content-es/` und `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Code** (Templates, Konfiguration, technische Assets und für die Merkblätter geschriebene Codebeispiele) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
+| **Redaktionelle Inhalte** (Merkblätter, Texte, Analysen in `content/`, `content-en/`, `content-es/` und `content-de/`, ohne Codebeispiele) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
-Kurz gesagt: Sie dürfen Code und Inhalte frei wiederverwenden, verändern und weitergeben, auch zu kommerziellen Zwecken, sofern Sie sudo-less.dev nennen und Ihre Änderungen an den redaktionellen Inhalten unter derselben Lizenz CC BY-SA 4.0 teilen.
+Kurz gesagt: Sie dürfen Code und Inhalte frei wiederverwenden, verändern und weitergeben, auch zu kommerziellen Zwecken, sofern Sie sudo-less.dev nennen und Ihre Änderungen an den redaktionellen Inhalten unter derselben Lizenz CC BY-SA 4.0 teilen. Ein Codebeispiel dürfen Sie in jede Software kopieren, auch in proprietäre, ohne deren Code veröffentlichen zu müssen.
 
-**Zitierte Texte.** Auszüge aus anderen Quellen behalten ihre ursprüngliche Lizenz, auf den Seiten wie in den Markdown-Fassungen. Lizenzen geprüft am 31. Dezember 2026:
+**Zitierte Texte.** Auszüge aus anderen Quellen, auch Code, behalten ihre ursprüngliche Lizenz, auf den Seiten wie in den Markdown-Fassungen. Lizenzen geprüft am 31. Dezember 2026:
 
 | Quelle | Lizenz |
 |---|---|

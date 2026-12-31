@@ -139,7 +139,7 @@
     other = "Dunklen Modus aktivieren"
 # Licence indiquée dans la version Markdown des fiches et dans l'index JSON des critères
 [fiche_licence]
-    other = "CC BY-SA 4.0 mit Nennung von sudo-less.dev. Zitierte Texte behalten die Lizenz ihrer Quelle; die Lizenz von RWEB und RIA (GreenIT), CC BY-NC-ND 4.0, verbietet Änderungen und kommerzielle Nutzung. Einzelheiten: {{ .adresse }}"
+    other = "Text unter CC BY-SA 4.0 mit Nennung von sudo-less.dev und der Adresse des Merkblatts. Für sudo-less.dev geschriebene Codebeispiele unter MIT. Zitierte Passagen behalten die Lizenz ihrer Quelle; die Lizenz von RWEB und RIA (GreenIT), CC BY-NC-ND 4.0, verbietet Änderungen und kommerzielle Nutzung."
 # Sous les cartes de la page des critères : version Markdown des fiches et index JSON
 [fiches_agents_ia]
     other = "Diese Merkblätter gibt es auch in Markdown, mit einem JSON-Index, für Werkzeuge und KI-Agenten."

@@ -44,6 +44,10 @@ title = 'Sudo Less'
     pageRef = "/docs/retours-experience"
     weight = 40
 
+# Garde les lignes de l'index JSON, un critère par ligne ; l'index de recherche est déjà écrit sans espaces
+[minify]
+    disableJSON = true
+
 # Langues : le français garde ses adresses, les autres langues sont sous /<code>/. Les fichiers et les
 # ancres portent le même nom dans toutes les langues : les liens relatifs restent valables d'une langue à
 # l'autre, et une page pas encore traduite est remplacée par la page française (partial lien.html).

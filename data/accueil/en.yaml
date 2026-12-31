@@ -65,6 +65,11 @@ thematiques:
   rubrique: docs/rgesn
   ordonnee: true
   unite: criteria
+  note:
+    text: "Are you building an AI agent to help your teams with ecodesign? The 78 factsheets also exist in Markdown, with an index."
+    lien:
+      text: "Reuse the factsheets with an AI agent"
+      url: docs/a-propos/contribuer/#agents-ia
 
 ressources:
   enable: true

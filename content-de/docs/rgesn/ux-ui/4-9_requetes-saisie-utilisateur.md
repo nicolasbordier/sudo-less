@@ -4,8 +4,8 @@ title: "4.9 - Begrenzung der Serveranfragen bei der Eingabe"
 description: "Kriterium 4.9 des RGESN: warum und wie die während der Eingabe an den Server gesendeten Anfragen begrenzt werden, mit Regeln für die Autovervollständigung (3 Zeichen, 500 ms, Aktivierung nach Wahl der Nutzenden)."
 icon: "keyboard"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -104,13 +104,13 @@ let controller;
 
 feld.addEventListener('input', () => {
   clearTimeout(timer);
+  controller?.abort(); // eine Antwort auf die vorherige Eingabe darf nicht mehr erscheinen
   const eingabe = feld.value.trim().toLowerCase();
   if (!optIn.checked || eingabe.length < MIN_ZEICHEN) return;
 
   timer = setTimeout(async () => {
     if (cache.has(eingabe)) return anzeigen(cache.get(eingabe));
 
-    controller?.abort();
     controller = new AbortController();
     try {
       const antwort = await fetch(
@@ -131,7 +131,7 @@ feld.addEventListener('input', () => {
 - **`MIN_ZEICHEN = 3`**: keine Anfrage, solange die Eingabe weniger als drei Zeichen hat.
 - **`clearTimeout` + `setTimeout(…, WARTEZEIT_MS)`**: die sogenannte *Debounce*-Technik. Jeder Tastendruck bricht den vorherigen Timer ab, die Anfrage geht also erst **500 ms nach dem letzten Tastendruck** hinaus, das „500 ms nach jeder Eingabe“ des RGESN. Wer „montpellier“ in einem Zug tippt, löst nur eine einzige Anfrage aus, statt neun mit der Schwelle von drei Zeichen allein (eine pro Tastendruck ab dem dritten).
 - **`cache`**: Eine bereits abgefragte Eingabe (zum Beispiel nach dem Löschen eines Zeichens) wird aus dem Speicher bedient, was der Prüfmethode entspricht, „regelmäßig prüfen, dass es keine identischen und redundanten Anfragen gibt“.
-- **`AbortController`**: Geht eine neue Anfrage hinaus, bevor die Antwort auf die vorherige da ist, bricht der Browser diese ab. Der Server hat sie möglicherweise schon zu bearbeiten begonnen: Die Serverlast verringert das *Debounce*.
+- **`AbortController`**: Bei jedem Tastendruck bricht der Browser die noch unbeantwortete Anfrage ab: Ihre überholten Vorschläge erscheinen nicht. Der Server hat sie möglicherweise schon zu bearbeiten begonnen: Die Serverlast verringert das *Debounce*.
 - **`limit=5`**: die von RWEB empfohlene Begrenzung der Ergebniszahl und die Vorgabe des [W3C](#sources-w3c-web-sustainability-guidelines), nur die nötigen Daten zu übertragen.
 
 **3. Mit den Entwicklerwerkzeugen kontrollieren**:

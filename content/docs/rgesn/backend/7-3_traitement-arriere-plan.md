@@ -4,7 +4,7 @@ title: "7.3 - Information sur un traitement en cours"
 description: "Critère 7.3 du RGESN : bloquer le second envoi d'un formulaire, afficher un message de statut accessible, traiter en tâche de fond ce qui est long et ignorer les doublons côté serveur."
 icon: "hourglass_top"
 date: "2026-10-30T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-31T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -81,6 +81,7 @@ const statut = document.querySelector('#statut');
 const libelle = bouton.textContent;
 
 form.addEventListener('submit', (e) => {
+  if (e.defaultPrevented) return; // saisie refusée par la validation : ne pas verrouiller
   if (form.dataset.envoi) { e.preventDefault(); return; }
   form.dataset.envoi = 'oui';
   bouton.setAttribute('aria-disabled', 'true');
@@ -98,7 +99,7 @@ window.addEventListener('pageshow', (e) => {
 });
 ```
 
-La zone `role="status"` existe, vide, dès le chargement de la page : un lecteur d'écran annonce le texte qui y est ajouté. Un style `button[aria-disabled="true"]` rend l'état visible.
+La zone `role="status"` existe, vide, dès le chargement de la page : un lecteur d'écran annonce le texte qui y est ajouté. Un style `button[aria-disabled="true"]` rend l'état visible. Si un script valide la saisie (critère [4.10](../../ux-ui/4-10_format-saisie/#complement-mise-en-oeuvre)), le placer avant celui-ci : un envoi refusé ne verrouille alors pas le formulaire.
 
 **3. Traiter en tâche de fond ce qui est long.** Pour un export ou un import de plusieurs secondes, enregistrer la demande et répondre tout de suite. Le travail passe ensuite dans une file de tâches (Symfony Messenger, Celery, Sidekiq…). La page d'attente donne une durée approximative, par exemple « Génération en cours, environ 30 secondes ». Pour un traitement de plusieurs minutes, un courriel prévient à la fin, comme le propose RWEB 0007.
 

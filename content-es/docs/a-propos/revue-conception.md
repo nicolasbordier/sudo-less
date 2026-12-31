@@ -107,8 +107,8 @@ Sin sudo-less, un equipo que aplica el RGESN parte del PDF del marco (131 págin
 ### 8. Versión Markdown de las fichas e índice para los agentes de IA {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
 
 - **Consecuencias directas**
-  - 312 archivos Markdown y 4 índices JSON, es decir, 5,1 MB añadidos a un sitio compilado de 45 MB. Las páginas solo ganan una línea en su cabecera.
-  - Una ficha en Markdown pesa unos 6 KB comprimidos y el índice 12 KB, frente a 73 KB para la página de una ficha en la primera visita.
+  - 312 archivos Markdown y 4 índices JSON, es decir, 4,9 MB añadidos a un sitio compilado de 45 MB. Las páginas solo ganan una línea en su cabecera.
+  - Una ficha en Markdown pesa unos 6 KB comprimidos y el índice 7 KB, frente a 73 KB para la página de una ficha en la primera visita.
 - **Consecuencias indirectas**
   - (+) Un agente de IA que parte del índice lee solo las fichas útiles, y se apoya en un texto fechado cuyas fuentes están citadas.
   - (−) Posible efecto rebote: preguntar a una IA puede sustituir la lectura de una ficha, con cálculos adicionales. Este efecto no se mide.

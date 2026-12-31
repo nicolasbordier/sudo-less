@@ -4,8 +4,8 @@ title: "4.9 - Limitación de las peticiones al servidor durante la introducción
 description: "Criterio 4.9 del RGESN: por qué y cómo limitar las peticiones enviadas al servidor mientras el usuario escribe, regulando el autocompletado (3 caracteres, 500 ms, activación a elección del usuario)."
 icon: "keyboard"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -104,13 +104,13 @@ let controlador;
 
 campo.addEventListener('input', () => {
   clearTimeout(temporizador);
+  controlador?.abort(); // una respuesta al texto anterior ya no debe mostrarse
   const texto = campo.value.trim().toLowerCase();
   if (!optIn.checked || texto.length < MIN_CARACTERES) return;
 
   temporizador = setTimeout(async () => {
     if (cache.has(texto)) return mostrar(cache.get(texto));
 
-    controlador?.abort();
     controlador = new AbortController();
     try {
       const respuesta = await fetch(
@@ -131,7 +131,7 @@ campo.addEventListener('input', () => {
 - **`MIN_CARACTERES = 3`**: ninguna petición mientras el texto tenga menos de tres caracteres.
 - **`clearTimeout` + `setTimeout(…, ESPERA_MS)`**: la técnica llamada *debounce*. Cada pulsación anula el temporizador anterior, de modo que la petición solo sale **500 ms después de la última pulsación**, los «500 ms después de cada pulsación» del RGESN. Un usuario que escribe «montpellier» de una vez solo genera una petición, en lugar de nueve con el único umbral de tres caracteres (una por pulsación a partir de la tercera).
 - **`cache`**: un texto ya consultado (por ejemplo, tras borrar un carácter) se sirve desde la memoria, lo que responde al medio de prueba «examinar periódicamente que no haya peticiones idénticas y redundantes».
-- **`AbortController`**: si sale una nueva petición antes de la respuesta de la anterior, el navegador abandona esta última. El servidor puede haber empezado a procesarla: es el *debounce* el que reduce la carga en el servidor.
+- **`AbortController`**: con cada pulsación, el navegador abandona la petición que sigue sin respuesta: sus sugerencias, ya obsoletas, no se muestran. El servidor puede haber empezado a procesarla: es el *debounce* el que reduce la carga en el servidor.
 - **`limit=5`**: la limitación del número de resultados que recomienda RWEB, y la instrucción del [W3C](#sources-w3c-web-sustainability-guidelines) de transferir solo los datos necesarios.
 
 **3. Controlar con las herramientas de desarrollo**:

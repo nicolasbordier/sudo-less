@@ -85,7 +85,7 @@ Los equipos que empiezan en el ecodiseño no saben por dónde comenzar. Los marc
 **Público objetivo:**
 
 - **primario**: los equipos que empiezan en el ecodiseño, es decir, responsables de proyecto, diseñadores UX, desarrolladores frontend, backend y móvil, ops y arquitectos. Constituyen la mayor parte de los participantes en las formaciones. La sección [Primeros pasos](../../getting-started/) los orienta por perfil;
-- **secundario**: los responsables de RSE o de sostenibilidad digital, que dirigen el proceso, y los formadores y consultores, que pueden reutilizar el contenido con licencia CC BY-SA.
+- **secundario**: los responsables de RSE o de sostenibilidad digital, que dirigen el proceso, los formadores y consultores, que pueden reutilizar el contenido con licencia CC BY-SA, y los equipos que crean un agente de IA para el ecodiseño, a partir de la [versión Markdown de las fichas](../contribuer/#agents-ia). Este último público es una hipótesis de la persona que mantiene el sitio, que debe comprobarse durante las formaciones.
 
 **Necesidades expresadas y decisiones del sitio:**
 
@@ -266,7 +266,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | Criterio | Estado | Justificación |
 |---|---|---|
 | [7.1](../../rgesn/backend/7-1_cache-serveur/) Caché de servidor | Validado | Sitio estático: cada página se calcula una sola vez, en la compilación, y después se sirve desde la caché de la CDN de GitHub Pages, renovada en cada publicación. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Periodos de conservación | Validado | El sitio no almacena ningún dato de los visitantes. Los contenidos se revisan a más tardar 12 meses después de su última actualización (criterio 5.8). En GitHub, el archivo de cada despliegue caduca al cabo de 1 día, la caché de compilación tras 7 días sin uso, y los registros de compilación tras 30 días. El 31 de diciembre de 2026, el sitio compilado pesa 50 MB, de los que 5,0 MB corresponden a los índices de búsqueda de los cuatro idiomas y 5,1 MB a la versión Markdown de las fichas y su índice; este peso se anota en cada actualización de esta declaración. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Periodos de conservación | Validado | El sitio no almacena ningún dato de los visitantes. Los contenidos se revisan a más tardar 12 meses después de su última actualización (criterio 5.8). En GitHub, el archivo de cada despliegue caduca al cabo de 1 día, la caché de compilación tras 7 días sin uso, y los registros de compilación tras 30 días. El 31 de diciembre de 2026, el sitio compilado pesa 50 MB, de los que 5,0 MB corresponden a los índices de búsqueda de los cuatro idiomas y 4,9 MB a la versión Markdown de las fichas y su índice; este peso se anota en cada actualización de esta declaración. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Información sobre un procesamiento en curso | Validado | Único procesamiento largo: la carga del índice de búsqueda. Se muestra el mensaje «Cargando el índice de búsqueda…», y escribir durante la carga no vuelve a iniciar la descarga. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Mecanismo de consenso | No aplicable | Ninguna blockchain. |
 

@@ -4,7 +4,7 @@ title: "4.11 - Information sur les poids et formats de fichier attendus"
 description: "Critère 4.11 du RGESN : pourquoi et comment afficher le poids et le format des fichiers à télécharger, et limiter de façon proportionnée les fichiers téléversés, avant tout transfert."
 icon: "upload_file"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-31T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -130,7 +130,7 @@ champ.addEventListener('change', () => {
 - Le texte d'aide est visible avant le choix du fichier, comme le demande le [« Moyen de test »](#rgesn-moyen-de-test-ou-de-controle) (« affichées clairement pour l'utilisateur »), et relié au champ par `aria-describedby`, comme au [critère 4.10](../4-10_format-saisie/).
 - `accept` ne fait que filtrer le sélecteur de fichiers : l'utilisateur peut choisir « Tous les fichiers ». La vérification JavaScript reste nécessaire.
 - `fichier.size` est connu dès la sélection : un fichier trop lourd est signalé **avant** d'être envoyé.
-- `setCustomValidity()` rend le champ invalide, donc le navigateur bloque la soumission : « la soumission du formulaire n'est pas possible si les prérequis [...] ne sont pas respectés ».
+- `setCustomValidity()` rend le champ invalide, donc le navigateur bloque la soumission : « la soumission du formulaire n'est pas possible si les prérequis [...] ne sont pas respectés ». Avec `novalidate`, comme dans la fiche [4.10](../4-10_format-saisie/#complement-mise-en-oeuvre), il ne bloque plus rien : ajouter le script de cette fiche, qui vérifie chaque champ à l'envoi et affiche ce message.
 - WebP et AVIF figurent dans la liste : c'est la prise en charge des « nouveaux formats » demandée par le RGESN.
 
 **4. Choisir une limite proportionnée, et l'appliquer aussi sur le serveur.** Une photo prise au smartphone pèse souvent plusieurs mégaoctets : une limite à 1 Mo obligerait beaucoup d'utilisateurs à réduire leur photo, l'étape « contreproductive » que le RGESN demande d'éviter. Si l'image est ensuite affichée en petit, mieux vaut la réduire automatiquement que la refuser. Le serveur applique la même limite, car la vérification du navigateur peut être contournée, par exemple avec Nginx :

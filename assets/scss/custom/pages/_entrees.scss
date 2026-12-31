@@ -20,6 +20,22 @@
         max-width: 42rem;
         margin-bottom: 1.25rem;
     }
+
+    // Phrase sous la liste. Lien souligné : il est dans le texte, et sa couleur ne suffit pas à le
+    // distinguer (critère RGAA 10.6) ; le thème retire le soulignement avec !important
+    .entrees-note {
+        max-width: 42rem;
+        margin: 1.5rem 0 0;
+
+        a {
+            text-decoration: underline !important;
+            text-underline-offset: 0.2em;
+
+            &:hover {
+                text-decoration-thickness: 2px;
+            }
+        }
+    }
 }
 
 // Autant de colonnes que la largeur le permet, puis 3 (ou 5) au plus sur grand écran, et moins si le

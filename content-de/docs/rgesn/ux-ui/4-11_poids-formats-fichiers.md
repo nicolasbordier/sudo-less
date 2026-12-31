@@ -4,8 +4,8 @@ title: "4.11 - Information über erwartete Dateigrößen und -formate"
 description: "Kriterium 4.11 des RGESN: warum und wie Größe und Format herunterzuladender Dateien angezeigt und hochgeladene Dateien angemessen begrenzt werden, bevor etwas übertragen wird."
 icon: "upload_file"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -131,7 +131,7 @@ feld.addEventListener('change', () => {
 - Der Hilfetext ist vor der Auswahl der Datei sichtbar, wie es die [„Prüfung oder Kontrolle“](#rgesn-moyen-de-test-ou-de-controle) verlangt („den Nutzenden klar angezeigt“), und mit `aria-describedby` mit dem Feld verknüpft, wie bei [Kriterium 4.10](../4-10_format-saisie/).
 - `accept` filtert nur die Dateiauswahl: Die Nutzenden können „Alle Dateien“ wählen. Die Prüfung per JavaScript bleibt nötig.
 - `datei.size` ist schon bei der Auswahl bekannt: Eine zu große Datei wird gemeldet, **bevor** sie gesendet wird.
-- `setCustomValidity()` macht das Feld ungültig, sodass der Browser das Absenden blockiert: „Das Formular lässt sich nicht absenden, wenn die [...] Voraussetzungen [...] nicht erfüllt sind“.
+- `setCustomValidity()` macht das Feld ungültig, sodass der Browser das Absenden blockiert: „Das Formular lässt sich nicht absenden, wenn die [...] Voraussetzungen [...] nicht erfüllt sind“. Mit `novalidate`, wie im Merkblatt [4.10](../4-10_format-saisie/#complement-mise-en-oeuvre), blockiert er nichts mehr: Dann das Skript aus diesem Merkblatt ergänzen, das beim Absenden jedes Feld prüft und diese Meldung anzeigt.
 - WebP und AVIF stehen auf der Liste: Das ist die vom RGESN verlangte Unterstützung der „neuen Formate“.
 
 **4. Eine verhältnismäßige Grenze wählen und sie auch auf dem Server anwenden.** Ein mit dem Smartphone aufgenommenes Foto ist oft mehrere Megabyte groß: Eine Grenze von 1 MB würde viele Nutzende zwingen, ihr Foto zu verkleinern, der „kontraproduktive“ Schritt, der nach dem RGESN zu vermeiden ist. Wird das Bild anschließend klein angezeigt, ist es besser, es automatisch zu verkleinern, als es abzulehnen. Der Server wendet dieselbe Grenze an, da sich die Prüfung des Browsers umgehen lässt, zum Beispiel mit Nginx:

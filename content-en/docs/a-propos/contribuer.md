@@ -80,8 +80,8 @@ The 78 RGESN factsheets also exist in formats made for programs: AI agent, in-ho
 
 | File | Address | Content |
 |---|---|---|
-| **Criteria index** | <a href="../../rgesn/index.json">en/docs/rgesn/index.json</a> | For each criterion: question, theme, phase, priority, difficulty, occupations, date of last update, address of the factsheet and of its Markdown version |
-| **Factsheet in Markdown** | That of the factsheet, followed by `index.md`, for example for <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">factsheet 4.1</a> | The full text, tabs included, preceded by the same data |
+| **Criteria index** | <a href="../../rgesn/index.json">en/docs/rgesn/index.json</a> | For each criterion: question, theme, phase, priority, difficulty, occupations, date of last update and address of the factsheet's Markdown version. One criterion per line, so that it can be read in parts |
+| **Factsheet in Markdown** | That of the factsheet, followed by `index.md`, for example for <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">factsheet 4.1</a> | The full text, tabs included, preceded by the same data, the address of the factsheet and the licence |
 
 - **With an AI agent**: give it the address of the index. It selects the relevant criteria there, then reads only the factsheets concerned. For example: “Read the index of the RGESN criteria [address of the index]. Select those that help to review a form, ten at most, and read the Markdown version of their factsheets. Then review the code of my form. For each comment, give the criterion number and the address of the factsheet.”
 - **In a document base**: copy the files once, then fetch only those whose `updated` date has changed, rather than downloading them for each question.
@@ -95,12 +95,12 @@ This project uses a dual licence:
 
 | Scope | Licence | File |
 |---|---|---|
-| **Source code** (templates, configuration, technical assets) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Editorial content** (factsheets, texts, analyses in `content/`, `content-en/`, `content-es/` and `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Code** (templates, configuration, technical assets, and code samples written for the factsheets) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
+| **Editorial content** (factsheets, texts, analyses in `content/`, `content-en/`, `content-es/` and `content-de/`, except code samples) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
-In short: you are free to reuse, modify and redistribute the code and content, including for commercial purposes, provided that you credit sudo-less.dev and share your changes to the editorial content under the same CC BY-SA 4.0 licence.
+In short: you are free to reuse, modify and redistribute the code and content, including for commercial purposes, provided that you credit sudo-less.dev and share your changes to the editorial content under the same CC BY-SA 4.0 licence. You can copy a code sample into any software, even proprietary, without having to publish its code.
 
-**Quoted texts.** Excerpts from other sources keep their original licence, in the pages and in the Markdown versions alike. Licences checked on 31 December 2026:
+**Quoted texts.** Excerpts from other sources, code included, keep their original licence, in the pages and in the Markdown versions alike. Licences checked on 31 December 2026:
 
 | Source | Licence |
 |---|---|

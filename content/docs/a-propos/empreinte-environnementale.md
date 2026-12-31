@@ -92,6 +92,6 @@ Le budget est vérifié à chaque publication, avant la mise en ligne : le site 
 
 À 512 kbit/s, le débit testé pour le critère 2.3, 100 Ko se transfèrent en 1,6 seconde environ.
 
-Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 425 Ko (394 Ko en anglais, 420 Ko en espagnol, 433 Ko en allemand), un poids annoncé dès son ouverture (critère 4.12).
+Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 425 Ko (394 Ko en anglais, 420 Ko en espagnol, 434 Ko en allemand), un poids annoncé dès son ouverture (critère 4.12).
 
 Avec le cache, passer d'une page à l'autre ne télécharge que le HTML : 1 requête et 24 Ko au plus. Une page revue dans les 10 minutes ne demande aucune requête ; au-delà, le navigateur revérifie ses 7 fichiers sans les télécharger de nouveau (critère 6.2).

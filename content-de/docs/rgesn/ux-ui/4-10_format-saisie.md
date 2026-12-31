@@ -4,8 +4,8 @@ title: "4.10 - Information über das erwartete Eingabeformat"
 description: "Kriterium 4.10 des RGESN: warum und wie das erwartete Eingabeformat angegeben und Formulare clientseitig validiert werden, um fehlerhafte Absendungen und unnötigen Austausch mit dem Server zu vermeiden."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -112,11 +112,13 @@ const formular = document.querySelector('#anmeldung');
 formular.addEventListener('submit', (ereignis) => {
   let erstesUngueltigesFeld = null;
 
-  for (const feld of formular.querySelectorAll('input')) {
+  for (const feld of formular.querySelectorAll('input, select, textarea')) {
     const gueltig = feld.checkValidity();
     feld.setAttribute('aria-invalid', String(!gueltig));
-    document.getElementById(`${feld.id}-fehler`).textContent =
-      gueltig ? '' : feld.dataset.fehler;
+    const bereich = document.getElementById(`${feld.id}-fehler`);
+    // Meldung des Felds, sonst die des Browsers oder von setCustomValidity()
+    const meldung = gueltig ? '' : feld.dataset.fehler ?? feld.validationMessage;
+    if (bereich) bereich.textContent = meldung;
     if (!gueltig && !erstesUngueltigesFeld) erstesUngueltigesFeld = feld;
   }
 

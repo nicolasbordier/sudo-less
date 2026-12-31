@@ -4,8 +4,8 @@ title: "4.10 - Información sobre el formato de entrada esperado"
 description: "Criterio 4.10 del RGESN: por qué y cómo indicar el formato de entrada esperado y validar los formularios en el lado del cliente, para evitar los envíos con errores y las idas y vueltas innecesarias con el servidor."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -112,11 +112,13 @@ const formulario = document.querySelector('#registro');
 formulario.addEventListener('submit', (evento) => {
   let primerCampoInvalido = null;
 
-  for (const campo of formulario.querySelectorAll('input')) {
+  for (const campo of formulario.querySelectorAll('input, select, textarea')) {
     const valido = campo.checkValidity();
     campo.setAttribute('aria-invalid', String(!valido));
-    document.getElementById(`${campo.id}-error`).textContent =
-      valido ? '' : campo.dataset.error;
+    const zona = document.getElementById(`${campo.id}-error`);
+    // mensaje del campo o, si no hay, el del navegador o el de setCustomValidity()
+    const mensaje = valido ? '' : campo.dataset.error ?? campo.validationMessage;
+    if (zona) zona.textContent = mensaje;
     if (!valido && !primerCampoInvalido) primerCampoInvalido = campo;
   }
 

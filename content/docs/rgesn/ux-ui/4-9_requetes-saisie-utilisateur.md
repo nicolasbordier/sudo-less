@@ -4,7 +4,7 @@ title: "4.9 - Limitation des requêtes serveur lors de la saisie utilisateur"
 description: "Critère 4.9 du RGESN : pourquoi et comment limiter les requêtes envoyées au serveur pendant la saisie, en encadrant l'autocomplétion (3 caractères, 500 ms, activation au choix de l'utilisateur)."
 icon: "keyboard"
 date: "2026-10-20T00:00:00+01:00"
-lastmod: "2026-12-13T00:00:00+01:00"
+lastmod: "2026-12-31T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -103,13 +103,13 @@ let controleur;
 
 champ.addEventListener('input', () => {
   clearTimeout(minuterie);
+  controleur?.abort(); // une réponse à la saisie précédente ne doit plus s'afficher
   const saisie = champ.value.trim().toLowerCase();
   if (!optIn.checked || saisie.length < MIN_CARACTERES) return;
 
   minuterie = setTimeout(async () => {
     if (cache.has(saisie)) return afficher(cache.get(saisie));
 
-    controleur?.abort();
     controleur = new AbortController();
     try {
       const reponse = await fetch(
@@ -130,7 +130,7 @@ champ.addEventListener('input', () => {
 - **`MIN_CARACTERES = 3`** : aucune requête tant que la saisie compte moins de trois caractères.
 - **`clearTimeout` + `setTimeout(…, DELAI_MS)`** : la technique dite du *debounce*. Chaque frappe annule la minuterie précédente, donc la requête ne part que **500 ms après la dernière frappe**, le « 500 ms après chaque saisie » du RGESN. Un utilisateur qui tape « montpellier » d'un trait ne déclenche qu'une seule requête, au lieu de neuf avec le seul seuil de trois caractères (une par frappe à partir de la troisième).
 - **`cache`** : une saisie déjà interrogée (par exemple après un retour arrière) est servie depuis la mémoire, ce qui répond au moyen de test « examiner périodiquement l'absence de requêtes identiques et redondantes ».
-- **`AbortController`** : si une nouvelle requête part avant la réponse de la précédente, le navigateur abandonne celle-ci. Le serveur a pu commencer à la traiter : c'est le *debounce* qui réduit la charge côté serveur.
+- **`AbortController`** : à chaque frappe, le navigateur abandonne la requête encore sans réponse : ses suggestions, dépassées, ne s'affichent pas. Le serveur a pu commencer à la traiter : c'est le *debounce* qui réduit la charge côté serveur.
 - **`limit=5`** : la limitation du nombre de résultats recommandée par RWEB, et la consigne du [W3C](#sources-w3c-web-sustainability-guidelines) de ne transférer que les données nécessaires.
 
 **3. Contrôler avec les outils de développement** :

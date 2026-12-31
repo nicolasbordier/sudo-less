@@ -107,8 +107,8 @@ Without sudo-less, a team applying the RGESN starts from the framework's PDF (13
 ### 8. Markdown version of the factsheets and index for AI agents {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
 
 - **Direct consequences**
-  - 312 Markdown files and 4 JSON indexes, i.e. 5.1 MB added to a built site of 45 MB. The pages only gain one line in their header.
-  - A factsheet in Markdown weighs around 6 KB compressed and the index 12 KB, compared with 73 KB for the page of a factsheet on a first visit.
+  - 312 Markdown files and 4 JSON indexes, i.e. 4.9 MB added to a built site of 45 MB. The pages only gain one line in their header.
+  - A factsheet in Markdown weighs around 6 KB compressed and the index 7 KB, compared with 73 KB for the page of a factsheet on a first visit.
 - **Indirect consequences**
   - (+) An AI agent that starts from the index reads only the relevant factsheets, and relies on a dated text whose sources are cited.
   - (−) Possible rebound effect: asking an AI can replace reading a factsheet, with additional computation. This effect is not measured.

@@ -4,8 +4,8 @@ title: "4.10 - Information about the expected input format"
 description: "RGESN criterion 4.10: why and how to state the expected input format and validate forms on the client side, to avoid incorrect submissions and unnecessary round trips to the server."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-26T00:00:00+01:00"
-source_lastmod: "2026-12-13"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -108,11 +108,13 @@ A list of choices or a radio button removes format errors at the source: these a
 const form = document.querySelector('#registration');
 form.addEventListener('submit', (event) => {
   let firstInvalidField = null;
-  for (const field of form.querySelectorAll('input')) {
+  for (const field of form.querySelectorAll('input, select, textarea')) {
     const valid = field.checkValidity();
     field.setAttribute('aria-invalid', String(!valid));
-    document.getElementById(`${field.id}-error`).textContent =
-      valid ? '' : field.dataset.error;
+    const area = document.getElementById(`${field.id}-error`);
+    // the field's message, otherwise the one from the browser or setCustomValidity()
+    const message = valid ? '' : field.dataset.error ?? field.validationMessage;
+    if (area) area.textContent = message;
     if (!valid && !firstInvalidField) firstInvalidField = field;
   }
   if (firstInvalidField) {

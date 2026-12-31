@@ -1,23 +1,35 @@
 {{- /* sudo-less : index des critères RGESN pour les outils et les agents IA, à l'adresse
-       docs/rgesn/index.json de chaque langue (réglage [[cascade]] de hugo.toml). */ -}}
-{{- $fiches := slice -}}
+       docs/rgesn/index.json de chaque langue (réglage [[cascade]] de hugo.toml).
+       Il ne contient que ce qui sert à choisir une fiche ; le reste est dans l'en-tête de la fiche.
+       Écrit ligne par ligne, la licence d'abord puis un critère par ligne : un agent qui ne peut pas
+       tout lire en une fois le lit par morceaux. [minify] disableJSON garde ces lignes. */ -}}
+{{- $sansEchappement := dict "noHTMLEscape" true -}}
+{{- $champs := slice "criterion" "title" "question" "theme" "phase" "priority" "difficulty" "applicability" "roles" "updated" "markdown" -}}
+{{- $lignes := slice -}}
 {{- range .Pages.ByWeight -}}
     {{- range .Pages.ByWeight -}}
-        {{- $fiches = $fiches | append (partial "docs/fiche.html" .) -}}
+        {{- $fiche := partial "docs/fiche.html" . -}}
+        {{- $paires := slice -}}
+        {{- range $champs -}}
+            {{- $paires = $paires | append (printf "%s:%s" (jsonify .) (index $fiche . | jsonify $sansEchappement)) -}}
+        {{- end -}}
+        {{- $lignes = $lignes | append (printf "{%s}" (delimit $paires ",")) -}}
     {{- end -}}
 {{- end -}}
 {{- $langues := dict -}}
 {{- range .AllTranslations -}}
     {{- $langues = merge $langues (dict .Language.Lang (.OutputFormats.Get "json").Permalink) -}}
 {{- end -}}
-{{- $sansEchappement := dict "noHTMLEscape" true -}}
-{{- /* Écrit clé par clé : jsonify les trierait et placerait la licence après les 78 critères. */ -}}
 {
 "title": {{ .Title | jsonify $sansEchappement }},
 "description": {{ .Description | jsonify $sansEchappement }},
-"licence": {{ i18n "fiche_licence" (dict "adresse" (absLangURL "docs/a-propos/contribuer/#licences")) | jsonify $sansEchappement }},
+{{ range partial "docs/licence.html" . -}}
+{{ .cle | jsonify }}: {{ .valeur | jsonify $sansEchappement }},
+{{ end -}}
 "lang": {{ site.Language.Lang | jsonify }},
 "url": {{ .Permalink | jsonify $sansEchappement }},
 "languages": {{ $langues | jsonify $sansEchappement }},
-"criteria": {{ $fiches | jsonify $sansEchappement }}
+"criteria": [
+{{ delimit $lignes ",\n" }}
+]
 }

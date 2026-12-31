@@ -105,8 +105,8 @@ Ohne sudo-less geht ein Team, das das RGESN anwendet, von der PDF-Datei des Refe
 ### 8. Markdown-Fassung der Merkblätter und Index für KI-Agenten {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
 
 - **Direkte Folgen**
-  - 312 Markdown-Dateien und 4 JSON-Indizes, also 5,1 MB zusätzlich zu einer erzeugten Website von 45 MB. Die Seiten erhalten nur eine zusätzliche Zeile im Kopfbereich.
-  - Ein Merkblatt in Markdown wiegt komprimiert rund 6 KB und der Index 12 KB, gegenüber 73 KB für die Seite eines Merkblatts beim ersten Besuch.
+  - 312 Markdown-Dateien und 4 JSON-Indizes, also 4,9 MB zusätzlich zu einer erzeugten Website von 45 MB. Die Seiten erhalten nur eine zusätzliche Zeile im Kopfbereich.
+  - Ein Merkblatt in Markdown wiegt komprimiert rund 6 KB und der Index 7 KB, gegenüber 73 KB für die Seite eines Merkblatts beim ersten Besuch.
 - **Indirekte Folgen**
   - (+) Ein KI-Agent, der vom Index ausgeht, liest nur die passenden Merkblätter und stützt sich auf einen datierten Text, dessen Quellen angegeben sind.
   - (−) Möglicher Rebound-Effekt: Die Frage an eine KI kann das Lesen eines Merkblatts ersetzen, mit zusätzlichem Rechenaufwand. Dieser Effekt wird nicht gemessen.

@@ -115,7 +115,7 @@
     other = " ;"
 # Licence indiquée dans la version Markdown des fiches et dans l'index JSON des critères
 [fiche_licence]
-    other = "CC BY-SA 4.0, en citant sudo-less.dev. Les textes cités gardent la licence de leur source ; celle du RWEB et du RIA de GreenIT, CC BY-NC-ND 4.0, interdit les modifications et les usages commerciaux. Détail : {{ .adresse }}"
+    other = "Texte sous CC BY-SA 4.0, en citant sudo-less.dev et l'adresse de la fiche. Exemples de code écrits pour sudo-less.dev sous MIT. Les passages cités gardent la licence de leur source ; celle du RWEB et du RIA de GreenIT, CC BY-NC-ND 4.0, interdit les modifications et les usages commerciaux."
 # Sous les cartes de la page des critères : version Markdown des fiches et index JSON
 [fiches_agents_ia]
     other = "Ces fiches existent aussi en Markdown, avec un index JSON, pour les outils et les agents IA."

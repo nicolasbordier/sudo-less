@@ -68,6 +68,11 @@ thematiques:
   rubrique: docs/rgesn
   ordonnee: true
   unite: critères
+  note:
+    text: "Vous mettez au point un agent IA pour aider vos équipes à écoconcevoir ? Les 78 fiches existent aussi en Markdown, avec un index."
+    lien:
+      text: "Réutiliser les fiches avec un agent IA"
+      url: docs/a-propos/contribuer/#agents-ia
 
 ressources:
   enable: true

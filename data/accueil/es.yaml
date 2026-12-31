@@ -65,6 +65,11 @@ thematiques:
   rubrique: docs/rgesn
   ordonnee: true
   unite: criterios
+  note:
+    text: "¿Está creando un agente de IA para ayudar a sus equipos a ecodiseñar? Las 78 fichas existen también en Markdown, con un índice."
+    lien:
+      text: "Reutilizar las fichas con un agente de IA"
+      url: docs/a-propos/contribuer/#agents-ia
 
 ressources:
   enable: true

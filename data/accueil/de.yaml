@@ -65,6 +65,11 @@ thematiques:
   rubrique: docs/rgesn
   ordonnee: true
   unite: Kriterien
+  note:
+    text: "Sie entwickeln einen KI-Agenten, der Ihre Teams beim Ökodesign unterstützt? Die 78 Merkblätter gibt es auch in Markdown, mit einem Index."
+    lien:
+      text: "Die Merkblätter mit einem KI-Agenten nutzen"
+      url: docs/a-propos/contribuer/#agents-ia
 
 ressources:
   enable: true

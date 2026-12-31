@@ -6,7 +6,8 @@
          colonnes   nombre de colonnes sur grand écran : 3 (par défaut) ou 5
          ordonnee   true si l'ordre a un sens (phases, thématiques) : liste ordonnée (critère RGAA 9.3)
          unite      si présent, chaque lien porte son numéro d'ordre à la place de l'icône, et le nombre
-                    de pages de la sous-rubrique suivi de ce mot : « 10 critères » */}}
+                    de pages de la sous-rubrique suivi de ce mot : « 10 critères »
+         note       phrase sous la liste (facultatif) : text, puis lien (text et url) */}}
 {{ $sectionTitle := .Scratch.Get "sectionTitle" }}
 {{ with (index hugo.Data.accueil site.Language.Lang $sectionTitle) }}
 {{ if eq .enable true }}
@@ -29,6 +30,9 @@
             </a></li>
             {{- end }}
         {{ printf "</%s>" $liste | safeHTML }}
+        {{- with .note }}
+        <p class="entrees-note">{{ .text | markdownify }} <a href="{{ relLangURL .lien.url }}">{{ .lien.text }}</a></p>
+        {{- end }}
     </div>
 </section>
 {{ end }}

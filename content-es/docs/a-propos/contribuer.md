@@ -80,8 +80,8 @@ Las 78 fichas del RGESN existen también en formatos pensados para los programas
 
 | Archivo | Dirección | Contenido |
 |---|---|---|
-| **Índice de los criterios** | <a href="../../rgesn/index.json">es/docs/rgesn/index.json</a> | Para cada criterio: pregunta, temática, fase, prioridad, dificultad, perfiles, fecha de actualización, dirección de la ficha y de su versión Markdown |
-| **Ficha en Markdown** | La de la ficha, seguida de `index.md`, por ejemplo para la <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">ficha 4.1</a> | El texto completo, pestañas incluidas, precedido de los mismos datos |
+| **Índice de los criterios** | <a href="../../rgesn/index.json">es/docs/rgesn/index.json</a> | Para cada criterio: pregunta, temática, fase, prioridad, dificultad, perfiles, fecha de actualización y dirección de la versión Markdown de la ficha. Un criterio por línea, para poder leerlo por partes |
+| **Ficha en Markdown** | La de la ficha, seguida de `index.md`, por ejemplo para la <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">ficha 4.1</a> | El texto completo, pestañas incluidas, precedido de los mismos datos, de la dirección de la ficha y de la licencia |
 
 - **Con un agente de IA**: indíquele la dirección del índice. En él elige los criterios útiles y después lee solo las fichas correspondientes. Por ejemplo: «Lee el índice de los criterios del RGESN [dirección del índice]. Elige los que sirven para revisar un formulario, diez como máximo, y lee la versión Markdown de sus fichas. Revisa después el código de mi formulario. En cada observación, indica el número del criterio y la dirección de la ficha.»
 - **En una base documental**: copie los archivos una vez y después recupere solo aquellos cuya fecha `updated` haya cambiado, en lugar de descargarlos con cada pregunta.
@@ -95,12 +95,12 @@ Este proyecto utiliza una doble licencia:
 
 | Ámbito | Licencia | Archivo |
 |---|---|---|
-| **Código fuente** (plantillas, configuración, recursos técnicos) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
-| **Contenido editorial** (fichas, textos, análisis en `content/`, `content-en/`, `content-es/` y `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
+| **Código** (plantillas, configuración, recursos técnicos y ejemplos de código escritos para las fichas) | [MIT](https://opensource.org/licenses/MIT) | [LICENSE](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE) |
+| **Contenido editorial** (fichas, textos, análisis en `content/`, `content-en/`, `content-es/` y `content-de/`, salvo los ejemplos de código) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
-En resumen: puede reutilizar, modificar y redistribuir libremente el código y el contenido, incluso con fines comerciales, siempre que cite sudo-less.dev y comparta sus modificaciones del contenido editorial con la misma licencia CC BY-SA 4.0.
+En resumen: puede reutilizar, modificar y redistribuir libremente el código y el contenido, incluso con fines comerciales, siempre que cite sudo-less.dev y comparta sus modificaciones del contenido editorial con la misma licencia CC BY-SA 4.0. Puede copiar un ejemplo de código en cualquier programa, incluso propietario, sin tener que publicar su código.
 
-**Textos citados.** Los extractos de otras fuentes conservan su licencia de origen, tanto en las páginas como en las versiones Markdown. Licencias comprobadas el 31 de diciembre de 2026:
+**Textos citados.** Los extractos de otras fuentes, incluido el código, conservan su licencia de origen, tanto en las páginas como en las versiones Markdown. Licencias comprobadas el 31 de diciembre de 2026:
 
 | Fuente | Licencia |
 |---|---|
