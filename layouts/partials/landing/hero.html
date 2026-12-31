@@ -29,23 +29,7 @@
         <div class="row mt-5 align-items-center">
 
             <div class="{{ if .exemple }}col-lg-7{{ else }}col-lg-9{{ end }} pb-4">
-                {{- /* sudo-less : langues du site, visibles dès le premier écran : drapeau (décoratif,
-                       assets/scss/custom/_flags.scss) et nom de chaque langue */}}
-                {{- if $.IsTranslated }}
-                <nav class="langues" aria-label="{{ i18n "language" }}">
-                    <ul class="list-inline mb-0">
-                        {{- range $.AllTranslations }}
-                        <li class="list-inline-item">
-                            {{- if eq .Language.Lang site.Language.Lang -}}
-                            <span class="drapeau drapeau-{{ .Language.Lang }}" aria-current="true">{{ .Language.Label }}</span>
-                            {{- else -}}
-                            <a class="drapeau drapeau-{{ .Language.Lang }}" href="{{ .RelPermalink }}" rel="alternate" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
-                            {{- end -}}
-                        </li>
-                        {{- end }}
-                    </ul>
-                </nav>
-                {{- end }}
+                {{ partial "langues.html" site.Home }}
                 <div class="title-heading">
                     {{ with .badge }}
                     <span class="badge {{ if eq .pill true }}rounded-pill{{ end }} bg-{{ if eq .soft true }}soft-{{ else }}hard-{{ end }}{{ .color }} mb-1">{{ .text }}</span>

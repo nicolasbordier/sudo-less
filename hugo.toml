@@ -28,11 +28,25 @@ title = 'Sudo Less'
         path = "/docs/rgesn"
         kind = "section"
 
+# Menu de l'en-tête de l'accueil et de la page 404, qui n'ont ni menu latéral ni recherche ; avec le plan
+# du site, dans le pied de page, deux systèmes de navigation sur chaque page (critère RGAA 12.1). Sans
+# name, chaque lien porte le titre de sa page, dans la langue du visiteur, comme dans le menu latéral
+[[menus.primary]]
+    pageRef = "/docs/getting-started"
+    weight = 10
+[[menus.primary]]
+    pageRef = "/docs/rgesn"
+    weight = 20
+[[menus.primary]]
+    pageRef = "/docs/outils"
+    weight = 30
+[[menus.primary]]
+    pageRef = "/docs/retours-experience"
+    weight = 40
+
 # Langues : le français garde ses adresses, les autres langues sont sous /<code>/. Les fichiers et les
 # ancres portent le même nom dans toutes les langues : les liens relatifs restent valables d'une langue à
 # l'autre, et une page pas encore traduite est remplacée par la page française (partial lien.html).
-# menus.primary : menu de l'en-tête de l'accueil et de la page 404, qui n'ont ni menu latéral ni
-# recherche ; avec le plan du site, deux systèmes de navigation sur chaque page (critère RGAA 12.1)
 [languages]
     [languages.fr]
         label = "Français"
@@ -41,18 +55,6 @@ title = 'Sudo Less'
         contentDir = "content"
         [languages.fr.params]
             description = "Guide pratique du RGESN critère par critère : outils, retours d'expérience et méthodes pour écoconcevoir vos services numériques."
-        [[languages.fr.menus.primary]]
-            name = "Documentation"
-            url = "docs/"
-            weight = 10
-        [[languages.fr.menus.primary]]
-            name = "Critères RGESN"
-            url = "docs/rgesn/"
-            weight = 20
-        [[languages.fr.menus.primary]]
-            name = "Plan du site"
-            url = "docs/a-propos/plan-du-site/"
-            weight = 30
     [languages.en]
         label = "English"
         locale = "en-GB"
@@ -60,18 +62,6 @@ title = 'Sudo Less'
         contentDir = "content-en"
         [languages.en.params]
             description = "A practical guide to the RGESN, France's ecodesign framework for digital services, criterion by criterion: tools, case studies and methods."
-        [[languages.en.menus.primary]]
-            name = "Documentation"
-            url = "docs/"
-            weight = 10
-        [[languages.en.menus.primary]]
-            name = "RGESN criteria"
-            url = "docs/rgesn/"
-            weight = 20
-        [[languages.en.menus.primary]]
-            name = "Sitemap"
-            url = "docs/a-propos/plan-du-site/"
-            weight = 30
     [languages.es]
         label = "Español"
         locale = "es-ES"
@@ -79,18 +69,6 @@ title = 'Sudo Less'
         contentDir = "content-es"
         [languages.es.params]
             description = "Guía práctica del RGESN, el marco francés de ecodiseño de servicios digitales, criterio por criterio: herramientas, casos prácticos y métodos."
-        [[languages.es.menus.primary]]
-            name = "Documentación"
-            url = "docs/"
-            weight = 10
-        [[languages.es.menus.primary]]
-            name = "Criterios del RGESN"
-            url = "docs/rgesn/"
-            weight = 20
-        [[languages.es.menus.primary]]
-            name = "Mapa del sitio"
-            url = "docs/a-propos/plan-du-site/"
-            weight = 30
     [languages.de]
         label = "Deutsch"
         locale = "de-DE"
@@ -98,18 +76,6 @@ title = 'Sudo Less'
         contentDir = "content-de"
         [languages.de.params]
             description = "Praxisleitfaden zum RGESN, dem französischen Referenzrahmen für das Ökodesign digitaler Dienste, Kriterium für Kriterium: Werkzeuge, Praxisbeispiele und Methoden."
-        [[languages.de.menus.primary]]
-            name = "Dokumentation"
-            url = "docs/"
-            weight = 10
-        [[languages.de.menus.primary]]
-            name = "Kriterien des RGESN"
-            url = "docs/rgesn/"
-            weight = 20
-        [[languages.de.menus.primary]]
-            name = "Sitemap"
-            url = "docs/a-propos/plan-du-site/"
-            weight = 30
 
 [module]
     [[module.imports]]

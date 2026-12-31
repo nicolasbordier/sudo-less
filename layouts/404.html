@@ -1,9 +1,10 @@
 {{- /* sudo-less : copie de layouts/404.html du thème Lotus Docs v0.3.0 (licence MIT), en français
        (critère RGAA 8.7), sans émoticône (critère 13.5) et avec des liens texte vers l'accueil, la
-       documentation et le plan du site (critères 1.2, 6.1 et 12.1). Le titre de la page est dans
-       partials/head.html (critère 8.6). */ -}}
+       documentation et le plan du site (critères 1.2, 6.1 et 12.1), et avec les langues
+       du site, comme sur l'accueil. Le titre de la page est dans partials/head.html (critère 8.6). */ -}}
 {{ define "main"}}
       <div class="d-flex flex-column justify-content-center align-items-center four-oh-four">
+        {{ partial "langues.html" site.Home }}
         <div class="px-1">
             <h1 class="text-center">{{ i18n "page_not_found" }}</h1>
             <p class="text-center h4">{{ i18n "page_not_found_text" }}</p>

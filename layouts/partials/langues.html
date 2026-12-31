@@ -1,0 +1,18 @@
+{{- /* sudo-less : langues du site, en haut du contenu de l'accueil (landing/hero.html) et de la page 404,
+       visibles sans ouvrir de menu : drapeau (décoratif, assets/scss/custom/_flags.scss) et nom de
+       chaque langue. Reçoit la page d'accueil, vers laquelle mènent les liens. */ -}}
+{{- if .IsTranslated }}
+<nav class="langues" aria-label="{{ i18n "language" }}">
+    <ul class="list-inline mb-0">
+        {{- range .AllTranslations }}
+        <li class="list-inline-item">
+            {{- if eq .Language.Lang site.Language.Lang -}}
+            <span class="drapeau drapeau-{{ .Language.Lang }}" aria-current="true">{{ .Language.Label }}</span>
+            {{- else -}}
+            <a class="drapeau drapeau-{{ .Language.Lang }}" href="{{ .RelPermalink }}" rel="alternate" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+            {{- end -}}
+        </li>
+        {{- end }}
+    </ul>
+</nav>
+{{- end }}

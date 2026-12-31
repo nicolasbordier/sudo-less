@@ -40,3 +40,41 @@ html {
 .footer {
     border-top: 1px solid $nuit-trait;
 }
+
+// Langues du site, en haut de l'accueil et de la page 404 : sur une ligne, ou deux si la colonne est
+// étroite ; langue affichée en gras et sans lien
+.langues {
+    margin-bottom: 0.75rem;
+    color: $nuit-titre;
+
+    // Le thème retire le soulignement des liens avec !important
+    a {
+        color: $nuit-titre;
+        text-decoration: underline !important;
+        text-underline-offset: 0.2em;
+
+        &:hover {
+            text-decoration-thickness: 2px;
+        }
+    }
+
+    [aria-current] {
+        font-weight: 700;
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+
+        // Écran trop étroit pour une seule ligne : deux langues par ligne
+        @media (max-width: 575.98px) {
+            display: grid;
+            grid-template-columns: repeat(2, max-content);
+        }
+    }
+
+    .list-inline-item {
+        margin-right: 0;
+    }
+}
