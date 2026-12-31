@@ -4,7 +4,7 @@ title: "Revue de conception du site"
 description: "Revue de conception de sudo-less.dev : l'arbre des conséquences de chaque fonctionnalité, selon le niveau 1 de la méthode Empreinte Projet de l'ADEME (critère RGESN 2.6), la comparaison de son architecture avec les autres options possibles (critère 3.1) et le protocole des tests utilisateurs de ses parcours (critère 4.3)."
 icon: "rate_review"
 date: "2026-10-31T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
+lastmod: "2026-12-31T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ Cette page est la revue de conception de **sudo-less.dev**, demandée par le cri
 
 | | |
 |---|---|
-| **Date** | 31 octobre 2026 ; comparaison d'architecture et protocole des tests utilisateurs le 1er novembre 2026 |
+| **Date** | 31 octobre 2026 ; comparaison d'architecture et protocole des tests utilisateurs le 1er novembre 2026 ; page d'accueil revue le 31 décembre 2026 |
 | **Réalisée par** | Le mainteneur du site |
 | **Prochaine revue** | À chaque nouvelle fonctionnalité, et au plus tard en octobre 2027 |
 
@@ -74,7 +74,12 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 - **Conséquences directes**
   - L'illustration pesait 45 Ko, en 1 600 pixels de large pour 522 affichés sur un ordinateur.
   - Le badge Ecoindex se chargeait depuis un service tiers sans IPv6, à qui il transmettait l'adresse IP de chaque visiteur.
-- **Décision** : alléger, ce qui a été fait le 31 octobre 2026. Le badge est remplacé par un simple lien vers le résultat, et l'illustration est proposée en quatre largeurs : le navigateur charge de 12 à 41 Ko selon l'écran, 18 Ko sur un ordinateur courant.
+  - Les neuf cartes de présentation décrivaient le site sans mener à la rubrique Bien débuter.
+- **Conséquence indirecte**
+  - (+) Une page qui oriente dès l'arrivée peut éviter de charger des pages intermédiaires. Ce gain n'est pas mesuré.
+- **Décision** : alléger, en deux fois.
+  - Le 31 octobre 2026, le badge est remplacé par un simple lien vers le résultat, et l'illustration est proposée en quatre largeurs.
+  - Le 31 décembre 2026, l'illustration est retirée. Des liens directs vers les métiers, les phases de projet et les thématiques remplacent les cartes. La page passe de 47 à 30 Ko. La tâche 1 des [tests utilisateurs](#tests-utilisateurs) dira si elle oriente mieux.
 
 ### 6. Mode sombre
 
@@ -115,10 +120,10 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 |---|---|---|
 | Thème Lotus Docs 0.3.0, avec Bootstrap 5.3 : mise en page, menu, onglets | Thème écrit sur mesure ; autre thème Hugo de documentation | Gardé, et allégé à la construction (critère [2.9](../../rgesn/specifications/2-9_composants-interface/)) : CSS réduit aux règles utilisées, 15 Ko compressés sur une fiche ; 19 Ko de JavaScript Bootstrap pour cinq composants. Un thème sur mesure serait plus léger, mais le mainteneur devrait l'entretenir seul. Sa dernière version date d'avril 2026 : voir [Maintenance et fin de vie](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
 | Recherche FlexSearch, fournie par le thème | Service tiers, comme Algolia DocSearch ; [Pagefind](https://pagefind.app/) ; pas de recherche | Gardée, chargée à la première saisie : 423 Ko avec l'index. Un service tiers recevrait chaque requête (critère 1.6). Pagefind découpe son index et ne télécharge que les morceaux utiles à la requête ; son site annonce environ 100 Ko pour la plupart des sites. Il pourrait donc réduire ce poids : à mesurer à la prochaine revue. |
-| Police d'icônes Material Symbols | Icônes SVG intégrées dans chaque page | Gardée, réduite aux icônes utilisées : 12,8 Ko, mis en cache par le navigateur. Des SVG intégrés ajouteraient des éléments au DOM de chaque page, le point du site le plus proche de son budget. |
+| Police d'icônes Material Symbols | Icônes SVG intégrées dans chaque page | Gardée, réduite aux icônes utilisées : 12,7 Ko, mis en cache par le navigateur. Des SVG intégrés ajouteraient des éléments au DOM de chaque page, le point du site le plus proche de son budget. |
 | Polices du texte | Police web | Polices du système : aucune police de texte n'est téléchargée. |
 | Hébergement GitHub Pages, avec le CDN Fastly ; construction sur GitHub Actions | Hébergeur qui publie ses indicateurs environnementaux ; serveur hébergé par le mainteneur | Gardés pour l'instant, mais choisis sans critère environnemental documenté (critères [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) et [2.10](../../rgesn/specifications/2-10_services-tiers/) non validés) : à comparer (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)). |
-| Contrôles à la construction : Dart Sass, scripts Python, Chromium pour vérifier le budget de chaque page | Ne pas vérifier le budget | Gardés. La vérification du budget est l'étape la plus longue de la publication, 143 s sur 193 en moyenne : la réduire est l'objectif fixé par publication dans la page [Empreinte environnementale](../empreinte-environnementale/#objectifs). Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. |
+| Contrôles à la construction : Dart Sass, scripts Python, Chromium pour vérifier le budget de chaque page | Ne pas vérifier le budget | Gardés. La vérification du budget est l'étape la plus longue de la publication, 143 s sur 193 en moyenne : la réduire est l'objectif fixé par publication dans la page [Empreinte environnementale](../empreinte-environnementale/#objectifs). Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages, et chaque page n'est plus mesurée qu'à une taille d'écran. |
 
 Le site ne repose sur aucune brique particulièrement énergivore : ni apprentissage automatique, ni chaîne de blocs, ni réalité virtuelle ou augmentée.
 

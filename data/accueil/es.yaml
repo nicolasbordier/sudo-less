@@ -1,7 +1,7 @@
-# Versión española de fr.yaml: mismas claves, en el mismo orden
-# Note: Template blocks require a 'weight' parameter so they're correctly ordered on the landing page
+# Versión española de fr.yaml: mismos bloques, en el mismo orden
+# Los perfiles, las fases y las temáticas provienen de las páginas del sitio (véase fr.yaml)
 
-# Hero
+# Parte superior de la página
 hero:
   enable: true
   weight: 10
@@ -9,9 +9,9 @@ hero:
 
   badge:
     text: RGESN v2 — 2024
-    color: success
-    pill: false
-    soft: true
+    color: success # primary, secondary, success, danger, warning, info, light, dark
+    pill: false # boolean
+    soft: true # boolean
 
   titleLogo:
     path: "images/logos"
@@ -19,107 +19,78 @@ hero:
     alt: "sudo-less"
 
   title: "sudo less"
-  subtitle: "La guía práctica del **RGESN**, el marco francés de ecodiseño de servicios digitales, criterio por criterio. Herramientas, métodos y casos prácticos para **ecodiseñar** sus servicios digitales. Porque la mejor línea de código es la que no se escribe."
-
-  image:
-    path: "images"
-    filename: "hero_sudo_less.png"
-    alt: "Ecodiseño de servicios digitales"
-    boxShadow: true
-    rounded: true
+  subtitle: El **RGESN**, marco general francés de ecodiseño de servicios digitales, establece 78 criterios para reducir la huella ambiental de un sitio web, una aplicación o un programa. sudo-less explica cómo **aplicar cada uno de ellos**, con herramientas y casos prácticos.
 
   ctaButton:
-    icon: eco
-    btnText: "Explorar los criterios"
-    url: "docs/rgesn/"
+    icon: flag
+    btnText: "Por dónde empezar"
+    url: "docs/getting-started/introduction/"
   cta2Button:
-    icon: code
-    btnText: "Contribuir"
-    url: "https://github.com/nicolasbordier/sudo-less"
+    icon: eco
+    btnText: "Ver los 78 criterios"
+    url: "docs/rgesn/"
 
-  info: "78 criterios · 9 temáticas · 100 % práctico"
+  info: "La mejor línea de código es la que no se escribe."
 
-# Feature Grid
-featureGrid:
+metiers:
   enable: true
   weight: 20
-  template: feature grid
+  template: entrees
+  title: Según su perfil
+  subtitle: Los criterios que le conciernen y lo que tiene que hacer para cada uno.
+  rubrique: docs/getting-started/par-metier
 
-  title: "¿Por qué sudo-less?"
-  subtitle: El RGESN es un marco potente, pero a veces difícil de llevar a la práctica. sudo-less lo traduce en fichas prácticas, con herramientas concretas y casos reales.
+phases:
+  enable: true
+  weight: 30
+  template: entrees
+  title: Según la fase de su proyecto
+  subtitle: "¿Su perfil no está en la lista o trabaja en equipo? Parta de la etapa en la que se encuentra el proyecto."
+  rubrique: docs/getting-started/par-phase-projet
+  colonnes: 5
+  ordonnee: true
+
+thematiques:
+  enable: true
+  weight: 40
+  template: entrees
+  title: Los 78 criterios, por temática
+  subtitle: "Cada ficha recoge el texto oficial traducido y lo completa: puesta en práctica, herramientas, casos prácticos y otras fuentes."
+  rubrique: docs/rgesn
+  ordonnee: true
+  unite: criterios
+
+ressources:
+  enable: true
+  weight: 50
+  template: feature grid
+  title: Para ir más lejos
 
   items:
-    - title: Criterio por criterio
-      icon: checklist
-      description: Cada criterio del RGESN se analiza con su objetivo, su puesta en práctica, los perfiles implicados y los medios de comprobación.
-      ctaLink:
-        text: empezar
-        url: docs/rgesn/strategie/
-
-    - title: Herramientas gratuitas
+    - title: Herramientas
       icon: build
-      description: NumEcoDiag, Empreinte Projet, monACVnumérique… Para cada criterio, las herramientas disponibles para pasar de la teoría a la práctica.
+      description: Herramientas gratuitas y de pago para aplicar y comprobar los criterios, clasificadas por perfil y por fase del proyecto.
       ctaLink:
         text: ver las herramientas
         url: docs/outils/
 
-    - title: Varios marcos de referencia
-      icon: library_books
-      description: RGESN, AFNOR SPEC 2201, GR491, ISO 20125, RWEB… Se señalan los puentes entre los distintos marcos para enriquecer su enfoque.
-      ctaLink:
-        text: saber más
-        url: docs/autres-referentiels/
-
     - title: Casos prácticos
       icon: groups
-      description: SPOTE, DiaLog, Orange, Digital4Better… Organizaciones que han pasado a la acción comparten lo que han aprendido.
+      description: "Iniciativas reales, como las de SPOTE, DiaLog, Orange o Digital4Better, vinculadas a los criterios correspondientes."
       ctaLink:
         text: leer los casos prácticos
         url: docs/retours-experience/
 
-    - title: Para todos los perfiles
-      icon: person
-      description: "Responsable del proyecto, diseñador UX, desarrollador, responsable de RSE: cada ficha identifica los perfiles implicados para saber quién hace qué."
-      ctaLink:
-        text: encontrar mi perfil
-        url: docs/
-
-    - title: Código abierto
-      icon: code
-      description: Código con licencia MIT, contenido con licencia CC BY-SA 4.0. Contribuya, reutilice y comparta, con el espíritu de los comunes digitales.
-      ctaLink:
-        text: contribuir
-        url: https://github.com/nicolasbordier/sudo-less
-
     - title: Declaración de ecodiseño
       icon: description
-      description: Aprenda a redactar su declaración de ecodiseño y a calcular su puntuación de avance del RGESN.
+      description: Cómo redactar su declaración y calcular su puntuación de avance, con ejemplos publicados.
       ctaLink:
-        text: ver la guía
+        text: redactar mi declaración
         url: docs/declaration/
 
-    - title: La sobriedad primero
-      icon: eco
-      description: "Entre el 50 y el 80 % de las funcionalidades se utilizan poco o nunca. La primera buena práctica: cuestionar la utilidad antes de desarrollar."
+    - title: Otros marcos de referencia
+      icon: library_books
+      description: "GR491, RWEB, RGAA, ISO 20125…: lo que cada uno aporta además del RGESN, y en qué fichas."
       ctaLink:
-        text: criterio 1.1
-        url: docs/rgesn/strategie/1-1_evaluation-utilite/
-
-    - title: Accesible y ecodiseñado
-      icon: accessibility
-      description: Un sitio ligero, rápido y accesible, diseñado aplicando las recomendaciones que describe. Predicar con el ejemplo.
-      ctaLinks:
-        - text: declaración de ecodiseño
-          url: docs/a-propos/declaration-ecoconception/
-        - text: declaración de accesibilidad
-          url: docs/a-propos/declaration-accessibilite/
-
-imageText:
-  enable: false
-  weight: 25
-  template: image text
-
-imageCompare:
-  enable: false
-  weight: 30
-  template: image compare
+        text: comparar los marcos
+        url: docs/autres-referentiels/

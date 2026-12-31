@@ -4,8 +4,8 @@ title: "Ökologischer Fußabdruck der Website"
 description: "Ökologischer Fußabdruck von sudo-less.dev: Methode, Ergebnisse pro Lektüre und pro Jahr, Annahmen, Grenzen, Minderungsziele und Budget pro Seite."
 icon: "footprint"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -71,7 +71,7 @@ Je nach Anteil der Smartphones würde die Website also 16 bis 18 kg CO2e pro Ja
 
 **Das Ziel für die Lektüre wurde am 26. Dezember 2026 angehoben.** Die erste, im November festgelegte Obergrenze lag bei durchschnittlich 6,7 Minuten. Sie wurde nicht eingehalten: Die im Dezember ergänzten Inhalte, darunter ein Tab „Umsetzung“ in 66 Merkblättern, haben den Durchschnitt auf 7,6 Minuten erhöht, und der Fußabdruck einer Lektüre ist entsprechend um 13 % gestiegen. Diese Inhalte helfen, die Kriterien anzuwenden: Sie bleiben erhalten, und die Obergrenze steigt auf 7,6 Minuten. Die Grenze von 10 Minuten pro Merkblatt ändert sich nicht, und alle Merkblätter halten sie ein.
 
-**Der Fußabdruck einer Veröffentlichung ist kaum gesunken.** Unter der Annahme einer halb ausgelasteten Maschine beträgt er 0,29 g CO2e gegenüber 0,37 g zu Beginn. Die Prozessoren sind während der Budgetprüfung nun aber voll ausgelastet: Berücksichtigt man das, beträgt er 0,35 g, 6 % weniger als zu Beginn. Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten während dieser Prüfung, und nur die Startseiten werden in beiden Bildschirmgrößen gemessen. Die Übersetzungen haben den größten Teil des Gewinns aufgezehrt: Die Website hat rund viermal so viele Seiten wie im November, und jede wird geprüft. Vor den Seiten auf Deutsch dauerte eine Veröffentlichung 161 Sekunden und verursachte nach derselben Berechnung 0,28 g. Lokal, mit 4 Prozessoren wie bei GitHub, dauern die 552 Seiten der vier Sprachen 141 Sekunden, gegenüber rund 13 Minuten nacheinander in beiden Größen.
+**Der Fußabdruck einer Veröffentlichung ist kaum gesunken.** Unter der Annahme einer halb ausgelasteten Maschine beträgt er 0,29 g CO2e gegenüber 0,37 g zu Beginn. Die Prozessoren sind während der Budgetprüfung nun aber voll ausgelastet: Berücksichtigt man das, beträgt er 0,35 g, 6 % weniger als zu Beginn. Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten während dieser Prüfung, und jede Seite wird nur noch in einer Bildschirmgröße gemessen. Die Übersetzungen haben den größten Teil des Gewinns aufgezehrt: Die Website hat rund viermal so viele Seiten wie im November, und jede wird geprüft. Vor den Seiten auf Deutsch dauerte eine Veröffentlichung 161 Sekunden und verursachte nach derselben Berechnung 0,28 g. Lokal, mit 4 Prozessoren wie bei GitHub, dauern die 552 Seiten der vier Sprachen 141 Sekunden, gegenüber rund 13 Minuten nacheinander in beiden Größen.
 
 Bei der Lektüre ist das Ziel eine Begrenzung, keine Verringerung. Ein Rückgang um 6 % pro Jahr nach ITU-T L.1470 würde dazu zwingen, die Merkblätter jedes Jahr zu kürzen: Die Herstellung des Endgeräts macht mehr als 90 % des Fußabdrucks aus und hängt nicht von der Website ab. Die Website wirkt dennoch darauf ein, indem sie auf alten Geräten nutzbar bleibt (Kriterien 2.2 und 2.4), was deren Lebensdauer verlängert; diesen Effekt misst die Berechnung nicht.
 
@@ -84,12 +84,12 @@ Jede Seite der Website muss dieses Budget beim ersten Laden einhalten: Cache dea
 | | Budget | Gemessenes Maximum | Schwerste Seite |
 |---|---:|---:|---|
 | Übertragenes Gewicht | 100 KB | 78 KB | [Ökodesign-Erklärung](../declaration-ecoconception/), deutsche Version |
-| Anfragen | 10 | 7 | Alle Seiten außer der Fehlerseite |
+| Anfragen | 10 | 7 | Alle Seiten außer den Start- und Fehlerseiten |
 | DOM-Elemente | 1500 | 1178 | [Merkblatt 6.5](../../rgesn/frontend/6-5_chargement-ressources/), deutsche Version |
 
-Gemessen am 29. Dezember 2026 in Chromium 159 auf den 552 Seiten der Website, auf Französisch, Englisch, Spanisch und Deutsch, einschließlich der Fehlerseiten, bei 1366 × 768 und 390 × 844 Pixeln: Alle halten das Budget ein. Das DOM zählt alle Tags der Seite, einschließlich derer der SVG-Bilder.
+Gemessen am 31. Dezember 2026 in Chromium 159 auf den 552 Seiten der Website, auf Französisch, Englisch, Spanisch und Deutsch, einschließlich der Fehlerseiten, bei 1366 × 768 und 390 × 844 Pixeln: Alle halten das Budget ein. Das DOM zählt alle Tags der Seite, einschließlich derer der SVG-Bilder.
 
-Das Budget wird bei jeder Veröffentlichung vor der Onlinestellung geprüft: Die erzeugte Website wird lokal ausgeliefert, komprimiert wie bei GitHub Pages, und jede Seite wird in Chrome bei 1366 × 768 Pixeln geladen. Die Startseiten werden auch bei 390 × 844 Pixeln geladen, weil sich ihre Illustration mit dem Bildschirm ändert; die übrigen Seiten liefern in beiden Größen dasselbe Ergebnis. Jedes Jahr im Oktober werden alle erneut in beiden Größen geprüft (Option `--all-sizes` des Skripts `check-budget.py`). Überschreitet eine Seite das Budget, schlägt die Veröffentlichung fehl. Jede Seite zeigt in der Fußzeile ihr eigenes Gewicht und die Zahl ihrer Anfragen an, aus dieser Messung und auf das nächste KB aufgerundet.
+Das Budget wird bei jeder Veröffentlichung vor der Onlinestellung geprüft: Die erzeugte Website wird lokal ausgeliefert, komprimiert wie bei GitHub Pages, und jede Seite wird in Chrome bei 1366 × 768 Pixeln geladen. Eine Seite lädt in jeder Bildschirmgröße dieselben Dateien: Die Messung bei 390 × 844 Pixeln, die dies überprüft, wird jedes Jahr im Oktober wiederholt (Option `--all-sizes` des Skripts `check-budget.py`). Überschreitet eine Seite das Budget, schlägt die Veröffentlichung fehl. Jede Seite zeigt in der Fußzeile ihr eigenes Gewicht und die Zahl ihrer Anfragen an, aus dieser Messung und auf das nächste KB aufgerundet.
 
 Bei 512 kbit/s, der für Kriterium 2.3 getesteten Datenrate, werden 100 KB in rund 1,6 Sekunden übertragen.
 

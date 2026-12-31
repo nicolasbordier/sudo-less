@@ -28,7 +28,7 @@
     <div class="container">
         <div class="row mt-5 align-items-center">
 
-            <div class="col-lg-6 col-md-6">
+            <div class="col-lg-9 pb-4">
                 {{- /* sudo-less : langues du site, visibles dès le premier écran : drapeau (décoratif,
                        assets/scss/custom/_flags.scss) et nom de chaque langue */}}
                 {{- if $.IsTranslated }}
@@ -108,45 +108,6 @@
                     {{ end }}
                 </div>
             </div>
-
-            {{- /* sudo-less : align-self-end garde l'illustration posée sur le bas du bandeau quand le
-                   texte est plus haut qu'elle */}}
-            <div class="col-lg-6 col-md-6 mt-4 pt-4 mt-sm-0 pt-sm-0 align-self-end">
-                {{ with .image }}
-                    {{ $path := .path | default "images" }}
-                    {{ $filename := .filename }}
-                    {{ $alt := .alt | default "hero image" }}
-                    {{ $boxShadow := .boxShadow | default false }}
-                    {{ $rounded := .rounded | default false }}
-                    {{ $path := printf "%s/%s" $path $filename }}
-                    {{ with $filename }}
-                        <div class="ms-lg-4">
-                            <div class="classic-hero-image">
-                                {{ with $image := resources.Get $path }}
-                                    {{ if eq .MediaType.SubType "svg" }}
-                                        {{ .Content | safeHTML }}
-                                    {{ else }}
-                                        {{- /* sudo-less : l'illustration est générée en quatre largeurs, et « sizes » donne au
-                                               navigateur la largeur affichée à chaque palier de Bootstrap (colonne pleine sous
-                                               768 px, demi-colonne au-delà), pour qu'il télécharge la plus petite version
-                                               suffisante (critère RGESN 6.4). Les largeurs couvrent les densités 1 à 3 avec au
-                                               plus 1,5 fois la taille utile. */}}
-                                        {{ $srcset := slice }}
-                                        {{ $src := "" }}
-                                        {{ range slice 480 640 960 1280 }}
-                                            {{ with $image.Resize (printf "%dx webp q85 drawing Lanczos" .) }}
-                                                {{ $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) }}
-                                                {{ if eq .Width 960 }}{{ $src = . }}{{ end }}
-                                            {{ end }}
-                                        {{ end }}
-                                        <img src="{{ $src.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 1400px) 612px, (min-width: 1200px) 522px, (min-width: 992px) 432px, (min-width: 768px) 336px, (min-width: 576px) 516px, calc(100vw - 24px)" fetchpriority="high" class="{{ if $boxShadow }}shadow-lg{{ else }}{{ end }} mx-auto d-block {{ if $rounded }}rounded-top-4{{ else }}{{ end }}" width="{{ $src.Width }}" height="{{ $src.Height }}" alt="{{ $alt }}">
-                                    {{ end }}
-                                {{ end }}
-                            </div>
-                        </div>
-                    {{ end }}
-                {{ end }}
-            </div><!--end col-->
 
         </div><!--end row-->
     </div> <!--end container-->

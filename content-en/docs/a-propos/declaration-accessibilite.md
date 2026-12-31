@@ -4,8 +4,8 @@ title: "Accessibility statement"
 description: "Accessibility statement for sudo-less.dev: fully compliant with the RGAA 4.1.2, with 100% of the criteria met in the site's four languages in the internal audit of 29 December 2026."
 icon: "accessibility"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -64,7 +64,7 @@ None.
 
 ## How this statement was drawn up {id="établissement-de-cette-déclaration"}
 
-This statement was drawn up on 16 December 2026. It was updated on 19 December, then on 29 December 2026, after an audit extended to the English, Spanish and German pages. As the RGAA provides, it will be updated with each redesign of the site, and no later than 18 months after the publication of the next version of the framework. RGAA 5, announced for the end of 2026, had not been published at the date of the audit.
+This statement was drawn up on 16 December 2026. It was updated on 19 December, then on 29 December 2026, after an audit extended to the English, Spanish and German pages. The home page, redesigned on 31 December 2026, was checked again that day in all four languages, with no new defect found. As the RGAA provides, it will be updated with each redesign of the site, and no later than 18 months after the publication of the next version of the framework. RGAA 5, announced for the end of 2026, had not been published at the date of the audit.
 
 ### Technologies used to build the site
 

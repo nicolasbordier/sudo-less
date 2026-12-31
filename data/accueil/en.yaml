@@ -1,7 +1,7 @@
-# English version of fr.yaml: same keys, same order
-# Note: Template blocks require a 'weight' parameter so they're correctly ordered on the landing page
+# English version of fr.yaml: same blocks, same order
+# The roles, phases and themes come from the site pages (see fr.yaml)
 
-# Hero
+# Top of the page
 hero:
   enable: true
   weight: 10
@@ -9,9 +9,9 @@ hero:
 
   badge:
     text: RGESN v2 — 2024
-    color: success
-    pill: false
-    soft: true
+    color: success # primary, secondary, success, danger, warning, info, light, dark
+    pill: false # boolean
+    soft: true # boolean
 
   titleLogo:
     path: "images/logos"
@@ -19,107 +19,78 @@ hero:
     alt: "sudo-less"
 
   title: "sudo less"
-  subtitle: The practical guide to the **RGESN**, France's ecodesign framework for digital services, criterion by criterion. Tools, methods and case studies to **ecodesign** your digital services. Because the best line of code is the one you don't write.
-
-  image:
-    path: "images"
-    filename: "hero_sudo_less.png"
-    alt: "Ecodesign of digital services"
-    boxShadow: true
-    rounded: true
+  subtitle: The **RGESN**, France's general framework for the ecodesign of digital services, sets out 78 criteria to reduce the environmental footprint of a website, an application or software. sudo-less explains how to **apply each of them**, with tools and case studies.
 
   ctaButton:
-    icon: eco
-    btnText: "Explore the criteria"
-    url: "docs/rgesn/"
+    icon: flag
+    btnText: "Where to start"
+    url: "docs/getting-started/introduction/"
   cta2Button:
-    icon: code
-    btnText: "Contribute"
-    url: "https://github.com/nicolasbordier/sudo-less"
+    icon: eco
+    btnText: "See the 78 criteria"
+    url: "docs/rgesn/"
 
-  info: "78 criteria · 9 themes · 100% actionable"
+  info: "The best line of code is the one you don't write."
 
-# Feature Grid
-featureGrid:
+metiers:
   enable: true
   weight: 20
-  template: feature grid
+  template: entrees
+  title: By role
+  subtitle: The criteria that concern you, and what you need to do for each one.
+  rubrique: docs/getting-started/par-metier
 
-  title: Why sudo-less?
-  subtitle: The RGESN is a powerful framework, but it can be hard to put into practice. sudo-less turns it into actionable factsheets, with concrete tools and case studies from the field.
+phases:
+  enable: true
+  weight: 30
+  template: entrees
+  title: By project phase
+  subtitle: "Your role is not on the list, or you work as a team? Start from the phase your project has reached."
+  rubrique: docs/getting-started/par-phase-projet
+  colonnes: 5
+  ordonnee: true
+
+thematiques:
+  enable: true
+  weight: 40
+  template: entrees
+  title: The 78 criteria, by theme
+  subtitle: "Each factsheet sets out the official text and adds to it: implementation, tools, case studies and other sources."
+  rubrique: docs/rgesn
+  ordonnee: true
+  unite: criteria
+
+ressources:
+  enable: true
+  weight: 50
+  template: feature grid
+  title: Going further
 
   items:
-    - title: Criterion by criterion
-      icon: checklist
-      description: Each RGESN criterion is broken down into its goal, its practical implementation, the occupations concerned and the testing methods.
-      ctaLink:
-        text: get started
-        url: docs/rgesn/strategie/
-
-    - title: Free tools
+    - title: Tools
       icon: build
-      description: NumEcoDiag, Empreinte Projet, monACVnumérique… For each criterion, the tools available to move from theory to practice.
+      description: Free and paid tools to apply and check the criteria, classified by role and by project phase.
       ctaLink:
         text: see the tools
         url: docs/outils/
 
-    - title: Multiple frameworks
-      icon: library_books
-      description: RGESN, AFNOR SPEC 2201, GR491, ISO 20125, RWEB… The bridges between frameworks are mapped out to broaden your approach.
-      ctaLink:
-        text: find out more
-        url: docs/autres-referentiels/
-
     - title: Case studies
       icon: groups
-      description: SPOTE, DiaLog, Orange, Digital4Better… Organisations that have taken action share what they have learned.
+      description: "Real-life approaches, such as those of SPOTE, DiaLog, Orange and Digital4Better, linked to the criteria concerned."
       ctaLink:
         text: read the case studies
         url: docs/retours-experience/
 
-    - title: For every occupation
-      icon: person
-      description: Project leader, UX designer, developer, CSR manager — each factsheet identifies the occupations concerned, so you know who does what.
-      ctaLink:
-        text: find my role
-        url: docs/
-
-    - title: Open source
-      icon: code
-      description: Code under the MIT licence, content under CC BY-SA 4.0. Contribute, reuse, share — in the spirit of the digital commons.
-      ctaLink:
-        text: contribute
-        url: https://github.com/nicolasbordier/sudo-less
-
     - title: Ecodesign declaration
       icon: description
-      description: Learn how to write your ecodesign declaration and calculate your RGESN progress score.
+      description: How to write your declaration and calculate your progress score, with published examples.
       ctaLink:
-        text: see the guide
+        text: write my declaration
         url: docs/declaration/
 
-    - title: Sufficiency first
-      icon: eco
-      description: "50 to 80% of features are rarely or never used. The first best practice: question the need before you build."
+    - title: Other frameworks
+      icon: library_books
+      description: "GR491, RWEB, RGAA, ISO 20125…: what each one adds to the RGESN, and in which factsheets."
       ctaLink:
-        text: criterion 1.1
-        url: docs/rgesn/strategie/1-1_evaluation-utilite/
-
-    - title: Accessible and ecodesigned
-      icon: accessibility
-      description: A light, fast and accessible site, built by applying the recommendations it describes. Walk the talk.
-      ctaLinks:
-        - text: ecodesign declaration
-          url: docs/a-propos/declaration-ecoconception/
-        - text: accessibility statement
-          url: docs/a-propos/declaration-accessibilite/
-
-imageText:
-  enable: false
-  weight: 25
-  template: image text
-
-imageCompare:
-  enable: false
-  weight: 30
-  template: image compare
+        text: compare the frameworks
+        url: docs/autres-referentiels/

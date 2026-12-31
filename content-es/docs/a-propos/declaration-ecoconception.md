@@ -4,8 +4,8 @@ title: "Declaración de ecodiseño"
 description: "Declaración de ecodiseño de sudo-less.dev según el RGESN 2024: puntuación de avance, resultado de cada criterio y plan de avance."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -18,7 +18,7 @@ Esta página es la declaración de ecodiseño del propio **sudo-less.dev**, reda
 |---|---|
 | **Servicio evaluado** | sudo-less.dev, publicado en la dirección [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
 | **Fecha de redacción** | 31 de octubre de 2026 |
-| **Última actualización** | 29 de diciembre de 2026 |
+| **Última actualización** | 31 de diciembre de 2026 |
 | **Marco aplicado** | RGESN, versión de 2024 |
 | **Método** | Autoevaluación de la persona que mantiene el sitio, con mediciones en Chromium 155 y 159 y una evaluación de la huella con la API de Boavizta |
 | **Contacto de ecodiseño** | La persona que mantiene el sitio, mediante las [issues del repositorio de GitHub](https://github.com/nicolasbordier/sudo-less/issues) |
@@ -29,17 +29,19 @@ Esta página es la declaración de ecodiseño del propio **sudo-less.dev**, reda
 
 | Puntuación actual | Puntuación anterior | Puntuación prevista (octubre de 2028) |
 |---|---|---|
-| **77 %** | Ninguna, primera declaración | 81 % |
+| **76 %** | Ninguna, primera declaración | 80 % |
 
-**44 criterios validados de 56 aplicables**; 22 criterios no se aplican al sitio. La puntuación pondera cada criterio según su prioridad:
+**42 criterios validados de 54 aplicables**; 24 criterios no se aplican al sitio. La puntuación pondera cada criterio según su prioridad:
 
 | Prioridad | Ponderación | Criterios aplicables | Criterios validados |
 |---|---:|---:|---:|
 | Prioritario | 1,5 | 20 | 14 |
-| Recomendado | 1,25 | 26 | 20 |
+| Recomendado | 1,25 | 24 | 18 |
 | Moderado | 1 | 10 | 10 |
 
-Puntuación = (14 × 1,5 + 20 × 1,25 + 10 × 1) / (20 × 1,5 + 26 × 1,25 + 10 × 1) = 56 / 72,5 = **77 %**.
+Puntuación = (14 × 1,5 + 18 × 1,25 + 10 × 1) / (20 × 1,5 + 24 × 1,25 + 10 × 1) = 53,5 / 70 = **76 %**.
+
+Era del 77 % hasta el 31 de diciembre de 2026. Desde que se retiró la ilustración de la página de inicio, el sitio ya no muestra ninguna imagen de mapa de bits: los criterios 5.1 y 5.2, que estaban validados, ya no se aplican y, por tanto, ya no cuentan en la puntuación.
 
 Esta puntuación mide el avance en el marco, no el impacto ambiental del sitio. La puntuación prevista supone que se realicen las acciones 1 a 3 del plan de avance; no cuenta los criterios de alojamiento, que dependen de GitHub.
 
@@ -99,7 +101,7 @@ Los equipos que empiezan en el ecodiseño no saben por dónde comenzar. Los marc
 
 ## Recorridos críticos y unidades funcionales evaluados {id="chemins-critiques-et-unités-fonctionnelles-évalués"}
 
-El 29 de diciembre de 2026 se probaron cuatro recorridos en Chromium 159, en francés, inglés, español y alemán, en tres pantallas: 1366 × 768, 1200 × 720 y 390 × 844 píxeles. Todos funcionan.
+El 29 de diciembre de 2026 se probaron cuatro recorridos en Chromium 159, en francés, inglés, español y alemán, en tres pantallas: 1366 × 768, 1200 × 720 y 390 × 844 píxeles. Todos funcionan. El primero se volvió a probar el 31 de diciembre de 2026, con la nueva página de inicio.
 
 1. Llegar a la página de inicio.
 2. Abrir una ficha del RGESN desde el menú y pasar de una pestaña a otra.
@@ -110,13 +112,13 @@ Peso de las páginas en francés, con la caché desactivada y la página desplaz
 
 | Página | Peticiones | Peso transferido |
 |---|---:|---:|
-| Inicio | 7 | 47 KB |
-| Índice de la documentación | 7 | 63 KB |
-| Ficha [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 75 KB |
+| Inicio | 6 | 30 KB |
+| Índice de la documentación | 7 | 62 KB |
+| Ficha [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 74 KB |
 | Casos prácticos | 7 | 72 KB |
-| Otros marcos de referencia | 7 | 74 KB |
+| Otros marcos de referencia | 7 | 73 KB |
 
-En una ficha, este peso se reparte en 21 KB de HTML, 15 KB de CSS, 24 KB de JavaScript (Bootstrap 19 KB, tema 5 KB) y 12,8 KB para la fuente de iconos. Al empezar a escribir en la búsqueda se descargan además la biblioteca FlexSearch y el índice de búsqueda: 418 KB comprimidos, unos 1,3 MB una vez descomprimidos (423 KB y 1,3 MB en francés).
+En una ficha, este peso se reparte en 21 KB de HTML, 15 KB de CSS, 24 KB de JavaScript (Bootstrap 19 KB, tema 5 KB) y 12,7 KB para la fuente de iconos. Al empezar a escribir en la búsqueda se descargan además la biblioteca FlexSearch y el índice de búsqueda: 418 KB comprimidos, unos 1,3 MB una vez descomprimidos (423 KB y 1,3 MB en francés).
 
 ---
 
@@ -132,7 +134,7 @@ Se detallan en la página [Huella ambiental del sitio](../empreinte-environnemen
 
 ## Mantenimiento y fin de vida {id="maintenance-et-fin-de-vie"}
 
-Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los entornos del sitio; contenidos y scripts actualizados el 29 de diciembre de 2026. Se revisa cada año en octubre, con esta declaración; la compilación del sitio avisa si esta página lleva 12 meses sin actualizarse.
+Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los entornos del sitio; contenidos y scripts actualizados el 31 de diciembre de 2026. Se revisa cada año en octubre, con esta declaración; la compilación del sitio avisa si esta página lleva 12 meses sin actualizarse.
 
 | Elemento | Estado de uso | Mantenimiento |
 |---|---|---|
@@ -144,7 +146,7 @@ Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los
 | Herramientas de compilación: Hugo 0.168, Go, Dart Sass 1.105, Python y 8 scripts | Utilizadas | Versiones fijadas en la compilación, actualizadas en cada revisión. |
 | Tema Lotus Docs 0.3.0 y Bootstrap 5.3 | Utilizados. La última versión del tema es de abril de 2026; emplea funciones que Hugo ha declarado obsoletas, y Bootstrap 5, reglas de Sass que Dart Sass 3 suprimirá. | En cada revisión, comprobar su compatibilidad con Hugo y Dart Sass. Si el tema deja de tener mantenimiento, fijarlo en el repositorio o sustituirlo. |
 
-Retirados el 31 de octubre de 2026 por no utilizarse: el análisis de seguridad de GitLab (el repositorio solo está en GitHub), la instalación de Node.js en la compilación (ninguna dependencia de JavaScript), LibSass, sustituido por Dart Sass, que estaba instalado sin utilizarse, los mapas de origen del CSS publicados sin utilidad (1,7 MB) y el JavaScript de Bootstrap en la página de inicio, que no tiene pestañas.
+Retirados el 31 de octubre de 2026 por no utilizarse: el análisis de seguridad de GitLab (el repositorio solo está en GitHub), la instalación de Node.js en la compilación (ninguna dependencia de JavaScript), LibSass, sustituido por Dart Sass, que estaba instalado sin utilizarse, los mapas de origen del CSS publicados sin utilidad (1,7 MB) y el JavaScript de Bootstrap en la página de inicio, que no tiene pestañas. La ilustración de la página de inicio se retiró el 31 de diciembre de 2026.
 
 **Fin de vida del servicio.** Si el sitio no recibe ninguna publicación durante 12 meses, si la persona que lo mantiene lo detiene o si se sustituye el RGESN:
 
@@ -189,7 +191,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Revisión de diseño y de código | Validado | Revisión de diseño: el [árbol de consecuencias](../revue-conception/) de cada funcionalidad, según el nivel 1 del método Empreinte Projet de la ADEME (31 de octubre de 2026). Revisión de código: la persona que mantiene el sitio revisa cada commit, de código o de contenido, y cada contribución externa antes de integrarla, según los puntos descritos en la página [Contribuir](../contribuer/). |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Mantenimiento y retirada del servicio | Validado | Inventario y estrategia en la sección [Mantenimiento y fin de vida](#maintenance-et-fin-de-vie): revisión cada año en octubre, con un recordatorio automático; cinco elementos no utilizados retirados el 31 de octubre de 2026; al final de la vida útil, repositorio archivado y sitio despublicado 12 meses después. |
 | [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Proveedores | No validado | El único proveedor, GitHub (alojamiento e integración continua), se eligió sin un criterio ambiental documentado. |
-| [2.9](../../rgesn/specifications/2-9_composants-interface/) Componentes de interfaz listos para usar | Validado | El tema Lotus Docs aporta Bootstrap 5, aligerado en la compilación del sitio. Desde el 31 de octubre de 2026, el CSS se reduce a las reglas que se aplican a las páginas: 15 KB comprimidos en una ficha, en lugar de 43 KB. El JavaScript de Bootstrap (19 KB) se limita a cinco componentes, de los que solo uno no se utiliza en ninguna página: el globo de ayuda (tooltip). La fuente de iconos se reduce a los iconos utilizados (12,8 KB), y el índice de búsqueda solo se descarga cuando se solicita. |
+| [2.9](../../rgesn/specifications/2-9_composants-interface/) Componentes de interfaz listos para usar | Validado | El tema Lotus Docs aporta Bootstrap 5, aligerado en la compilación del sitio. Desde el 31 de octubre de 2026, el CSS se reduce a las reglas que se aplican a las páginas: 15 KB comprimidos en una ficha, en lugar de 43 KB. El JavaScript de Bootstrap (19 KB) se limita a cinco componentes, de los que solo uno no se utiliza en ninguna página: el globo de ayuda (tooltip). La fuente de iconos se reduce a los iconos utilizados (12,7 KB), y el índice de búsqueda solo se descarga cuando se solicita. |
 | [2.10](../../rgesn/specifications/2-10_services-tiers/) Servicios de terceros | No validado | Dos servicios de terceros: GitHub Pages (alojamiento, con la CDN Fastly) y GitHub Actions (compilación del sitio). No se ha comprobado su avance en los criterios 1.4 y 1.5. |
 
 {{% /tab %}}
@@ -219,7 +221,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Componentes nativos | Validado | Los enlaces, los botones, las listas, las tablas y los títulos son HTML nativo. Se basan en JavaScript la búsqueda (FlexSearch) y, con Bootstrap, las pestañas de las fichas, el panel de búsqueda, el menú de idiomas y el índice de la página en pantallas pequeñas. El atributo nativo `popover` podría sustituir a estos dos menús, pero los navegadores del perfil mínimo (criterio 2.1) no lo reconocen. |
 | [4.6](../../rgesn/ux-ui/4-6_contenu-porteur-information/) Contenido que aporta información | Validado | Sin vídeos, sonidos ni animaciones decorativas. |
 | [4.7](../../rgesn/ux-ui/4-7_choix-sobre-format/) Formato más sobrio | Validado | Contenido textual, sin vídeo, sonido ni animación. |
-| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Fuentes tipográficas | Validado | Una sola fuente descargada, la de los iconos (12,8 KB). El texto utiliza las fuentes del sistema. |
+| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Fuentes tipográficas | Validado | Una sola fuente descargada, la de los iconos (12,7 KB). El texto utiliza las fuentes del sistema. |
 | [4.9](../../rgesn/ux-ui/4-9_requetes-saisie-utilisateur/) Peticiones durante la introducción de datos | Validado | La búsqueda se ejecuta en el navegador: ninguna petición al servidor mientras se escribe, y una sola descarga del índice por página. |
 | [4.10](../../rgesn/ux-ui/4-10_format-saisie/) Formato de entrada | No aplicable | Ningún formulario enviado al servidor; el campo de búsqueda es local. |
 | [4.11](../../rgesn/ux-ui/4-11_poids-formats-fichiers/) Pesos y formatos de archivo | No aplicable | Ningún envío ni descarga de archivos. |
@@ -234,8 +236,8 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 
 | Criterio | Estado | Justificación |
 |---|---|---|
-| [5.1](../../rgesn/contenus/5-1_format-images/) Formato de las imágenes | Validado | La única imagen de mapa de bits que se muestra, la ilustración de la página de inicio, está en WebP. El icono de la pestaña existe en SVG, con versiones PNG e ICO para los navegadores antiguos. |
-| [5.2](../../rgesn/contenus/5-2_compression-images/) Compresión de las imágenes | Validado | La ilustración de la página de inicio se convierte a WebP, con calidad 85, en cuatro anchuras: desde 12 KB (480 píxeles) hasta 41 KB (1280 píxeles). |
+| [5.1](../../rgesn/contenus/5-1_format-images/) Formato de las imágenes | No aplicable | Desde el 31 de diciembre de 2026, las páginas ya no muestran ninguna imagen de mapa de bits: los logotipos y las banderas están dibujados en SVG o en CSS, y los iconos provienen de una fuente. Quedan dos usos fuera de las páginas: el icono de la pestaña, en SVG con versiones PNG e ICO para los navegadores antiguos, y una imagen PNG para las vistas previas de enlaces en las redes sociales. |
+| [5.2](../../rgesn/contenus/5-2_compression-images/) Compresión de las imágenes | No aplicable | Ninguna imagen de mapa de bits en las páginas (criterio 5.1). |
 | [5.3](../../rgesn/contenus/5-3_definition-videos/) Definición de los vídeos | No aplicable | Ningún vídeo. |
 | [5.4](../../rgesn/contenus/5-4_compression-videos/) Compresión de los vídeos | No aplicable | Ningún vídeo. |
 | [5.5](../../rgesn/contenus/5-5_ecoute-seule/) Modo «solo audio» | No aplicable | Ningún vídeo. |
@@ -252,7 +254,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Peso y peticiones por pantalla | Validado | Presupuesto por página, detallado en la página [Huella ambiental del sitio](../empreinte-environnementale/#budget-par-page): 100 KB transferidos, 10 peticiones y 1500 elementos como máximo, en la carga de la página, sin incluir la búsqueda. Todas las páginas lo respetan: 78 KB, 7 peticiones y 1178 elementos como máximo. Se comprueba en cada publicación: si una página lo supera, el sitio no se pone en línea. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Caché del navegador | Validado | En la segunda visita a una ficha, los 7 archivos proceden de la caché. GitHub Pages fija la duración de la caché en 10 minutos (`max-age=600`) para todos los archivos, sin posibilidad de ajuste. Pasado ese plazo, el navegador vuelve a validar cada archivo, sin descargarlo de nuevo (respuesta 304). Los CSS y JavaScript tienen un nombre que cambia con su contenido: podrían conservarse mucho más tiempo. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compresión de los recursos | Validado | Todos los archivos de texto llegan comprimidos con gzip. GitHub Pages no ofrece Brotli. |
-| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensiones de las imágenes | Validado | La ilustración de la página de inicio existe en cuatro anchuras, desde 480 hasta 1280 píxeles, y el atributo `sizes` indica la anchura mostrada en cada tamaño de pantalla. Comprobado en Chromium desde 360 hasta 1920 píxeles de ancho: con densidades 1 y 2, el navegador carga una versión como máximo 1,5 veces más ancha que la visualización. En un ordenador con densidad 1, pesa 17,4 KB en lugar de 45 KB. |
+| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensiones de las imágenes | Validado | Todas las imágenes de las páginas son vectoriales: la primera de las tres categorías admitidas por el método de comprobación. No se pueden añadir imágenes desde el sitio. |
 | [6.5](../../rgesn/frontend/6-5_chargement-ressources/) Recursos útiles | Validado | Desde el 31 de octubre de 2026, cada recurso cargado sirve en la página: la biblioteca de búsqueda y su índice solo se descargan al empezar a escribir, la página de inicio ya no carga el JavaScript de Bootstrap, el CSS se reduce a las reglas utilizadas y la fuente de iconos, a los iconos utilizados. Solo el módulo de globos de ayuda de Bootstrap sigue sin utilizarse, en un archivo que por lo demás sí se utiliza (criterio 2.9). |
 | [6.6](../../rgesn/frontend/6-6_capteurs-terminaux/) Sensores | No aplicable | Ningún sensor. |
 | [6.7](../../rgesn/frontend/6-7_domaine-unique/) Recursos estáticos en un mismo dominio | Validado | Todos los recursos del sitio proceden de su propio dominio, en HTTP/2. |

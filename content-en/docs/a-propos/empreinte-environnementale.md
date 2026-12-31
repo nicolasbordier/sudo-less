@@ -4,8 +4,8 @@ title: "Environmental footprint of the site"
 description: "Environmental footprint of sudo-less.dev: method, results per read and per year, assumptions, limitations, reduction goals and budget per page."
 icon: "footprint"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -73,7 +73,7 @@ Depending on the share of smartphones, the site would therefore emit 16 to 18 kg
 
 **The reading goal was raised on 26 December 2026.** Set in November, the first ceiling was an average of 6.7 minutes. It was not met: the content added in December, including an “Implementation” tab in 66 factsheets, raised the average to 7.6 minutes, and the footprint of a read rose accordingly, by 13%. This content helps readers apply the criteria: it is kept, and the ceiling becomes 7.6 minutes. The limit of 10 minutes per factsheet does not change, and all the factsheets meet it.
 
-**The footprint of a publication has hardly fallen.** Assuming a half-loaded machine, it is 0.29 g CO2e, compared with 0.37 g at the start. But the processors are now fully busy during the budget check: taking this into account, it is 0.35 g, 6% less than at the start. Since 26 December 2026, several instances of Chrome have shared the pages during this check, and only the home pages are measured at both screen sizes. The translations have absorbed most of the gain: the site has around four times as many pages as in November, and each one is checked. Before the German pages, a publication lasted 161 seconds and emitted 0.28 g with the same calculation. Locally, on 4 processors as at GitHub, the 552 pages in the four languages take 141 seconds, compared with around 13 minutes one after the other at both sizes.
+**The footprint of a publication has hardly fallen.** Assuming a half-loaded machine, it is 0.29 g CO2e, compared with 0.37 g at the start. But the processors are now fully busy during the budget check: taking this into account, it is 0.35 g, 6% less than at the start. Since 26 December 2026, several instances of Chrome have shared the pages during this check, and each page is now measured at only one screen size. The translations have absorbed most of the gain: the site has around four times as many pages as in November, and each one is checked. Before the German pages, a publication lasted 161 seconds and emitted 0.28 g with the same calculation. Locally, on 4 processors as at GitHub, the 552 pages in the four languages take 141 seconds, compared with around 13 minutes one after the other at both sizes.
 
 For reading, the goal is a cap, not a reduction. A fall of 6% per year, in line with ITU-T L.1470, would mean shortening the factsheets every year: the manufacture of the device accounts for more than 90% of the footprint and does not depend on the site. The site does have an effect on it, however, by remaining usable on old devices (criteria 2.2 and 2.4), which extends their lifespan; this calculation does not measure that effect.
 
@@ -86,12 +86,12 @@ Each page of the site must meet this budget on first load: cache disabled, page 
 | | Budget | Maximum measured | Heaviest page |
 |---|---:|---:|---|
 | Weight transferred | 100 KB | 78 KB | [Ecodesign declaration](../declaration-ecoconception/), German version |
-| Requests | 10 | 7 | All pages, except the error page |
+| Requests | 10 | 7 | All pages, except the home and error pages |
 | DOM elements | 1,500 | 1,178 | [Factsheet 6.5](../../rgesn/frontend/6-5_chargement-ressources/), German version |
 
-Measured on 29 December 2026 in Chromium 159 on the site's 552 pages, in French, English, Spanish and German, including the error pages, at 1,366 × 768 and 390 × 844 pixels: all of them meet the budget. The DOM counts all the tags on the page, including those of SVG images.
+Measured on 31 December 2026 in Chromium 159 on the site's 552 pages, in French, English, Spanish and German, including the error pages, at 1,366 × 768 and 390 × 844 pixels: all of them meet the budget. The DOM counts all the tags on the page, including those of SVG images.
 
-The budget is checked on each publication, before going online: the built site is served locally, compressed as by GitHub Pages, and each page is loaded in Chrome at 1,366 × 768 pixels. The home pages are also loaded at 390 × 844 pixels, because their illustration changes with the screen; the other pages give the same result at both sizes. All of them are checked again at both sizes every year in October (`--all-sizes` option of the `check-budget.py` script). If a page exceeds the budget, the publication fails. Each page displays its own weight and number of requests in the footer, taken from this measurement and rounded up to the nearest KB.
+The budget is checked on each publication, before going online: the built site is served locally, compressed as by GitHub Pages, and each page is loaded in Chrome at 1,366 × 768 pixels. A page loads the same files at every screen size: the measurement at 390 × 844 pixels, which verifies this, is repeated every year in October (`--all-sizes` option of the `check-budget.py` script). If a page exceeds the budget, the publication fails. Each page displays its own weight and number of requests in the footer, taken from this measurement and rounded up to the nearest KB.
 
 At 512 kbit/s, the speed tested for criterion 2.3, 100 KB are transferred in around 1.6 seconds.
 

@@ -4,8 +4,8 @@ title: "Design-Review der Website"
 description: "Design-Review von sudo-less.dev: der Wirkungsbaum jeder Funktion nach Stufe 1 der Methode Empreinte Projet der ADEME (RGESN-Kriterium 2.6), der Vergleich der Architektur mit den anderen möglichen Optionen (Kriterium 3.1) und das Protokoll der Nutzertests zu den Nutzungswegen (Kriterium 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -14,7 +14,7 @@ Diese Seite ist das Design-Review von **sudo-less.dev**, das Kriterium [2.6](../
 
 | | |
 |---|---|
-| **Datum** | 31. Oktober 2026; Architekturvergleich und Protokoll der Nutzertests am 1. November 2026 |
+| **Datum** | 31. Oktober 2026; Architekturvergleich und Protokoll der Nutzertests am 1. November 2026; Startseite am 31. Dezember 2026 überarbeitet |
 | **Durchgeführt von** | Der für die Pflege der Website zuständigen Person |
 | **Nächstes Review** | Bei jeder neuen Funktion, spätestens im Oktober 2027 |
 
@@ -75,7 +75,12 @@ Ohne sudo-less geht ein Team, das das RGESN anwendet, von der PDF-Datei des Refe
 - **Direkte Folgen**
   - Die Illustration wog 45 KB, mit einer Breite von 1600 Pixeln bei 522 auf einem Computer angezeigten.
   - Das Ecoindex-Abzeichen wurde von einem Drittanbieterdienst ohne IPv6 geladen, dem es die IP-Adresse aller Besuchenden übermittelte.
-- **Entscheidung**: verkleinern, was am 31. Oktober 2026 geschah. Das Abzeichen ist durch einen einfachen Link zum Ergebnis ersetzt, und die Illustration wird in vier Breiten angeboten: Der Browser lädt je nach Bildschirm 12 bis 41 KB, 18 KB auf einem gängigen Computer.
+  - Die neun Vorstellungskarten beschrieben die Website, ohne zur Rubrik Erste Schritte zu führen.
+- **Indirekte Folge**
+  - (+) Eine Seite, die gleich bei der Ankunft Orientierung gibt, kann das Laden von Zwischenseiten vermeiden. Dieser Gewinn ist nicht gemessen.
+- **Entscheidung**: verkleinern, in zwei Schritten.
+  - Am 31. Oktober 2026 wurde das Abzeichen durch einen einfachen Link zum Ergebnis ersetzt und die Illustration in vier Breiten angeboten.
+  - Am 31. Dezember 2026 wurde die Illustration entfernt. Direkte Links zu den Rollen, den Projektphasen und den Themenbereichen ersetzen die Karten. Die Seite schrumpft von 47 auf 30 KB. Aufgabe 1 der [Nutzertests](#tests-utilisateurs) wird zeigen, ob sie besser orientiert.
 
 ### 6. Dunkelmodus {id="6-mode-sombre"}
 
@@ -116,10 +121,10 @@ Verfasst am 1. November 2026, nach der Onlinestellung der Website im Juli 2026: 
 |---|---|---|
 | Theme Lotus Docs 0.3.0 mit Bootstrap 5.3: Layout, Menü, Tabs | Eigens geschriebenes Theme; anderes Hugo-Theme für Dokumentationen | Behalten und beim Build verkleinert (Kriterium [2.9](../../rgesn/specifications/2-9_composants-interface/)): CSS auf die verwendeten Regeln beschränkt, 15 KB komprimiert auf einem Merkblatt; 19 KB Bootstrap-JavaScript für fünf Komponenten. Ein eigenes Theme wäre leichter, müsste aber von einer einzigen Person gepflegt werden. Seine letzte Version stammt vom April 2026: siehe [Wartung und Lebensende](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
 | Suche mit FlexSearch, im Theme enthalten | Drittanbieterdienst wie Algolia DocSearch; [Pagefind](https://pagefind.app/); keine Suche | Behalten, bei der ersten Eingabe geladen: 423 KB mit dem Index. Ein Drittanbieterdienst würde jede Suchanfrage erhalten (Kriterium 1.6). Pagefind teilt seinen Index auf und lädt nur die für die Anfrage nützlichen Teile herunter; seine Website nennt rund 100 KB für die meisten Websites. Es könnte dieses Gewicht also verringern: beim nächsten Review zu messen. |
-| Icon-Schrift Material Symbols | In jede Seite eingebettete SVG-Icons | Behalten, auf die verwendeten Icons beschränkt: 12,8 KB, vom Browser in den Cache gelegt. Eingebettete SVGs würden dem DOM jeder Seite Elemente hinzufügen, dem Punkt, an dem die Website ihrem Budget am nächsten kommt. |
+| Icon-Schrift Material Symbols | In jede Seite eingebettete SVG-Icons | Behalten, auf die verwendeten Icons beschränkt: 12,7 KB, vom Browser in den Cache gelegt. Eingebettete SVGs würden dem DOM jeder Seite Elemente hinzufügen, dem Punkt, an dem die Website ihrem Budget am nächsten kommt. |
 | Textschriften | Webschrift | Systemschriften: Es wird keine Textschrift heruntergeladen. |
 | Hosting mit GitHub Pages und dem CDN Fastly; Build auf GitHub Actions | Hosting-Anbieter, der seine Umweltkennzahlen veröffentlicht; selbst gehosteter Server | Vorerst behalten, aber ohne dokumentiertes Umweltkriterium gewählt (Kriterien [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) und [2.10](../../rgesn/specifications/2-10_services-tiers/) nicht erfüllt): zu vergleichen (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)). |
-| Kontrollen beim Build: Dart Sass, Python-Skripte, Chromium zur Prüfung des Budgets jeder Seite | Das Budget nicht prüfen | Behalten. Die Budgetprüfung ist der längste Schritt der Veröffentlichung, im Durchschnitt 143 von 193 s: Sie zu verkürzen, ist das Ziel pro Veröffentlichung auf der Seite [Ökologischer Fußabdruck](../empreinte-environnementale/#objectifs). Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten, und nur die Startseiten werden in beiden Bildschirmgrößen gemessen. |
+| Kontrollen beim Build: Dart Sass, Python-Skripte, Chromium zur Prüfung des Budgets jeder Seite | Das Budget nicht prüfen | Behalten. Die Budgetprüfung ist der längste Schritt der Veröffentlichung, im Durchschnitt 143 von 193 s: Sie zu verkürzen, ist das Ziel pro Veröffentlichung auf der Seite [Ökologischer Fußabdruck](../empreinte-environnementale/#objectifs). Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten, und jede Seite wird nur noch in einer Bildschirmgröße gemessen. |
 
 Die Website stützt sich auf keinen besonders energieintensiven Baustein: weder maschinelles Lernen noch Blockchain, virtuelle oder erweiterte Realität.
 

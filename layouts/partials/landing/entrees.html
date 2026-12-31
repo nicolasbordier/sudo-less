@@ -1,0 +1,35 @@
+{{- /* sudo-less : entrées vers les pages d'une rubrique, en liste de liens courts. Les liens viennent des
+       pages elles-mêmes (titre court, icône, ordre du menu) : rien à recopier dans data/accueil/, et
+       chaque langue affiche ses propres pages. Champs du bloc :
+         rubrique   chemin de la rubrique, « docs/getting-started/par-metier »
+         title      titre du bloc ; subtitle : phrase d'introduction (facultatif)
+         colonnes   nombre de colonnes sur grand écran : 3 (par défaut) ou 5
+         ordonnee   true si l'ordre a un sens (phases, thématiques) : liste ordonnée (critère RGAA 9.3)
+         unite      si présent, chaque lien porte son numéro d'ordre à la place de l'icône, et le nombre
+                    de pages de la sous-rubrique suivi de ce mot : « 10 critères » */}}
+{{ $sectionTitle := .Scratch.Get "sectionTitle" }}
+{{ with (index hugo.Data.accueil site.Language.Lang $sectionTitle) }}
+{{ if eq .enable true }}
+{{- $unite := .unite }}
+{{- $liste := cond (eq .ordonnee true) "ol" "ul" }}
+{{- $rubrique := site.GetPage (printf "/%s" .rubrique) }}
+{{- if not $rubrique }}{{ errorf "Accueil (%s), bloc %s : rubrique « %s » introuvable" site.Language.Lang $sectionTitle .rubrique }}{{ end }}
+<section id="{{ $sectionTitle }}" class="entrees">
+    <div class="container">
+        <h2 class="title fw-bold">{{ .title | markdownify }}</h2>
+        {{ with .subtitle }}<p class="text-muted para-desc">{{ . | markdownify }}</p>{{ end }}
+        {{ printf "<%s class=\"entrees-liste%s\">" $liste (cond (eq (int .colonnes) 5) " entrees-5" "") | safeHTML }}
+            {{- range $i, $page := $rubrique.Pages.ByWeight }}
+            <li><a href="{{ .RelPermalink }}">
+                {{- if $unite -}}
+                <span class="entrees-repere">{{ add $i 1 }}</span> <span>{{ .LinkTitle }} <small class="text-muted">{{ len .Pages }} {{ $unite }}</small></span>
+                {{- else -}}
+                <i class="material-icons entrees-repere" aria-hidden="true">{{ .Params.icon | default "article" }}</i> <span>{{ .LinkTitle }}</span>
+                {{- end -}}
+            </a></li>
+            {{- end }}
+        {{ printf "</%s>" $liste | safeHTML }}
+    </div>
+</section>
+{{ end }}
+{{ end }}

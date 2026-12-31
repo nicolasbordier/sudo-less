@@ -4,7 +4,7 @@ title: "Déclaration d'écoconception"
 description: "Déclaration d'écoconception de sudo-less.dev selon le RGESN 2024 : score d'avancement, résultat de chaque critère et plan d'avancement."
 icon: "fact_check"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
+lastmod: "2026-12-31T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -15,7 +15,7 @@ Cette page est la déclaration d'écoconception propre à **sudo-less.dev**, ré
 |---|---|
 | **Service évalué** | sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
 | **Date de rédaction** | 31 octobre 2026 |
-| **Dernière mise à jour** | 29 décembre 2026 |
+| **Dernière mise à jour** | 31 décembre 2026 |
 | **Référentiel appliqué** | RGESN, version 2024 |
 | **Méthode** | Auto-évaluation par le mainteneur du site, avec des mesures dans Chromium 155 et 159 et une évaluation d'empreinte avec l'API Boavizta |
 | **Contact écoconception** | Le mainteneur du site, par les [issues du dépôt GitHub](https://github.com/nicolasbordier/sudo-less/issues) |
@@ -26,17 +26,19 @@ Cette page est la déclaration d'écoconception propre à **sudo-less.dev**, ré
 
 | Score actuel | Score précédent | Score visé (octobre 2028) |
 |---|---|---|
-| **77 %** | Aucun, première déclaration | 81 % |
+| **76 %** | Aucun, première déclaration | 80 % |
 
-**44 critères validés sur 56 applicables** ; 22 critères ne s'appliquent pas au site. Le score pondère chaque critère par sa priorité :
+**42 critères validés sur 54 applicables** ; 24 critères ne s'appliquent pas au site. Le score pondère chaque critère par sa priorité :
 
 | Priorité | Pondération | Critères applicables | Critères validés |
 |---|---:|---:|---:|
 | Prioritaire | 1,5 | 20 | 14 |
-| Recommandé | 1,25 | 26 | 20 |
+| Recommandé | 1,25 | 24 | 18 |
 | Modéré | 1 | 10 | 10 |
 
-Score = (14 × 1,5 + 20 × 1,25 + 10 × 1) / (20 × 1,5 + 26 × 1,25 + 10 × 1) = 56 / 72,5 = **77 %**.
+Score = (14 × 1,5 + 18 × 1,25 + 10 × 1) / (20 × 1,5 + 24 × 1,25 + 10 × 1) = 53,5 / 70 = **76 %**.
+
+Il était de 77 % jusqu'au 31 décembre 2026. Depuis le retrait de l'illustration de la page d'accueil, le site n'affiche plus d'image matricielle : les critères 5.1 et 5.2, qui étaient validés, ne s'appliquent plus et ne comptent donc plus dans le score.
 
 Ce score mesure l'avancement dans le référentiel, pas l'impact environnemental du site. Le score visé suppose que les actions 1 à 3 du plan d'avancement soient réalisées ; il ne compte pas les critères d'hébergement, qui dépendent de GitHub.
 
@@ -96,7 +98,7 @@ Les équipes qui débutent en écoconception ne savent pas par où commencer. Le
 
 ## Chemins critiques et unités fonctionnelles évalués
 
-Quatre parcours ont été testés le 29 décembre 2026 dans Chromium 159, en français, en anglais, en espagnol et en allemand, sur trois écrans : 1 366 × 768, 1 200 × 720 et 390 × 844 pixels. Tous fonctionnent.
+Quatre parcours ont été testés le 29 décembre 2026 dans Chromium 159, en français, en anglais, en espagnol et en allemand, sur trois écrans : 1 366 × 768, 1 200 × 720 et 390 × 844 pixels. Tous fonctionnent. Le premier a été testé de nouveau le 31 décembre 2026, avec la nouvelle page d'accueil.
 
 1. Arriver sur la page d'accueil.
 2. Ouvrir une fiche RGESN depuis le menu, et passer d'un onglet à l'autre.
@@ -107,13 +109,13 @@ Poids des pages en français, cache désactivé et page entièrement défilée, 
 
 | Page | Requêtes | Poids transféré |
 |---|---:|---:|
-| Accueil | 7 | 47 Ko |
-| Sommaire de la documentation | 7 | 63 Ko |
-| Fiche [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 75 Ko |
+| Accueil | 6 | 30 Ko |
+| Sommaire de la documentation | 7 | 62 Ko |
+| Fiche [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 74 Ko |
 | Retours d'expérience | 7 | 72 Ko |
-| Autres référentiels | 7 | 74 Ko |
+| Autres référentiels | 7 | 73 Ko |
 
-Sur une fiche, ce poids se répartit en 21 Ko de HTML, 15 Ko de CSS, 24 Ko de JavaScript (Bootstrap 19 Ko, thème 5 Ko) et 12,8 Ko pour la police d'icônes. La première saisie dans la recherche télécharge en plus la bibliothèque FlexSearch et l'index de recherche : 423 Ko compressés, environ 1,3 Mo une fois décompressés (392 Ko et 1,2 Mo en anglais, 418 Ko et 1,3 Mo en espagnol, 431 Ko et 1,3 Mo en allemand).
+Sur une fiche, ce poids se répartit en 21 Ko de HTML, 15 Ko de CSS, 24 Ko de JavaScript (Bootstrap 19 Ko, thème 5 Ko) et 12,7 Ko pour la police d'icônes. La première saisie dans la recherche télécharge en plus la bibliothèque FlexSearch et l'index de recherche : 423 Ko compressés, environ 1,3 Mo une fois décompressés (392 Ko et 1,2 Mo en anglais, 418 Ko et 1,3 Mo en espagnol, 431 Ko et 1,3 Mo en allemand).
 
 ---
 
@@ -129,7 +131,7 @@ Détaillés dans la page [Empreinte environnementale du site](../empreinte-envir
 
 ## Maintenance et fin de vie
 
-Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements du site ; contenus et scripts mis à jour le 29 décembre 2026. Il est revu chaque année en octobre, avec cette déclaration ; la construction du site signale cette page si elle n'a pas été mise à jour depuis 12 mois.
+Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements du site ; contenus et scripts mis à jour le 31 décembre 2026. Il est revu chaque année en octobre, avec cette déclaration ; la construction du site signale cette page si elle n'a pas été mise à jour depuis 12 mois.
 
 | Élément | État d'utilisation | Maintenance |
 |---|---|---|
@@ -141,7 +143,7 @@ Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements
 | Outils de construction : Hugo 0.168, Go, Dart Sass 1.105, Python et 8 scripts | Utilisés | Versions fixées dans la construction, mises à jour à chaque revue. |
 | Thème Lotus Docs 0.3.0 et Bootstrap 5.3 | Utilisés. La dernière version du thème date d'avril 2026 ; il emploie des fonctions que Hugo a dépréciées, et Bootstrap 5 des règles Sass que Dart Sass 3 supprimera. | À chaque revue, vérifier leur compatibilité avec Hugo et Dart Sass. Si le thème n'est plus maintenu, le figer dans le dépôt ou le remplacer. |
 
-Retirés le 31 octobre 2026, car inutilisés : l'analyse de sécurité GitLab (le dépôt n'est que sur GitHub), l'installation de Node.js dans la construction (aucune dépendance JavaScript), LibSass, remplacé par Dart Sass qui était installé sans servir, les cartes de source du CSS publiées sans utilité (1,7 Mo) et le JavaScript de Bootstrap sur la page d'accueil, qui n'a pas d'onglets.
+Retirés le 31 octobre 2026, car inutilisés : l'analyse de sécurité GitLab (le dépôt n'est que sur GitHub), l'installation de Node.js dans la construction (aucune dépendance JavaScript), LibSass, remplacé par Dart Sass qui était installé sans servir, les cartes de source du CSS publiées sans utilité (1,7 Mo) et le JavaScript de Bootstrap sur la page d'accueil, qui n'a pas d'onglets. L'illustration de la page d'accueil a été retirée le 31 décembre 2026.
 
 **Fin de vie du service.** Si le site ne reçoit aucune publication pendant 12 mois, si son mainteneur l'arrête ou si le RGESN est remplacé :
 
@@ -186,7 +188,7 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Revue de conception et de code | Validé | Revue de conception : l'[arbre des conséquences](../revue-conception/) de chaque fonctionnalité, selon le niveau 1 de la méthode Empreinte Projet de l'ADEME (31 octobre 2026). Revue de code : le mainteneur relit chaque commit, code ou contenu, et chaque contribution externe avant de l'intégrer, selon les points décrits dans la page [Contribuer](../contribuer/). |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Maintenance et décommissionnement | Validé | Inventaire et stratégie dans la section [Maintenance et fin de vie](#maintenance-et-fin-de-vie) : revue chaque année en octobre, avec un rappel automatique ; cinq éléments inutilisés retirés le 31 octobre 2026 ; en fin de vie, dépôt archivé et site dépublié 12 mois plus tard. |
 | [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Fournisseurs | Non validé | Le seul fournisseur, GitHub (hébergement et intégration continue), a été choisi sans critère environnemental documenté. |
-| [2.9](../../rgesn/specifications/2-9_composants-interface/) Composants d'interface prêts à l'emploi | Validé | Le thème Lotus Docs apporte Bootstrap 5, allégé à la construction du site. Depuis le 31 octobre 2026, le CSS est réduit aux règles qui s'appliquent aux pages : 15 Ko compressés sur une fiche, au lieu de 43 Ko. Le JavaScript de Bootstrap (19 Ko) se limite à cinq composants, dont un seul ne sert sur aucune page : l'infobulle. La police d'icônes est réduite aux icônes utilisées (12,8 Ko), et l'index de recherche n'est téléchargé qu'à la demande. |
+| [2.9](../../rgesn/specifications/2-9_composants-interface/) Composants d'interface prêts à l'emploi | Validé | Le thème Lotus Docs apporte Bootstrap 5, allégé à la construction du site. Depuis le 31 octobre 2026, le CSS est réduit aux règles qui s'appliquent aux pages : 15 Ko compressés sur une fiche, au lieu de 43 Ko. Le JavaScript de Bootstrap (19 Ko) se limite à cinq composants, dont un seul ne sert sur aucune page : l'infobulle. La police d'icônes est réduite aux icônes utilisées (12,7 Ko), et l'index de recherche n'est téléchargé qu'à la demande. |
 | [2.10](../../rgesn/specifications/2-10_services-tiers/) Services tiers | Non validé | Deux services tiers : GitHub Pages (hébergement, avec le CDN Fastly) et GitHub Actions (construction du site). Leur avancement sur les critères 1.4 et 1.5 n'a pas été vérifié. |
 
 {{% /tab %}}
@@ -216,7 +218,7 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 | [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Composants natifs | Validé | Liens, boutons, listes, tableaux et titres sont en HTML natif. Reposent sur JavaScript : la recherche (FlexSearch) et, avec Bootstrap, les onglets des fiches, le panneau de recherche, le menu des langues et le sommaire de la page sur petit écran. L'attribut natif `popover` pourrait remplacer ces deux menus, mais les navigateurs du profil minimal (critère 2.1) ne le connaissent pas. |
 | [4.6](../../rgesn/ux-ui/4-6_contenu-porteur-information/) Contenu porteur d'information | Validé | Ni vidéo, ni son, ni animation décorative. |
 | [4.7](../../rgesn/ux-ui/4-7_choix-sobre-format/) Format le plus sobre | Validé | Contenu textuel, sans vidéo, son ni animation. |
-| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Polices de caractères | Validé | Une seule police téléchargée, celle des icônes (12,8 Ko). Le texte utilise les polices du système. |
+| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Polices de caractères | Validé | Une seule police téléchargée, celle des icônes (12,7 Ko). Le texte utilise les polices du système. |
 | [4.9](../../rgesn/ux-ui/4-9_requetes-saisie-utilisateur/) Requêtes lors de la saisie | Validé | La recherche s'exécute dans le navigateur : aucune requête au serveur pendant la saisie, et un seul téléchargement de l'index par page. |
 | [4.10](../../rgesn/ux-ui/4-10_format-saisie/) Format de saisie | Non applicable | Aucun formulaire envoyé au serveur ; le champ de recherche reste local. |
 | [4.11](../../rgesn/ux-ui/4-11_poids-formats-fichiers/) Poids et formats de fichier | Non applicable | Aucun envoi ni téléchargement de fichier. |
@@ -231,8 +233,8 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 
 | Critère | Statut | Justification |
 |---|---|---|
-| [5.1](../../rgesn/contenus/5-1_format-images/) Format des images | Validé | La seule image matricielle affichée, l'illustration de la page d'accueil, est en WebP. L'icône de l'onglet existe en SVG, avec des versions PNG et ICO pour les anciens navigateurs. |
-| [5.2](../../rgesn/contenus/5-2_compression-images/) Compression des images | Validé | L'illustration d'accueil est convertie en WebP, en qualité 85, en quatre largeurs : de 12 Ko (480 pixels) à 41 Ko (1 280 pixels). |
+| [5.1](../../rgesn/contenus/5-1_format-images/) Format des images | Non applicable | Depuis le 31 décembre 2026, les pages n'affichent plus aucune image matricielle : les logos et les drapeaux sont dessinés en SVG ou en CSS, et les icônes viennent d'une police. Il reste deux usages hors des pages : l'icône de l'onglet, en SVG avec des versions PNG et ICO pour les anciens navigateurs, et une image PNG pour les aperçus de lien sur les réseaux sociaux. |
+| [5.2](../../rgesn/contenus/5-2_compression-images/) Compression des images | Non applicable | Aucune image matricielle dans les pages (critère 5.1). |
 | [5.3](../../rgesn/contenus/5-3_definition-videos/) Définition vidéo | Non applicable | Aucune vidéo. |
 | [5.4](../../rgesn/contenus/5-4_compression-videos/) Compression des vidéos | Non applicable | Aucune vidéo. |
 | [5.5](../../rgesn/contenus/5-5_ecoute-seule/) Mode « écoute seule » | Non applicable | Aucune vidéo. |
@@ -249,7 +251,7 @@ Le code (MIT) et le contenu (CC BY-SA 4.0) restent ainsi réutilisables, y compr
 | [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Poids et requêtes par écran | Validé | Budget par page, détaillé dans la page [Empreinte environnementale du site](../empreinte-environnementale/#budget-par-page) : 100 Ko transférés, 10 requêtes et 1 500 éléments au plus, au chargement de la page, recherche non comprise. Toutes les pages le respectent : 78 Ko, 7 requêtes et 1 178 éléments au plus. Il est vérifié à chaque publication : si une page le dépasse, le site n'est pas mis en ligne. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Cache côté utilisateur | Validé | À la deuxième visite d'une fiche, les 7 fichiers viennent du cache. GitHub Pages fixe la durée de cache à 10 minutes (`max-age=600`) pour tous les fichiers, sans réglage possible. Au-delà, le navigateur revalide chaque fichier, sans le télécharger de nouveau (réponse 304). Les CSS et JavaScript ont un nom qui change avec leur contenu : ils pourraient être gardés bien plus longtemps. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression des ressources | Validé | Tous les fichiers texte arrivent compressés en gzip. GitHub Pages ne propose pas Brotli. |
-| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensions des images | Validé | L'illustration d'accueil existe en quatre largeurs, de 480 à 1 280 pixels, et l'attribut `sizes` indique sa largeur affichée à chaque taille d'écran. Vérifié dans Chromium de 360 à 1 920 pixels de large : en densité 1 et 2, le navigateur charge une version au plus 1,5 fois plus large que l'affichage. Sur un ordinateur de densité 1, elle pèse 17,4 Ko au lieu de 45 Ko. |
+| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensions des images | Validé | Toutes les images des pages sont vectorielles : la première des trois catégories admises par le moyen de test. Aucune image ne peut être ajoutée par un contributeur depuis le site. |
 | [6.5](../../rgesn/frontend/6-5_chargement-ressources/) Ressources utiles | Validé | Depuis le 31 octobre 2026, chaque ressource chargée sert sur la page : la bibliothèque de recherche et son index ne se téléchargent qu'à la première saisie, la page d'accueil ne charge plus le JavaScript de Bootstrap, le CSS est réduit aux règles utilisées et la police d'icônes aux icônes utilisées. Seul le module d'infobulle de Bootstrap reste inutilisé, dans un fichier qui sert par ailleurs (critère 2.9). |
 | [6.6](../../rgesn/frontend/6-6_capteurs-terminaux/) Capteurs | Non applicable | Aucun capteur. |
 | [6.7](../../rgesn/frontend/6-7_domaine-unique/) Ressources statiques sur un même domaine | Validé | Toutes les ressources du site viennent de son propre domaine, en HTTP/2. |

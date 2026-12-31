@@ -8,11 +8,9 @@ cache désactivé, et la fait défiler jusqu'en bas. Il relève le nombre de req
 transféré et le nombre d'éléments du DOM, et échoue si une page dépasse le budget. Il écrit aussi
 dans le pied de chaque page son poids et son nombre de requêtes, pour informer les visiteurs.
 
-Toutes les pages sont mesurées en 1 366 × 768. Seules les pages d'accueil le sont aussi en
-390 × 844, et affichent la plus élevée des deux mesures : leur illustration change avec l'écran,
-alors que les autres pages chargent les mêmes fichiers à toutes les tailles. L'option --all-sizes,
-à lancer à chaque revue annuelle, mesure toutes les pages aux deux tailles et signale celles, hors
-accueil, où le résultat diffère : la mesure en 390 × 844 est alors à étendre à ces pages.
+Les pages sont mesurées en 1 366 × 768 : elles chargent les mêmes fichiers à toutes les tailles
+d'écran. L'option --all-sizes, à lancer à chaque revue annuelle, les mesure aussi en 390 × 844 et
+signale celles où le résultat diffère : la seconde mesure est alors à étendre à ces pages.
 
 Plusieurs Chrome se partagent les pages (--jobs) : par défaut un par processeur, 8 au plus.
 
@@ -47,7 +45,7 @@ import websocket
 
 # Budget publié dans la section « Budget par page » de la page « Empreinte environnementale »
 BUDGET = {"poids": 100 * 1024, "requêtes": 10, "DOM": 1500}
-# La première taille sert pour toutes les pages, la seconde pour les pages d'accueil
+# La première taille sert à chaque publication, la seconde avec l'option --all-sizes
 VIEWPORTS = [(1366, 768), (390, 844)]
 # GitHub Pages compresse en gzip de niveau 5 (mêmes tailles à l'octet près), sauf ces formats
 GZIP_LEVEL = 5
@@ -254,11 +252,6 @@ def measure(chrome, url, width, height):
     return {"poids": size, "requêtes": len(requests), "DOM": dom}
 
 
-def is_home(page):
-    """Vrai pour la page d'accueil de chaque langue : « », « en/ », « es/ »."""
-    return page.rstrip("/") in ("", *COST_WORDS)
-
-
 def measure_all(names, base, command, local_origin, jobs, all_sizes):
     """Mesures de chaque page, une par taille d'écran utile, réparties entre `jobs` Chrome."""
     site_origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(base))
@@ -274,7 +267,7 @@ def measure_all(names, base, command, local_origin, jobs, all_sizes):
                     name = todo.get_nowait()
                 except queue.Empty:
                     return
-                viewports = VIEWPORTS if all_sizes or is_home(name) else VIEWPORTS[:1]
+                viewports = VIEWPORTS if all_sizes else VIEWPORTS[:1]
                 results[name] = [measure(chrome, base + name, *viewport) for viewport in viewports]
         finally:
             chrome.close()
@@ -329,7 +322,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 8),
                         help="nombre de Chrome lancés en parallèle")
     parser.add_argument("--all-sizes", action="store_true",
-                        help="mesure toutes les pages aux deux tailles d'écran, pas seulement l'accueil")
+                        help="mesure les pages aux deux tailles d'écran, pas seulement en 1 366 × 768")
     args = parser.parse_args()
     root = os.path.abspath(args.root)
     command = args.chrome or next((c for c in CHROMES if shutil.which(c)), None)
@@ -345,14 +338,14 @@ def main():
                               args.all_sizes)
     finally:
         server.shutdown()
-    both = sum(len(r) > 1 for r in results.values())
-    print(f"{len(names)} pages mesurées, dont {both} aux deux tailles d'écran, "
+    sizes = " aux deux tailles d'écran" if args.all_sizes else ""
+    print(f"{len(names)} pages mesurées{sizes}, "
           f"en {time.time() - start:.0f} s avec {args.jobs} Chrome")
     if args.all_sizes:
-        differ = [name for name in names if not is_home(name) and results[name][0] != results[name][1]]
+        differ = [name for name in names if results[name][0] != results[name][1]]
         for name in differ:
             print(f"Résultat différent selon la taille d'écran : /{name} : {results[name]}")
-        print(f"Hors accueil, {len(differ)} page(s) au résultat différent selon la taille d'écran")
+        print(f"{len(differ)} page(s) au résultat différent selon la taille d'écran")
 
     github = os.environ.get("GITHUB_ACTIONS")
     worst, over = {m: (0, None) for m in BUDGET}, 0

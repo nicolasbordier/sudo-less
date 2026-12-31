@@ -4,8 +4,8 @@ title: "Revisión de diseño del sitio"
 description: "Revisión de diseño de sudo-less.dev: el árbol de consecuencias de cada funcionalidad, según el nivel 1 del método Empreinte Projet de la ADEME (criterio 2.6 del RGESN), la comparación de su arquitectura con las demás opciones posibles (criterio 3.1) y el protocolo de las pruebas de sus recorridos con usuarios (criterio 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -16,7 +16,7 @@ Esta página es la revisión de diseño de **sudo-less.dev** que pide el criteri
 
 | | |
 |---|---|
-| **Fecha** | 31 de octubre de 2026; comparación de la arquitectura y protocolo de las pruebas con usuarios, el 1 de noviembre de 2026 |
+| **Fecha** | 31 de octubre de 2026; comparación de la arquitectura y protocolo de las pruebas con usuarios, el 1 de noviembre de 2026; página de inicio revisada el 31 de diciembre de 2026 |
 | **Realizada por** | La persona que mantiene el sitio |
 | **Próxima revisión** | Con cada funcionalidad nueva y, a más tardar, en octubre de 2027 |
 
@@ -77,7 +77,12 @@ Sin sudo-less, un equipo que aplica el RGESN parte del PDF del marco (131 págin
 - **Consecuencias directas**
   - La ilustración pesaba 45 KB, con 1600 píxeles de ancho para los 522 que se mostraban en un ordenador.
   - El distintivo Ecoindex se cargaba desde un servicio de terceros sin IPv6, al que transmitía la dirección IP de cada visitante.
-- **Decisión**: aligerar, lo que se hizo el 31 de octubre de 2026. El distintivo se sustituye por un simple enlace al resultado, y la ilustración se ofrece en cuatro anchuras: el navegador carga entre 12 y 41 KB según la pantalla, 18 KB en un ordenador habitual.
+  - Las nueve tarjetas de presentación describían el sitio sin llevar a la sección Primeros pasos.
+- **Consecuencia indirecta**
+  - (+) Una página que orienta desde la llegada puede evitar la carga de páginas intermedias. Esta mejora no se ha medido.
+- **Decisión**: aligerar, en dos etapas.
+  - El 31 de octubre de 2026, el distintivo se sustituye por un simple enlace al resultado, y la ilustración se ofrece en cuatro anchuras.
+  - El 31 de diciembre de 2026, se retira la ilustración. Enlaces directos a los perfiles, las fases del proyecto y las temáticas sustituyen a las tarjetas. La página pasa de 47 a 30 KB. La tarea 1 de las [pruebas con usuarios](#tests-utilisateurs) dirá si orienta mejor.
 
 ### 6. Modo oscuro {id="6-mode-sombre"}
 
@@ -118,10 +123,10 @@ Escrita el 1 de noviembre de 2026, después de la puesta en línea del sitio en 
 |---|---|---|
 | Tema Lotus Docs 0.3.0, con Bootstrap 5.3: maquetación, menú, pestañas | Tema escrito a medida; otro tema de documentación para Hugo | Se mantiene, aligerado en la compilación (criterio [2.9](../../rgesn/specifications/2-9_composants-interface/)): CSS reducido a las reglas utilizadas, 15 KB comprimidos en una ficha; 19 KB de JavaScript de Bootstrap para cinco componentes. Un tema a medida sería más ligero, pero la persona que mantiene el sitio tendría que ocuparse de él en solitario. Su última versión es de abril de 2026: véase [Mantenimiento y fin de vida](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
 | Búsqueda FlexSearch, incluida en el tema | Servicio de terceros, como Algolia DocSearch; [Pagefind](https://pagefind.app/); sin búsqueda | Se mantiene, cargada al empezar a escribir: 423 KB con el índice. Un servicio de terceros recibiría cada consulta (criterio 1.6). Pagefind divide su índice y solo descarga los fragmentos útiles para la consulta; su sitio anuncia unos 100 KB para la mayoría de los sitios. Podría, por tanto, reducir este peso: se medirá en la próxima revisión. |
-| Fuente de iconos Material Symbols | Iconos SVG integrados en cada página | Se mantiene, reducida a los iconos utilizados: 12,8 KB, guardados en caché por el navegador. Unos SVG integrados añadirían elementos al DOM de cada página, el punto del sitio más cercano a su presupuesto. |
+| Fuente de iconos Material Symbols | Iconos SVG integrados en cada página | Se mantiene, reducida a los iconos utilizados: 12,7 KB, guardados en caché por el navegador. Unos SVG integrados añadirían elementos al DOM de cada página, el punto del sitio más cercano a su presupuesto. |
 | Fuentes del texto | Fuente web | Fuentes del sistema: no se descarga ninguna fuente de texto. |
 | Alojamiento en GitHub Pages, con la CDN Fastly; compilación en GitHub Actions | Proveedor de alojamiento que publique sus indicadores ambientales; servidor alojado por la persona que mantiene el sitio | Se mantienen por ahora, pero se eligieron sin un criterio ambiental documentado (criterios [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) y [2.10](../../rgesn/specifications/2-10_services-tiers/) no validados): pendiente de comparar (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)). |
-| Controles en la compilación: Dart Sass, scripts Python, Chromium para comprobar el presupuesto de cada página | No comprobar el presupuesto | Se mantienen. La comprobación del presupuesto es la etapa más larga de la publicación, 143 s de 193 de media: reducirla es el objetivo fijado por publicación en la página [Huella ambiental](../empreinte-environnementale/#objectifs). Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas, y solo las páginas de inicio se miden con los dos tamaños de pantalla. |
+| Controles en la compilación: Dart Sass, scripts Python, Chromium para comprobar el presupuesto de cada página | No comprobar el presupuesto | Se mantienen. La comprobación del presupuesto es la etapa más larga de la publicación, 143 s de 193 de media: reducirla es el objetivo fijado por publicación en la página [Huella ambiental](../empreinte-environnementale/#objectifs). Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas, y cada página se mide ya con un solo tamaño de pantalla. |
 
 El sitio no se basa en ningún componente especialmente voraz en energía: ni aprendizaje automático, ni cadena de bloques, ni realidad virtual o aumentada.
 

@@ -1,14 +1,7 @@
 //
 // hero.scss
-// Override du thème Lotus Docs : fond noir + image contenue dans le viewport
+// Override du thème Lotus Docs : fond noir, sans illustration
 //
-
-@media (max-width:767px) {
-    .classic-hero-image img {
-        max-width: 100%;
-        height: auto;
-    }
-}
 
 .hero {
     background-size: cover;
@@ -32,13 +25,6 @@
         width: 1em;
         margin-right: 0.2em;
         vertical-align: -0.12em;
-    }
-
-    // Marge sous le texte quand il est plus haut que l'illustration, à côté de lui
-    @media (min-width: 768px) {
-        .title-heading {
-            padding-bottom: 1rem;
-        }
     }
 
     // Langues du site : sur une ligne, ou deux si la colonne est étroite ; langue affichée en gras et
@@ -67,8 +53,8 @@
             flex-wrap: wrap;
             gap: 0.25rem 1rem;
 
-            // Colonne trop étroite pour une seule ligne : deux langues par ligne
-            @media (max-width: 575.98px), (min-width: 768px) and (max-width: 991.98px) {
+            // Écran trop étroit pour une seule ligne : deux langues par ligne
+            @media (max-width: 575.98px) {
                 display: grid;
                 grid-template-columns: repeat(2, max-content);
             }
@@ -78,14 +64,4 @@
             margin-right: 0;
         }
     }
-}
-
-// Contraint l'image du hero pour qu'elle reste intégralement visible
-// sans scroll, y compris sur un écran 24" en 1920x1200.
-.classic-hero-image img {
-    max-width: 100%;
-    width: auto;
-    height: auto;
-    max-height: 480px;
-    margin: 0 auto;
 }

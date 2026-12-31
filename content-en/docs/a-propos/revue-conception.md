@@ -4,8 +4,8 @@ title: "Design review of the site"
 description: "Design review of sudo-less.dev: the consequence tree of each feature, according to level 1 of ADEME's Empreinte Projet method (RGESN criterion 2.6), the comparison of its architecture with the other possible options (criterion 3.1) and the user testing protocol for its user journeys (criterion 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -16,7 +16,7 @@ This page is the design review of **sudo-less.dev**, required by criterion [2.6]
 
 | | |
 |---|---|
-| **Date** | 31 October 2026; architecture comparison and user testing protocol on 1 November 2026 |
+| **Date** | 31 October 2026; architecture comparison and user testing protocol on 1 November 2026; home page reviewed on 31 December 2026 |
 | **Carried out by** | The site's maintainer |
 | **Next review** | With each new feature, and by October 2027 at the latest |
 
@@ -77,7 +77,12 @@ Without sudo-less, a team applying the RGESN starts from the framework's PDF (13
 - **Direct consequences**
   - The illustration weighed 45 KB, 1,600 pixels wide for 522 displayed on a computer.
   - The Ecoindex badge was loaded from a third-party service without IPv6, to which it transmitted each visitor's IP address.
-- **Decision**: make it lighter, which was done on 31 October 2026. The badge has been replaced with a simple link to the result, and the illustration is offered in four widths: the browser loads 12 to 41 KB depending on the screen, 18 KB on an ordinary computer.
+  - The nine introductory cards described the site without leading to the Getting started section.
+- **Indirect consequence**
+  - (+) A page that points visitors in the right direction on arrival can avoid loading intermediate pages. This gain is not measured.
+- **Decision**: make it lighter, in two steps.
+  - On 31 October 2026, the badge was replaced with a simple link to the result, and the illustration was offered in four widths.
+  - On 31 December 2026, the illustration was removed. Direct links to the roles, project phases and themes replaced the cards. The page went from 47 to 30 KB. Task 1 of the [user tests](#tests-utilisateurs) will show whether it guides visitors better.
 
 ### 6. Dark mode
 
@@ -118,10 +123,10 @@ Written on 1 November 2026, after the site went online in July 2026: it sets the
 |---|---|---|
 | Lotus Docs 0.3.0 theme, with Bootstrap 5.3: layout, menu, tabs | Custom-written theme; another Hugo documentation theme | Kept, and made lighter at build time (criterion [2.9](../../rgesn/specifications/2-9_composants-interface/)): CSS reduced to the rules used, 15 KB compressed on a factsheet; 19 KB of Bootstrap JavaScript for five components. A custom theme would be lighter, but the maintainer would have to maintain it alone. Its latest version dates from April 2026: see [Maintenance and end of life](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
 | FlexSearch search, provided by the theme | Third-party service, such as Algolia DocSearch; [Pagefind](https://pagefind.app/); no search | Kept, loaded when typing starts: 423 KB with the index. A third-party service would receive each query (criterion 1.6). Pagefind splits its index and only downloads the chunks needed for the query; its website announces around 100 KB for most sites. It could therefore reduce this weight: to be measured at the next review. |
-| Material Symbols icon font | SVG icons embedded in each page | Kept, reduced to the icons used: 12.8 KB, cached by the browser. Embedded SVGs would add elements to the DOM of each page, the aspect of the site closest to its budget. |
+| Material Symbols icon font | SVG icons embedded in each page | Kept, reduced to the icons used: 12.7 KB, cached by the browser. Embedded SVGs would add elements to the DOM of each page, the aspect of the site closest to its budget. |
 | Text fonts | Web font | System fonts: no text font is downloaded. |
 | GitHub Pages hosting, with the Fastly CDN; built on GitHub Actions | Hosting provider that publishes its environmental indicators; server hosted by the maintainer | Kept for now, but chosen without any documented environmental criterion (criteria [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) and [2.10](../../rgesn/specifications/2-10_services-tiers/) not validated): to be compared (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)). |
-| Checks at build time: Dart Sass, Python scripts, Chromium to check the budget of each page | Not checking the budget | Kept. Checking the budget is the longest step of the publication, 143 s out of 193 on average: reducing it is the goal set per publication on the [Environmental footprint](../empreinte-environnementale/#objectifs) page. Since 26 December 2026, several instances of Chrome have shared the pages, and only the home pages are measured at both screen sizes. |
+| Checks at build time: Dart Sass, Python scripts, Chromium to check the budget of each page | Not checking the budget | Kept. Checking the budget is the longest step of the publication, 143 s out of 193 on average: reducing it is the goal set per publication on the [Environmental footprint](../empreinte-environnementale/#objectifs) page. Since 26 December 2026, several instances of Chrome have shared the pages, and each page is now measured at only one screen size. |
 
 The site does not rely on any particularly energy-intensive building block: no machine learning, blockchain, or virtual or augmented reality.
 

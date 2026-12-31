@@ -4,8 +4,8 @@ title: "Ecodesign declaration"
 description: "Ecodesign declaration of sudo-less.dev according to the RGESN 2024: progress score, result for each criterion and action plan."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -18,7 +18,7 @@ This page is **sudo-less.dev**'s own ecodesign declaration, written according to
 |---|---|
 | **Service assessed** | sudo-less.dev, published at [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
 | **Date written** | 31 October 2026 |
-| **Last update** | 29 December 2026 |
+| **Last update** | 31 December 2026 |
 | **Framework applied** | RGESN, 2024 version |
 | **Method** | Self-assessment by the site's maintainer, with measurements in Chromium 155 and 159 and a footprint assessment with the Boavizta API |
 | **Ecodesign contact** | The site's maintainer, through the [issues of the GitHub repository](https://github.com/nicolasbordier/sudo-less/issues) |
@@ -29,17 +29,19 @@ This page is **sudo-less.dev**'s own ecodesign declaration, written according to
 
 | Current score | Previous score | Target score (October 2028) |
 |---|---|---|
-| **77%** | None, first declaration | 81% |
+| **76%** | None, first declaration | 80% |
 
-**44 criteria validated out of 56 applicable**; 22 criteria do not apply to the site. The score weights each criterion by its priority:
+**42 criteria validated out of 54 applicable**; 24 criteria do not apply to the site. The score weights each criterion by its priority:
 
 | Priority | Weighting | Applicable criteria | Validated criteria |
 |---|---:|---:|---:|
 | Top priority | 1.5 | 20 | 14 |
-| Recommended | 1.25 | 26 | 20 |
+| Recommended | 1.25 | 24 | 18 |
 | Moderate | 1 | 10 | 10 |
 
-Score = (14 × 1.5 + 20 × 1.25 + 10 × 1) / (20 × 1.5 + 26 × 1.25 + 10 × 1) = 56 / 72.5 = **77%**.
+Score = (14 × 1.5 + 18 × 1.25 + 10 × 1) / (20 × 1.5 + 24 × 1.25 + 10 × 1) = 53.5 / 70 = **76%**.
+
+It was 77% until 31 December 2026. Since the illustration was removed from the home page, the site no longer displays any raster image: criteria 5.1 and 5.2, which were validated, no longer apply and therefore no longer count towards the score.
 
 This score measures progress within the framework, not the site's environmental impact. The target score assumes that actions 1 to 3 of the action plan are carried out; it does not count the hosting criteria, which depend on GitHub.
 
@@ -99,7 +101,7 @@ Teams that are new to ecodesign do not know where to start. The frameworks (RGES
 
 ## Critical paths and functional units assessed
 
-Four user journeys were tested on 29 December 2026 in Chromium 159, in French, English, Spanish and German, on three screens: 1,366 × 768, 1,200 × 720 and 390 × 844 pixels. They all work.
+Four user journeys were tested on 29 December 2026 in Chromium 159, in French, English, Spanish and German, on three screens: 1,366 × 768, 1,200 × 720 and 390 × 844 pixels. They all work. The first was tested again on 31 December 2026, with the new home page.
 
 1. Arriving on the home page.
 2. Opening an RGESN factsheet from the menu, and switching from one tab to another.
@@ -110,13 +112,13 @@ Weight of the French pages, with the cache disabled and the page fully scrolled,
 
 | Page | Requests | Weight transferred |
 |---|---:|---:|
-| Home | 7 | 47 KB |
-| Documentation contents | 7 | 63 KB |
-| Factsheet [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 75 KB |
+| Home | 6 | 30 KB |
+| Documentation contents | 7 | 62 KB |
+| Factsheet [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 74 KB |
 | Case studies | 7 | 72 KB |
-| Other frameworks | 7 | 74 KB |
+| Other frameworks | 7 | 73 KB |
 
-On a factsheet, this weight breaks down into 21 KB of HTML, 15 KB of CSS, 24 KB of JavaScript (Bootstrap 19 KB, theme 5 KB) and 12.8 KB for the icon font. The first input in the search field also downloads the FlexSearch library and the search index: 392 KB compressed, around 1.2 MB once decompressed (423 KB and 1.3 MB in French).
+On a factsheet, this weight breaks down into 21 KB of HTML, 15 KB of CSS, 24 KB of JavaScript (Bootstrap 19 KB, theme 5 KB) and 12.7 KB for the icon font. The first input in the search field also downloads the FlexSearch library and the search index: 392 KB compressed, around 1.2 MB once decompressed (423 KB and 1.3 MB in French).
 
 ---
 
@@ -132,7 +134,7 @@ Detailed on the [Environmental footprint of the site](../empreinte-environnement
 
 ## Maintenance and end of life {id="maintenance-et-fin-de-vie"}
 
-Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 29 December 2026. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
+Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 31 December 2026. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
 
 | Item | Usage status | Maintenance |
 |---|---|---|
@@ -144,7 +146,7 @@ Inventory of the site's features, components and environments as at 31 October 2
 | Build tools: Hugo 0.168, Go, Dart Sass 1.105, Python and 8 scripts | Used | Versions pinned in the build, updated at each review. |
 | Lotus Docs 0.3.0 theme and Bootstrap 5.3 | Used. The latest version of the theme dates from April 2026; it uses functions that Hugo has deprecated, and Bootstrap 5 uses Sass rules that Dart Sass 3 will remove. | At each review, check their compatibility with Hugo and Dart Sass. If the theme is no longer maintained, freeze it in the repository or replace it. |
 
-Removed on 31 October 2026, because they were unused: the GitLab security analysis (the repository is only on GitHub), the installation of Node.js in the build (no JavaScript dependency), LibSass, replaced with Dart Sass, which was installed but not used, the CSS source maps published for no purpose (1.7 MB) and Bootstrap's JavaScript on the home page, which has no tabs.
+Removed on 31 October 2026, because they were unused: the GitLab security analysis (the repository is only on GitHub), the installation of Node.js in the build (no JavaScript dependency), LibSass, replaced with Dart Sass, which was installed but not used, the CSS source maps published for no purpose (1.7 MB) and Bootstrap's JavaScript on the home page, which has no tabs. The home page illustration was removed on 31 December 2026.
 
 **End of life of the service.** If the site receives no publication for 12 months, if its maintainer discontinues it or if the RGESN is replaced:
 
@@ -189,7 +191,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Design and code review | Validated | Design review: the [consequence tree](../revue-conception/) of each feature, according to level 1 of ADEME's Empreinte Projet method (31 October 2026). Code review: the maintainer reviews each commit, whether code or content, and each external contribution before merging it, according to the points described on the [Contribute](../contribuer/) page. |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Maintenance and decommissioning | Validated | Inventory and strategy in the [Maintenance and end of life](#maintenance-et-fin-de-vie) section: reviewed every year in October, with an automatic reminder; five unused items removed on 31 October 2026; at end of life, repository archived and site unpublished 12 months later. |
 | [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Suppliers and environmental impacts | Not validated | The only supplier, GitHub (hosting and continuous integration), was chosen without any documented environmental criterion. |
-| [2.9](../../rgesn/specifications/2-9_composants-interface/) Off-the-shelf interface components | Validated | The Lotus Docs theme brings in Bootstrap 5, made lighter when the site is built. Since 31 October 2026, the CSS has been reduced to the rules that apply to the pages: 15 KB compressed on a factsheet, instead of 43 KB. Bootstrap's JavaScript (19 KB) is limited to five components, only one of which is not used on any page: the tooltip. The icon font is reduced to the icons used (12.8 KB), and the search index is only downloaded on demand. |
+| [2.9](../../rgesn/specifications/2-9_composants-interface/) Off-the-shelf interface components | Validated | The Lotus Docs theme brings in Bootstrap 5, made lighter when the site is built. Since 31 October 2026, the CSS has been reduced to the rules that apply to the pages: 15 KB compressed on a factsheet, instead of 43 KB. Bootstrap's JavaScript (19 KB) is limited to five components, only one of which is not used on any page: the tooltip. The icon font is reduced to the icons used (12.7 KB), and the search index is only downloaded on demand. |
 | [2.10](../../rgesn/specifications/2-10_services-tiers/) Third-party services | Not validated | Two third-party services: GitHub Pages (hosting, with the Fastly CDN) and GitHub Actions (site build). Their progress on criteria 1.4 and 1.5 has not been checked. |
 
 {{% /tab %}}
@@ -219,7 +221,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Native functional components | Validated | Links, buttons, lists, tables and headings are in native HTML. The following rely on JavaScript: search (FlexSearch) and, with Bootstrap, the factsheet tabs, the search panel, the language menu and the page contents menu on small screens. The native `popover` attribute could replace these two menus, but the browsers in the minimum profile (criterion 2.1) do not support it. |
 | [4.6](../../rgesn/ux-ui/4-6_contenu-porteur-information/) Informative video, audio and animated content | Validated | No decorative video, sound or animation. |
 | [4.7](../../rgesn/ux-ui/4-7_choix-sobre-format/) Choice of the leanest format | Validated | Text content, with no video, sound or animation. |
-| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Limiting downloaded fonts | Validated | Only one font downloaded, the icon font (12.8 KB). The text uses system fonts. |
+| [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Limiting downloaded fonts | Validated | Only one font downloaded, the icon font (12.7 KB). The text uses system fonts. |
 | [4.9](../../rgesn/ux-ui/4-9_requetes-saisie-utilisateur/) Limiting server requests during user input | Validated | Search runs in the browser: no request to the server during input, and only one download of the index per page. |
 | [4.10](../../rgesn/ux-ui/4-10_format-saisie/) Information about the expected input format | Not applicable | No form sent to the server; the search field remains local. |
 | [4.11](../../rgesn/ux-ui/4-11_poids-formats-fichiers/) Information on expected file size and formats | Not applicable | No file upload or download. |
@@ -234,8 +236,8 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 
 | Criterion | Status | Justification |
 |---|---|---|
-| [5.1](../../rgesn/contenus/5-1_format-images/) File format suited to each image | Validated | The only raster image displayed, the home page illustration, is in WebP. The tab icon exists as an SVG, with PNG and ICO versions for old browsers. |
-| [5.2](../../rgesn/contenus/5-2_compression-images/) Compression level suited to each image | Validated | The home page illustration is converted to WebP, at quality 85, in four widths: from 12 KB (480 pixels) to 41 KB (1,280 pixels). |
+| [5.1](../../rgesn/contenus/5-1_format-images/) File format suited to each image | Not applicable | Since 31 December 2026, the pages no longer display any raster image: the logos and flags are drawn in SVG or CSS, and the icons come from a font. Two uses remain outside the pages: the tab icon, in SVG with PNG and ICO versions for old browsers, and a PNG image for link previews on social networks. |
+| [5.2](../../rgesn/contenus/5-2_compression-images/) Compression level suited to each image | Not applicable | No raster image in the pages (criterion 5.1). |
 | [5.3](../../rgesn/contenus/5-3_definition-videos/) Video definition suited to the content and the device | Not applicable | No video. |
 | [5.4](../../rgesn/contenus/5-4_compression-videos/) Efficient and suitable video compression | Not applicable | No video. |
 | [5.5](../../rgesn/contenus/5-5_ecoute-seule/) “Audio-only” mode for videos | Not applicable | No video. |
@@ -252,7 +254,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Maximum weight and request limit per screen | Validated | Budget per page, detailed on the [Environmental footprint of the site](../empreinte-environnementale/#budget-par-page) page: 100 KB transferred, 10 requests and 1,500 elements at most, when the page loads, not including search. All the pages meet it: 78 KB, 7 requests and 1,178 elements at most. It is checked on each publication: if a page exceeds it, the site is not put online. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) User-side caching | Validated | On the second visit to a factsheet, the 7 files come from the cache. GitHub Pages sets the cache duration at 10 minutes (`max-age=600`) for all files, with no possible adjustment. Beyond that, the browser revalidates each file, without downloading it again (304 response). The CSS and JavaScript files have a name that changes with their content: they could be kept for much longer. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression of transferred resources | Validated | All text files arrive compressed with gzip. GitHub Pages does not offer Brotli. |
-| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Image dimensions suited to the display | Validated | The home page illustration exists in four widths, from 480 to 1,280 pixels, and the `sizes` attribute states its displayed width at each screen size. Checked in Chromium at widths from 360 to 1,920 pixels: at densities 1 and 2, the browser loads a version at most 1.5 times wider than the display. On a computer with density 1, it weighs 17.4 KB instead of 45 KB. |
+| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Image dimensions suited to the display | Validated | All the images in the pages are vector images: the first of the three categories accepted by the test method. Contributors cannot add images from the site. |
 | [6.5](../../rgesn/frontend/6-5_chargement-ressources/) Loading only useful resources | Validated | Since 31 October 2026, each resource loaded is used on the page: the search library and its index are only downloaded when typing starts, the home page no longer loads Bootstrap's JavaScript, the CSS is reduced to the rules used and the icon font to the icons used. Only Bootstrap's tooltip module remains unused, in a file that is otherwise used (criterion 2.9). |
 | [6.6](../../rgesn/frontend/6-6_capteurs-terminaux/) Use of sensors limited to the needs of the service | Not applicable | No sensor. |
 | [6.7](../../rgesn/frontend/6-7_domaine-unique/) Static resources on a single domain | Validated | All the site's resources come from its own domain, over HTTP/2. |

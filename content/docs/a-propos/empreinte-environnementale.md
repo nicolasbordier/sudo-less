@@ -4,7 +4,7 @@ title: "Empreinte environnementale du site"
 description: "Empreinte environnementale de sudo-less.dev : méthode, résultats par lecture et par an, hypothèses, limites, objectifs de réduction et budget par page."
 icon: "footprint"
 date: "2026-11-01T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
+lastmod: "2026-12-31T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -70,7 +70,7 @@ Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par a
 
 **L'objectif de lecture a été relevé le 26 décembre 2026.** Fixé en novembre, le premier plafond était de 6,7 minutes en moyenne. Il n'a pas été tenu : les contenus ajoutés en décembre, dont un onglet « Mise en œuvre » dans 66 fiches, ont porté la moyenne à 7,6 minutes, et l'empreinte d'une lecture a augmenté d'autant, de 13 %. Ces contenus aident à appliquer les critères : ils sont gardés, et le plafond passe à 7,6 minutes. La limite de 10 minutes par fiche ne change pas, et toutes les fiches la respectent.
 
-**L'empreinte d'une publication n'a presque pas baissé.** Avec l'hypothèse d'une machine chargée à moitié, elle est de 0,29 g CO2e, contre 0,37 g au départ. Mais les processeurs sont maintenant pleinement occupés pendant la vérification du budget : si l'on en tient compte, elle est de 0,35 g, soit 6 % de moins qu'au départ. Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages pendant cette vérification, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. Les traductions ont absorbé l'essentiel du gain : le site compte environ quatre fois plus de pages qu'en novembre, et chacune est vérifiée. Avant les pages en allemand, une publication durait 161 secondes et émettait 0,28 g avec le même calcul. En local, sur 4 processeurs comme chez GitHub, les 552 pages des quatre langues prennent 141 secondes, contre environ 13 minutes l'une après l'autre aux deux tailles.
+**L'empreinte d'une publication n'a presque pas baissé.** Avec l'hypothèse d'une machine chargée à moitié, elle est de 0,29 g CO2e, contre 0,37 g au départ. Mais les processeurs sont maintenant pleinement occupés pendant la vérification du budget : si l'on en tient compte, elle est de 0,35 g, soit 6 % de moins qu'au départ. Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages pendant cette vérification, et chaque page n'est plus mesurée qu'à une taille d'écran. Les traductions ont absorbé l'essentiel du gain : le site compte environ quatre fois plus de pages qu'en novembre, et chacune est vérifiée. Avant les pages en allemand, une publication durait 161 secondes et émettait 0,28 g avec le même calcul. En local, sur 4 processeurs comme chez GitHub, les 552 pages des quatre langues prennent 141 secondes, contre environ 13 minutes l'une après l'autre aux deux tailles.
 
 Pour la lecture, l'objectif est une limitation, pas une réduction. Une baisse de 6 % par an, alignée sur l'ITU-T L.1470, obligerait à raccourcir les fiches chaque année : la fabrication du terminal fait plus de 90 % de l'empreinte et ne dépend pas du site. Le site agit pourtant sur elle en restant utilisable sur des appareils anciens (critères 2.2 et 2.4), ce qui allonge leur durée de vie ; ce calcul ne mesure pas cet effet.
 
@@ -83,12 +83,12 @@ Chaque page du site doit respecter ce budget au premier chargement : cache désa
 | | Budget | Maximum mesuré | Page la plus lourde |
 |---|---:|---:|---|
 | Poids transféré | 100 Ko | 78 Ko | [Déclaration d'écoconception](../declaration-ecoconception/), version allemande |
-| Requêtes | 10 | 7 | Toutes les pages, sauf la page d'erreur |
+| Requêtes | 10 | 7 | Toutes les pages, sauf les pages d'accueil et d'erreur |
 | Éléments du DOM | 1 500 | 1 178 | [Fiche 6.5](../../rgesn/frontend/6-5_chargement-ressources/), version allemande |
 
-Mesuré le 29 décembre 2026 dans Chromium 159 sur les 552 pages du site, en français, en anglais, en espagnol et en allemand, pages d'erreur comprises, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
+Mesuré le 31 décembre 2026 dans Chromium 159 sur les 552 pages du site, en français, en anglais, en espagnol et en allemand, pages d'erreur comprises, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
 
-Le budget est vérifié à chaque publication, avant la mise en ligne : le site construit est servi en local, compressé comme par GitHub Pages, et chaque page est chargée dans Chrome à 1 366 × 768 pixels. Les pages d'accueil le sont aussi à 390 × 844 pixels, car leur illustration change avec l'écran ; les autres pages donnent le même résultat aux deux tailles. Toutes sont revérifiées aux deux tailles chaque année en octobre (option `--all-sizes` du script `check-budget.py`). Si une page dépasse le budget, la publication échoue. Chaque page affiche en pied de page son propre poids et son nombre de requêtes, issus de cette mesure et arrondis au Ko supérieur.
+Le budget est vérifié à chaque publication, avant la mise en ligne : le site construit est servi en local, compressé comme par GitHub Pages, et chaque page est chargée dans Chrome à 1 366 × 768 pixels. Une page charge les mêmes fichiers à toutes les tailles d'écran : la mesure à 390 × 844 pixels, qui le vérifie, est refaite chaque année en octobre (option `--all-sizes` du script `check-budget.py`). Si une page dépasse le budget, la publication échoue. Chaque page affiche en pied de page son propre poids et son nombre de requêtes, issus de cette mesure et arrondis au Ko supérieur.
 
 À 512 kbit/s, le débit testé pour le critère 2.3, 100 Ko se transfèrent en 1,6 seconde environ.
 

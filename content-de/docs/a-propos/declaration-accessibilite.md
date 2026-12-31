@@ -4,8 +4,8 @@ title: "Erklärung zur Barrierefreiheit"
 description: "Erklärung zur Barrierefreiheit von sudo-less.dev: vollständig konform mit dem RGAA 4.1.2, mit 100 % erfüllter Kriterien in den vier Sprachen der Website im internen Audit vom 29. Dezember 2026."
 icon: "accessibility"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -64,7 +64,7 @@ Keine.
 
 ## Erstellung dieser Erklärung {id="établissement-de-cette-déclaration"}
 
-Diese Erklärung wurde am 16. Dezember 2026 erstellt. Sie wurde am 19. Dezember und dann am 29. Dezember 2026 aktualisiert, nach einem Audit, das auf die englischen, spanischen und deutschen Seiten ausgeweitet wurde. Wie im RGAA vorgesehen, wird sie bei jeder Neugestaltung der Website aktualisiert, spätestens 18 Monate nach Veröffentlichung der nächsten Version des Referenzrahmens. Das für Ende 2026 angekündigte RGAA 5 war zum Zeitpunkt des Audits nicht veröffentlicht.
+Diese Erklärung wurde am 16. Dezember 2026 erstellt. Sie wurde am 19. Dezember und dann am 29. Dezember 2026 aktualisiert, nach einem Audit, das auf die englischen, spanischen und deutschen Seiten ausgeweitet wurde. Die am 31. Dezember 2026 neu gestaltete Startseite wurde an diesem Tag in allen vier Sprachen erneut geprüft, ohne dass ein neuer Mangel gefunden wurde. Wie im RGAA vorgesehen, wird sie bei jeder Neugestaltung der Website aktualisiert, spätestens 18 Monate nach Veröffentlichung der nächsten Version des Referenzrahmens. Das für Ende 2026 angekündigte RGAA 5 war zum Zeitpunkt des Audits nicht veröffentlicht.
 
 ### Für die Website verwendete Technologien {id="technologies-utilisées-pour-la-réalisation-du-site"}
 

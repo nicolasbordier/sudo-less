@@ -4,8 +4,8 @@ title: "Declaración de accesibilidad"
 description: "Declaración de accesibilidad de sudo-less.dev: totalmente conforme con el RGAA 4.1.2, con el 100 % de los criterios cumplidos en los cuatro idiomas del sitio en la auditoría interna del 29 de diciembre de 2026."
 icon: "accessibility"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -64,7 +64,7 @@ Ninguna.
 
 ## Elaboración de esta declaración {id="établissement-de-cette-déclaration"}
 
-Esta declaración se elaboró el 16 de diciembre de 2026. Se actualizó el 19 de diciembre y después el 29 de diciembre de 2026, tras una auditoría ampliada a las páginas en inglés, español y alemán. Como prevé el RGAA, se actualizará con cada rediseño del sitio y, a más tardar, 18 meses después de la publicación de la próxima versión del marco. El RGAA 5, anunciado para finales de 2026, no se había publicado en la fecha de la auditoría.
+Esta declaración se elaboró el 16 de diciembre de 2026. Se actualizó el 19 de diciembre y después el 29 de diciembre de 2026, tras una auditoría ampliada a las páginas en inglés, español y alemán. La página de inicio, rediseñada el 31 de diciembre de 2026, se volvió a comprobar ese día en los cuatro idiomas, sin que apareciera ningún defecto nuevo. Como prevé el RGAA, se actualizará con cada rediseño del sitio y, a más tardar, 18 meses después de la publicación de la próxima versión del marco. El RGAA 5, anunciado para finales de 2026, no se había publicado en la fecha de la auditoría.
 
 ### Tecnologías utilizadas para la realización del sitio {id="technologies-utilisées-pour-la-réalisation-du-site"}
 

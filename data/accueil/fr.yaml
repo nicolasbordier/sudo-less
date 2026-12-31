@@ -1,16 +1,14 @@
-# Note: Template blocks require a 'weight' parameter so they're correctly ordered on the landing page
+# Page d'accueil en français. Chaque bloc a un gabarit (template, dans layouts/partials/landing/) et un
+# weight, obligatoire : il donne l'ordre des blocs.
+# Les métiers, les phases et les thématiques viennent des pages de leur rubrique : titres, icônes et
+# nombre de critères se mettent à jour tout seuls.
+# Les liens vers les déclarations, les licences et le plan du site sont dans le pied de page.
 
-# Hero
+# Haut de page
 hero:
   enable: true
   weight: 10
   template: hero
-
-#  backgroundImage:
-#    path: "images/templates/hero"
-#    filename:
-#      desktop: "gradient-desktop.webp"
-#      mobile: "gradient-mobile.webp"
 
   badge:
     text: RGESN v2 — 2024
@@ -24,108 +22,78 @@ hero:
     alt: "sudo-less"
 
   title: "sudo less"
-  subtitle: Le guide pratique du **RGESN** critère par critère. Outils, méthodes et retours d'expérience pour **écoconcevoir** vos services numériques. Parce que la meilleure ligne de code est celle qu'on n'écrit pas.
-
-  image:
-    path: "images" # path to image under configured assets directory. default 'images'
-    filename: "hero_sudo_less.png" # filename of your hero image (including file extension)
-    alt: "Écoconception de services numériques" # Optional but recommended
-    boxShadow: true # default 'false' (excludes .svg images)
-    rounded: true # round the image corners? default 'false' (excludes .svg images)
+  subtitle: Le **RGESN**, référentiel général d'écoconception de services numériques, fixe 78 critères pour réduire l'empreinte environnementale d'un site, d'une application ou d'un logiciel. sudo-less explique comment **appliquer chacun d'eux**, avec des outils et des retours d'expérience.
 
   ctaButton:
-    icon: eco
-    btnText: "Explorer les critères"
-    url: "docs/rgesn/"
+    icon: flag
+    btnText: "Par où commencer"
+    url: "docs/getting-started/introduction/"
   cta2Button:
-    icon: code
-    btnText: "Contribuer"
-    url: "https://github.com/nicolasbordier/sudo-less"
+    icon: eco
+    btnText: "Voir les 78 critères"
+    url: "docs/rgesn/"
 
-  info: "78 critères · 9 thématiques · 100% actionnable"
+  info: "La meilleure ligne de code est celle qu'on n'écrit pas."
 
-# Feature Grid
-featureGrid:
+metiers:
   enable: true
   weight: 20
-  template: feature grid
+  template: entrees
+  title: Selon votre métier
+  subtitle: Les critères qui vous concernent, et ce que vous avez à faire pour chacun.
+  rubrique: docs/getting-started/par-metier
 
-  title: Pourquoi sudo-less ?
-  subtitle: Le RGESN est un référentiel puissant mais parfois difficile à mettre en pratique. sudo-less le traduit en fiches actionnables, avec des outils concrets et des retours d'expérience terrain.
+phases:
+  enable: true
+  weight: 30
+  template: entrees
+  title: Selon la phase de votre projet
+  subtitle: Votre métier n'est pas dans la liste, ou vous travaillez en équipe ? Partez de l'étape où en est le projet.
+  rubrique: docs/getting-started/par-phase-projet
+  colonnes: 5
+  ordonnee: true
+
+thematiques:
+  enable: true
+  weight: 40
+  template: entrees
+  title: Les 78 critères, par thématique
+  subtitle: "Chaque fiche reprend le texte officiel et le complète : mise en œuvre, outils, retours d'expérience et autres sources."
+  rubrique: docs/rgesn
+  ordonnee: true
+  unite: critères
+
+ressources:
+  enable: true
+  weight: 50
+  template: feature grid
+  title: Pour aller plus loin
 
   items:
-    - title: Critère par critère
-      icon: checklist
-      description: Chaque critère du RGESN est décortiqué avec son objectif, sa mise en œuvre concrète, les profils métier concernés et les moyens de test.
-      ctaLink:
-        text: commencer
-        url: docs/rgesn/strategie/
-
-    - title: Outils gratuits
+    - title: Outils
       icon: build
-      description: NumEcoDiag, Empreinte Projet, monACVnumérique… Pour chaque critère, les outils disponibles pour passer de la théorie à la pratique.
+      description: Des outils gratuits et payants pour appliquer et vérifier les critères, classés par métier et par phase de projet.
       ctaLink:
         text: voir les outils
         url: docs/outils/
 
-    - title: Multi-référentiels
-      icon: library_books
-      description: RGESN, AFNOR SPEC 2201, GR491, ISO 20125, RWEB… Les ponts entre référentiels sont identifiés pour enrichir votre démarche.
-      ctaLink:
-        text: en savoir plus
-        url: docs/autres-referentiels/
-
     - title: Retours d'expérience
       icon: groups
-      description: SPOTE, DiaLog, Orange, Digital4Better… Des organisations qui sont passées à l'acte partagent leurs apprentissages.
+      description: "Des démarches réelles, comme celles de SPOTE, DiaLog, Orange ou Digital4Better, reliées aux critères concernés."
       ctaLink:
-        text: lire les REX
+        text: lire les retours d'expérience
         url: docs/retours-experience/
-
-    - title: Pour tous les métiers
-      icon: person
-      description: Porteur de projet, UX Designer, développeur, responsable RSE — chaque fiche identifie les profils concernés pour savoir qui fait quoi.
-      ctaLink:
-        text: trouver mon rôle
-        url: docs/
-
-    - title: Open Source
-      icon: code
-      description: Code sous licence MIT, contenu sous CC BY-SA 4.0. Contribuez, réutilisez, partagez — dans l'esprit des communs numériques.
-      ctaLink:
-        text: contribuer
-        url: https://github.com/nicolasbordier/sudo-less
 
     - title: Déclaration d'écoconception
       icon: description
-      description: Apprenez à rédiger votre déclaration d'écoconception et à calculer votre score d'avancement RGESN.
+      description: Comment rédiger votre déclaration et calculer votre score d'avancement, avec des exemples publiés.
       ctaLink:
-        text: voir le guide
+        text: rédiger ma déclaration
         url: docs/declaration/
 
-    - title: Sobriété first
-      icon: eco
-      description: "50 à 80 % des fonctionnalités ne sont jamais utilisées. La première bonne pratique : questionner l'utilité avant de développer."
+    - title: Autres référentiels
+      icon: library_books
+      description: "GR491, RWEB, RGAA, ISO 20125… : ce que chacun apporte en plus du RGESN, et dans quelles fiches."
       ctaLink:
-        text: critère 1.1
-        url: docs/rgesn/strategie/1-1_evaluation-utilite/
-
-    - title: Accessible et éco-conçu
-      icon: accessibility
-      description: Un site léger, rapide et accessible, conçu en appliquant les recommandations qu'il décrit.
-      descriptionEn: Walk the talk. # affiché en anglais à la fin de la description, avec lang="en"
-      ctaLinks:
-        - text: déclaration d'écoconception
-          url: docs/a-propos/declaration-ecoconception/
-        - text: déclaration d'accessibilité
-          url: docs/a-propos/declaration-accessibilite/
-
-imageText:
-  enable: false
-  weight: 25
-  template: image text
-
-imageCompare:
-  enable: false
-  weight: 30
-  template: image compare
+        text: comparer les référentiels
+        url: docs/autres-referentiels/
