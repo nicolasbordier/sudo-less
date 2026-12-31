@@ -13,7 +13,7 @@ Cette page est la revue de conception de **sudo-less.dev**, demandée par le cri
 
 | | |
 |---|---|
-| **Date** | 31 octobre 2026 ; comparaison d'architecture et protocole des tests utilisateurs le 1er novembre 2026 ; page d'accueil et mode sombre revus le 31 décembre 2026 |
+| **Date** | 31 octobre 2026 ; comparaison d'architecture et protocole des tests utilisateurs le 1er novembre 2026 ; page d'accueil et mode sombre revus, version Markdown des fiches ajoutée le 31 décembre 2026 |
 | **Réalisée par** | Le mainteneur du site |
 | **Prochaine revue** | À chaque nouvelle fonctionnalité, et au plus tard en octobre 2027 |
 
@@ -44,7 +44,7 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 ### 2. Recherche
 
 - **Conséquences directes**
-  - La première saisie télécharge la bibliothèque de recherche, FlexSearch, et l'index : 423 Ko compressés ; tout se passe ensuite dans le navigateur, sans requête au serveur.
+  - La première saisie télécharge la bibliothèque de recherche, FlexSearch, et l'index : 425 Ko compressés ; tout se passe ensuite dans le navigateur, sans requête au serveur.
   - Ouvrir la recherche ne télécharge rien : son poids est annoncé avant la première saisie.
 - **Conséquences indirectes**
   - (+) Trouver directement la bonne fiche évite d'en ouvrir plusieurs.
@@ -101,6 +101,19 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
   - (−) L'hébergeur ne publie pas d'indicateurs environnementaux, et la durée de cache, fixée à 10 minutes, ne se règle pas.
 - **Décision** : garder pour l'instant, et comparer avec un hébergeur qui publie ses indicateurs (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)).
 
+### 8. Version Markdown des fiches et index pour les agents IA
+
+- **Conséquences directes**
+  - 312 fichiers Markdown et 4 index JSON, soit 5,1 Mo ajoutés à un site construit de 45 Mo. Les pages ne s'alourdissent que d'une ligne d'en-tête.
+  - Une fiche en Markdown pèse environ 6 Ko compressés et l'index 12 Ko, contre 73 Ko pour la page d'une fiche à la première visite.
+- **Conséquences indirectes**
+  - (+) Un agent IA qui part de l'index ne lit que les fiches utiles, et s'appuie sur un texte daté dont les sources sont citées.
+  - (−) Effet rebond possible : poser la question à une IA peut remplacer la lecture d'une fiche, avec des calculs en plus. Cet effet n'est pas mesuré.
+  - (−) Une IA peut déformer une fiche. La page [Contribuer](../contribuer/#agents-ia) demande de garder l'adresse de la fiche dans ses réponses.
+- **Décision** : ajouter le 31 décembre 2026, sous forme de fichiers statiques.
+  - Un serveur MCP, qui relie un agent IA à des données, ou une recherche hébergée ferait tourner un serveur en permanence. Les entreprises peuvent brancher ces fichiers sur leurs propres outils.
+  - À la prochaine revue, l'export sera retiré si personne ne dit l'utiliser.
+
 ---
 
 ## Comparaison d'architecture
@@ -122,7 +135,7 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 | Composant | Options comparées | Choix et raison |
 |---|---|---|
 | Thème Lotus Docs 0.3.0, avec Bootstrap 5.3 : mise en page, menu, onglets | Thème écrit sur mesure ; autre thème Hugo de documentation | Gardé, et allégé à la construction (critère [2.9](../../rgesn/specifications/2-9_composants-interface/)) : CSS réduit aux règles utilisées, 15 Ko compressés sur une fiche ; 19 Ko de JavaScript Bootstrap pour cinq composants. Un thème sur mesure serait plus léger, mais le mainteneur devrait l'entretenir seul. Sa dernière version date d'avril 2026 : voir [Maintenance et fin de vie](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
-| Recherche FlexSearch, fournie par le thème | Service tiers, comme Algolia DocSearch ; [Pagefind](https://pagefind.app/) ; pas de recherche | Gardée, chargée à la première saisie : 423 Ko avec l'index. Un service tiers recevrait chaque requête (critère 1.6). Pagefind découpe son index et ne télécharge que les morceaux utiles à la requête ; son site annonce environ 100 Ko pour la plupart des sites. Il pourrait donc réduire ce poids : à mesurer à la prochaine revue. |
+| Recherche FlexSearch, fournie par le thème | Service tiers, comme Algolia DocSearch ; [Pagefind](https://pagefind.app/) ; pas de recherche | Gardée, chargée à la première saisie : 425 Ko avec l'index. Un service tiers recevrait chaque requête (critère 1.6). Pagefind découpe son index et ne télécharge que les morceaux utiles à la requête ; son site annonce environ 100 Ko pour la plupart des sites. Il pourrait donc réduire ce poids : à mesurer à la prochaine revue. |
 | Police d'icônes Material Symbols | Icônes SVG intégrées dans chaque page | Gardée, réduite aux icônes utilisées : 12,7 Ko, mis en cache par le navigateur. Des SVG intégrés ajouteraient des éléments au DOM de chaque page, le point du site le plus proche de son budget. |
 | Polices du texte | Police web | Polices du système : aucune police de texte n'est téléchargée. |
 | Hébergement GitHub Pages, avec le CDN Fastly ; construction sur GitHub Actions | Hébergeur qui publie ses indicateurs environnementaux ; serveur hébergé par le mainteneur | Gardés pour l'instant, mais choisis sans critère environnemental documenté (critères [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) et [2.10](../../rgesn/specifications/2-10_services-tiers/) non validés) : à comparer (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)). |

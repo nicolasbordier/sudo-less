@@ -96,7 +96,7 @@ ressources:
 
     - title: Andere Referenzrahmen
       icon: library_books
-      description: "GR491, RWEB, RGAA, ISO 20125 …: was jeder über das RGESN hinaus bietet, und in welchen Merkblättern."
+      description: "RWEB, GR491, RIA, EROOM …: was jeder über das RGESN hinaus bietet, und in welchen Merkblättern."
       ctaLink:
         text: Referenzrahmen vergleichen
         url: docs/autres-referentiels/

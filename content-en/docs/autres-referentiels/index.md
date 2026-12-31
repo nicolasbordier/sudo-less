@@ -35,15 +35,6 @@ The last column links to the factsheets that draw on each framework. “2.1 to 2
 
 {{% /tab %}}
 
-{{% tab tabName="Accessibility" id="Accessibilité" %}}
-
-| Framework | Type | What it provides | RGESN factsheets |
-|---|---|---|---|
-| [RGAA](https://accessibilite.numerique.gouv.fr/) (French general accessibility improvement framework, in French) | Official framework | Mandatory for French public services. Several of its criteria overlap with ecodesign: input checks (11.10), status messages (7.5), tagged documents, not to be lost when compressing a PDF | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) (W3C) | International recommendation | The basis of the RGAA: its criteria provide established thresholds, such as pausing moving content (2.2.2) or keyboard access, which infinite scroll can block | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-
-{{% /tab %}}
-
 {{% tab tabName="Mobile" %}}
 
 | Framework | Type | What it provides | RGESN factsheets |
@@ -141,6 +132,15 @@ The last column links to the factsheets that draw on each framework. “2.1 to 2
 | [Empreinte Projet](https://base-empreinte.ademe.fr/empreinte-projet) (ADEME, in French) | Assessment method and tool | Compares a scenario with the project to a reference scenario without the project, to build the consequence tree requested in criterion 1.1 and inform the design review | [1.1](../rgesn/strategie/1-1_evaluation-utilite/), [2.6](../rgesn/specifications/2-6_revue-conception-code/) |
 | [Questioning guide for the development of digital services](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html) (ADEME, 2021, in French) | Methodological guide | Questions to ask at each stage about the utility of using digital technology and its social and environmental effects, designed with Ouishare | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
 | [5Rs](https://en.wiki.isit-europe.org/nr/5R) (INR) | Decision hierarchy | Refuse, Reduce, Repair, Reuse, Recycle: five steps to go through in order before any investment in software or hardware | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
+
+{{% /tab %}}
+
+{{% tab tabName="Accessibility" id="Accessibilité" %}}
+
+| Framework | Type | What it provides | RGESN factsheets |
+|---|---|---|---|
+| [RGAA](https://accessibilite.numerique.gouv.fr/) (French general accessibility improvement framework, in French) | Official framework | Mandatory for French public services. Several of its criteria overlap with ecodesign: input checks (11.10), status messages (7.5), tagged documents, not to be lost when compressing a PDF | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
+| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) (W3C) | International recommendation | The basis of the RGAA: its criteria provide established thresholds, such as pausing moving content (2.2.2) or keyboard access, which infinite scroll can block | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
 
 {{% /tab %}}
 

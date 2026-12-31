@@ -4,8 +4,8 @@ title: "Contribute"
 description: "How to contribute to sudo-less.dev: report an error, suggest a case study or a tool, improve a factsheet."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -74,6 +74,21 @@ Outdated content is misleading, and it makes the site heavier: each page is adde
 
 ---
 
+## Reusing the factsheets with an AI agent {#agents-ia}
+
+The 78 RGESN factsheets also exist in formats made for programs: AI agent, in-house assistant, document base. These files are produced on each publication, from the same texts as the pages, in all four languages.
+
+| File | Address | Content |
+|---|---|---|
+| **Criteria index** | <a href="../../rgesn/index.json">en/docs/rgesn/index.json</a> | For each criterion: question, theme, phase, priority, difficulty, occupations, date of last update, address of the factsheet and of its Markdown version |
+| **Factsheet in Markdown** | That of the factsheet, followed by `index.md`, for example for <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">factsheet 4.1</a> | The full text, tabs included, preceded by the same data |
+
+- **With an AI agent**: give it the address of the index. It selects the relevant criteria there, then reads only the factsheets concerned. For example: “Read the index of the RGESN criteria [address of the index]. Select those that help to review a form, ten at most, and read the Markdown version of their factsheets. Then review the code of my form. For each comment, give the criterion number and the address of the factsheet.”
+- **In a document base**: copy the files once, then fetch only those whose `updated` date has changed, rather than downloading them for each question.
+- **In all cases**: an AI can distort what it reads. Keep the address of the factsheet in its answers, so that the text and its sources can be checked.
+
+---
+
 ## Licences {#licences}
 
 This project uses a dual licence:
@@ -84,3 +99,16 @@ This project uses a dual licence:
 | **Editorial content** (factsheets, texts, analyses in `content/`, `content-en/`, `content-es/` and `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
 In short: you are free to reuse, modify and redistribute the code and content, including for commercial purposes, provided that you credit sudo-less.dev and share your changes to the editorial content under the same CC BY-SA 4.0 licence.
+
+**Quoted texts.** Excerpts from other sources keep their original licence, in the pages and in the Markdown versions alike. Licences checked on 31 December 2026:
+
+| Source | Licence |
+|---|---|
+| RGESN, French text | [Licence Ouverte 2.0](https://github.com/etalab/licence-ouverte/blob/master/open-licence.md) (French government open licence) |
+| RGESN, English translation by Arcep | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) |
+| GR491 (INR) | [Licence Ouverte 2.0](https://gr491.isit-europe.org/mentions-legales) |
+| Designers Éthiques ecodesign guide | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en) |
+| Web Sustainability Guidelines (W3C) | [W3C software and document licence](https://www.w3.org/copyright/software-license-2023/) |
+| RWEB and RIA (GreenIT) | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en): no changes, no commercial use |
+
+For any other source, check the licence on its site.

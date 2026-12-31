@@ -15,6 +15,19 @@ title = 'Sudo Less'
 [markup.goldmark.renderer]
     unsafe = true
 
+# Pour les outils et les agents IA : chaque fiche RGESN a une version Markdown (index.md, gabarit
+# layouts/docs/single.md) et la page des critères un index JSON (index.json, layouts/docs/list.json)
+[[cascade]]
+    outputs = ["html", "markdown"]
+    [cascade.target]
+        path = "/docs/rgesn/*/*"
+        kind = "page"
+[[cascade]]
+    outputs = ["html", "rss", "json"]
+    [cascade.target]
+        path = "/docs/rgesn"
+        kind = "section"
+
 # Langues : le français garde ses adresses, les autres langues sont sous /<code>/. Les fichiers et les
 # ancres portent le même nom dans toutes les langues : les liens relatifs restent valables d'une langue à
 # l'autre, et une page pas encore traduite est remplacée par la page française (partial lien.html).

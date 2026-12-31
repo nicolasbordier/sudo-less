@@ -16,7 +16,7 @@ Esta página es la revisión de diseño de **sudo-less.dev** que pide el criteri
 
 | | |
 |---|---|
-| **Fecha** | 31 de octubre de 2026; comparación de la arquitectura y protocolo de las pruebas con usuarios, el 1 de noviembre de 2026; página de inicio y modo oscuro revisados el 31 de diciembre de 2026 |
+| **Fecha** | 31 de octubre de 2026; comparación de la arquitectura y protocolo de las pruebas con usuarios, el 1 de noviembre de 2026; página de inicio y modo oscuro revisados, versión Markdown de las fichas añadida el 31 de diciembre de 2026 |
 | **Realizada por** | La persona que mantiene el sitio |
 | **Próxima revisión** | Con cada funcionalidad nueva y, a más tardar, en octubre de 2027 |
 
@@ -47,7 +47,7 @@ Sin sudo-less, un equipo que aplica el RGESN parte del PDF del marco (131 págin
 ### 2. Búsqueda {id="2-recherche"}
 
 - **Consecuencias directas**
-  - Al empezar a escribir se descargan la biblioteca de búsqueda, FlexSearch, y el índice: 423 KB comprimidos; después todo ocurre en el navegador, sin peticiones al servidor.
+  - Al empezar a escribir se descargan la biblioteca de búsqueda, FlexSearch, y el índice: 425 KB comprimidos; después todo ocurre en el navegador, sin peticiones al servidor.
   - Abrir la búsqueda no descarga nada: su peso se anuncia antes de empezar a escribir.
 - **Consecuencias indirectas**
   - (+) Encontrar directamente la ficha adecuada evita abrir varias.
@@ -104,6 +104,19 @@ Sin sudo-less, un equipo que aplica el RGESN parte del PDF del marco (131 págin
   - (−) El proveedor de alojamiento no publica indicadores ambientales, y la duración de la caché, fijada en 10 minutos, no se puede ajustar.
 - **Decisión**: mantener por ahora, y comparar con un proveedor de alojamiento que publique sus indicadores (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)).
 
+### 8. Versión Markdown de las fichas e índice para los agentes de IA {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
+
+- **Consecuencias directas**
+  - 312 archivos Markdown y 4 índices JSON, es decir, 5,1 MB añadidos a un sitio compilado de 45 MB. Las páginas solo ganan una línea en su cabecera.
+  - Una ficha en Markdown pesa unos 6 KB comprimidos y el índice 12 KB, frente a 73 KB para la página de una ficha en la primera visita.
+- **Consecuencias indirectas**
+  - (+) Un agente de IA que parte del índice lee solo las fichas útiles, y se apoya en un texto fechado cuyas fuentes están citadas.
+  - (−) Posible efecto rebote: preguntar a una IA puede sustituir la lectura de una ficha, con cálculos adicionales. Este efecto no se mide.
+  - (−) Una IA puede deformar una ficha. La página [Contribuir](../contribuer/#agents-ia) pide conservar la dirección de la ficha en sus respuestas.
+- **Decisión**: añadir el 31 de diciembre de 2026, en forma de archivos estáticos.
+  - Un servidor MCP, que conecta un agente de IA con datos, o una búsqueda alojada mantendría un servidor en marcha de forma permanente. Las empresas pueden conectar estos archivos a sus propias herramientas.
+  - En la próxima revisión, la exportación se retirará si nadie indica que la utiliza.
+
 ---
 
 ## Comparación de la arquitectura {id="comparaison-darchitecture"}
@@ -125,7 +138,7 @@ Escrita el 1 de noviembre de 2026, después de la puesta en línea del sitio en 
 | Componente | Opciones comparadas | Elección y motivo |
 |---|---|---|
 | Tema Lotus Docs 0.3.0, con Bootstrap 5.3: maquetación, menú, pestañas | Tema escrito a medida; otro tema de documentación para Hugo | Se mantiene, aligerado en la compilación (criterio [2.9](../../rgesn/specifications/2-9_composants-interface/)): CSS reducido a las reglas utilizadas, 15 KB comprimidos en una ficha; 19 KB de JavaScript de Bootstrap para cinco componentes. Un tema a medida sería más ligero, pero la persona que mantiene el sitio tendría que ocuparse de él en solitario. Su última versión es de abril de 2026: véase [Mantenimiento y fin de vida](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
-| Búsqueda FlexSearch, incluida en el tema | Servicio de terceros, como Algolia DocSearch; [Pagefind](https://pagefind.app/); sin búsqueda | Se mantiene, cargada al empezar a escribir: 423 KB con el índice. Un servicio de terceros recibiría cada consulta (criterio 1.6). Pagefind divide su índice y solo descarga los fragmentos útiles para la consulta; su sitio anuncia unos 100 KB para la mayoría de los sitios. Podría, por tanto, reducir este peso: se medirá en la próxima revisión. |
+| Búsqueda FlexSearch, incluida en el tema | Servicio de terceros, como Algolia DocSearch; [Pagefind](https://pagefind.app/); sin búsqueda | Se mantiene, cargada al empezar a escribir: 425 KB con el índice. Un servicio de terceros recibiría cada consulta (criterio 1.6). Pagefind divide su índice y solo descarga los fragmentos útiles para la consulta; su sitio anuncia unos 100 KB para la mayoría de los sitios. Podría, por tanto, reducir este peso: se medirá en la próxima revisión. |
 | Fuente de iconos Material Symbols | Iconos SVG integrados en cada página | Se mantiene, reducida a los iconos utilizados: 12,7 KB, guardados en caché por el navegador. Unos SVG integrados añadirían elementos al DOM de cada página, el punto del sitio más cercano a su presupuesto. |
 | Fuentes del texto | Fuente web | Fuentes del sistema: no se descarga ninguna fuente de texto. |
 | Alojamiento en GitHub Pages, con la CDN Fastly; compilación en GitHub Actions | Proveedor de alojamiento que publique sus indicadores ambientales; servidor alojado por la persona que mantiene el sitio | Se mantienen por ahora, pero se eligieron sin un criterio ambiental documentado (criterios [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) y [2.10](../../rgesn/specifications/2-10_services-tiers/) no validados): pendiente de comparar (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)). |

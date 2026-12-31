@@ -35,15 +35,6 @@ La última columna remite a las fichas que se apoyan en cada marco. «2.1 a 2.10
 
 {{% /tab %}}
 
-{{% tab tabName="Accesibilidad" id="Accessibilité" %}}
-
-| Marco | Tipo | Qué aporta | Fichas RGESN |
-|---|---|---|---|
-| [RGAA](https://accessibilite.numerique.gouv.fr/) (marco general francés de mejora de la accesibilidad) | Marco oficial | Obligatorio para los servicios públicos franceses. Varios de sus criterios coinciden con el ecodiseño: control de la introducción de datos (11.10), mensajes de estado (7.5), documentos etiquetados, que no deben perderse al comprimir un PDF | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) (W3C) | Recomendación internacional | Base del RGAA: sus criterios dan umbrales ya establecidos, como la pausa de los contenidos en movimiento (2.2.2) o el acceso con el teclado, que el desplazamiento infinito puede bloquear | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-
-{{% /tab %}}
-
 {{% tab tabName="Móvil" id="Mobile" %}}
 
 | Marco | Tipo | Qué aporta | Fichas RGESN |
@@ -141,6 +132,15 @@ La última columna remite a las fichas que se apoyan en cada marco. «2.1 a 2.10
 | [Empreinte Projet](https://base-empreinte.ademe.fr/empreinte-projet) (ADEME, en francés) | Método y herramienta de evaluación | Compara un escenario con proyecto con un escenario de referencia sin proyecto, para construir el árbol de consecuencias que pide el criterio 1.1 y orientar la revisión de diseño | [1.1](../rgesn/strategie/1-1_evaluation-utilite/), [2.6](../rgesn/specifications/2-6_revue-conception-code/) |
 | [Guía de preguntas para el desarrollo de servicios digitales](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html) (ADEME, 2021, en francés) | Guía metodológica | Preguntas que hay que plantearse en cada etapa sobre la utilidad de recurrir a lo digital y sus efectos sociales y ambientales, elaborada con Ouishare | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
 | [5R](https://en.wiki.isit-europe.org/nr/5R) (INR) | Jerarquía de decisión | Rechazar, Reducir, Reparar, Reutilizar, Reciclar: cinco etapas que hay que recorrer en orden antes de cualquier inversión en software o hardware | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
+
+{{% /tab %}}
+
+{{% tab tabName="Accesibilidad" id="Accessibilité" %}}
+
+| Marco | Tipo | Qué aporta | Fichas RGESN |
+|---|---|---|---|
+| [RGAA](https://accessibilite.numerique.gouv.fr/) (marco general francés de mejora de la accesibilidad) | Marco oficial | Obligatorio para los servicios públicos franceses. Varios de sus criterios coinciden con el ecodiseño: control de la introducción de datos (11.10), mensajes de estado (7.5), documentos etiquetados, que no deben perderse al comprimir un PDF | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
+| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) (W3C) | Recomendación internacional | Base del RGAA: sus criterios dan umbrales ya establecidos, como la pausa de los contenidos en movimiento (2.2.2) o el acceso con el teclado, que el desplazamiento infinito puede bloquear | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
 
 {{% /tab %}}
 

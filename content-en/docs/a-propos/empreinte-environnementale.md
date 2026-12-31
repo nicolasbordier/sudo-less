@@ -87,7 +87,7 @@ Each page of the site must meet this budget on first load: cache disabled, page 
 |---|---:|---:|---|
 | Weight transferred | 100 KB | 78 KB | [Ecodesign declaration](../declaration-ecoconception/), German version |
 | Requests | 10 | 7 | All pages, except the home and error pages |
-| DOM elements | 1,500 | 1,178 | [Factsheet 6.5](../../rgesn/frontend/6-5_chargement-ressources/), German version |
+| DOM elements | 1,500 | 1,179 | [Factsheet 6.5](../../rgesn/frontend/6-5_chargement-ressources/), German version |
 
 Measured on 31 December 2026 in Chromium 159 on the site's 552 pages, in French, English, Spanish and German, including the error pages, at 1,366 × 768 and 390 × 844 pixels: all of them meet the budget. The DOM counts all the tags on the page, including those of SVG images.
 
@@ -95,6 +95,6 @@ The budget is checked on each publication, before going online: the built site i
 
 At 512 kbit/s, the speed tested for criterion 2.3, 100 KB are transferred in around 1.6 seconds.
 
-The budget covers the loading of the page. It does not count search: when typing starts, search downloads its library and index, in 2 requests and 392 KB (423 KB in French), a weight announced as soon as it is opened (criterion 4.12).
+The budget covers the loading of the page. It does not count search: when typing starts, search downloads its library and index, in 2 requests and 394 KB (425 KB in French), a weight announced as soon as it is opened (criterion 4.12).
 
 With the cache, going from one page to another only downloads the HTML: 1 request and 24 KB at most. A page viewed again within 10 minutes requires no request; beyond that, the browser rechecks its 7 files without downloading them again (criterion 6.2).

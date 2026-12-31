@@ -1,0 +1,23 @@
+{{- /* sudo-less : index des critères RGESN pour les outils et les agents IA, à l'adresse
+       docs/rgesn/index.json de chaque langue (réglage [[cascade]] de hugo.toml). */ -}}
+{{- $fiches := slice -}}
+{{- range .Pages.ByWeight -}}
+    {{- range .Pages.ByWeight -}}
+        {{- $fiches = $fiches | append (partial "docs/fiche.html" .) -}}
+    {{- end -}}
+{{- end -}}
+{{- $langues := dict -}}
+{{- range .AllTranslations -}}
+    {{- $langues = merge $langues (dict .Language.Lang (.OutputFormats.Get "json").Permalink) -}}
+{{- end -}}
+{{- $sansEchappement := dict "noHTMLEscape" true -}}
+{{- /* Écrit clé par clé : jsonify les trierait et placerait la licence après les 78 critères. */ -}}
+{
+"title": {{ .Title | jsonify $sansEchappement }},
+"description": {{ .Description | jsonify $sansEchappement }},
+"licence": {{ i18n "fiche_licence" (dict "adresse" (absLangURL "docs/a-propos/contribuer/#licences")) | jsonify $sansEchappement }},
+"lang": {{ site.Language.Lang | jsonify }},
+"url": {{ .Permalink | jsonify $sansEchappement }},
+"languages": {{ $langues | jsonify $sansEchappement }},
+"criteria": {{ $fiches | jsonify $sansEchappement }}
+}

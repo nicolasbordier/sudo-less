@@ -96,7 +96,7 @@ ressources:
 
     - title: Otros marcos de referencia
       icon: library_books
-      description: "GR491, RWEB, RGAA, ISO 20125…: lo que cada uno aporta además del RGESN, y en qué fichas."
+      description: "RWEB, GR491, RIA, EROOM…: lo que cada uno aporta además del RGESN, y en qué fichas."
       ctaLink:
         text: comparar los marcos
         url: docs/autres-referentiels/

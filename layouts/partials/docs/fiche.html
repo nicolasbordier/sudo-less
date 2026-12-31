@@ -1,0 +1,35 @@
+{{- /* sudo-less : ce que l'on sait d'une fiche RGESN, lu dans son en-tête et dans le tableau qui
+       l'ouvre. Sert à la version Markdown des fiches (layouts/docs/single.md) et à l'index des
+       critères (layouts/docs/list.json). Les lignes du tableau sont lues dans l'ordre, le même
+       dans les 78 fiches et dans toutes les langues ; une fiche qui s'en écarte arrête la
+       construction, pour ne pas publier de données fausses. */ -}}
+{{- $question := findRESubmatch `(?m)^## (.+)$` .RawContent 1 -}}
+{{- $tableau := index (split .RawContent "{{< /table >}}") 0 -}}
+{{- $valeurs := slice -}}
+{{- range findRESubmatch `(?m)^\| \*\*.+?\*\* \| (.*?) \|$` $tableau -}}
+    {{- $valeurs = $valeurs | append (index . 1) -}}
+{{- end -}}
+{{- $fiche := dict -}}
+{{- if or (not $question) (ne (len $valeurs) 8) -}}
+    {{- errorf "%s : une fiche RGESN commence par la question du critère (##), puis un tableau de 8 lignes, de « Type » à « Lien permanent » (layouts/partials/docs/fiche.html)" .File.Path -}}
+{{- else if not (strings.HasPrefix .Title (printf "%s - " (index $valeurs 1))) -}}
+    {{- errorf "%s : le numéro du titre n'est pas celui du tableau, « %s »" .File.Path (index $valeurs 1) -}}
+{{- else -}}
+    {{- $fiche = dict
+        "criterion" (index $valeurs 1)
+        "title" .Title
+        "question" (index (index $question 0) 1)
+        "description" .Description
+        "theme" (index $valeurs 0)
+        "phase" (index $valeurs 2)
+        "priority" (index $valeurs 3)
+        "difficulty" (index $valeurs 4)
+        "applicability" (index $valeurs 5)
+        "roles" (split (index $valeurs 6) ", ")
+        "updated" (.Lastmod.Format "2006-01-02")
+        "url" .Permalink
+        "markdown" (.OutputFormats.Get "markdown").Permalink
+        "official_url" (index $valeurs 7)
+    -}}
+{{- end -}}
+{{- return $fiche -}}

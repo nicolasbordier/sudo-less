@@ -31,6 +31,12 @@
     <!-- favicon -->
     {{ block "favicon" . }}{{ partialCached (printf "%s/%s" ($.Scratch.Get "pathName") "head/favicon.html") . }}{{ end }}
     {{- partial "hreflang.html" . }}
+    {{- /* sudo-less : version Markdown des fiches et index JSON des critères */}}
+    {{- range slice "markdown" "json" }}
+    {{- with $.OutputFormats.Get . }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">
+    {{- end }}
+    {{- end }}
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head/opengraph") . }}
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head/twitter_cards") . }}
     <!-- Atom feed autodiscovery -->

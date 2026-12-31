@@ -16,7 +16,7 @@ This page is the design review of **sudo-less.dev**, required by criterion [2.6]
 
 | | |
 |---|---|
-| **Date** | 31 October 2026; architecture comparison and user testing protocol on 1 November 2026; home page and dark mode reviewed on 31 December 2026 |
+| **Date** | 31 October 2026; architecture comparison and user testing protocol on 1 November 2026; home page and dark mode reviewed, Markdown version of the factsheets added on 31 December 2026 |
 | **Carried out by** | The site's maintainer |
 | **Next review** | With each new feature, and by October 2027 at the latest |
 
@@ -47,7 +47,7 @@ Without sudo-less, a team applying the RGESN starts from the framework's PDF (13
 ### 2. Search
 
 - **Direct consequences**
-  - The first input downloads the search library, FlexSearch, and the index: 423 KB compressed; everything then happens in the browser, with no request to the server.
+  - The first input downloads the search library, FlexSearch, and the index: 425 KB compressed; everything then happens in the browser, with no request to the server.
   - Opening search does not download anything: its weight is announced before typing starts.
 - **Indirect consequences**
   - (+) Finding the right factsheet directly avoids opening several of them.
@@ -104,6 +104,19 @@ Without sudo-less, a team applying the RGESN starts from the framework's PDF (13
   - (−) The hosting provider does not publish any environmental indicators, and the cache duration, set at 10 minutes, cannot be adjusted.
 - **Decision**: keep for now, and compare with a hosting provider that publishes its indicators (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)).
 
+### 8. Markdown version of the factsheets and index for AI agents {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
+
+- **Direct consequences**
+  - 312 Markdown files and 4 JSON indexes, i.e. 5.1 MB added to a built site of 45 MB. The pages only gain one line in their header.
+  - A factsheet in Markdown weighs around 6 KB compressed and the index 12 KB, compared with 73 KB for the page of a factsheet on a first visit.
+- **Indirect consequences**
+  - (+) An AI agent that starts from the index reads only the relevant factsheets, and relies on a dated text whose sources are cited.
+  - (−) Possible rebound effect: asking an AI can replace reading a factsheet, with additional computation. This effect is not measured.
+  - (−) An AI can distort a factsheet. The [Contribute](../contribuer/#agents-ia) page asks for the address of the factsheet to be kept in its answers.
+- **Decision**: add on 31 December 2026, as static files.
+  - An MCP server, which connects an AI agent to data, or a hosted search would keep a server running permanently. Companies can connect these files to their own tools.
+  - At the next review, the export will be removed if nobody reports using it.
+
 ---
 
 ## Architecture comparison {id="comparaison-darchitecture"}
@@ -125,7 +138,7 @@ Written on 1 November 2026, after the site went online in July 2026: it sets the
 | Component | Options compared | Choice and reason |
 |---|---|---|
 | Lotus Docs 0.3.0 theme, with Bootstrap 5.3: layout, menu, tabs | Custom-written theme; another Hugo documentation theme | Kept, and made lighter at build time (criterion [2.9](../../rgesn/specifications/2-9_composants-interface/)): CSS reduced to the rules used, 15 KB compressed on a factsheet; 19 KB of Bootstrap JavaScript for five components. A custom theme would be lighter, but the maintainer would have to maintain it alone. Its latest version dates from April 2026: see [Maintenance and end of life](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
-| FlexSearch search, provided by the theme | Third-party service, such as Algolia DocSearch; [Pagefind](https://pagefind.app/); no search | Kept, loaded when typing starts: 423 KB with the index. A third-party service would receive each query (criterion 1.6). Pagefind splits its index and only downloads the chunks needed for the query; its website announces around 100 KB for most sites. It could therefore reduce this weight: to be measured at the next review. |
+| FlexSearch search, provided by the theme | Third-party service, such as Algolia DocSearch; [Pagefind](https://pagefind.app/); no search | Kept, loaded when typing starts: 425 KB with the index. A third-party service would receive each query (criterion 1.6). Pagefind splits its index and only downloads the chunks needed for the query; its website announces around 100 KB for most sites. It could therefore reduce this weight: to be measured at the next review. |
 | Material Symbols icon font | SVG icons embedded in each page | Kept, reduced to the icons used: 12.7 KB, cached by the browser. Embedded SVGs would add elements to the DOM of each page, the aspect of the site closest to its budget. |
 | Text fonts | Web font | System fonts: no text font is downloaded. |
 | GitHub Pages hosting, with the Fastly CDN; built on GitHub Actions | Hosting provider that publishes its environmental indicators; server hosted by the maintainer | Kept for now, but chosen without any documented environmental criterion (criteria [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) and [2.10](../../rgesn/specifications/2-10_services-tiers/) not validated): to be compared (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)). |

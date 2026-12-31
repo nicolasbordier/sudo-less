@@ -26,4 +26,8 @@
         </li>
         {{ end }}
     </ul>
+    {{- /* page des critères : version Markdown des fiches et index, pour les agents IA */}}
+    {{- with .OutputFormats.Get "json" }}
+    <p class="mt-5 mb-0">{{ i18n "fiches_agents_ia" }} <a href="{{ relLangURL "docs/a-propos/contribuer/#agents-ia" }}">{{ i18n "fiches_agents_ia_lien" }}</a>.</p>
+    {{- end }}
 {{ end }}

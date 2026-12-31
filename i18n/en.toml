@@ -109,3 +109,11 @@
     other = "phases:"
 [outils_separateur]
     other = ";"
+# Licence indiquée dans la version Markdown des fiches et dans l'index JSON des critères
+[fiche_licence]
+    other = "CC BY-SA 4.0, crediting sudo-less.dev. Quoted texts keep the licence of their source; that of GreenIT's RWEB and RIA, CC BY-NC-ND 4.0, forbids changes and commercial use. Details: {{ .adresse }}"
+# Sous les cartes de la page des critères : version Markdown des fiches et index JSON
+[fiches_agents_ia]
+    other = "These factsheets also exist in Markdown, with a JSON index, for tools and AI agents."
+[fiches_agents_ia_lien]
+    other = "How to reuse the factsheets"

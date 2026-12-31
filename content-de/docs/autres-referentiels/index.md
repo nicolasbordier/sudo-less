@@ -35,15 +35,6 @@ Die letzte Spalte verweist auf die Merkblätter, die sich auf den jeweiligen Ref
 
 {{% /tab %}}
 
-{{% tab tabName="Barrierefreiheit" id="Accessibilité" %}}
-
-| Referenzrahmen | Typ | Was er beiträgt | RGESN-Merkblätter |
-|---|---|---|---|
-| [RGAA](https://accessibilite.numerique.gouv.fr/) (allgemeiner französischer Referenzrahmen zur Verbesserung der Barrierefreiheit, auf Französisch) | Offizieller Referenzrahmen | Für öffentliche Dienste in Frankreich verpflichtend. Mehrere seiner Kriterien überschneiden sich mit dem Ökodesign: Eingabeprüfung (11.10), Statusmeldungen (7.5), getaggte Dokumente, deren Struktur bei der Komprimierung einer PDF-Datei nicht verloren gehen darf | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) (W3C) | Internationale Empfehlung | Grundlage des RGAA: Seine Kriterien liefern bereits etablierte Schwellenwerte, etwa das Anhalten bewegter Inhalte (2.2.2) oder den Tastaturzugang, den Endlos-Scrollen blockieren kann | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-
-{{% /tab %}}
-
 {{% tab tabName="Mobil" id="Mobile" %}}
 
 | Referenzrahmen | Typ | Was er beiträgt | RGESN-Merkblätter |
@@ -141,6 +132,15 @@ Die letzte Spalte verweist auf die Merkblätter, die sich auf den jeweiligen Ref
 | [Empreinte Projet](https://base-empreinte.ademe.fr/empreinte-projet) (ADEME, auf Französisch) | Bewertungsmethode und -werkzeug | Vergleicht ein Szenario mit Projekt mit einem Referenzszenario ohne Projekt, um den in Kriterium 1.1 verlangten Wirkungsbaum zu erstellen und das Design-Review zu unterstützen | [1.1](../rgesn/strategie/1-1_evaluation-utilite/), [2.6](../rgesn/specifications/2-6_revue-conception-code/) |
 | [Fragenkatalog für die Entwicklung digitaler Dienste](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html) (ADEME, 2021, auf Französisch) | Methodischer Leitfaden | Fragen für jeden Schritt zum Nutzen des Einsatzes digitaler Mittel und zu ihren sozialen und ökologischen Folgen, erarbeitet mit Ouishare | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
 | [5R](https://en.wiki.isit-europe.org/nr/5R) (INR) | Entscheidungshierarchie | Ablehnen, verringern, reparieren, wiederverwenden, recyceln: fünf Schritte, die vor jeder Investition in Software oder Hardware der Reihe nach zu durchlaufen sind | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
+
+{{% /tab %}}
+
+{{% tab tabName="Barrierefreiheit" id="Accessibilité" %}}
+
+| Referenzrahmen | Typ | Was er beiträgt | RGESN-Merkblätter |
+|---|---|---|---|
+| [RGAA](https://accessibilite.numerique.gouv.fr/) (allgemeiner französischer Referenzrahmen zur Verbesserung der Barrierefreiheit, auf Französisch) | Offizieller Referenzrahmen | Für öffentliche Dienste in Frankreich verpflichtend. Mehrere seiner Kriterien überschneiden sich mit dem Ökodesign: Eingabeprüfung (11.10), Statusmeldungen (7.5), getaggte Dokumente, deren Struktur bei der Komprimierung einer PDF-Datei nicht verloren gehen darf | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
+| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) (W3C) | Internationale Empfehlung | Grundlage des RGAA: Seine Kriterien liefern bereits etablierte Schwellenwerte, etwa das Anhalten bewegter Inhalte (2.2.2) oder den Tastaturzugang, den Endlos-Scrollen blockieren kann | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
 
 {{% /tab %}}
 

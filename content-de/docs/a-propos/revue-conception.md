@@ -14,7 +14,7 @@ Diese Seite ist das Design-Review von **sudo-less.dev**, das Kriterium [2.6](../
 
 | | |
 |---|---|
-| **Datum** | 31. Oktober 2026; Architekturvergleich und Protokoll der Nutzertests am 1. November 2026; Startseite und Dunkelmodus am 31. Dezember 2026 überarbeitet |
+| **Datum** | 31. Oktober 2026; Architekturvergleich und Protokoll der Nutzertests am 1. November 2026; Startseite und Dunkelmodus am 31. Dezember 2026 überarbeitet, Markdown-Fassung der Merkblätter am selben Tag hinzugefügt |
 | **Durchgeführt von** | Der für die Pflege der Website zuständigen Person |
 | **Nächstes Review** | Bei jeder neuen Funktion, spätestens im Oktober 2027 |
 
@@ -45,7 +45,7 @@ Ohne sudo-less geht ein Team, das das RGESN anwendet, von der PDF-Datei des Refe
 ### 2. Suche {id="2-recherche"}
 
 - **Direkte Folgen**
-  - Die erste Eingabe lädt die Suchbibliothek FlexSearch und den Index herunter: 423 KB komprimiert; danach geschieht alles im Browser, ohne Anfrage an den Server.
+  - Die erste Eingabe lädt die Suchbibliothek FlexSearch und den Index herunter: 425 KB komprimiert; danach geschieht alles im Browser, ohne Anfrage an den Server.
   - Das Öffnen der Suche lädt nichts herunter: Ihr Gewicht wird vor der ersten Eingabe angekündigt.
 - **Indirekte Folgen**
   - (+) Wer direkt das richtige Merkblatt findet, muss nicht mehrere öffnen.
@@ -102,6 +102,19 @@ Ohne sudo-less geht ein Team, das das RGESN anwendet, von der PDF-Datei des Refe
   - (−) Der Hosting-Anbieter veröffentlicht keine Umweltkennzahlen, und die auf 10 Minuten festgelegte Cache-Dauer lässt sich nicht einstellen.
 - **Entscheidung**: vorerst behalten und mit einem Hosting-Anbieter vergleichen, der seine Kennzahlen veröffentlicht (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)).
 
+### 8. Markdown-Fassung der Merkblätter und Index für KI-Agenten {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
+
+- **Direkte Folgen**
+  - 312 Markdown-Dateien und 4 JSON-Indizes, also 5,1 MB zusätzlich zu einer erzeugten Website von 45 MB. Die Seiten erhalten nur eine zusätzliche Zeile im Kopfbereich.
+  - Ein Merkblatt in Markdown wiegt komprimiert rund 6 KB und der Index 12 KB, gegenüber 73 KB für die Seite eines Merkblatts beim ersten Besuch.
+- **Indirekte Folgen**
+  - (+) Ein KI-Agent, der vom Index ausgeht, liest nur die passenden Merkblätter und stützt sich auf einen datierten Text, dessen Quellen angegeben sind.
+  - (−) Möglicher Rebound-Effekt: Die Frage an eine KI kann das Lesen eines Merkblatts ersetzen, mit zusätzlichem Rechenaufwand. Dieser Effekt wird nicht gemessen.
+  - (−) Eine KI kann ein Merkblatt verfälschen. Die Seite [Mitwirken](../contribuer/#agents-ia) bittet darum, die Adresse des Merkblatts in ihren Antworten zu behalten.
+- **Entscheidung**: am 31. Dezember 2026 hinzufügen, in Form statischer Dateien.
+  - Ein MCP-Server, der einen KI-Agenten mit Daten verbindet, oder eine gehostete Suche würde dauerhaft einen Server in Betrieb halten. Unternehmen können diese Dateien an ihre eigenen Werkzeuge anbinden.
+  - Beim nächsten Review wird der Export entfernt, wenn niemand angibt, ihn zu nutzen.
+
 ---
 
 ## Architekturvergleich {id="comparaison-darchitecture"}
@@ -123,7 +136,7 @@ Verfasst am 1. November 2026, nach der Onlinestellung der Website im Juli 2026: 
 | Komponente | Verglichene Optionen | Entscheidung und Begründung |
 |---|---|---|
 | Theme Lotus Docs 0.3.0 mit Bootstrap 5.3: Layout, Menü, Tabs | Eigens geschriebenes Theme; anderes Hugo-Theme für Dokumentationen | Behalten und beim Build verkleinert (Kriterium [2.9](../../rgesn/specifications/2-9_composants-interface/)): CSS auf die verwendeten Regeln beschränkt, 15 KB komprimiert auf einem Merkblatt; 19 KB Bootstrap-JavaScript für fünf Komponenten. Ein eigenes Theme wäre leichter, müsste aber von einer einzigen Person gepflegt werden. Seine letzte Version stammt vom April 2026: siehe [Wartung und Lebensende](../declaration-ecoconception/#maintenance-et-fin-de-vie). |
-| Suche mit FlexSearch, im Theme enthalten | Drittanbieterdienst wie Algolia DocSearch; [Pagefind](https://pagefind.app/); keine Suche | Behalten, bei der ersten Eingabe geladen: 423 KB mit dem Index. Ein Drittanbieterdienst würde jede Suchanfrage erhalten (Kriterium 1.6). Pagefind teilt seinen Index auf und lädt nur die für die Anfrage nützlichen Teile herunter; seine Website nennt rund 100 KB für die meisten Websites. Es könnte dieses Gewicht also verringern: beim nächsten Review zu messen. |
+| Suche mit FlexSearch, im Theme enthalten | Drittanbieterdienst wie Algolia DocSearch; [Pagefind](https://pagefind.app/); keine Suche | Behalten, bei der ersten Eingabe geladen: 425 KB mit dem Index. Ein Drittanbieterdienst würde jede Suchanfrage erhalten (Kriterium 1.6). Pagefind teilt seinen Index auf und lädt nur die für die Anfrage nützlichen Teile herunter; seine Website nennt rund 100 KB für die meisten Websites. Es könnte dieses Gewicht also verringern: beim nächsten Review zu messen. |
 | Icon-Schrift Material Symbols | In jede Seite eingebettete SVG-Icons | Behalten, auf die verwendeten Icons beschränkt: 12,7 KB, vom Browser in den Cache gelegt. Eingebettete SVGs würden dem DOM jeder Seite Elemente hinzufügen, dem Punkt, an dem die Website ihrem Budget am nächsten kommt. |
 | Textschriften | Webschrift | Systemschriften: Es wird keine Textschrift heruntergeladen. |
 | Hosting mit GitHub Pages und dem CDN Fastly; Build auf GitHub Actions | Hosting-Anbieter, der seine Umweltkennzahlen veröffentlicht; selbst gehosteter Server | Vorerst behalten, aber ohne dokumentiertes Umweltkriterium gewählt (Kriterien [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) und [2.10](../../rgesn/specifications/2-10_services-tiers/) nicht erfüllt): zu vergleichen (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)). |

@@ -137,3 +137,11 @@
     other = "Activar el modo claro"
 [enable_dark_mode]
     other = "Activar el modo oscuro"
+# Licence indiquée dans la version Markdown des fiches et dans l'index JSON des critères
+[fiche_licence]
+    other = "CC BY-SA 4.0, citando sudo-less.dev. Los textos citados conservan la licencia de su fuente; la del RWEB y el RIA de GreenIT, CC BY-NC-ND 4.0, prohíbe las modificaciones y los usos comerciales. Más información: {{ .adresse }}"
+# Sous les cartes de la page des critères : version Markdown des fiches et index JSON
+[fiches_agents_ia]
+    other = "Estas fichas existen también en Markdown, con un índice JSON, para las herramientas y los agentes de IA."
+[fiches_agents_ia_lien]
+    other = "Cómo reutilizar las fichas"

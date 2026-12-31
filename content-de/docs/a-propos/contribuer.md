@@ -4,8 +4,8 @@ title: "Mitwirken"
 description: "So tragen Sie zu sudo-less.dev bei: einen Fehler melden, ein Praxisbeispiel oder ein Werkzeug vorschlagen, ein Merkblatt verbessern."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -74,6 +74,21 @@ Die Texte der Oberfläche liegen in `i18n/`, die der Startseite in `data/accueil
 
 ---
 
+## Die Merkblätter mit einem KI-Agenten nutzen {#agents-ia}
+
+Die 78 RGESN-Merkblätter gibt es auch in Formaten für Programme: KI-Agent, interner Assistent, Wissensdatenbank. Diese Dateien entstehen bei jeder Veröffentlichung aus denselben Texten wie die Seiten, in allen vier Sprachen.
+
+| Datei | Adresse | Inhalt |
+|---|---|---|
+| **Index der Kriterien** | <a href="../../rgesn/index.json">de/docs/rgesn/index.json</a> | Für jedes Kriterium: Frage, Themenbereich, Phase, Priorität, Schwierigkeit, Rollen, Datum der letzten Aktualisierung, Adresse des Merkblatts und seiner Markdown-Fassung |
+| **Merkblatt in Markdown** | Die des Merkblatts, gefolgt von `index.md`, zum Beispiel für das <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">Merkblatt 4.1</a> | Der vollständige Text einschließlich der Tabs, davor dieselben Daten |
+
+- **Mit einem KI-Agenten**: Geben Sie ihm die Adresse des Index. Er wählt dort die passenden Kriterien aus und liest dann nur die betreffenden Merkblätter. Zum Beispiel: „Lies den Index der RGESN-Kriterien [Adresse des Index]. Wähle diejenigen aus, die bei der Prüfung eines Formulars helfen, höchstens zehn, und lies die Markdown-Fassung ihrer Merkblätter. Prüfe dann den Code meines Formulars. Nenne zu jeder Anmerkung die Nummer des Kriteriums und die Adresse des Merkblatts.“
+- **In einer Wissensdatenbank**: Kopieren Sie die Dateien einmal und rufen Sie danach nur diejenigen ab, deren Datum `updated` sich geändert hat, statt sie bei jeder Frage herunterzuladen.
+- **In jedem Fall**: Eine KI kann verfälschen, was sie liest. Behalten Sie die Adresse des Merkblatts in ihren Antworten, damit sich der Text und seine Quellen prüfen lassen.
+
+---
+
 ## Lizenzen {id="licences"}
 
 Dieses Projekt verwendet eine doppelte Lizenz:
@@ -84,3 +99,16 @@ Dieses Projekt verwendet eine doppelte Lizenz:
 | **Redaktionelle Inhalte** (Merkblätter, Texte, Analysen in `content/`, `content-en/`, `content-es/` und `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
 Kurz gesagt: Sie dürfen Code und Inhalte frei wiederverwenden, verändern und weitergeben, auch zu kommerziellen Zwecken, sofern Sie sudo-less.dev nennen und Ihre Änderungen an den redaktionellen Inhalten unter derselben Lizenz CC BY-SA 4.0 teilen.
+
+**Zitierte Texte.** Auszüge aus anderen Quellen behalten ihre ursprüngliche Lizenz, auf den Seiten wie in den Markdown-Fassungen. Lizenzen geprüft am 31. Dezember 2026:
+
+| Quelle | Lizenz |
+|---|---|
+| RGESN, französischer Text | [{{< lang fr >}}Licence Ouverte{{< /lang >}} 2.0](https://github.com/etalab/licence-ouverte/blob/master/LO.md) (offene Lizenz des französischen Staates) |
+| RGESN, englische Übersetzung der Arcep | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) |
+| GR491 (INR) | [{{< lang fr >}}Licence Ouverte{{< /lang >}} 2.0](https://gr491.isit-europe.org/mentions-legales) |
+| Ökodesign-Leitfaden der Designers Éthiques | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) |
+| {{< lang en >}}Web Sustainability Guidelines{{< /lang >}} (W3C) | [W3C-Lizenz für Software und Dokumente](https://www.w3.org/copyright/software-license-2023/) |
+| RWEB und RIA (GreenIT) | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.de): keine Änderungen, keine kommerzielle Nutzung |
+
+Bei jeder anderen Quelle ist die Lizenz auf deren Website zu prüfen.

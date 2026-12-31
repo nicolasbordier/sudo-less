@@ -34,15 +34,6 @@ La dernière colonne renvoie aux fiches qui s'appuient sur chaque référentiel.
 
 {{% /tab %}}
 
-{{% tab tabName="Accessibilité" %}}
-
-| Référentiel | Type | Ce qu'il apporte | Fiches RGESN |
-|---|---|---|---|
-| [RGAA](https://accessibilite.numerique.gouv.fr/) (Référentiel général d'amélioration de l'accessibilité) | Référentiel officiel | Obligatoire pour les services publics. Plusieurs de ses critères rejoignent l'écoconception : contrôle de saisie (11.10), messages de statut (7.5), documents balisés, à ne pas perdre en compressant un PDF | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/fr) (W3C) | Recommandation internationale | Base du RGAA : ses critères donnent des seuils déjà établis, comme la mise en pause des contenus en mouvement (2.2.2) ou l'accès au clavier, que le défilement infini peut bloquer | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
-
-{{% /tab %}}
-
 {{% tab tabName="Mobile" %}}
 
 | Référentiel | Type | Ce qu'il apporte | Fiches RGESN |
@@ -140,6 +131,15 @@ La dernière colonne renvoie aux fiches qui s'appuient sur chaque référentiel.
 | [Empreinte Projet](https://base-empreinte.ademe.fr/empreinte-projet) (ADEME) | Méthode et outil d'évaluation | Compare un scénario avec projet à un scénario de référence sans projet, pour construire l'arbre de conséquences demandé au critère 1.1 et éclairer la revue de conception | [1.1](../rgesn/strategie/1-1_evaluation-utilite/), [2.6](../rgesn/specifications/2-6_revue-conception-code/) |
 | [Guide de questionnement pour le développement de services numériques](https://librairie.ademe.fr/industrie-et-production-durable/4739-guide-de-questionnement-pour-le-developpement-de-services-numeriques-9791029717932.html) (ADEME, 2021) | Guide méthodologique | Questions à se poser à chaque étape sur l'utilité du recours au numérique et ses effets sociaux et environnementaux, conçu avec Ouishare | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
 | [5R](https://fr.wiki.isit-europe.org/nr/5R) (INR) | Hiérarchie de décision | Refuser, Réduire, Réparer, Réutiliser, Recycler : cinq étapes à parcourir dans l'ordre avant tout investissement logiciel ou matériel | [1.1](../rgesn/strategie/1-1_evaluation-utilite/) |
+
+{{% /tab %}}
+
+{{% tab tabName="Accessibilité" %}}
+
+| Référentiel | Type | Ce qu'il apporte | Fiches RGESN |
+|---|---|---|---|
+| [RGAA](https://accessibilite.numerique.gouv.fr/) (Référentiel général d'amélioration de l'accessibilité) | Référentiel officiel | Obligatoire pour les services publics. Plusieurs de ses critères rejoignent l'écoconception : contrôle de saisie (11.10), messages de statut (7.5), documents balisés, à ne pas perdre en compressant un PDF | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [5.7](../rgesn/contenus/5-7_format-documents/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
+| [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/fr) (W3C) | Recommandation internationale | Base du RGAA : ses critères donnent des seuils déjà établis, comme la mise en pause des contenus en mouvement (2.2.2) ou l'accès au clavier, que le défilement infini peut bloquer | [4.1](../rgesn/ux-ui/4-1_lecture-automatique/), [4.2](../rgesn/ux-ui/4-2_defilement-infini/), [4.10](../rgesn/ux-ui/4-10_format-saisie/), [7.3](../rgesn/backend/7-3_traitement-arriere-plan/) |
 
 {{% /tab %}}
 

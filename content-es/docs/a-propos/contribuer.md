@@ -4,8 +4,8 @@ title: "Contribuir"
 description: "Cómo contribuir a sudo-less.dev: informar de un error, proponer un caso práctico o una herramienta, mejorar una ficha."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-29T00:00:00+01:00"
-source_lastmod: "2026-12-29"
+lastmod: "2026-12-31T00:00:00+01:00"
+source_lastmod: "2026-12-31"
 draft: false
 toc: true
 ---
@@ -74,6 +74,21 @@ Un contenido desfasado induce a error y hace más pesado el sitio: cada página 
 
 ---
 
+## Reutilizar las fichas con un agente de IA {#agents-ia}
+
+Las 78 fichas del RGESN existen también en formatos pensados para los programas: agente de IA, asistente interno, base documental. Estos archivos se generan en cada publicación, a partir de los mismos textos que las páginas, en los cuatro idiomas.
+
+| Archivo | Dirección | Contenido |
+|---|---|---|
+| **Índice de los criterios** | <a href="../../rgesn/index.json">es/docs/rgesn/index.json</a> | Para cada criterio: pregunta, temática, fase, prioridad, dificultad, perfiles, fecha de actualización, dirección de la ficha y de su versión Markdown |
+| **Ficha en Markdown** | La de la ficha, seguida de `index.md`, por ejemplo para la <a href="../../rgesn/ux-ui/4-1_lecture-automatique/index.md">ficha 4.1</a> | El texto completo, pestañas incluidas, precedido de los mismos datos |
+
+- **Con un agente de IA**: indíquele la dirección del índice. En él elige los criterios útiles y después lee solo las fichas correspondientes. Por ejemplo: «Lee el índice de los criterios del RGESN [dirección del índice]. Elige los que sirven para revisar un formulario, diez como máximo, y lee la versión Markdown de sus fichas. Revisa después el código de mi formulario. En cada observación, indica el número del criterio y la dirección de la ficha.»
+- **En una base documental**: copie los archivos una vez y después recupere solo aquellos cuya fecha `updated` haya cambiado, en lugar de descargarlos con cada pregunta.
+- **En todos los casos**: una IA puede deformar lo que lee. Conserve la dirección de la ficha en sus respuestas, para comprobar el texto y sus fuentes.
+
+---
+
 ## Licencias {id="licences"}
 
 Este proyecto utiliza una doble licencia:
@@ -84,3 +99,16 @@ Este proyecto utiliza una doble licencia:
 | **Contenido editorial** (fichas, textos, análisis en `content/`, `content-en/`, `content-es/` y `content-de/`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | [LICENSE-CONTENT](https://github.com/nicolasbordier/sudo-less/blob/main/LICENSE-CONTENT) |
 
 En resumen: puede reutilizar, modificar y redistribuir libremente el código y el contenido, incluso con fines comerciales, siempre que cite sudo-less.dev y comparta sus modificaciones del contenido editorial con la misma licencia CC BY-SA 4.0.
+
+**Textos citados.** Los extractos de otras fuentes conservan su licencia de origen, tanto en las páginas como en las versiones Markdown. Licencias comprobadas el 31 de diciembre de 2026:
+
+| Fuente | Licencia |
+|---|---|
+| RGESN, texto francés | [{{< lang fr >}}Licence Ouverte{{< /lang >}} 2.0](https://github.com/etalab/licence-ouverte/blob/master/LO.md) (licencia abierta del Estado francés) |
+| RGESN, traducción inglesa de la Arcep | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) |
+| GR491 (INR) | [{{< lang fr >}}Licence Ouverte{{< /lang >}} 2.0](https://gr491.isit-europe.org/mentions-legales) |
+| Guía de ecodiseño de Designers Éthiques | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |
+| {{< lang en >}}Web Sustainability Guidelines{{< /lang >}} (W3C) | [Licencia del W3C para programas y documentos](https://www.w3.org/copyright/software-license-2023/) |
+| RWEB y RIA (GreenIT) | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es): sin modificaciones ni usos comerciales |
+
+Para cualquier otra fuente, la licencia debe comprobarse en su sitio.
