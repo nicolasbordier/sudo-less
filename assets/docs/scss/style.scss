@@ -1,4 +1,5 @@
-// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec quatre ajouts à la fin :
+// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec cinq ajouts à la fin :
+// custom/mode-sombre (palette du mode sombre),
 // custom/sidebar-menu (menu latéral contextuel), custom/language-menu (menu des langues),
 // custom/flags (drapeaux des langues) et custom/a11y (corrections d'accessibilité).
 // À resynchroniser si le thème change.
@@ -11,8 +12,9 @@
 */
 
 // Custom Font Variables
-$font-family-secondary:  {{ .Site.Params.secondary_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu'" }};
-$font-family-sans-serif: {{ .Site.Params.sans_serif_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu'" }};
+// sudo-less : sans-serif ajouté en dernier recours, sinon Linux affiche une police à empattements
+$font-family-secondary:  {{ .Site.Params.secondary_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu', sans-serif" }};
+$font-family-sans-serif: {{ .Site.Params.sans_serif_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu', sans-serif" }};
 $font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" }};
 
 // Code Padding Variables
@@ -76,6 +78,9 @@ $code-block-padding-top: {{ if eq .Site.Params.docs.prism true -}}0{{ else }}1.2
 
 // Mermaid
 @import "custom/plugins/mermaid/mermaid";
+// sudo-less : palette du mode sombre, commune à l'accueil
+@import "../../scss/custom/nuit";
+@import "custom/mode-sombre";
 // sudo-less : menu latéral contextuel
 @import "custom/sidebar-menu";
 // sudo-less : menu des langues de l'en-tête

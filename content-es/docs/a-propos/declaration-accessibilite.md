@@ -64,7 +64,7 @@ Ninguna.
 
 ## Elaboración de esta declaración {id="établissement-de-cette-déclaration"}
 
-Esta declaración se elaboró el 16 de diciembre de 2026. Se actualizó el 19 de diciembre y después el 29 de diciembre de 2026, tras una auditoría ampliada a las páginas en inglés, español y alemán. La página de inicio, rediseñada el 31 de diciembre de 2026, se volvió a comprobar ese día en los cuatro idiomas, sin que apareciera ningún defecto nuevo. Como prevé el RGAA, se actualizará con cada rediseño del sitio y, a más tardar, 18 meses después de la publicación de la próxima versión del marco. El RGAA 5, anunciado para finales de 2026, no se había publicado en la fecha de la auditoría.
+Esta declaración se elaboró el 16 de diciembre de 2026. Se actualizó el 19 de diciembre y después el 29 de diciembre de 2026, tras una auditoría ampliada a las páginas en inglés, español y alemán. La página de inicio, rediseñada el 31 de diciembre de 2026, y el modo oscuro, que se muestra por defecto desde ese día, se volvieron a comprobar en los cuatro idiomas: los contrastes en todas las páginas y la navegación con el teclado en una muestra. Se corrigió un defecto: con una anchura de unos 1000 píxeles, la lista de las fases del proyecto se desbordaba de la página de inicio cuando el texto se ampliaba al 200 %. Como prevé el RGAA, se actualizará con cada rediseño del sitio y, a más tardar, 18 meses después de la publicación de la próxima versión del marco. El RGAA 5, anunciado para finales de 2026, no se había publicado en la fecha de la auditoría.
 
 ### Tecnologías utilizadas para la realización del sitio {id="technologies-utilisées-pour-la-réalisation-du-site"}
 

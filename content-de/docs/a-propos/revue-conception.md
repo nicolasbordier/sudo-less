@@ -14,7 +14,7 @@ Diese Seite ist das Design-Review von **sudo-less.dev**, das Kriterium [2.6](../
 
 | | |
 |---|---|
-| **Datum** | 31. Oktober 2026; Architekturvergleich und Protokoll der Nutzertests am 1. November 2026; Startseite am 31. Dezember 2026 überarbeitet |
+| **Datum** | 31. Oktober 2026; Architekturvergleich und Protokoll der Nutzertests am 1. November 2026; Startseite und Dunkelmodus am 31. Dezember 2026 überarbeitet |
 | **Durchgeführt von** | Der für die Pflege der Website zuständigen Person |
 | **Nächstes Review** | Bei jeder neuen Funktion, spätestens im Oktober 2027 |
 
@@ -80,15 +80,18 @@ Ohne sudo-less geht ein Team, das das RGESN anwendet, von der PDF-Datei des Refe
   - (+) Eine Seite, die gleich bei der Ankunft Orientierung gibt, kann das Laden von Zwischenseiten vermeiden. Dieser Gewinn ist nicht gemessen.
 - **Entscheidung**: verkleinern, in zwei Schritten.
   - Am 31. Oktober 2026 wurde das Abzeichen durch einen einfachen Link zum Ergebnis ersetzt und die Illustration in vier Breiten angeboten.
-  - Am 31. Dezember 2026 wurde die Illustration entfernt. Direkte Links zu den Rollen, den Projektphasen und den Themenbereichen ersetzen die Karten. Die Seite schrumpft von 47 auf 30 KB. Aufgabe 1 der [Nutzertests](#tests-utilisateurs) wird zeigen, ob sie besser orientiert.
+  - Am 31. Dezember 2026 wurde die Illustration entfernt. Direkte Links zu den Rollen, den Projektphasen und den Themenbereichen ersetzen die Karten. Die Seite schrumpft von 47 auf 30 KB. Zwei Nachtblautöne ersetzen den schwarzen Kopfbereich und den weißen Hauptteil, deren Kontrast zu stark war. Ein Beispiel-Merkblatt ohne Bild steht an der Stelle der Illustration. Aufgabe 1 der [Nutzertests](#tests-utilisateurs) wird zeigen, ob sie besser orientiert.
 
 ### 6. Dunkelmodus {id="6-mode-sombre"}
 
 - **Direkte Folgen**
-  - Ein kleines Skript, das mit dem Theme geladen wird.
+  - Ein kleines Skript auf jeder Seite der Dokumentation. Der mit der Schaltfläche in der Kopfzeile gewählte Modus wird im Browser gespeichert und nicht übertragen.
 - **Indirekte Folgen**
-  - (+) Auf einem OLED-Bildschirm verbraucht ein dunkler Hintergrund weniger Energie.
-- **Entscheidung**: behalten.
+  - (+) Auf einem OLED-Bildschirm verbraucht ein dunkler Hintergrund weniger Energie. Auf einem LCD-Bildschirm, dessen Hintergrundbeleuchtung eingeschaltet bleibt, ist der Gewinn fast null.
+  - (−) Heller Text auf dunklem Hintergrund kann manche Lesenden ermüden, vor allem bei langen Texten.
+- **Entscheidung**: behalten und seit dem 31. Dezember 2026 standardmäßig anzeigen.
+  - Das ist eine gestalterische Entscheidung: Die Startseite ist dunkel, und ein hell geöffnetes Merkblatt erzeugte einen starken Kontrast von einer Seite zur nächsten. Eine Energieeinsparung wird nicht angerechnet.
+  - Die Schaltfläche in der Kopfzeile zeigt die Dokumentation hell an. Gedruckt wird immer hell, um Tinte zu sparen und den Text lesbar zu halten.
 
 ### 7. Hosting und Veröffentlichung {id="7-hébergement-et-publication"}
 

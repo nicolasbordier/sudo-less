@@ -1,0 +1,35 @@
+//
+// _mode-sombre.scss
+// sudo-less : couleurs du mode sombre de la documentation, affiché par défaut. Même palette que
+// l'accueil (assets/scss/custom/_nuit.scss) à la place des gris du thème. Les liens gardent le bleu
+// clair du thème, le vert étant réservé à l'accueil
+//
+
+[data-dark-mode] {
+    color-scheme: dark;
+
+    // Fonds
+    --dark: #{$nuit-corps};
+    --dark-alt: #{$nuit-carte};
+    --dark-secondary: #{$nuit-carte};
+    --sidebar-bg: #{$nuit-haut};
+    --top-header-bg: #{rgba($nuit-haut, 0.92)};
+
+    // Gris des bordures, des panneaux et des survols
+    --gray-900: #{$nuit-carte};
+    --gray-800: #{$nuit-trait};
+    --gray-700: #3b4c73;
+    --sidebar-border-color: #{$nuit-trait};
+    --sidebar-dropdown-hover-bg: #1f2c4a;
+    --sidebar-menu-active-bg: #1f2c4a;
+    --sidebar-icon-bg: #1f2c4a;
+
+    // Textes
+    --text-default: #{$nuit-texte};
+    --text-muted: #{$nuit-doux};
+    --form-control-placeholder-color: #{$nuit-doux};
+
+    // Blocs de code, plus foncés que la page
+    --code-block-bg: #{$nuit-haut};
+    --prism-code-bg: #{$nuit-haut};
+}

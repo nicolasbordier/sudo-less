@@ -22,19 +22,17 @@
 }
 
 // Prise de focus visible (critère 10.7) : le thème la supprime (outline: none) sur les boutons
-// et les liens du menu latéral. Contraste du contour : 6,1:1 sur fond clair, 6,6:1 sur fond
-// sombre, 21:1 en blanc sur le fond noir du haut de l'accueil
+// et les liens du menu latéral. Contraste du contour : 6,1:1 sur fond clair, 6,4:1 sur le
+// fond sombre de la documentation, 15,5:1 sur l'accueil, dont la feuille redéfinit $contour-focus
+$contour-focus: #3056d5 !default;
+
 :focus-visible {
-    outline: 2px solid #3056d5 !important;
+    outline: 2px solid $contour-focus !important;
     outline-offset: 2px;
 }
 
 [data-dark-mode] :focus-visible {
     outline-color: #6aa0f6 !important;
-}
-
-#hero :focus-visible {
-    outline-color: #fff !important;
 }
 
 // Menu latéral replié et table des matières masquée : hors de la tabulation (critère 12.8).
@@ -76,7 +74,7 @@
 }
 
 // Couleurs des blocs de code (critère 3.2). Hugo colore le code en ligne avec le style Monokai
-// de Chroma, sur le fond bleu nuit du thème (#212d63, #212529 en mode sombre). Trois couleurs
+// de Chroma, sur le fond bleu nuit du thème (#212d63, #0b1120 en mode sombre). Trois couleurs
 // n'atteignaient pas 4,5:1 : les mots-clés roses (3,4:1), les commentaires (2,6:1) et les
 // erreurs d'analyse (1,5:1). Elles sont éclaircies dans la même teinte : 4,9:1 et 5,2:1 au
 // moins. Les attributs style sont écrits par Hugo, sans guillemets une fois minifiés
@@ -88,13 +86,6 @@ pre span[style*="color:#960050"] {
 
 pre span[style*="color:#75715e"] {
     color: #a8a48c !important;
-}
-
-// Second bouton du haut de l'accueil, sur fond noir (critère 3.2) : bleu éclairci,
-// 5,5:1 au lieu de 4,3:1. Au survol, le texte blanc sur fond bleu du thème reste à 4,8:1
-#hero .btn-outline-primary:not(:hover):not(:active) {
-    color: #2e7dff;
-    border-color: #2e7dff;
 }
 
 // Titres des cartes des pages de sommaire, passés de <p> à <h2> (critère 9.1) : même couleur
@@ -127,14 +118,6 @@ html:lang(de) q {
     quotes: "„" "“" "‚" "‘";
 }
 
-// Menu de l'en-tête de l'accueil, sur le fond noir du haut de page tant que la page n'a pas
-// défilé (au-delà de 991 px ; en dessous, l'en-tête est blanc) : contour de focus blanc
-@media (min-width: 992px) {
-    #topnav:not(.nav-sticky) .nav-light :focus-visible {
-        outline-color: #fff !important;
-    }
-}
-
 // Cartes des pages de sommaire, balisées en liste (critère 9.3) : sans la puce, le retrait et
 // l'interligne que le thème donne aux listes du contenu, pour garder leur apparence d'avant
 .docs-content .main-content ul.liste-cartes {
@@ -158,6 +141,16 @@ html:lang(de) q {
     margin-bottom: 0;
 }
 
+// Même raison une fois le menu ouvert : le conteneur tournait avec ses barres, et la croix de
+// fermeture s'affichait comme un « + »
+#topnav .navbar-toggle.open span.lines:last-child {
+    position: relative;
+    top: 0;
+    width: 20px;
+    transform: none;
+    background-color: transparent;
+}
+
 // Élément qui reçoit le focus au clavier : le navigateur le fait défiler au-dessus du bouton
 // « Revenir en haut de la page », fixé en bas à droite, et non dessous (critère 10.7)
 html {
@@ -165,7 +158,7 @@ html {
 }
 
 // Code en ligne dans un lien, en mode sombre (critère 3.2) : la couleur des liens (#6aa0f6) ne
-// donne que 4,4:1 sur le fond gris du code (#343a40). La teinte plus claire du thème
+// donne que 4,2:1 sur le fond du code (#2c3b5c). La teinte plus claire du thème
 // (--primary-200) le porte à plus de 6:1, sans changer la couleur des autres liens
 [data-dark-mode] .docs-content .main-content a code {
     color: var(--primary-200);

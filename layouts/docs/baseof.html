@@ -12,7 +12,8 @@
         {{ $.Scratch.Add "social_list" (slice .) }}
     {{ end }}
 {{ end }}
-<html lang="{{ site.LanguageCode }}">
+{{- /* sudo-less : mode sombre par défaut, retiré par darkmode-init.js si le visiteur a choisi le clair */}}
+<html lang="{{ site.LanguageCode }}"{{ if eq .Site.Params.docs.darkMode true }} data-dark-mode{{ end }}>
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head.html") . -}}
     <body>
         <a class="visually-hidden-focusable skip-link" href="#contenu">{{ i18n "skip_link" }}</a>

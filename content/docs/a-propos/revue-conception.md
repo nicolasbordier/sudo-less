@@ -13,7 +13,7 @@ Cette page est la revue de conception de **sudo-less.dev**, demandée par le cri
 
 | | |
 |---|---|
-| **Date** | 31 octobre 2026 ; comparaison d'architecture et protocole des tests utilisateurs le 1er novembre 2026 ; page d'accueil revue le 31 décembre 2026 |
+| **Date** | 31 octobre 2026 ; comparaison d'architecture et protocole des tests utilisateurs le 1er novembre 2026 ; page d'accueil et mode sombre revus le 31 décembre 2026 |
 | **Réalisée par** | Le mainteneur du site |
 | **Prochaine revue** | À chaque nouvelle fonctionnalité, et au plus tard en octobre 2027 |
 
@@ -79,15 +79,18 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
   - (+) Une page qui oriente dès l'arrivée peut éviter de charger des pages intermédiaires. Ce gain n'est pas mesuré.
 - **Décision** : alléger, en deux fois.
   - Le 31 octobre 2026, le badge est remplacé par un simple lien vers le résultat, et l'illustration est proposée en quatre largeurs.
-  - Le 31 décembre 2026, l'illustration est retirée. Des liens directs vers les métiers, les phases de projet et les thématiques remplacent les cartes. La page passe de 47 à 30 Ko. La tâche 1 des [tests utilisateurs](#tests-utilisateurs) dira si elle oriente mieux.
+  - Le 31 décembre 2026, l'illustration est retirée. Des liens directs vers les métiers, les phases de projet et les thématiques remplacent les cartes. La page passe de 47 à 30 Ko. Deux bleus nuit remplacent le haut noir et le corps blanc, trop contrastés. Un exemple de fiche, sans image, occupe la place de l'illustration. La tâche 1 des [tests utilisateurs](#tests-utilisateurs) dira si elle oriente mieux.
 
 ### 6. Mode sombre
 
 - **Conséquences directes**
-  - Un petit script, chargé avec le thème.
+  - Un petit script dans chaque page de la documentation. Le mode choisi avec le bouton de l'en-tête est enregistré dans le navigateur du visiteur, et n'est pas transmis.
 - **Conséquences indirectes**
-  - (+) Sur un écran OLED, un fond sombre consomme moins d'énergie.
-- **Décision** : garder.
+  - (+) Sur un écran OLED, un fond sombre consomme moins d'énergie. Sur un écran LCD, dont le rétroéclairage reste allumé, le gain est presque nul.
+  - (−) Un texte clair sur un fond sombre peut fatiguer certains lecteurs, surtout pour un texte long.
+- **Décision** : garder, et l'afficher par défaut depuis le 31 décembre 2026.
+  - Ce choix est graphique : l'accueil est sombre, et l'ouverture d'une fiche en clair créait un fort contraste d'une page à l'autre. Aucune économie d'énergie n'est comptée.
+  - Le bouton de l'en-tête affiche la documentation en clair. L'impression se fait toujours en clair, pour économiser l'encre et garder un texte lisible.
 
 ### 7. Hébergement et publication
 

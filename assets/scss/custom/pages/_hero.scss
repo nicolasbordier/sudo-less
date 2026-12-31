@@ -1,12 +1,12 @@
 //
 // hero.scss
-// Override du thème Lotus Docs : fond noir, sans illustration
+// Override du thème Lotus Docs : fond bleu nuit (_nuit.scss), exemple de fiche au lieu d'une illustration
 //
 
 .hero {
     background-size: cover;
     padding-top: 70px;
-    background-color: $black;
+    background-color: $nuit-haut;
     background-image: none;
 
     .heading,
@@ -15,7 +15,7 @@
     p {
         // Bootstrap génère .text-muted avec !important ($enable-important-utilities),
         // il faut donc forcer ici pour gagner en spécificité.
-        color: $white !important;
+        color: $nuit-titre !important;
     }
 
     // Logo aligné sur la taille de police du titre : 1em suit le font-size
@@ -31,11 +31,11 @@
     // sans lien
     .langues {
         margin-bottom: 0.75rem;
-        color: $white;
+        color: $nuit-titre;
 
         // Le thème retire le soulignement des liens avec !important
         a {
-            color: $white;
+            color: $nuit-titre;
             text-decoration: underline !important;
             text-underline-offset: 0.2em;
 
@@ -62,6 +62,74 @@
 
         .list-inline-item {
             margin-right: 0;
+        }
+    }
+
+    // Exemple de fiche. Sous 992 px, il se réduit à une ligne de texte et un lien, pour ne pas repousser
+    // la liste des métiers : la question, la priorité et la difficulté sont dans la fiche
+    .exemple {
+        position: relative; // zone cliquable de .stretched-link
+
+        .exemple-intro {
+            margin-bottom: 0.25rem;
+            color: $primary !important;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        a {
+            display: block;
+            color: $nuit-titre;
+            text-decoration: underline !important;
+            text-underline-offset: 0.2em;
+        }
+
+        .exemple-detail {
+            display: none;
+        }
+
+        @media (min-width: 992px) {
+            padding: 1.5rem;
+            border: 1px solid $nuit-trait;
+            border-radius: 0.375rem;
+            background: $nuit-corps;
+
+            &:hover {
+                border-color: $primary;
+            }
+
+            a {
+                font-size: 1.25rem;
+                font-weight: 600;
+                line-height: 1.35;
+                text-decoration: none !important;
+            }
+
+            p.exemple-detail {
+                display: block;
+                margin: 0.75rem 0 1rem;
+            }
+
+            dl.exemple-detail {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem 2rem;
+                margin: 0;
+                padding-top: 0.75rem;
+                border-top: 1px solid $nuit-trait;
+            }
+        }
+
+        dt {
+            color: $nuit-doux;
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        dd {
+            margin: 0;
+            color: $nuit-titre;
+            font-weight: 600;
         }
     }
 }

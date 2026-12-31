@@ -16,7 +16,7 @@ This page is the design review of **sudo-less.dev**, required by criterion [2.6]
 
 | | |
 |---|---|
-| **Date** | 31 October 2026; architecture comparison and user testing protocol on 1 November 2026; home page reviewed on 31 December 2026 |
+| **Date** | 31 October 2026; architecture comparison and user testing protocol on 1 November 2026; home page and dark mode reviewed on 31 December 2026 |
 | **Carried out by** | The site's maintainer |
 | **Next review** | With each new feature, and by October 2027 at the latest |
 
@@ -82,15 +82,18 @@ Without sudo-less, a team applying the RGESN starts from the framework's PDF (13
   - (+) A page that points visitors in the right direction on arrival can avoid loading intermediate pages. This gain is not measured.
 - **Decision**: make it lighter, in two steps.
   - On 31 October 2026, the badge was replaced with a simple link to the result, and the illustration was offered in four widths.
-  - On 31 December 2026, the illustration was removed. Direct links to the roles, project phases and themes replaced the cards. The page went from 47 to 30 KB. Task 1 of the [user tests](#tests-utilisateurs) will show whether it guides visitors better.
+  - On 31 December 2026, the illustration was removed. Direct links to the roles, project phases and themes replaced the cards. The page went from 47 to 30 KB. Two shades of midnight blue replaced the black header area and white body, whose contrast was too strong. A sample factsheet, with no image, takes the place of the illustration. Task 1 of the [user tests](#tests-utilisateurs) will show whether it guides visitors better.
 
 ### 6. Dark mode
 
 - **Direct consequences**
-  - A small script, loaded with the theme.
+  - A small script in each documentation page. The mode chosen with the button in the header is saved in the visitor's browser and is not transmitted.
 - **Indirect consequences**
-  - (+) On an OLED screen, a dark background uses less energy.
-- **Decision**: keep.
+  - (+) On an OLED screen, a dark background uses less energy. On an LCD screen, whose backlight stays on, the gain is almost nil.
+  - (−) Light text on a dark background can tire some readers, especially with long texts.
+- **Decision**: keep, and display it by default since 31 December 2026.
+  - This is a graphic choice: the home page is dark, and opening a factsheet in light mode created a strong contrast from one page to the next. No energy saving is counted.
+  - The button in the header displays the documentation in light mode. Printing is always in light mode, to save ink and keep the text readable.
 
 ### 7. Hosting and publication
 

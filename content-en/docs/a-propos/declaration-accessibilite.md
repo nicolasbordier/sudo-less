@@ -64,7 +64,7 @@ None.
 
 ## How this statement was drawn up {id="établissement-de-cette-déclaration"}
 
-This statement was drawn up on 16 December 2026. It was updated on 19 December, then on 29 December 2026, after an audit extended to the English, Spanish and German pages. The home page, redesigned on 31 December 2026, was checked again that day in all four languages, with no new defect found. As the RGAA provides, it will be updated with each redesign of the site, and no later than 18 months after the publication of the next version of the framework. RGAA 5, announced for the end of 2026, had not been published at the date of the audit.
+This statement was drawn up on 16 December 2026. It was updated on 19 December, then on 29 December 2026, after an audit extended to the English, Spanish and German pages. The home page, redesigned on 31 December 2026, and dark mode, displayed by default since that day, were checked again in all four languages: contrast on every page, keyboard navigation on a sample. One defect was fixed: at a width of about 1,000 pixels, the list of project phases overflowed the home page when the text was enlarged to 200%. As the RGAA provides, it will be updated with each redesign of the site, and no later than 18 months after the publication of the next version of the framework. RGAA 5, announced for the end of 2026, had not been published at the date of the audit.
 
 ### Technologies used to build the site
 

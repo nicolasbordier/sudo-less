@@ -28,7 +28,7 @@
     <div class="container">
         <div class="row mt-5 align-items-center">
 
-            <div class="col-lg-9 pb-4">
+            <div class="{{ if .exemple }}col-lg-7{{ else }}col-lg-9{{ end }} pb-4">
                 {{- /* sudo-less : langues du site, visibles dès le premier écran : drapeau (décoratif,
                        assets/scss/custom/_flags.scss) et nom de chaque langue */}}
                 {{- if $.IsTranslated }}
@@ -108,6 +108,30 @@
                     {{ end }}
                 </div>
             </div>
+            {{- /* sudo-less : exemple de fiche, à la place de l'illustration du thème. Tout est lu dans la
+                   fiche de la langue affichée ; la construction s'arrête si elle change de forme */}}
+            {{- with .exemple }}
+            {{- $exemple := . }}
+            {{- with site.GetPage (printf "/%s" .fiche) }}
+            {{- $contenu := .RawContent }}
+            <div class="col-lg-5 pb-4">
+                <div class="exemple">
+                    <p class="exemple-intro">{{ $exemple.titre }}</p>
+                    <a class="stretched-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                    {{- with findRESubmatch `(?m)^## (.+)$` $contenu 1 }}
+                    <p class="exemple-detail">{{ index . 0 1 | markdownify }}</p>
+                    {{- else }}{{ errorf "Accueil (%s), exemple : question introuvable dans « %s »" site.Language.Lang $exemple.fiche }}{{ end }}
+                    <dl class="exemple-detail">
+                        {{- range $ligne := $exemple.lignes }}
+                        {{- with findRESubmatch (printf `(?m)^\| \*\*%s\*\* \| (.+?) \|$` $ligne) $contenu 1 }}
+                        <div><dt>{{ $ligne }}</dt><dd>{{ index . 0 1 }}</dd></div>
+                        {{- else }}{{ errorf "Accueil (%s), exemple : ligne « %s » introuvable dans « %s »" site.Language.Lang $ligne $exemple.fiche }}{{ end }}
+                        {{- end }}
+                    </dl>
+                </div>
+            </div>
+            {{- else }}{{ errorf "Accueil (%s), exemple : fiche « %s » introuvable" site.Language.Lang $exemple.fiche }}{{ end }}
+            {{- end }}
 
         </div><!--end row-->
     </div> <!--end container-->

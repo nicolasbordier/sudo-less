@@ -1,0 +1,42 @@
+//
+// _accueil.scss
+// sudo-less : ce que les variables de couleur du thème ne règlent pas sur l'accueil et la page 404,
+// toujours sombres (palette dans _nuit.scss)
+//
+
+// Barres de défilement et contrôles du navigateur assortis au fond. La couleur de fond prolonge le haut
+// de page et le pied de page quand le contenu est plus court que l'écran (page 404)
+html {
+    color-scheme: dark;
+    background: $nuit-haut;
+}
+
+// Le thème écrit en blanc sur la couleur principale, illisible sur le vert (1,9:1)
+::selection {
+    color: $nuit-haut;
+}
+
+// En-tête : fond et liens clairs en dur dans le thème
+#topnav {
+    &.nav-sticky {
+        background: $nuit-haut;
+        box-shadow: 0 1px 0 $nuit-trait;
+    }
+
+    .navigation-menu > li > a {
+        color: $nuit-doux;
+    }
+
+    // Menu mobile ouvert
+    #navigation {
+        border-color: $nuit-trait;
+    }
+
+    .navbar-toggle {
+        border: 1px solid $nuit-trait !important;
+    }
+}
+
+.footer {
+    border-top: 1px solid $nuit-trait;
+}

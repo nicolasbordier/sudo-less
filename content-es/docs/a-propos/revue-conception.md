@@ -16,7 +16,7 @@ Esta página es la revisión de diseño de **sudo-less.dev** que pide el criteri
 
 | | |
 |---|---|
-| **Fecha** | 31 de octubre de 2026; comparación de la arquitectura y protocolo de las pruebas con usuarios, el 1 de noviembre de 2026; página de inicio revisada el 31 de diciembre de 2026 |
+| **Fecha** | 31 de octubre de 2026; comparación de la arquitectura y protocolo de las pruebas con usuarios, el 1 de noviembre de 2026; página de inicio y modo oscuro revisados el 31 de diciembre de 2026 |
 | **Realizada por** | La persona que mantiene el sitio |
 | **Próxima revisión** | Con cada funcionalidad nueva y, a más tardar, en octubre de 2027 |
 
@@ -82,15 +82,18 @@ Sin sudo-less, un equipo que aplica el RGESN parte del PDF del marco (131 págin
   - (+) Una página que orienta desde la llegada puede evitar la carga de páginas intermedias. Esta mejora no se ha medido.
 - **Decisión**: aligerar, en dos etapas.
   - El 31 de octubre de 2026, el distintivo se sustituye por un simple enlace al resultado, y la ilustración se ofrece en cuatro anchuras.
-  - El 31 de diciembre de 2026, se retira la ilustración. Enlaces directos a los perfiles, las fases del proyecto y las temáticas sustituyen a las tarjetas. La página pasa de 47 a 30 KB. La tarea 1 de las [pruebas con usuarios](#tests-utilisateurs) dirá si orienta mejor.
+  - El 31 de diciembre de 2026, se retira la ilustración. Enlaces directos a los perfiles, las fases del proyecto y las temáticas sustituyen a las tarjetas. La página pasa de 47 a 30 KB. Dos tonos de azul noche sustituyen a la parte superior negra y al cuerpo blanco, que contrastaban demasiado. Un ejemplo de ficha, sin imagen, ocupa el lugar de la ilustración. La tarea 1 de las [pruebas con usuarios](#tests-utilisateurs) dirá si orienta mejor.
 
 ### 6. Modo oscuro {id="6-mode-sombre"}
 
 - **Consecuencias directas**
-  - Un pequeño script, cargado con el tema.
+  - Un pequeño script en cada página de la documentación. El modo elegido con el botón del encabezado se guarda en el navegador del visitante y no se transmite.
 - **Consecuencias indirectas**
-  - (+) En una pantalla OLED, un fondo oscuro consume menos energía.
-- **Decisión**: mantener.
+  - (+) En una pantalla OLED, un fondo oscuro consume menos energía. En una pantalla LCD, cuya retroiluminación permanece encendida, la mejora es casi nula.
+  - (−) Un texto claro sobre fondo oscuro puede cansar a algunos lectores, sobre todo si es largo.
+- **Decisión**: mantener, y mostrarlo por defecto desde el 31 de diciembre de 2026.
+  - Es una elección gráfica: la página de inicio es oscura, y abrir una ficha en modo claro creaba un fuerte contraste de una página a otra. No se contabiliza ningún ahorro de energía.
+  - El botón del encabezado muestra la documentación en modo claro. La impresión se hace siempre en modo claro, para ahorrar tinta y mantener el texto legible.
 
 ### 7. Alojamiento y publicación {id="7-hébergement-et-publication"}
 

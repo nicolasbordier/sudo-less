@@ -9,7 +9,7 @@ hero:
 
   badge:
     text: RGESN v2 — 2024
-    color: success # primary, secondary, success, danger, warning, info, light, dark
+    color: primary # primary, secondary, success, danger, warning, info, light, dark
     pill: false # boolean
     soft: true # boolean
 
@@ -31,6 +31,12 @@ hero:
     url: "docs/rgesn/"
 
   info: "La mejor línea de código es la que no se escribe."
+
+  # Encart à droite du texte. Le titre, la question et les lignes citées de son tableau sont lus dans la fiche
+  exemple:
+    titre: Ejemplo de ficha
+    fiche: docs/rgesn/ux-ui/4-1_lecture-automatique
+    lignes: [Prioridad, Dificultad]
 
 metiers:
   enable: true

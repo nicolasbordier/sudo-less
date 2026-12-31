@@ -1,0 +1,15 @@
+//
+// _nuit.scss
+// sudo-less : palette « Nuit », deux bleus nuit et le vert du logo. Commune à l'accueil, toujours
+// sombre (assets/scss/style.scss), et au mode sombre de la documentation
+// (assets/docs/scss/custom/_mode-sombre.scss). Que des variables Sass : ce fichier n'écrit aucun CSS
+//
+
+$nuit-haut: #0b1120; // en-tête, haut de l'accueil, menu latéral, blocs de code
+$nuit-corps: #131c31; // fond de la page
+$nuit-carte: #1a2540; // cartes, panneaux
+$nuit-trait: #2c3b5c; // bordures
+$nuit-titre: #f1f5fb;
+$nuit-texte: #dbe3f0;
+$nuit-doux: #aab6cc; // textes secondaires
+$nuit-accent: #34d399; // vert du logo

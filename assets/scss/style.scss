@@ -1,6 +1,7 @@
-// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec trois ajouts :
-// custom/pages/entrees (listes de liens de l'accueil) et, à la fin, custom/flags (drapeaux des
-// langues) et custom/a11y (corrections d'accessibilité). À resynchroniser si le thème change.
+// sudo-less : copie de la feuille d'entrée du thème Lotus Docs v0.3.0, avec cinq ajouts :
+// les couleurs de la palette custom/nuit, custom/pages/entrees (listes de liens de l'accueil) et, à la
+// fin, custom/flags (drapeaux des langues), custom/a11y (corrections d'accessibilité) et
+// custom/accueil (en-tête et pied de page sombres). À resynchroniser si le thème change.
 /* Template Name: LotusLabs Docs
    Author: Colin Wilson
    E-mail: colin.wilson@proton.me
@@ -10,8 +11,9 @@
 */
 
 //Custom Font Variables
-$font-family-secondary:  {{ .Site.Params.secondary_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu'" }};
-$font-family-sans-serif: {{ .Site.Params.sans_serif_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu'" }};
+// sudo-less : sans-serif ajouté en dernier recours, sinon Linux affiche une police à empattements
+$font-family-secondary:  {{ .Site.Params.secondary_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu', sans-serif" }};
+$font-family-sans-serif: {{ .Site.Params.sans_serif_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu', sans-serif" }};
 $font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" }};
 
 //Fonts
@@ -21,6 +23,27 @@ $font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Me
 @import "bootstrap/functions";
 @import "bootstrap/variables";
 @import "variables";
+
+// sudo-less : l'accueil et la page 404 sont toujours sombres. Les variables du thème n'ont pas
+// !default : elles sont remplacées ici, avant que Bootstrap et le thème ne les lisent
+@import "custom/nuit";
+$primary: $nuit-accent;
+$theme-colors: map-merge($theme-colors, ("primary": $primary));
+$theme-colors-rgb: map-merge($theme-colors-rgb, ("primary": to-rgb($primary)));
+$body-bg: $nuit-corps;
+$body-color: $nuit-texte;
+$body-secondary-color: $nuit-doux; // .text-muted
+$link-color: $primary;
+$link-hover-color: lighten($primary, 15%);
+$muted: $nuit-doux;
+$text-muted: $nuit-doux;
+$topnav-bg: $nuit-haut;
+$footer: $nuit-haut;
+$footer-text: $nuit-doux;
+// Texte des boutons verts : foncé (9,8:1). Le seuil du thème, trop bas, gardait le blanc (1,9:1)
+$color-contrast-dark: $nuit-haut;
+$min-contrast-ratio: 4.5;
+$contour-focus: $nuit-titre; // custom/a11y
 @import "bootstrap/mixins";
 @import "bootstrap/bootstrap";
 
@@ -58,3 +81,5 @@ $font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Me
 @import "custom/flags";
 // sudo-less : corrections d'accessibilité (RGAA), communes à la documentation et à l'accueil
 @import "custom/a11y";
+// sudo-less : en-tête, pied de page et sélection sombres
+@import "custom/accueil";

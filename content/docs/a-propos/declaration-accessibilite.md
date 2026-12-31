@@ -63,7 +63,7 @@ Aucune.
 
 ## Établissement de cette déclaration
 
-Cette déclaration a été établie le 16 décembre 2026. Elle a été mise à jour le 19 décembre, puis le 29 décembre 2026, après un audit étendu aux pages en anglais, en espagnol et en allemand. La page d'accueil, refondue le 31 décembre 2026, a été vérifiée de nouveau ce jour-là dans les quatre langues, sans nouveau défaut. Comme le prévoit le RGAA, elle sera mise à jour à chaque refonte du site, et au plus tard 18 mois après la publication de la prochaine version du référentiel. Le RGAA 5, annoncé pour la fin de 2026, n'était pas publié à la date de l'audit.
+Cette déclaration a été établie le 16 décembre 2026. Elle a été mise à jour le 19 décembre, puis le 29 décembre 2026, après un audit étendu aux pages en anglais, en espagnol et en allemand. La page d'accueil, refondue le 31 décembre 2026, et le mode sombre, affiché par défaut depuis ce jour-là, ont été vérifiés de nouveau dans les quatre langues : contrastes sur toutes les pages, navigation au clavier sur un échantillon. Un défaut a été corrigé : à environ 1 000 pixels de large, la liste des phases de projet débordait de l'accueil quand le texte était agrandi à 200 %. Comme le prévoit le RGAA, elle sera mise à jour à chaque refonte du site, et au plus tard 18 mois après la publication de la prochaine version du référentiel. Le RGAA 5, annoncé pour la fin de 2026, n'était pas publié à la date de l'audit.
 
 ### Technologies utilisées pour la réalisation du site
 
