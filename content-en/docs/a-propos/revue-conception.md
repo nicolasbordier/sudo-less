@@ -77,7 +77,7 @@ Without sudo-less, a team applying the RGESN starts from the framework's PDF (13
 - **Direct consequences**
   - The illustration weighed 45 KB, 1,600 pixels wide for 522 displayed on a computer.
   - The Ecoindex badge was loaded from a third-party service without IPv6, to which it transmitted each visitor's IP address.
-- **Decision**: make it lighter, which was done on 31 October 2026. The badge has been replaced with a simple link to the result, and the illustration is offered in four widths: the browser loads 12 to 42 KB depending on the screen, 18 KB on an ordinary computer.
+- **Decision**: make it lighter, which was done on 31 October 2026. The badge has been replaced with a simple link to the result, and the illustration is offered in four widths: the browser loads 12 to 41 KB depending on the screen, 18 KB on an ordinary computer.
 
 ### 6. Dark mode
 
@@ -121,7 +121,7 @@ Written on 1 November 2026, after the site went online in July 2026: it sets the
 | Material Symbols icon font | SVG icons embedded in each page | Kept, reduced to the icons used: 12.8 KB, cached by the browser. Embedded SVGs would add elements to the DOM of each page, the aspect of the site closest to its budget. |
 | Text fonts | Web font | System fonts: no text font is downloaded. |
 | GitHub Pages hosting, with the Fastly CDN; built on GitHub Actions | Hosting provider that publishes its environmental indicators; server hosted by the maintainer | Kept for now, but chosen without any documented environmental criterion (criteria [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) and [2.10](../../rgesn/specifications/2-10_services-tiers/) not validated): to be compared (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)). |
-| Checks at build time: Dart Sass, Python scripts, Chromium to check the budget of each page | Not checking the budget | Kept. Checking the budget is the longest step of the publication, 152 s out of 207: reducing it is the goal set per publication on the [Environmental footprint](../empreinte-environnementale/#objectifs) page. Since 26 December 2026, several instances of Chrome have shared the pages, and only the home pages are measured at both screen sizes. |
+| Checks at build time: Dart Sass, Python scripts, Chromium to check the budget of each page | Not checking the budget | Kept. Checking the budget is the longest step of the publication, 143 s out of 193 on average: reducing it is the goal set per publication on the [Environmental footprint](../empreinte-environnementale/#objectifs) page. Since 26 December 2026, several instances of Chrome have shared the pages, and only the home pages are measured at both screen sizes. |
 
 The site does not rely on any particularly energy-intensive building block: no machine learning, blockchain, or virtual or augmented reality.
 

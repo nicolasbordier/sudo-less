@@ -190,9 +190,14 @@ html {
 
 // Liens du texte (critère 10.6) : soulignés, car leur bleu n'a que 1,6:1 avec le texte voisin et
 // leur graisse est aussi celle des passages en gras. Les cartes et les boutons gardent leur forme
-.docs-content .main-content a:not(.btn, .text-reset, .nav-link):not(:hover) {
-    text-decoration: underline 1px;
-    text-underline-offset: 3px;
+// Propriétés séparées : Safari ignorait le raccourci « underline 1px » avant sa version 26.2
+.docs-content .main-content a:not(.btn, .text-reset, .nav-link) {
+    text-decoration-line: underline;
+
+    &:not(:hover) {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+    }
 }
 
 // Étapes numérotées des fiches (critère 9.3), mises en liste ordonnée par le shortcode tab : le

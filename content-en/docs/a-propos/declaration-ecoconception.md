@@ -99,7 +99,7 @@ Teams that are new to ecodesign do not know where to start. The frameworks (RGES
 
 ## Critical paths and functional units assessed
 
-Four user journeys were tested on 26 December 2026 in Chromium 159, in French, English, Spanish and German, on three screens: 1,366 × 768, 1,200 × 720 and 390 × 844 pixels. They all work.
+Four user journeys were tested on 29 December 2026 in Chromium 159, in French, English, Spanish and German, on three screens: 1,366 × 768, 1,200 × 720 and 390 × 844 pixels. They all work.
 
 1. Arriving on the home page.
 2. Opening an RGESN factsheet from the menu, and switching from one tab to another.
@@ -111,10 +111,10 @@ Weight of the French pages, with the cache disabled and the page fully scrolled,
 | Page | Requests | Weight transferred |
 |---|---:|---:|
 | Home | 7 | 47 KB |
-| Documentation contents | 7 | 62 KB |
-| Factsheet [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 74 KB |
-| Case studies | 7 | 71 KB |
-| Other frameworks | 7 | 73 KB |
+| Documentation contents | 7 | 63 KB |
+| Factsheet [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 75 KB |
+| Case studies | 7 | 72 KB |
+| Other frameworks | 7 | 74 KB |
 
 On a factsheet, this weight breaks down into 21 KB of HTML, 15 KB of CSS, 24 KB of JavaScript (Bootstrap 19 KB, theme 5 KB) and 12.8 KB for the icon font. The first input in the search field also downloads the FlexSearch library and the search index: 392 KB compressed, around 1.2 MB once decompressed (423 KB and 1.3 MB in French).
 
@@ -125,14 +125,14 @@ On a factsheet, this weight breaks down into 21 KB of HTML, 15 KB of CSS, 24 KB 
 Detailed on the [Environmental footprint of the site](../empreinte-environnementale/) page, assessed on 1 November 2026 and updated on 29 December 2026:
 
 - **Footprint**: reading a factsheet emits 1.6 to 1.8 g CO2e, more than 95% of it from the manufacture of the reader's device; 16 to 18 kg CO2e per year for an assumed 10,000 reads.
-- **Goals**: 1.8 g CO2e at most per read until 2030; −50% per publication by October 2027. The first was raised by 13% on 26 December 2026, because the factsheets have become longer. The footprint of a publication has not fallen yet ([details](../empreinte-environnementale/#objectifs)).
+- **Goals**: 1.8 g CO2e at most per read until 2030; −50% per publication by October 2027. The first was raised by 13% on 26 December 2026, because the factsheets have become longer. The footprint of a publication has hardly fallen ([details](../empreinte-environnementale/#objectifs)).
 - **Budget per page**, checked on each publication: 100 KB transferred, 10 requests and 1,500 DOM elements at most.
 
 ---
 
 ## Maintenance and end of life {id="maintenance-et-fin-de-vie"}
 
-Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 26 December 2026. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
+Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 29 December 2026. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
 
 | Item | Usage status | Maintenance |
 |---|---|---|
@@ -181,11 +181,11 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 
 | Criterion | Status | Justification |
 |---|---|---|
-| [2.1](../../rgesn/specifications/2-1_profils-materiels/) Hardware profiles | Validated | Minimum profile established by analysing the code served: any device with Chrome or Edge 88 (January 2021), Firefox 89 (June 2021) or Safari 15 (September 2021), versions required by the CSS property `aspect-ratio`. Search works from Chrome 85, Firefox 79 and Safari 14 (2020), because of the `??=` operator. On iPhone, Safari 15 is available from the iPhone 6s (2015). No change is planned. |
+| [2.1](../../rgesn/specifications/2-1_profils-materiels/) Hardware profiles | Validated | Minimum profile established by analysing the code served: any device with Chrome or Edge 88 (January 2021), Firefox 89 (June 2021) or Safari 15.4 (March 2022), versions required by the CSS property `aspect-ratio` and, for Safari, by `:focus-visible`, which shows the element selected with the keyboard. Search works from Chrome 85, Firefox 79 and Safari 14 (2020), because of the `??=` operator. On iPhone, Safari 15.4 is available from the iPhone 6s (2015). No change is planned. |
 | [2.2](../../rgesn/specifications/2-2_anciens-terminaux/) Older device models | Validated | Tested on 31 October 2026 on a desktop computer with an Intel Core i5 760 processor (2010), running Linux Mint 22.3 with Firefox 158: the essential user journeys work. |
-| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Low-speed or offline connection | Validated | Measured on 26 December 2026 on the live site, in French, with the speed limited in Chromium. At 512 kbit/s (100 ms latency), a factsheet is displayed in 0.8 s, and search gives its results 7.1 s after being opened. At 400 kbit/s (400 ms latency), 1.3 s and 9.3 s. Minimum speed tested: 400 kbit/s. |
+| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Low-speed or offline connection | Validated | Measured on 29 December 2026 on the live site, in French, with the speed limited in Chromium. At 512 kbit/s (100 ms latency), a factsheet is displayed in 0.8 s, and search gives its results 7.3 s after being opened. At 400 kbit/s (400 ms latency), 1.3 s and 9.5 s. Minimum speed tested: 400 kbit/s. |
 | [2.4](../../rgesn/specifications/2-4_anciennes-versions-os/) Older OS and browser versions | Validated | Tested on 31 October 2026 on Chrome 120 (December 2023) and Firefox 115 ESR (July 2023), in versions without automatic updates: the essential user journeys work. Safari has not been tested yet. The minimum versions of criterion 2.1 are still estimated by analysing the code. |
-| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Display devices | Validated | Tested on 26 December 2026 on the site's 552 pages, in French, English, Spanish and German, at widths of 1,200, 768 and 390 pixels: no page overflows, as wide tables scroll within their own frame. The side menu is opened with a button and its sections are links: it can be used with a keyboard as well as with a mouse or finger. |
+| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Display devices | Validated | Tested on 29 December 2026 on the site's 552 pages, in French, English, Spanish and German, at widths of 1,200, 768 and 390 pixels: no page overflows, as wide tables scroll within their own frame. The side menu is opened with a button and its sections are links: it can be used with a keyboard as well as with a mouse or finger. |
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Design and code review | Validated | Design review: the [consequence tree](../revue-conception/) of each feature, according to level 1 of ADEME's Empreinte Projet method (31 October 2026). Code review: the maintainer reviews each commit, whether code or content, and each external contribution before merging it, according to the points described on the [Contribute](../contribuer/) page. |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Maintenance and decommissioning | Validated | Inventory and strategy in the [Maintenance and end of life](#maintenance-et-fin-de-vie) section: reviewed every year in October, with an automatic reminder; five unused items removed on 31 October 2026; at end of life, repository archived and site unpublished 12 months later. |
 | [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Suppliers and environmental impacts | Not validated | The only supplier, GitHub (hosting and continuous integration), was chosen without any documented environmental criterion. |
@@ -216,7 +216,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | [4.2](../../rgesn/ux-ui/4-2_defilement-infini/) No infinite scroll | Validated | Each page is displayed in full; search limits its results to 10. |
 | [4.3](../../rgesn/ux-ui/4-3_parcours-navigation/) Optimised clickstream | Not validated | The site does not measure its audience, by choice (criterion 1.6). Its user journeys will be tested with participants in the training courses led by the maintainer, according to the [protocol](../revue-conception/#tests-utilisateurs) in the design review, and these tests will provide the usage statistics. The technical indicators for the user journeys are in place: budget checked on each publication, display time at low speed (criterion 2.3). The criterion will be validated after the first test campaign. |
 | [4.4](../../rgesn/ux-ui/4-4_activation-service-tiers/) User's choice to enable a third-party service | Validated | No third-party service is loaded without an action by the user: since 31 October 2026, the Ecoindex badge on the home page has been replaced with a simple link to the result. |
-| [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Native functional components | Validated | Links, lists, tables and headings are in native HTML. Two components rely on JavaScript, for lack of a native equivalent: the factsheet tabs (Bootstrap) and search (FlexSearch). |
+| [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Native functional components | Validated | Links, buttons, lists, tables and headings are in native HTML. The following rely on JavaScript: search (FlexSearch) and, with Bootstrap, the factsheet tabs, the search panel, the language menu and the page contents menu on small screens. The native `popover` attribute could replace these two menus, but the browsers in the minimum profile (criterion 2.1) do not support it. |
 | [4.6](../../rgesn/ux-ui/4-6_contenu-porteur-information/) Informative video, audio and animated content | Validated | No decorative video, sound or animation. |
 | [4.7](../../rgesn/ux-ui/4-7_choix-sobre-format/) Choice of the leanest format | Validated | Text content, with no video, sound or animation. |
 | [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Limiting downloaded fonts | Validated | Only one font downloaded, the icon font (12.8 KB). The text uses system fonts. |
@@ -235,7 +235,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | Criterion | Status | Justification |
 |---|---|---|
 | [5.1](../../rgesn/contenus/5-1_format-images/) File format suited to each image | Validated | The only raster image displayed, the home page illustration, is in WebP. The tab icon exists as an SVG, with PNG and ICO versions for old browsers. |
-| [5.2](../../rgesn/contenus/5-2_compression-images/) Compression level suited to each image | Validated | The home page illustration is converted to WebP, at quality 85, in four widths: from 12 KB (480 pixels) to 42 KB (1,280 pixels). |
+| [5.2](../../rgesn/contenus/5-2_compression-images/) Compression level suited to each image | Validated | The home page illustration is converted to WebP, at quality 85, in four widths: from 12 KB (480 pixels) to 41 KB (1,280 pixels). |
 | [5.3](../../rgesn/contenus/5-3_definition-videos/) Video definition suited to the content and the device | Not applicable | No video. |
 | [5.4](../../rgesn/contenus/5-4_compression-videos/) Efficient and suitable video compression | Not applicable | No video. |
 | [5.5](../../rgesn/contenus/5-5_ecoute-seule/) “Audio-only” mode for videos | Not applicable | No video. |
@@ -252,7 +252,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Maximum weight and request limit per screen | Validated | Budget per page, detailed on the [Environmental footprint of the site](../empreinte-environnementale/#budget-par-page) page: 100 KB transferred, 10 requests and 1,500 elements at most, when the page loads, not including search. All the pages meet it: 78 KB, 7 requests and 1,178 elements at most. It is checked on each publication: if a page exceeds it, the site is not put online. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) User-side caching | Validated | On the second visit to a factsheet, the 7 files come from the cache. GitHub Pages sets the cache duration at 10 minutes (`max-age=600`) for all files, with no possible adjustment. Beyond that, the browser revalidates each file, without downloading it again (304 response). The CSS and JavaScript files have a name that changes with their content: they could be kept for much longer. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression of transferred resources | Validated | All text files arrive compressed with gzip. GitHub Pages does not offer Brotli. |
-| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Image dimensions suited to the display | Validated | The home page illustration exists in four widths, from 480 to 1,280 pixels, and the `sizes` attribute states its displayed width at each screen size. Checked in Chromium at widths from 360 to 1,920 pixels: at densities 1 and 2, the browser loads a version at most 1.5 times wider than the display. On a computer with density 1, it weighs 17.6 KB instead of 45 KB. |
+| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Image dimensions suited to the display | Validated | The home page illustration exists in four widths, from 480 to 1,280 pixels, and the `sizes` attribute states its displayed width at each screen size. Checked in Chromium at widths from 360 to 1,920 pixels: at densities 1 and 2, the browser loads a version at most 1.5 times wider than the display. On a computer with density 1, it weighs 17.4 KB instead of 45 KB. |
 | [6.5](../../rgesn/frontend/6-5_chargement-ressources/) Loading only useful resources | Validated | Since 31 October 2026, each resource loaded is used on the page: the search library and its index are only downloaded when typing starts, the home page no longer loads Bootstrap's JavaScript, the CSS is reduced to the rules used and the icon font to the icons used. Only Bootstrap's tooltip module remains unused, in a file that is otherwise used (criterion 2.9). |
 | [6.6](../../rgesn/frontend/6-6_capteurs-terminaux/) Use of sensors limited to the needs of the service | Not applicable | No sensor. |
 | [6.7](../../rgesn/frontend/6-7_domaine-unique/) Static resources on a single domain | Validated | All the site's resources come from its own domain, over HTTP/2. |
@@ -281,7 +281,7 @@ The site is hosted by GitHub Pages and served by the Fastly CDN. No information 
 | [8.3](../../rgesn/hebergement/8-3_pue/) Hosting PUE | Not validated | Information not found for GitHub Pages. |
 | [8.4](../../rgesn/hebergement/8-4_wue/) Hosting WUE | Not validated | Information not found for GitHub Pages. |
 | [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Electricity from renewable sources | Not validated | Information not found for GitHub Pages. |
-| [8.6](../../rgesn/hebergement/8-6_localisation/) Hosting location | Not validated | The site's address is registered by GitHub in the United States. The pages are served by a Fastly cache in Paris, but the location of the origin servers is not published. |
+| [8.6](../../rgesn/hebergement/8-6_localisation/) Hosting location | Not validated | The site's address is registered by GitHub in the United States. The pages are served by a Fastly cache in Paris, but the location of the origin servers is not published. A response header mentions a Swiss region (`switzerlandnorth`), but GitHub does not document its role. |
 | [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Management of the heat produced by servers | Not validated | Information not found for GitHub Pages. |
 | [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Hot and cold data hosted separately | Not applicable | The built site weighs 45 MB, far below the 10 TB threshold. |
 | [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Data duplication according to need | Not validated | No service level defined: redundancy is GitHub's. The site can be rebuilt at any time from its repository. |

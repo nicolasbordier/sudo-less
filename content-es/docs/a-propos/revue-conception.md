@@ -77,7 +77,7 @@ Sin sudo-less, un equipo que aplica el RGESN parte del PDF del marco (131 págin
 - **Consecuencias directas**
   - La ilustración pesaba 45 KB, con 1600 píxeles de ancho para los 522 que se mostraban en un ordenador.
   - El distintivo Ecoindex se cargaba desde un servicio de terceros sin IPv6, al que transmitía la dirección IP de cada visitante.
-- **Decisión**: aligerar, lo que se hizo el 31 de octubre de 2026. El distintivo se sustituye por un simple enlace al resultado, y la ilustración se ofrece en cuatro anchuras: el navegador carga entre 12 y 42 KB según la pantalla, 18 KB en un ordenador habitual.
+- **Decisión**: aligerar, lo que se hizo el 31 de octubre de 2026. El distintivo se sustituye por un simple enlace al resultado, y la ilustración se ofrece en cuatro anchuras: el navegador carga entre 12 y 41 KB según la pantalla, 18 KB en un ordenador habitual.
 
 ### 6. Modo oscuro {id="6-mode-sombre"}
 
@@ -121,7 +121,7 @@ Escrita el 1 de noviembre de 2026, después de la puesta en línea del sitio en 
 | Fuente de iconos Material Symbols | Iconos SVG integrados en cada página | Se mantiene, reducida a los iconos utilizados: 12,8 KB, guardados en caché por el navegador. Unos SVG integrados añadirían elementos al DOM de cada página, el punto del sitio más cercano a su presupuesto. |
 | Fuentes del texto | Fuente web | Fuentes del sistema: no se descarga ninguna fuente de texto. |
 | Alojamiento en GitHub Pages, con la CDN Fastly; compilación en GitHub Actions | Proveedor de alojamiento que publique sus indicadores ambientales; servidor alojado por la persona que mantiene el sitio | Se mantienen por ahora, pero se eligieron sin un criterio ambiental documentado (criterios [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) y [2.10](../../rgesn/specifications/2-10_services-tiers/) no validados): pendiente de comparar (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)). |
-| Controles en la compilación: Dart Sass, scripts Python, Chromium para comprobar el presupuesto de cada página | No comprobar el presupuesto | Se mantienen. La comprobación del presupuesto es la etapa más larga de la publicación, 152 s de 207: reducirla es el objetivo fijado por publicación en la página [Huella ambiental](../empreinte-environnementale/#objectifs). Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas, y solo las páginas de inicio se miden con los dos tamaños de pantalla. |
+| Controles en la compilación: Dart Sass, scripts Python, Chromium para comprobar el presupuesto de cada página | No comprobar el presupuesto | Se mantienen. La comprobación del presupuesto es la etapa más larga de la publicación, 143 s de 193 de media: reducirla es el objetivo fijado por publicación en la página [Huella ambiental](../empreinte-environnementale/#objectifs). Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas, y solo las páginas de inicio se miden con los dos tamaños de pantalla. |
 
 El sitio no se basa en ningún componente especialmente voraz en energía: ni aprendizaje automático, ni cadena de bloques, ni realidad virtual o aumentada.
 

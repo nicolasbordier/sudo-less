@@ -34,11 +34,11 @@ Le site ne mesure pas son audience (critère 1.6) : la projection prend pour hyp
 
 | Par an | Gaz à effet de serre | Énergie primaire | Ressources abiotiques | Eau, électricité seule |
 |---|---:|---:|---:|---:|
-| 10 000 lectures, toutes sur ordinateur portable | 18 kg CO2e | 389 MJ | 826 mg Sb éq. | 13 L |
+| 10 000 lectures, toutes sur ordinateur portable | 18 kg CO2e | 390 MJ | 827 mg Sb éq. | 13 L |
 | 10 000 lectures, toutes sur smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb éq. | 1,9 L |
-| Construction et publication du site : 151 publications en 12 mois, depuis le 1er juillet 2026 | 0,026 kg CO2e | 0,7 MJ | 0,11 mg Sb éq. | Non évaluée |
+| Construction et publication du site : 153 publications en 12 mois, depuis le 1er juillet 2026 | 0,027 kg CO2e | 0,7 MJ | 0,12 mg Sb éq. | Non évaluée |
 
-Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par an, environ 7 % de l'empreinte numérique annuelle d'un habitant en France (253 kg CO2e selon l'étude ADEME-Arcep). Les publications en représentent moins de 0,2 %. Une publication sur GitHub Actions dure 207 secondes et émet 0,31 g CO2e, 8,6 kJ et 1,4 µg Sb éq. La vérification du budget par page en occupe 152 secondes. Cette durée a été relevée le 29 décembre 2026, pour le site dans ses quatre langues (voir les [objectifs](#objectifs)).
+Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par an, environ 4 % de l'empreinte numérique annuelle d'un habitant en France (434 kg CO2e en 2022, selon la [mise à jour de l'étude ADEME-Arcep](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf) publiée en janvier 2025). Les publications en représentent moins de 0,2 %. Une publication sur GitHub Actions dure 193 secondes et émet 0,29 g CO2e, 8,0 kJ et 1,3 µg Sb éq. La vérification du budget par page en occupe 143 secondes. Ces valeurs, relevées le 29 décembre 2026, sont la moyenne des quatre publications du site dans ses quatre langues : elles ont duré de 182 à 207 secondes (voir les [objectifs](#objectifs)).
 
 ## Hypothèses
 
@@ -70,11 +70,11 @@ Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par a
 
 **L'objectif de lecture a été relevé le 26 décembre 2026.** Fixé en novembre, le premier plafond était de 6,7 minutes en moyenne. Il n'a pas été tenu : les contenus ajoutés en décembre, dont un onglet « Mise en œuvre » dans 66 fiches, ont porté la moyenne à 7,6 minutes, et l'empreinte d'une lecture a augmenté d'autant, de 13 %. Ces contenus aident à appliquer les critères : ils sont gardés, et le plafond passe à 7,6 minutes. La limite de 10 minutes par fiche ne change pas, et toutes les fiches la respectent.
 
-**L'empreinte d'une publication n'a pas encore baissé.** Avec l'hypothèse d'une machine chargée à moitié, elle est de 0,31 g CO2e, contre 0,37 g au départ. Mais les processeurs sont maintenant pleinement occupés pendant la vérification du budget : si l'on en tient compte, elle est de 0,37 g, comme au départ. Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages pendant cette vérification, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. Les traductions ont absorbé ce gain : le site compte environ quatre fois plus de pages qu'en novembre, et chacune est vérifiée. Avant les pages en allemand, une publication durait 161 secondes et émettait 0,28 g avec le même calcul. En local, sur 4 processeurs comme chez GitHub, les 552 pages des quatre langues prennent 141 secondes, contre environ 13 minutes l'une après l'autre aux deux tailles.
+**L'empreinte d'une publication n'a presque pas baissé.** Avec l'hypothèse d'une machine chargée à moitié, elle est de 0,29 g CO2e, contre 0,37 g au départ. Mais les processeurs sont maintenant pleinement occupés pendant la vérification du budget : si l'on en tient compte, elle est de 0,35 g, soit 6 % de moins qu'au départ. Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages pendant cette vérification, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. Les traductions ont absorbé l'essentiel du gain : le site compte environ quatre fois plus de pages qu'en novembre, et chacune est vérifiée. Avant les pages en allemand, une publication durait 161 secondes et émettait 0,28 g avec le même calcul. En local, sur 4 processeurs comme chez GitHub, les 552 pages des quatre langues prennent 141 secondes, contre environ 13 minutes l'une après l'autre aux deux tailles.
 
 Pour la lecture, l'objectif est une limitation, pas une réduction. Une baisse de 6 % par an, alignée sur l'ITU-T L.1470, obligerait à raccourcir les fiches chaque année : la fabrication du terminal fait plus de 90 % de l'empreinte et ne dépend pas du site. Le site agit pourtant sur elle en restant utilisable sur des appareils anciens (critères 2.2 et 2.4), ce qui allonge leur durée de vie ; ce calcul ne mesure pas cet effet.
 
-L'évaluation est refaite chaque année en octobre, avec la déclaration d'écoconception : le script donne les nouvelles valeurs, le temps de lecture moyen, la durée d'une publication et l'empreinte par minute affichée sous le titre des fiches.
+L'évaluation est refaite chaque année en octobre, avec la déclaration d'écoconception : le script donne les nouvelles valeurs, le temps de lecture moyen, la durée moyenne des dernières publications et l'empreinte par minute affichée sous le titre des fiches.
 
 ## Budget par page
 

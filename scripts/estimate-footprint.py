@@ -47,6 +47,11 @@ SERVER_GBITS = 1
 # Construction : runner GitHub pour dépôt public (4 vCPU, 16 Go), chargé à moitié
 RUNNER = {"provider": "azure", "instance_type": "d4ads_v5",
           "usage": {"usage_location": "USA", "time_workload": 50}}
+# Durée d'une publication : moyenne des dernières réussies, car elle varie d'une machine GitHub à
+# l'autre (de 182 à 207 s en décembre 2026, pour le même site)
+RECENT_RUNS = 4
+# Étape de vérification du budget par page, qui occupe tous les processeurs
+BUDGET_STEP = "Check page budget"
 # Audience : hypothèse, faute de mesure (critère 1.6)
 READINGS_PER_YEAR = 10_000
 READING_TIME = re.compile(r"Temps de lecture : environ (\d+) minute")
@@ -102,8 +107,11 @@ def elapsed(start, end):
 
 
 def job_seconds(run):
+    """Durée des tâches d'une publication, puis celle de la seule vérification du budget."""
     jobs = get(f"{GITHUB}/runs/{run['id']}/jobs")["jobs"]
-    return sum(elapsed(j["started_at"], j["completed_at"]) for j in jobs)
+    budget = [s for j in jobs for s in j["steps"] if s["name"].startswith(BUDGET_STEP) and s["completed_at"]]
+    return (sum(elapsed(j["started_at"], j["completed_at"]) for j in jobs),
+            sum(elapsed(s["started_at"], s["completed_at"]) for s in budget))
 
 
 def publications():
@@ -121,10 +129,9 @@ def publications():
     altered = [r for r, d in zip(runs, durations) if d > 3600]
     seconds = sum(d for d in durations if d <= 3600)
     if altered:
-        seconds += len(altered) * statistics.mean(map(job_seconds, altered[::math.ceil(len(altered) / 10)]))
-    latest = next(r for r in runs if r["conclusion"] == "success")
-    last = job_seconds(latest)
-    return len(runs), seconds, last, latest["created_at"][:10]
+        seconds += len(altered) * statistics.mean(job_seconds(r)[0] for r in altered[::math.ceil(len(altered) / 10)])
+    recent = [r for r in runs if r["conclusion"] == "success"][:RECENT_RUNS]
+    return len(runs), seconds, [job_seconds(r) for r in recent], recent[0]["created_at"][:10]
 
 
 def header():
@@ -160,8 +167,17 @@ def main(root):
                       f"usage {impacts['use']['gwp'] / gwp:.1%}, réseau {impacts['network']['gwp'] / gwp:.2%}")
     server, _ = boavizta("server/", PAGE_GO * 8 / SERVER_GBITS / 3600, SERVER)
     show("Hébergement, borne haute", server)
-    count, seconds, last, date = publications()
-    show(f"Publication du {date} ({last:.0f} s)", boavizta("cloud/instance", last / 3600, RUNNER)[0])
+    count, seconds, recent, date = publications()
+    durations, budgets = zip(*recent)
+    average, budget = statistics.mean(durations), statistics.mean(budgets)
+    show(f"Publication ({average:.0f} s)", boavizta("cloud/instance", average / 3600, RUNNER)[0])
+    full = {**RUNNER, "usage": {**RUNNER["usage"], "time_workload": 100}}
+    parts = [boavizta("cloud/instance", (average - budget) / 3600, RUNNER)[0],
+             boavizta("cloud/instance", budget / 3600, full)[0]]
+    show("Publication, processeurs à 100 % pendant la vérification du budget",
+         {f"{phase}{i}": values for i, part in enumerate(parts) for phase, values in part.items()})
+    print(f"\nPublications : moyenne des {len(recent)} dernières, jusqu'au {date} : {average:.0f} s "
+          f"(de {min(durations):.0f} à {max(durations):.0f} s), dont {budget:.0f} s de vérification du budget")
     print("\nRépartition des GES d'une lecture :\n" + "\n".join(shares))
     per_minute = statistics.mean(total(i, "gwp") for i in readings.values()) / minutes * 1e3
     print(f"Sous le titre des fiches (params.footprint.gco2ePerMinute) : {per_minute:.2f} g CO2e par minute")

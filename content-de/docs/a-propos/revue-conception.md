@@ -75,7 +75,7 @@ Ohne sudo-less geht ein Team, das das RGESN anwendet, von der PDF-Datei des Refe
 - **Direkte Folgen**
   - Die Illustration wog 45 KB, mit einer Breite von 1600 Pixeln bei 522 auf einem Computer angezeigten.
   - Das Ecoindex-Abzeichen wurde von einem Drittanbieterdienst ohne IPv6 geladen, dem es die IP-Adresse aller Besuchenden übermittelte.
-- **Entscheidung**: verkleinern, was am 31. Oktober 2026 geschah. Das Abzeichen ist durch einen einfachen Link zum Ergebnis ersetzt, und die Illustration wird in vier Breiten angeboten: Der Browser lädt je nach Bildschirm 12 bis 42 KB, 18 KB auf einem gängigen Computer.
+- **Entscheidung**: verkleinern, was am 31. Oktober 2026 geschah. Das Abzeichen ist durch einen einfachen Link zum Ergebnis ersetzt, und die Illustration wird in vier Breiten angeboten: Der Browser lädt je nach Bildschirm 12 bis 41 KB, 18 KB auf einem gängigen Computer.
 
 ### 6. Dunkelmodus {id="6-mode-sombre"}
 
@@ -119,7 +119,7 @@ Verfasst am 1. November 2026, nach der Onlinestellung der Website im Juli 2026: 
 | Icon-Schrift Material Symbols | In jede Seite eingebettete SVG-Icons | Behalten, auf die verwendeten Icons beschränkt: 12,8 KB, vom Browser in den Cache gelegt. Eingebettete SVGs würden dem DOM jeder Seite Elemente hinzufügen, dem Punkt, an dem die Website ihrem Budget am nächsten kommt. |
 | Textschriften | Webschrift | Systemschriften: Es wird keine Textschrift heruntergeladen. |
 | Hosting mit GitHub Pages und dem CDN Fastly; Build auf GitHub Actions | Hosting-Anbieter, der seine Umweltkennzahlen veröffentlicht; selbst gehosteter Server | Vorerst behalten, aber ohne dokumentiertes Umweltkriterium gewählt (Kriterien [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) und [2.10](../../rgesn/specifications/2-10_services-tiers/) nicht erfüllt): zu vergleichen (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)). |
-| Kontrollen beim Build: Dart Sass, Python-Skripte, Chromium zur Prüfung des Budgets jeder Seite | Das Budget nicht prüfen | Behalten. Die Budgetprüfung ist der längste Schritt der Veröffentlichung, 152 von 207 s: Sie zu verkürzen, ist das Ziel pro Veröffentlichung auf der Seite [Ökologischer Fußabdruck](../empreinte-environnementale/#objectifs). Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten, und nur die Startseiten werden in beiden Bildschirmgrößen gemessen. |
+| Kontrollen beim Build: Dart Sass, Python-Skripte, Chromium zur Prüfung des Budgets jeder Seite | Das Budget nicht prüfen | Behalten. Die Budgetprüfung ist der längste Schritt der Veröffentlichung, im Durchschnitt 143 von 193 s: Sie zu verkürzen, ist das Ziel pro Veröffentlichung auf der Seite [Ökologischer Fußabdruck](../empreinte-environnementale/#objectifs). Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten, und nur die Startseiten werden in beiden Bildschirmgrößen gemessen. |
 
 Die Website stützt sich auf keinen besonders energieintensiven Baustein: weder maschinelles Lernen noch Blockchain, virtuelle oder erweiterte Realität.
 

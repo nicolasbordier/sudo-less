@@ -74,7 +74,7 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 - **Conséquences directes**
   - L'illustration pesait 45 Ko, en 1 600 pixels de large pour 522 affichés sur un ordinateur.
   - Le badge Ecoindex se chargeait depuis un service tiers sans IPv6, à qui il transmettait l'adresse IP de chaque visiteur.
-- **Décision** : alléger, ce qui a été fait le 31 octobre 2026. Le badge est remplacé par un simple lien vers le résultat, et l'illustration est proposée en quatre largeurs : le navigateur charge de 12 à 42 Ko selon l'écran, 18 Ko sur un ordinateur courant.
+- **Décision** : alléger, ce qui a été fait le 31 octobre 2026. Le badge est remplacé par un simple lien vers le résultat, et l'illustration est proposée en quatre largeurs : le navigateur charge de 12 à 41 Ko selon l'écran, 18 Ko sur un ordinateur courant.
 
 ### 6. Mode sombre
 
@@ -118,7 +118,7 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 | Police d'icônes Material Symbols | Icônes SVG intégrées dans chaque page | Gardée, réduite aux icônes utilisées : 12,8 Ko, mis en cache par le navigateur. Des SVG intégrés ajouteraient des éléments au DOM de chaque page, le point du site le plus proche de son budget. |
 | Polices du texte | Police web | Polices du système : aucune police de texte n'est téléchargée. |
 | Hébergement GitHub Pages, avec le CDN Fastly ; construction sur GitHub Actions | Hébergeur qui publie ses indicateurs environnementaux ; serveur hébergé par le mainteneur | Gardés pour l'instant, mais choisis sans critère environnemental documenté (critères [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) et [2.10](../../rgesn/specifications/2-10_services-tiers/) non validés) : à comparer (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)). |
-| Contrôles à la construction : Dart Sass, scripts Python, Chromium pour vérifier le budget de chaque page | Ne pas vérifier le budget | Gardés. La vérification du budget est l'étape la plus longue de la publication, 152 s sur 207 : la réduire est l'objectif fixé par publication dans la page [Empreinte environnementale](../empreinte-environnementale/#objectifs). Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. |
+| Contrôles à la construction : Dart Sass, scripts Python, Chromium pour vérifier le budget de chaque page | Ne pas vérifier le budget | Gardés. La vérification du budget est l'étape la plus longue de la publication, 143 s sur 193 en moyenne : la réduire est l'objectif fixé par publication dans la page [Empreinte environnementale](../empreinte-environnementale/#objectifs). Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages, et seules les pages d'accueil sont mesurées aux deux tailles d'écran. |
 
 Le site ne repose sur aucune brique particulièrement énergivore : ni apprentissage automatique, ni chaîne de blocs, ni réalité virtuelle ou augmentée.
 

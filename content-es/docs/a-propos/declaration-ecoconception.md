@@ -99,7 +99,7 @@ Los equipos que empiezan en el ecodiseño no saben por dónde comenzar. Los marc
 
 ## Recorridos críticos y unidades funcionales evaluados {id="chemins-critiques-et-unités-fonctionnelles-évalués"}
 
-El 26 de diciembre de 2026 se probaron cuatro recorridos en Chromium 159, en francés, inglés, español y alemán, en tres pantallas: 1366 × 768, 1200 × 720 y 390 × 844 píxeles. Todos funcionan.
+El 29 de diciembre de 2026 se probaron cuatro recorridos en Chromium 159, en francés, inglés, español y alemán, en tres pantallas: 1366 × 768, 1200 × 720 y 390 × 844 píxeles. Todos funcionan.
 
 1. Llegar a la página de inicio.
 2. Abrir una ficha del RGESN desde el menú y pasar de una pestaña a otra.
@@ -111,10 +111,10 @@ Peso de las páginas en francés, con la caché desactivada y la página desplaz
 | Página | Peticiones | Peso transferido |
 |---|---:|---:|
 | Inicio | 7 | 47 KB |
-| Índice de la documentación | 7 | 62 KB |
-| Ficha [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 74 KB |
-| Casos prácticos | 7 | 71 KB |
-| Otros marcos de referencia | 7 | 73 KB |
+| Índice de la documentación | 7 | 63 KB |
+| Ficha [6.5](../../rgesn/frontend/6-5_chargement-ressources/) | 7 | 75 KB |
+| Casos prácticos | 7 | 72 KB |
+| Otros marcos de referencia | 7 | 74 KB |
 
 En una ficha, este peso se reparte en 21 KB de HTML, 15 KB de CSS, 24 KB de JavaScript (Bootstrap 19 KB, tema 5 KB) y 12,8 KB para la fuente de iconos. Al empezar a escribir en la búsqueda se descargan además la biblioteca FlexSearch y el índice de búsqueda: 418 KB comprimidos, unos 1,3 MB una vez descomprimidos (423 KB y 1,3 MB en francés).
 
@@ -125,14 +125,14 @@ En una ficha, este peso se reparte en 21 KB de HTML, 15 KB de CSS, 24 KB de J
 Se detallan en la página [Huella ambiental del sitio](../empreinte-environnementale/), evaluada el 1 de noviembre de 2026 y actualizada el 29 de diciembre de 2026:
 
 - **Huella**: leer una ficha emite entre 1,6 y 1,8 g CO2e, más del 95 % por la fabricación del dispositivo del lector; entre 16 y 18 kg CO2e al año para una hipótesis de 10 000 lecturas.
-- **Objetivos**: 1,8 g CO2e como máximo por lectura hasta 2030; −50 % por publicación de aquí a octubre de 2027. El primero se elevó un 13 % el 26 de diciembre de 2026, porque las fichas se han alargado. La huella de una publicación aún no ha bajado ([detalle](../empreinte-environnementale/#objectifs)).
+- **Objetivos**: 1,8 g CO2e como máximo por lectura hasta 2030; −50 % por publicación de aquí a octubre de 2027. El primero se elevó un 13 % el 26 de diciembre de 2026, porque las fichas se han alargado. La huella de una publicación apenas ha bajado ([detalle](../empreinte-environnementale/#objectifs)).
 - **Presupuesto por página**, comprobado en cada publicación: 100 KB transferidos, 10 peticiones y 1500 elementos del DOM como máximo.
 
 ---
 
 ## Mantenimiento y fin de vida {id="maintenance-et-fin-de-vie"}
 
-Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los entornos del sitio; contenidos y scripts actualizados el 26 de diciembre de 2026. Se revisa cada año en octubre, con esta declaración; la compilación del sitio avisa si esta página lleva 12 meses sin actualizarse.
+Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los entornos del sitio; contenidos y scripts actualizados el 29 de diciembre de 2026. Se revisa cada año en octubre, con esta declaración; la compilación del sitio avisa si esta página lleva 12 meses sin actualizarse.
 
 | Elemento | Estado de uso | Mantenimiento |
 |---|---|---|
@@ -181,11 +181,11 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 
 | Criterio | Estado | Justificación |
 |---|---|---|
-| [2.1](../../rgesn/specifications/2-1_profils-materiels/) Perfiles de equipos | Validado | Perfil mínimo establecido mediante el análisis del código servido: cualquier dispositivo equipado con Chrome o Edge 88 (enero de 2021), Firefox 89 (junio de 2021) o Safari 15 (septiembre de 2021), versiones que impone la propiedad CSS `aspect-ratio`. La búsqueda funciona desde Chrome 85, Firefox 79 y Safari 14 (2020), debido al operador `??=`. En iPhone, Safari 15 está disponible desde el iPhone 6s (2015). No se prevé ninguna evolución. |
+| [2.1](../../rgesn/specifications/2-1_profils-materiels/) Perfiles de equipos | Validado | Perfil mínimo establecido mediante el análisis del código servido: cualquier dispositivo equipado con Chrome o Edge 88 (enero de 2021), Firefox 89 (junio de 2021) o Safari 15.4 (marzo de 2022), versiones que imponen la propiedad CSS `aspect-ratio` y, en Safari, `:focus-visible`, que muestra el elemento seleccionado con el teclado. La búsqueda funciona desde Chrome 85, Firefox 79 y Safari 14 (2020), debido al operador `??=`. En iPhone, Safari 15.4 está disponible desde el iPhone 6s (2015). No se prevé ninguna evolución. |
 | [2.2](../../rgesn/specifications/2-2_anciens-terminaux/) Dispositivos antiguos | Validado | Probado el 31 de octubre de 2026 en un ordenador de sobremesa con un procesador Intel Core i5760 (2010), con Linux Mint 22.3 y Firefox 158: los recorridos esenciales funcionan. |
-| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Conexión de baja velocidad | Validado | Medido el 26 de diciembre de 2026 en el sitio en línea, en francés, con una velocidad limitada en Chromium. A 512 kbit/s (latencia de 100 ms), una ficha se muestra en 0,8 s y la búsqueda da sus resultados 7,1 s después de abrirse. A 400 kbit/s (latencia de 400 ms), 1,3 s y 9,3 s. Velocidad mínima probada: 400 kbit/s. |
+| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Conexión de baja velocidad | Validado | Medido el 29 de diciembre de 2026 en el sitio en línea, en francés, con una velocidad limitada en Chromium. A 512 kbit/s (latencia de 100 ms), una ficha se muestra en 0,8 s y la búsqueda da sus resultados 7,3 s después de abrirse. A 400 kbit/s (latencia de 400 ms), 1,3 s y 9,5 s. Velocidad mínima probada: 400 kbit/s. |
 | [2.4](../../rgesn/specifications/2-4_anciennes-versions-os/) Versiones antiguas de sistemas operativos y navegadores | Validado | Probado el 31 de octubre de 2026 en Chrome 120 (diciembre de 2023) y Firefox 115 ESR (julio de 2023), en versiones sin actualización automática: los recorridos esenciales funcionan. Safari aún no se ha probado. Las versiones mínimas del criterio 2.1 siguen siendo una estimación basada en el análisis del código. |
-| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Dispositivos de visualización | Validado | Probado el 26 de diciembre de 2026 en las 552 páginas del sitio, en francés, inglés, español y alemán, con 1200, 768 y 390 píxeles de ancho: ninguna página se desborda, ya que las tablas anchas se desplazan dentro de su propio marco. El menú lateral se abre con un botón y sus secciones son enlaces: se utiliza tanto con el teclado como con el ratón o el dedo. |
+| [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Dispositivos de visualización | Validado | Probado el 29 de diciembre de 2026 en las 552 páginas del sitio, en francés, inglés, español y alemán, con 1200, 768 y 390 píxeles de ancho: ninguna página se desborda, ya que las tablas anchas se desplazan dentro de su propio marco. El menú lateral se abre con un botón y sus secciones son enlaces: se utiliza tanto con el teclado como con el ratón o el dedo. |
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Revisión de diseño y de código | Validado | Revisión de diseño: el [árbol de consecuencias](../revue-conception/) de cada funcionalidad, según el nivel 1 del método Empreinte Projet de la ADEME (31 de octubre de 2026). Revisión de código: la persona que mantiene el sitio revisa cada commit, de código o de contenido, y cada contribución externa antes de integrarla, según los puntos descritos en la página [Contribuir](../contribuer/). |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Mantenimiento y retirada del servicio | Validado | Inventario y estrategia en la sección [Mantenimiento y fin de vida](#maintenance-et-fin-de-vie): revisión cada año en octubre, con un recordatorio automático; cinco elementos no utilizados retirados el 31 de octubre de 2026; al final de la vida útil, repositorio archivado y sitio despublicado 12 meses después. |
 | [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Proveedores | No validado | El único proveedor, GitHub (alojamiento e integración continua), se eligió sin un criterio ambiental documentado. |
@@ -216,7 +216,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | [4.2](../../rgesn/ux-ui/4-2_defilement-infini/) Desplazamiento infinito | Validado | Cada página se muestra completa; la búsqueda limita sus resultados a 10. |
 | [4.3](../../rgesn/ux-ui/4-3_parcours-navigation/) Recorridos de navegación | No validado | El sitio no mide su audiencia, por decisión propia (criterio 1.6). Sus recorridos se probarán con participantes en las formaciones que imparte la persona que mantiene el sitio, según el [protocolo](../revue-conception/#tests-utilisateurs) de la revisión de diseño, y estas pruebas proporcionarán las estadísticas de uso. Los indicadores técnicos de los recorridos ya existen: presupuesto comprobado en cada publicación, tiempo de visualización con baja velocidad (criterio 2.3). El criterio se validará después de la primera campaña de pruebas. |
 | [4.4](../../rgesn/ux-ui/4-4_activation-service-tiers/) Activación de los servicios de terceros | Validado | Ningún servicio de terceros se carga sin una acción del usuario: desde el 31 de octubre de 2026, el distintivo Ecoindex de la página de inicio se sustituye por un simple enlace al resultado. |
-| [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Componentes nativos | Validado | Los enlaces, las listas, las tablas y los títulos son HTML nativo. Dos componentes se basan en JavaScript, a falta de un equivalente nativo: las pestañas de las fichas (Bootstrap) y la búsqueda (FlexSearch). |
+| [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Componentes nativos | Validado | Los enlaces, los botones, las listas, las tablas y los títulos son HTML nativo. Se basan en JavaScript la búsqueda (FlexSearch) y, con Bootstrap, las pestañas de las fichas, el panel de búsqueda, el menú de idiomas y el índice de la página en pantallas pequeñas. El atributo nativo `popover` podría sustituir a estos dos menús, pero los navegadores del perfil mínimo (criterio 2.1) no lo reconocen. |
 | [4.6](../../rgesn/ux-ui/4-6_contenu-porteur-information/) Contenido que aporta información | Validado | Sin vídeos, sonidos ni animaciones decorativas. |
 | [4.7](../../rgesn/ux-ui/4-7_choix-sobre-format/) Formato más sobrio | Validado | Contenido textual, sin vídeo, sonido ni animación. |
 | [4.8](../../rgesn/ux-ui/4-8_polices-caracteres/) Fuentes tipográficas | Validado | Una sola fuente descargada, la de los iconos (12,8 KB). El texto utiliza las fuentes del sistema. |
@@ -235,7 +235,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | Criterio | Estado | Justificación |
 |---|---|---|
 | [5.1](../../rgesn/contenus/5-1_format-images/) Formato de las imágenes | Validado | La única imagen de mapa de bits que se muestra, la ilustración de la página de inicio, está en WebP. El icono de la pestaña existe en SVG, con versiones PNG e ICO para los navegadores antiguos. |
-| [5.2](../../rgesn/contenus/5-2_compression-images/) Compresión de las imágenes | Validado | La ilustración de la página de inicio se convierte a WebP, con calidad 85, en cuatro anchuras: desde 12 KB (480 píxeles) hasta 42 KB (1280 píxeles). |
+| [5.2](../../rgesn/contenus/5-2_compression-images/) Compresión de las imágenes | Validado | La ilustración de la página de inicio se convierte a WebP, con calidad 85, en cuatro anchuras: desde 12 KB (480 píxeles) hasta 41 KB (1280 píxeles). |
 | [5.3](../../rgesn/contenus/5-3_definition-videos/) Definición de los vídeos | No aplicable | Ningún vídeo. |
 | [5.4](../../rgesn/contenus/5-4_compression-videos/) Compresión de los vídeos | No aplicable | Ningún vídeo. |
 | [5.5](../../rgesn/contenus/5-5_ecoute-seule/) Modo «solo audio» | No aplicable | Ningún vídeo. |
@@ -252,7 +252,7 @@ El código (MIT) y el contenido (CC BY-SA 4.0) siguen siendo así reutilizables,
 | [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Peso y peticiones por pantalla | Validado | Presupuesto por página, detallado en la página [Huella ambiental del sitio](../empreinte-environnementale/#budget-par-page): 100 KB transferidos, 10 peticiones y 1500 elementos como máximo, en la carga de la página, sin incluir la búsqueda. Todas las páginas lo respetan: 78 KB, 7 peticiones y 1178 elementos como máximo. Se comprueba en cada publicación: si una página lo supera, el sitio no se pone en línea. |
 | [6.2](../../rgesn/frontend/6-2_cache-navigateur/) Caché del navegador | Validado | En la segunda visita a una ficha, los 7 archivos proceden de la caché. GitHub Pages fija la duración de la caché en 10 minutos (`max-age=600`) para todos los archivos, sin posibilidad de ajuste. Pasado ese plazo, el navegador vuelve a validar cada archivo, sin descargarlo de nuevo (respuesta 304). Los CSS y JavaScript tienen un nombre que cambia con su contenido: podrían conservarse mucho más tiempo. |
 | [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compresión de los recursos | Validado | Todos los archivos de texto llegan comprimidos con gzip. GitHub Pages no ofrece Brotli. |
-| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensiones de las imágenes | Validado | La ilustración de la página de inicio existe en cuatro anchuras, desde 480 hasta 1280 píxeles, y el atributo `sizes` indica la anchura mostrada en cada tamaño de pantalla. Comprobado en Chromium desde 360 hasta 1920 píxeles de ancho: con densidades 1 y 2, el navegador carga una versión como máximo 1,5 veces más ancha que la visualización. En un ordenador con densidad 1, pesa 17,6 KB en lugar de 45 KB. |
+| [6.4](../../rgesn/frontend/6-4_dimensions-images/) Dimensiones de las imágenes | Validado | La ilustración de la página de inicio existe en cuatro anchuras, desde 480 hasta 1280 píxeles, y el atributo `sizes` indica la anchura mostrada en cada tamaño de pantalla. Comprobado en Chromium desde 360 hasta 1920 píxeles de ancho: con densidades 1 y 2, el navegador carga una versión como máximo 1,5 veces más ancha que la visualización. En un ordenador con densidad 1, pesa 17,4 KB en lugar de 45 KB. |
 | [6.5](../../rgesn/frontend/6-5_chargement-ressources/) Recursos útiles | Validado | Desde el 31 de octubre de 2026, cada recurso cargado sirve en la página: la biblioteca de búsqueda y su índice solo se descargan al empezar a escribir, la página de inicio ya no carga el JavaScript de Bootstrap, el CSS se reduce a las reglas utilizadas y la fuente de iconos, a los iconos utilizados. Solo el módulo de globos de ayuda de Bootstrap sigue sin utilizarse, en un archivo que por lo demás sí se utiliza (criterio 2.9). |
 | [6.6](../../rgesn/frontend/6-6_capteurs-terminaux/) Sensores | No aplicable | Ningún sensor. |
 | [6.7](../../rgesn/frontend/6-7_domaine-unique/) Recursos estáticos en un mismo dominio | Validado | Todos los recursos del sitio proceden de su propio dominio, en HTTP/2. |
@@ -281,7 +281,7 @@ El sitio está alojado en GitHub Pages y servido por la CDN Fastly. No se ha enc
 | [8.3](../../rgesn/hebergement/8-3_pue/) PUE | No validado | Información no encontrada para GitHub Pages. |
 | [8.4](../../rgesn/hebergement/8-4_wue/) WUE | No validado | Información no encontrada para GitHub Pages. |
 | [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Electricidad renovable | No validado | Información no encontrada para GitHub Pages. |
-| [8.6](../../rgesn/hebergement/8-6_localisation/) Localización | No validado | La dirección del sitio está registrada por GitHub en Estados Unidos. Las páginas se sirven desde una caché de Fastly en París, pero no se publica la ubicación de los servidores de origen. |
+| [8.6](../../rgesn/hebergement/8-6_localisation/) Localización | No validado | La dirección del sitio está registrada por GitHub en Estados Unidos. Las páginas se sirven desde una caché de Fastly en París, pero no se publica la ubicación de los servidores de origen. Una cabecera de las respuestas menciona una región suiza (`switzerlandnorth`), sin que GitHub documente su función. |
 | [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Calor residual | No validado | Información no encontrada para GitHub Pages. |
 | [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Datos calientes y fríos | No aplicable | El sitio compilado pesa 45 MB, lejos del umbral de 10 TB. |
 | [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Duplicación de los datos | No validado | Ningún nivel de servicio definido: la redundancia es la de GitHub. El sitio puede volver a compilarse en cualquier momento a partir de su repositorio. |

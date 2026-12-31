@@ -37,11 +37,11 @@ The site does not measure its audience (criterion 1.6): the projection assumes 1
 
 | Per year | Greenhouse gases | Primary energy | Abiotic resources | Water, electricity only |
 |---|---:|---:|---:|---:|
-| 10,000 reads, all on a laptop | 18 kg CO2e | 389 MJ | 826 mg Sb eq. | 13 L |
+| 10,000 reads, all on a laptop | 18 kg CO2e | 390 MJ | 827 mg Sb eq. | 13 L |
 | 10,000 reads, all on a smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb eq. | 1.9 L |
-| Building and publishing the site: 151 publications in 12 months, since 1 July 2026 | 0.026 kg CO2e | 0.7 MJ | 0.11 mg Sb eq. | Not assessed |
+| Building and publishing the site: 153 publications in 12 months, since 1 July 2026 | 0.027 kg CO2e | 0.7 MJ | 0.12 mg Sb eq. | Not assessed |
 
-Depending on the share of smartphones, the site would therefore emit 16 to 18 kg CO2e per year, around 7% of the annual digital footprint of a person living in France (253 kg CO2e according to the ADEME-Arcep study). Publications account for less than 0.2% of this. A publication on GitHub Actions lasts 207 seconds and emits 0.31 g CO2e, 8.6 kJ and 1.4 µg Sb eq. Checking the budget per page takes up 152 seconds of it. This duration was recorded on 29 December 2026, for the site in its four languages (see the [goals](#objectifs)).
+Depending on the share of smartphones, the site would therefore emit 16 to 18 kg CO2e per year, around 4% of the annual digital footprint of a person living in France (434 kg CO2e in 2022, according to the [update of the ADEME-Arcep study](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf) published in January 2025, in French). Publications account for less than 0.2% of this. A publication on GitHub Actions lasts 193 seconds and emits 0.29 g CO2e, 8.0 kJ and 1.3 µg Sb eq. Checking the budget per page takes up 143 seconds of it. These values, recorded on 29 December 2026, are the average of the four publications of the site in its four languages, which lasted from 182 to 207 seconds (see the [goals](#objectifs)).
 
 ## Assumptions
 
@@ -73,11 +73,11 @@ Depending on the share of smartphones, the site would therefore emit 16 to 18 kg
 
 **The reading goal was raised on 26 December 2026.** Set in November, the first ceiling was an average of 6.7 minutes. It was not met: the content added in December, including an “Implementation” tab in 66 factsheets, raised the average to 7.6 minutes, and the footprint of a read rose accordingly, by 13%. This content helps readers apply the criteria: it is kept, and the ceiling becomes 7.6 minutes. The limit of 10 minutes per factsheet does not change, and all the factsheets meet it.
 
-**The footprint of a publication has not fallen yet.** Assuming a half-loaded machine, it is 0.31 g CO2e, compared with 0.37 g at the start. But the processors are now fully busy during the budget check: taking this into account, it is 0.37 g, the same as at the start. Since 26 December 2026, several instances of Chrome have shared the pages during this check, and only the home pages are measured at both screen sizes. The translations have absorbed this gain: the site has around four times as many pages as in November, and each one is checked. Before the German pages, a publication lasted 161 seconds and emitted 0.28 g with the same calculation. Locally, on 4 processors as at GitHub, the 552 pages in the four languages take 141 seconds, compared with around 13 minutes one after the other at both sizes.
+**The footprint of a publication has hardly fallen.** Assuming a half-loaded machine, it is 0.29 g CO2e, compared with 0.37 g at the start. But the processors are now fully busy during the budget check: taking this into account, it is 0.35 g, 6% less than at the start. Since 26 December 2026, several instances of Chrome have shared the pages during this check, and only the home pages are measured at both screen sizes. The translations have absorbed most of the gain: the site has around four times as many pages as in November, and each one is checked. Before the German pages, a publication lasted 161 seconds and emitted 0.28 g with the same calculation. Locally, on 4 processors as at GitHub, the 552 pages in the four languages take 141 seconds, compared with around 13 minutes one after the other at both sizes.
 
 For reading, the goal is a cap, not a reduction. A fall of 6% per year, in line with ITU-T L.1470, would mean shortening the factsheets every year: the manufacture of the device accounts for more than 90% of the footprint and does not depend on the site. The site does have an effect on it, however, by remaining usable on old devices (criteria 2.2 and 2.4), which extends their lifespan; this calculation does not measure that effect.
 
-The assessment is repeated every year in October, with the ecodesign declaration: the script gives the new values, the average reading time, the duration of a publication and the footprint per minute displayed under the title of the factsheets.
+The assessment is repeated every year in October, with the ecodesign declaration: the script gives the new values, the average reading time, the average duration of the latest publications and the footprint per minute displayed under the title of the factsheets.
 
 ## Budget per page {id="budget-par-page"}
 

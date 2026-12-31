@@ -37,11 +37,11 @@ El sitio no mide su audiencia (criterio 1.6): la proyección toma como hipótesi
 
 | Al año | Gases de efecto invernadero | Energía primaria | Recursos abióticos | Agua, solo electricidad |
 |---|---:|---:|---:|---:|
-| 10 000 lecturas, todas en ordenador portátil | 18 kg CO2e | 389 MJ | 826 mg Sb eq. | 13 L |
+| 10 000 lecturas, todas en ordenador portátil | 18 kg CO2e | 390 MJ | 827 mg Sb eq. | 13 L |
 | 10 000 lecturas, todas en smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb eq. | 1,9 L |
-| Compilación y publicación del sitio: 151 publicaciones en 12 meses, desde el 1 de julio de 2026 | 0,026 kg CO2e | 0,7 MJ | 0,11 mg Sb eq. | No evaluada |
+| Compilación y publicación del sitio: 153 publicaciones en 12 meses, desde el 1 de julio de 2026 | 0,027 kg CO2e | 0,7 MJ | 0,12 mg Sb eq. | No evaluada |
 
-Según el porcentaje de smartphones, el sitio emitiría por tanto entre 16 y 18 kg CO2e al año, alrededor del 7 % de la huella digital anual de un habitante de Francia (253 kg CO2e según el estudio de la ADEME y la Arcep). Las publicaciones representan menos del 0,2 % de esa cifra. Una publicación en GitHub Actions dura 207 segundos y emite 0,31 g CO2e, 8,6 kJ y 1,4 µg Sb eq. La comprobación del presupuesto por página ocupa 152 segundos. Esta duración se registró el 29 de diciembre de 2026, para el sitio en sus cuatro idiomas (véanse los [objetivos](#objectifs)).
+Según el porcentaje de smartphones, el sitio emitiría por tanto entre 16 y 18 kg CO2e al año, alrededor del 4 % de la huella digital anual de un habitante de Francia (434 kg CO2e en 2022, según la [actualización del estudio de la ADEME y la Arcep](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf) publicada en enero de 2025, en francés). Las publicaciones representan menos del 0,2 % de esa cifra. Una publicación en GitHub Actions dura 193 segundos y emite 0,29 g CO2e, 8,0 kJ y 1,3 µg Sb eq. La comprobación del presupuesto por página ocupa 143 segundos. Estos valores, registrados el 29 de diciembre de 2026, son la media de las cuatro publicaciones del sitio en sus cuatro idiomas, que duraron entre 182 y 207 segundos (véanse los [objetivos](#objectifs)).
 
 ## Hipótesis {id="hypothèses"}
 
@@ -73,11 +73,11 @@ Según el porcentaje de smartphones, el sitio emitiría por tanto entre 16 y 18�
 
 **El objetivo de lectura se elevó el 26 de diciembre de 2026.** Fijado en noviembre, el primer límite era de 6,7 minutos de media. No se cumplió: los contenidos añadidos en diciembre, entre ellos una pestaña «Puesta en práctica» en 66 fichas, llevaron la media a 7,6 minutos, y la huella de una lectura aumentó en la misma proporción, un 13 %. Estos contenidos ayudan a aplicar los criterios: se conservan, y el límite pasa a 7,6 minutos. El límite de 10 minutos por ficha no cambia, y todas las fichas lo respetan.
 
-**La huella de una publicación aún no ha bajado.** Con la hipótesis de una máquina cargada a la mitad, es de 0,31 g CO2e, frente a 0,37 g en el punto de partida. Pero los procesadores están ahora plenamente ocupados durante la comprobación del presupuesto: si se tiene en cuenta, es de 0,37 g, igual que en el punto de partida. Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas durante esta comprobación, y solo las páginas de inicio se miden con los dos tamaños de pantalla. Las traducciones han absorbido esta mejora: el sitio tiene unas cuatro veces más páginas que en noviembre, y cada una se comprueba. Antes de las páginas en alemán, una publicación duraba 161 segundos y emitía 0,28 g con el mismo cálculo. En local, con 4 procesadores como en GitHub, las 552 páginas de los cuatro idiomas tardan 141 segundos, frente a unos 13 minutos una tras otra con los dos tamaños.
+**La huella de una publicación apenas ha bajado.** Con la hipótesis de una máquina cargada a la mitad, es de 0,29 g CO2e, frente a 0,37 g en el punto de partida. Pero los procesadores están ahora plenamente ocupados durante la comprobación del presupuesto: si se tiene en cuenta, es de 0,35 g, un 6 % menos que en el punto de partida. Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas durante esta comprobación, y solo las páginas de inicio se miden con los dos tamaños de pantalla. Las traducciones han absorbido la mayor parte de la mejora: el sitio tiene unas cuatro veces más páginas que en noviembre, y cada una se comprueba. Antes de las páginas en alemán, una publicación duraba 161 segundos y emitía 0,28 g con el mismo cálculo. En local, con 4 procesadores como en GitHub, las 552 páginas de los cuatro idiomas tardan 141 segundos, frente a unos 13 minutos una tras otra con los dos tamaños.
 
 En el caso de la lectura, el objetivo es una limitación, no una reducción. Una bajada del 6 % al año, alineada con la ITU-T L.1470, obligaría a acortar las fichas cada año: la fabricación del dispositivo representa más del 90 % de la huella y no depende del sitio. El sitio actúa, sin embargo, sobre ella al seguir siendo utilizable en dispositivos antiguos (criterios 2.2 y 2.4), lo que alarga su vida útil; este cálculo no mide ese efecto.
 
-La evaluación se repite cada año en octubre, con la declaración de ecodiseño: el script da los nuevos valores, el tiempo medio de lectura, la duración de una publicación y la huella por minuto que se muestra bajo el título de las fichas.
+La evaluación se repite cada año en octubre, con la declaración de ecodiseño: el script da los nuevos valores, el tiempo medio de lectura, la duración media de las últimas publicaciones y la huella por minuto que se muestra bajo el título de las fichas.
 
 ## Presupuesto por página {id="budget-par-page"}
 
