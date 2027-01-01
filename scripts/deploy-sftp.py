@@ -69,6 +69,13 @@ def online_files(folder):
         return json.load(f)
 
 
+def upload(source, target):
+    """Envoie sous un nom provisoire puis renomme : un visiteur ne reçoit jamais un fichier à
+    moitié écrit, et la page d'attente d'OVH est remplacée (écrire directement dans ce
+    www/index.html échoue : « No such file or directory », sans doute un lien symbolique)."""
+    return [f'put "{source}" "{target}.envoi"', f'rename "{target}.envoi" "{target}"']
+
+
 def main():
     root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "public")
     files = local_files(root)
@@ -93,15 +100,17 @@ def main():
         others = [path for path in changed if not path.endswith(".html")]
         with concurrent.futures.ThreadPoolExecutor(CONNECTIONS) as pool:
             for group in (others, pages):
-                puts = [f'put "{os.path.join(root, path)}" "{REMOTE_ROOT}/{path}"' for path in group]
-                list(pool.map(sftp, (puts[i::CONNECTIONS] for i in range(CONNECTIONS))))
+                list(pool.map(sftp, (
+                    [command for path in group[i::CONNECTIONS]
+                     for command in upload(os.path.join(root, path), f"{REMOTE_ROOT}/{path}")]
+                    for i in range(CONNECTIONS))))
         sftp([f'-rm "{REMOTE_ROOT}/{path}"' for path in removed]
              + [f'-rmdir "{REMOTE_ROOT}/{path}"' for path in sorted(parents(online) - parents(files), reverse=True)])
 
         manifest = os.path.join(folder, "manifest.json")
         with open(manifest, "w", encoding="utf-8") as f:
             json.dump(files, f, indent=0, sort_keys=True)
-        sftp([f'put "{manifest}" "{MANIFEST}"'])
+        sftp(upload(manifest, MANIFEST))
     print("Site publié")
 
 
