@@ -4,7 +4,7 @@ title: "Revue de conception du site"
 description: "Revue de conception de sudo-less.dev : l'arbre des conséquences de chaque fonctionnalité, selon le niveau 1 de la méthode Empreinte Projet de l'ADEME (critère RGESN 2.6), la comparaison de son architecture avec les autres options possibles (critère 3.1) et le protocole des tests utilisateurs de ses parcours (critère 4.3)."
 icon: "rate_review"
 date: "2026-10-31T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
+lastmod: "2027-01-01T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -95,11 +95,12 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 ### 7. Hébergement et publication
 
 - **Conséquences directes**
-  - Site statique hébergé par GitHub Pages et servi par le CDN Fastly ; construction sur GitHub Actions à chaque publication.
+  - Site statique hébergé par OVHcloud depuis le 1er janvier 2027, sur une offre mutualisée, après GitHub Pages ; construction sur GitHub Actions à chaque publication.
 - **Conséquences indirectes**
   - (+) Contrairement à un CMS, aucun serveur d'application ni aucune base de données ne tourne en permanence.
-  - (−) L'hébergeur ne publie pas d'indicateurs environnementaux, et la durée de cache, fixée à 10 minutes, ne se règle pas.
-- **Décision** : garder pour l'instant, et comparer avec un hébergeur qui publie ses indicateurs (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)).
+  - (+) L'hébergeur publie des indicateurs environnementaux par centre de données, et la durée de cache se règle : 1 an pour les styles et les scripts, 1 heure pour les pages.
+  - (−) Le centre de données qui accueille le site n'est pas encore connu.
+- **Décision** : garder OVHcloud, et réévaluer les critères d'hébergement quand ce centre de données sera connu (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)).
 
 ### 8. Version Markdown des fiches et index pour les agents IA
 
@@ -138,7 +139,7 @@ Sans sudo-less, une équipe qui applique le RGESN part du PDF du référentiel (
 | Recherche FlexSearch, fournie par le thème | Service tiers, comme Algolia DocSearch ; [Pagefind](https://pagefind.app/) ; pas de recherche | Gardée, chargée à la première saisie : 425 Ko avec l'index. Un service tiers recevrait chaque requête (critère 1.6). Pagefind découpe son index et ne télécharge que les morceaux utiles à la requête ; son site annonce environ 100 Ko pour la plupart des sites. Il pourrait donc réduire ce poids : à mesurer à la prochaine revue. |
 | Police d'icônes Material Symbols | Icônes SVG intégrées dans chaque page | Gardée, réduite aux icônes utilisées : 12,7 Ko, mis en cache par le navigateur. Des SVG intégrés ajouteraient des éléments au DOM de chaque page, le point du site le plus proche de son budget. |
 | Polices du texte | Police web | Polices du système : aucune police de texte n'est téléchargée. |
-| Hébergement GitHub Pages, avec le CDN Fastly ; construction sur GitHub Actions | Hébergeur qui publie ses indicateurs environnementaux ; serveur hébergé par le mainteneur | Gardés pour l'instant, mais choisis sans critère environnemental documenté (critères [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) et [2.10](../../rgesn/specifications/2-10_services-tiers/) non validés) : à comparer (action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)). |
+| Hébergement mutualisé d'OVHcloud ; construction sur GitHub Actions | GitHub Pages, avec le CDN Fastly, utilisé jusqu'au 1er janvier 2027 ; serveur hébergé par le mainteneur | OVHcloud est retenu pour ses indicateurs publiés par centre de données et sa durée de cache réglable. Le choix des fournisseurs reste à justifier (critères [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) et [2.10](../../rgesn/specifications/2-10_services-tiers/) non validés, action 4 du [plan d'avancement](../declaration-ecoconception/#plan-davancement)). |
 | Contrôles à la construction : Dart Sass, scripts Python, Chromium pour vérifier le budget de chaque page | Ne pas vérifier le budget | Gardés. La vérification du budget est l'étape la plus longue de la publication, 143 s sur 193 en moyenne : la réduire est l'objectif fixé par publication dans la page [Empreinte environnementale](../empreinte-environnementale/#objectifs). Depuis le 26 décembre 2026, plusieurs Chrome se partagent les pages, et chaque page n'est plus mesurée qu'à une taille d'écran. |
 
 Le site ne repose sur aucune brique particulièrement énergivore : ni apprentissage automatique, ni chaîne de blocs, ni réalité virtuelle ou augmentée.
@@ -149,7 +150,7 @@ Le site ne repose sur aucune brique particulièrement énergivore : ni apprentis
 
 ## Tests utilisateurs
 
-Le site ne mesure pas son audience, par choix (critère [1.6](../../rgesn/strategie/1-6_collecte-donnees/)). Ses parcours sont donc testés avec des participants aux formations du mainteneur, qui font partie des publics visés : ces tests fournissent les statistiques d'usage. Les indicateurs techniques des parcours sont ceux du [budget par page](../empreinte-environnementale/#budget-par-page), vérifié à chaque publication.
+Les [statistiques de visite](../declaration-ecoconception/#statistiques-de-visite) montrent les pages vues, pas les parcours. Ceux-ci sont donc testés avec des participants aux formations du mainteneur, qui font partie des publics visés : ces tests fournissent les statistiques d'usage. Les indicateurs techniques des parcours sont ceux du [budget par page](../empreinte-environnementale/#budget-par-page), vérifié à chaque publication.
 
 ### Protocole
 

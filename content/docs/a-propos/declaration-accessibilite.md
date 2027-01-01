@@ -4,14 +4,14 @@ title: "Déclaration d'accessibilité"
 description: "Déclaration d'accessibilité de sudo-less.dev : totalement conforme au RGAA 4.1.2, avec 100 % des critères respectés dans les quatre langues du site lors de l'audit interne du 29 décembre 2026."
 icon: "accessibility"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
+lastmod: "2027-01-01T00:00:00+01:00"
 draft: false
 toc: true
 ---
 
 **sudo-less.dev** s'engage à rendre son site accessible. Le site n'est pas soumis à l'obligation légale d'accessibilité de l'article 47 de la loi n° 2005-102 du 11 février 2005, qui vise les organismes publics et les grandes entreprises. Il applique volontairement le Référentiel général d'amélioration de l'accessibilité (RGAA) et publie cette déclaration selon le modèle officiel.
 
-Cette déclaration d'accessibilité s'applique au site sudo-less.dev, publié à l'adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). Elle porte sur les quatre langues du site : français, anglais, espagnol et allemand.
+Cette déclaration d'accessibilité s'applique au site sudo-less.dev, publié à l'adresse [https://sudo-less.dev](https://sudo-less.dev/). Elle porte sur les quatre langues du site : français, anglais, espagnol et allemand.
 
 - **État de conformité** : totalement conforme
 - **Taux de conformité** : 100 % des critères du RGAA respectés

@@ -6,10 +6,6 @@ AddType application/manifest+json .webmanifest
 AddType font/woff2 .woff2
 AddType text/markdown .md
 
-# OVH traite les .html comme des pages dynamiques (SSI), ce qui retire leur date de modification :
-# sans elle, un navigateur retélécharge une page inchangée au lieu de recevoir une réponse 304.
-RemoveOutputFilter .html
-
 # Une seule adresse : https://sudo-less.dev/. L'adresse provisoire d'OVH n'est pas redirigée.
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^(www\.)?sudo-less\.dev$ [NC]

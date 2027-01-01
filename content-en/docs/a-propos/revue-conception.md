@@ -4,8 +4,8 @@ title: "Design review of the site"
 description: "Design review of sudo-less.dev: the consequence tree of each feature, according to level 1 of ADEME's Empreinte Projet method (RGESN criterion 2.6), the comparison of its architecture with the other possible options (criterion 3.1) and the user testing protocol for its user journeys (criterion 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -98,11 +98,12 @@ Without sudo-less, a team applying the RGESN starts from the framework's PDF (13
 ### 7. Hosting and publication
 
 - **Direct consequences**
-  - Static site hosted by GitHub Pages and served by the Fastly CDN; built on GitHub Actions on each publication.
+  - Static site hosted by OVHcloud since 1 January 2027, on a shared plan, after GitHub Pages; built on GitHub Actions on each publication.
 - **Indirect consequences**
   - (+) Unlike a CMS, no application server or database runs permanently.
-  - (−) The hosting provider does not publish any environmental indicators, and the cache duration, set at 10 minutes, cannot be adjusted.
-- **Decision**: keep for now, and compare with a hosting provider that publishes its indicators (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)).
+  - (+) The hosting provider publishes environmental indicators for each data centre, and the cache duration can be adjusted: 1 year for styles and scripts, 1 hour for pages.
+  - (−) The data centre hosting the site is not yet known.
+- **Decision**: keep OVHcloud, and reassess the hosting criteria once this data centre is known (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)).
 
 ### 8. Markdown version of the factsheets and index for AI agents {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
 
@@ -141,7 +142,7 @@ Written on 1 November 2026, after the site went online in July 2026: it sets the
 | FlexSearch search, provided by the theme | Third-party service, such as Algolia DocSearch; [Pagefind](https://pagefind.app/); no search | Kept, loaded when typing starts: 425 KB with the index. A third-party service would receive each query (criterion 1.6). Pagefind splits its index and only downloads the chunks needed for the query; its website announces around 100 KB for most sites. It could therefore reduce this weight: to be measured at the next review. |
 | Material Symbols icon font | SVG icons embedded in each page | Kept, reduced to the icons used: 12.7 KB, cached by the browser. Embedded SVGs would add elements to the DOM of each page, the aspect of the site closest to its budget. |
 | Text fonts | Web font | System fonts: no text font is downloaded. |
-| GitHub Pages hosting, with the Fastly CDN; built on GitHub Actions | Hosting provider that publishes its environmental indicators; server hosted by the maintainer | Kept for now, but chosen without any documented environmental criterion (criteria [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) and [2.10](../../rgesn/specifications/2-10_services-tiers/) not validated): to be compared (action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)). |
+| OVHcloud shared hosting; built on GitHub Actions | GitHub Pages, with the Fastly CDN, used until 1 January 2027; server hosted by the maintainer | OVHcloud was selected because it publishes indicators for each data centre and allows the cache duration to be adjusted. The choice of suppliers is still to be justified (criteria [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) and [2.10](../../rgesn/specifications/2-10_services-tiers/) not validated, action 4 of the [action plan](../declaration-ecoconception/#plan-davancement)). |
 | Checks at build time: Dart Sass, Python scripts, Chromium to check the budget of each page | Not checking the budget | Kept. Checking the budget is the longest step of the publication, 143 s out of 193 on average: reducing it is the goal set per publication on the [Environmental footprint](../empreinte-environnementale/#objectifs) page. Since 26 December 2026, several instances of Chrome have shared the pages, and each page is now measured at only one screen size. |
 
 The site does not rely on any particularly energy-intensive building block: no machine learning, blockchain, or virtual or augmented reality.
@@ -152,7 +153,7 @@ The site does not rely on any particularly energy-intensive building block: no m
 
 ## User testing {id="tests-utilisateurs"}
 
-The site does not measure its audience, by choice (criterion [1.6](../../rgesn/strategie/1-6_collecte-donnees/)). Its user journeys are therefore tested with participants in the maintainer's training courses, who are part of the target audiences: these tests provide the usage statistics. The technical indicators for the user journeys are those of the [budget per page](../empreinte-environnementale/#budget-par-page), checked on each publication.
+The [visit statistics](../declaration-ecoconception/#statistiques-de-visite) show the pages viewed, not the user journeys. These are therefore tested with participants in the maintainer's training courses, who are part of the target audiences: these tests provide the usage statistics. The technical indicators for the user journeys are those of the [budget per page](../empreinte-environnementale/#budget-par-page), checked on each publication.
 
 ### Protocol
 

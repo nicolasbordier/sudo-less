@@ -4,8 +4,8 @@ title: "Design-Review der Website"
 description: "Design-Review von sudo-less.dev: der Wirkungsbaum jeder Funktion nach Stufe 1 der Methode Empreinte Projet der ADEME (RGESN-Kriterium 2.6), der Vergleich der Architektur mit den anderen möglichen Optionen (Kriterium 3.1) und das Protokoll der Nutzertests zu den Nutzungswegen (Kriterium 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -96,11 +96,12 @@ Ohne sudo-less geht ein Team, das das RGESN anwendet, von der PDF-Datei des Refe
 ### 7. Hosting und Veröffentlichung {id="7-hébergement-et-publication"}
 
 - **Direkte Folgen**
-  - Statische Website, gehostet von GitHub Pages und ausgeliefert vom CDN Fastly; Build auf GitHub Actions bei jeder Veröffentlichung.
+  - Statische Website, seit dem 1. Januar 2027 von OVHcloud in einem gemeinsam genutzten Angebot gehostet, zuvor von GitHub Pages; Build auf GitHub Actions bei jeder Veröffentlichung.
 - **Indirekte Folgen**
   - (+) Anders als bei einem CMS laufen weder ein Anwendungsserver noch eine Datenbank dauerhaft.
-  - (−) Der Hosting-Anbieter veröffentlicht keine Umweltkennzahlen, und die auf 10 Minuten festgelegte Cache-Dauer lässt sich nicht einstellen.
-- **Entscheidung**: vorerst behalten und mit einem Hosting-Anbieter vergleichen, der seine Kennzahlen veröffentlicht (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)).
+  - (+) Der Hosting-Anbieter veröffentlicht Umweltkennzahlen pro Rechenzentrum, und die Cache-Dauer lässt sich einstellen: 1 Jahr für Styles und Skripte, 1 Stunde für die Seiten.
+  - (−) Das Rechenzentrum der Website ist noch nicht bekannt.
+- **Entscheidung**: OVHcloud behalten und die Hosting-Kriterien neu bewerten, sobald dieses Rechenzentrum bekannt ist (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)).
 
 ### 8. Markdown-Fassung der Merkblätter und Index für KI-Agenten {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
 
@@ -139,7 +140,7 @@ Verfasst am 1. November 2026, nach der Onlinestellung der Website im Juli 2026: 
 | Suche mit FlexSearch, im Theme enthalten | Drittanbieterdienst wie Algolia DocSearch; [Pagefind](https://pagefind.app/); keine Suche | Behalten, bei der ersten Eingabe geladen: 425 KB mit dem Index. Ein Drittanbieterdienst würde jede Suchanfrage erhalten (Kriterium 1.6). Pagefind teilt seinen Index auf und lädt nur die für die Anfrage nützlichen Teile herunter; seine Website nennt rund 100 KB für die meisten Websites. Es könnte dieses Gewicht also verringern: beim nächsten Review zu messen. |
 | Icon-Schrift Material Symbols | In jede Seite eingebettete SVG-Icons | Behalten, auf die verwendeten Icons beschränkt: 12,7 KB, vom Browser in den Cache gelegt. Eingebettete SVGs würden dem DOM jeder Seite Elemente hinzufügen, dem Punkt, an dem die Website ihrem Budget am nächsten kommt. |
 | Textschriften | Webschrift | Systemschriften: Es wird keine Textschrift heruntergeladen. |
-| Hosting mit GitHub Pages und dem CDN Fastly; Build auf GitHub Actions | Hosting-Anbieter, der seine Umweltkennzahlen veröffentlicht; selbst gehosteter Server | Vorerst behalten, aber ohne dokumentiertes Umweltkriterium gewählt (Kriterien [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) und [2.10](../../rgesn/specifications/2-10_services-tiers/) nicht erfüllt): zu vergleichen (Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)). |
+| Gemeinsam genutztes Hosting von OVHcloud; Build auf GitHub Actions | GitHub Pages mit dem CDN Fastly, genutzt bis zum 1. Januar 2027; selbst gehosteter Server | OVHcloud wurde wegen seiner pro Rechenzentrum veröffentlichten Kennzahlen und der einstellbaren Cache-Dauer gewählt. Die Wahl der Anbieter ist noch zu begründen (Kriterien [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) und [2.10](../../rgesn/specifications/2-10_services-tiers/) nicht erfüllt, Maßnahme 4 des [Fortschrittsplans](../declaration-ecoconception/#plan-davancement)). |
 | Kontrollen beim Build: Dart Sass, Python-Skripte, Chromium zur Prüfung des Budgets jeder Seite | Das Budget nicht prüfen | Behalten. Die Budgetprüfung ist der längste Schritt der Veröffentlichung, im Durchschnitt 143 von 193 s: Sie zu verkürzen, ist das Ziel pro Veröffentlichung auf der Seite [Ökologischer Fußabdruck](../empreinte-environnementale/#objectifs). Seit dem 26. Dezember 2026 teilen sich mehrere Chrome-Instanzen die Seiten, und jede Seite wird nur noch in einer Bildschirmgröße gemessen. |
 
 Die Website stützt sich auf keinen besonders energieintensiven Baustein: weder maschinelles Lernen noch Blockchain, virtuelle oder erweiterte Realität.
@@ -150,7 +151,7 @@ Die Website stützt sich auf keinen besonders energieintensiven Baustein: weder 
 
 ## Nutzertests {id="tests-utilisateurs"}
 
-Die Website misst ihre Reichweite bewusst nicht (Kriterium [1.6](../../rgesn/strategie/1-6_collecte-donnees/)). Ihre Nutzungswege werden daher mit Teilnehmenden der Schulungen getestet, die die für die Pflege zuständige Person gibt und die zu den Zielgruppen gehören: Diese Tests liefern die Nutzungsstatistiken. Die technischen Indikatoren der Nutzungswege sind die des [Budgets pro Seite](../empreinte-environnementale/#budget-par-page), das bei jeder Veröffentlichung geprüft wird.
+Die [Besuchsstatistiken](../declaration-ecoconception/#statistiques-de-visite) zeigen die aufgerufenen Seiten, nicht die Nutzungswege. Diese werden daher mit Teilnehmenden der Schulungen getestet, die die für die Pflege zuständige Person gibt und die zu den Zielgruppen gehören: Diese Tests liefern die Nutzungsstatistiken. Die technischen Indikatoren der Nutzungswege sind die des [Budgets pro Seite](../empreinte-environnementale/#budget-par-page), das bei jeder Veröffentlichung geprüft wird.
 
 ### Protokoll {id="protocole"}
 

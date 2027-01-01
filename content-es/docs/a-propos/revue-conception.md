@@ -4,8 +4,8 @@ title: "Revisión de diseño del sitio"
 description: "Revisión de diseño de sudo-less.dev: el árbol de consecuencias de cada funcionalidad, según el nivel 1 del método Empreinte Projet de la ADEME (criterio 2.6 del RGESN), la comparación de su arquitectura con las demás opciones posibles (criterio 3.1) y el protocolo de las pruebas de sus recorridos con usuarios (criterio 4.3)."
 icon: "rate_review"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -98,11 +98,12 @@ Sin sudo-less, un equipo que aplica el RGESN parte del PDF del marco (131 págin
 ### 7. Alojamiento y publicación {id="7-hébergement-et-publication"}
 
 - **Consecuencias directas**
-  - Sitio estático alojado en GitHub Pages y servido por la CDN Fastly; compilación en GitHub Actions en cada publicación.
+  - Sitio estático alojado en OVHcloud desde el 1 de enero de 2027, en un plan mutualizado, después de GitHub Pages; compilación en GitHub Actions en cada publicación.
 - **Consecuencias indirectas**
   - (+) A diferencia de un CMS, ningún servidor de aplicaciones ni ninguna base de datos funciona de forma permanente.
-  - (−) El proveedor de alojamiento no publica indicadores ambientales, y la duración de la caché, fijada en 10 minutos, no se puede ajustar.
-- **Decisión**: mantener por ahora, y comparar con un proveedor de alojamiento que publique sus indicadores (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)).
+  - (+) El proveedor de alojamiento publica indicadores ambientales por centro de datos, y la duración de la caché se puede ajustar: 1 año para los estilos y los scripts, 1 hora para las páginas.
+  - (−) Todavía no se conoce el centro de datos que aloja el sitio.
+- **Decisión**: mantener OVHcloud, y volver a evaluar los criterios de alojamiento cuando se conozca ese centro de datos (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)).
 
 ### 8. Versión Markdown de las fichas e índice para los agentes de IA {id="8-version-markdown-des-fiches-et-index-pour-les-agents-ia"}
 
@@ -141,7 +142,7 @@ Escrita el 1 de noviembre de 2026, después de la puesta en línea del sitio en 
 | Búsqueda FlexSearch, incluida en el tema | Servicio de terceros, como Algolia DocSearch; [Pagefind](https://pagefind.app/); sin búsqueda | Se mantiene, cargada al empezar a escribir: 425 KB con el índice. Un servicio de terceros recibiría cada consulta (criterio 1.6). Pagefind divide su índice y solo descarga los fragmentos útiles para la consulta; su sitio anuncia unos 100 KB para la mayoría de los sitios. Podría, por tanto, reducir este peso: se medirá en la próxima revisión. |
 | Fuente de iconos Material Symbols | Iconos SVG integrados en cada página | Se mantiene, reducida a los iconos utilizados: 12,7 KB, guardados en caché por el navegador. Unos SVG integrados añadirían elementos al DOM de cada página, el punto del sitio más cercano a su presupuesto. |
 | Fuentes del texto | Fuente web | Fuentes del sistema: no se descarga ninguna fuente de texto. |
-| Alojamiento en GitHub Pages, con la CDN Fastly; compilación en GitHub Actions | Proveedor de alojamiento que publique sus indicadores ambientales; servidor alojado por la persona que mantiene el sitio | Se mantienen por ahora, pero se eligieron sin un criterio ambiental documentado (criterios [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) y [2.10](../../rgesn/specifications/2-10_services-tiers/) no validados): pendiente de comparar (acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)). |
+| Alojamiento mutualizado de OVHcloud; compilación en GitHub Actions | GitHub Pages, con la CDN Fastly, utilizado hasta el 1 de enero de 2027; servidor alojado por la persona que mantiene el sitio | Se elige OVHcloud por sus indicadores publicados por centro de datos y por su duración de caché ajustable. La elección de los proveedores queda por justificar (criterios [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) y [2.10](../../rgesn/specifications/2-10_services-tiers/) no validados, acción 4 del [plan de avance](../declaration-ecoconception/#plan-davancement)). |
 | Controles en la compilación: Dart Sass, scripts Python, Chromium para comprobar el presupuesto de cada página | No comprobar el presupuesto | Se mantienen. La comprobación del presupuesto es la etapa más larga de la publicación, 143 s de 193 de media: reducirla es el objetivo fijado por publicación en la página [Huella ambiental](../empreinte-environnementale/#objectifs). Desde el 26 de diciembre de 2026, varios Chrome se reparten las páginas, y cada página se mide ya con un solo tamaño de pantalla. |
 
 El sitio no se basa en ningún componente especialmente voraz en energía: ni aprendizaje automático, ni cadena de bloques, ni realidad virtual o aumentada.
@@ -152,7 +153,7 @@ El sitio no se basa en ningún componente especialmente voraz en energía: ni ap
 
 ## Pruebas con usuarios {id="tests-utilisateurs"}
 
-El sitio no mide su audiencia, por decisión propia (criterio [1.6](../../rgesn/strategie/1-6_collecte-donnees/)). Sus recorridos se prueban, por tanto, con participantes en las formaciones que imparte la persona que mantiene el sitio, que forman parte del público objetivo: estas pruebas proporcionan las estadísticas de uso. Los indicadores técnicos de los recorridos son los del [presupuesto por página](../empreinte-environnementale/#budget-par-page), comprobado en cada publicación.
+Las [estadísticas de visitas](../declaration-ecoconception/#statistiques-de-visite) muestran las páginas vistas, no los recorridos. Estos se prueban, por tanto, con participantes en las formaciones que imparte la persona que mantiene el sitio, que forman parte del público objetivo: estas pruebas proporcionan las estadísticas de uso. Los indicadores técnicos de los recorridos son los del [presupuesto por página](../empreinte-environnementale/#budget-par-page), comprobado en cada publicación.
 
 ### Protocolo {id="protocole"}
 

@@ -16,9 +16,9 @@ This page is **sudo-less.dev**'s own ecodesign declaration, written according to
 
 | | |
 |---|---|
-| **Service assessed** | sudo-less.dev, published at [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/) |
+| **Service assessed** | sudo-less.dev, published at [https://sudo-less.dev](https://sudo-less.dev/) |
 | **Date written** | 31 October 2026 |
-| **Last update** | 31 December 2026 |
+| **Last update** | 1 January 2027 |
 | **Framework applied** | RGESN, 2024 version |
 | **Method** | Self-assessment by the site's maintainer, with measurements in Chromium 155 and 159 and a footprint assessment with the Boavizta API |
 | **Ecodesign contact** | The site's maintainer, through the [issues of the GitHub repository](https://github.com/nicolasbordier/sudo-less/issues) |
@@ -43,7 +43,9 @@ Score = (14 × 1.5 + 18 × 1.25 + 10 × 1) / (20 × 1.5 + 24 × 1.25 + 10 × 1) 
 
 It was 77% until 31 December 2026. Since the illustration was removed from the home page, the site no longer displays any raster image: criteria 5.1 and 5.2, which were validated, no longer apply and therefore no longer count towards the score.
 
-This score measures progress within the framework, not the site's environmental impact. The target score assumes that actions 1 to 3 of the action plan are carried out; it does not count the hosting criteria, which depend on GitHub.
+On 1 January 2027, the site moved from GitHub Pages to OVHcloud. The score does not reflect this yet: criteria 2.8 and 8.1 to 8.7 will be reassessed once the data centre hosting the site is known.
+
+This score measures progress within the framework, not the site's environmental impact. The target score assumes that actions 1 to 3 of the action plan are carried out; it does not count the hosting criteria, which are still to be reassessed.
 
 ---
 
@@ -71,7 +73,7 @@ Teams that are new to ecodesign do not know where to start. The frameworks (RGES
 1. **Is the use of digital technology necessary?** Yes. The target audiences design digital services, and what they are looking for is copied: configurations, commands, links to sources and tools. A web page can be corrected with each new version of a framework or tool, and remains free for everyone.
 2. **Are there other, non-digital solutions?** Training and books (table above). The site does not replace training: it extends it, when implementation questions arise on the project.
 3. **What are the real needs that justify creating the service?** Finding the relevant good practices among overlapping frameworks, knowing how to put them into practice, and automating measurement. See [Target audiences and needs](#publics-visés-et-besoins).
-4. **Does the added value of the service justify the resources used?** The resources are known: 1.6 to 1.8 g CO2e per factsheet read, 16 to 18 kg CO2e per year for an assumed 10,000 reads, and the maintainer's time. The added value is not measured: for lack of audience measurement, it is assessed at each annual review, based on feedback from training participants, issues and the case studies suggested. If the site is no longer used, its [end of life](#maintenance-et-fin-de-vie) is planned.
+4. **Does the added value of the service justify the resources used?** The resources are known: 1.6 to 1.8 g CO2e per factsheet read, 16 to 18 kg CO2e per year for an assumed 10,000 reads, and the maintainer's time. The added value is not measured: it is assessed at each annual review, based on the [visit statistics](#statistiques-de-visite), feedback from training participants, issues and the case studies suggested. If the site is no longer used, its [end of life](#maintenance-et-fin-de-vie) is planned.
 5. **Are we creating more value than we are destroying?** Probably, without being able to prove it: the benefit depends on what teams then apply to their own services, which is not tracked. The negative consequences, including rebound effects, are described in the [consequence tree](../revue-conception/#arbre-des-conséquences).
 6. **For each feature, is it really necessary?** The [design review](../revue-conception/) examines eight features. All are kept; the home page has been made lighter, and search is only loaded when typing starts.
 7. **What would happen if we did not have it?** Teams would start from the RGESN PDF, look for the additional frameworks themselves, site by site, and find the configuration on their own, often by trial and error. This is the [reference scenario](../revue-conception/#scénario-de-référence) of the design review.
@@ -95,7 +97,26 @@ Teams that are new to ecodesign do not know where to start. The frameworks (RGES
 | How can we put them into practice? The frameworks describe the expected result, for example requests over HTTP/2 as a minimum, rarely the configuration that achieves it. | Technical implementation tabs, to copy and adapt: for example “Enabling HTTP/2 and HTTP/3” for Nginx and Apache, in factsheet [3.3](../../rgesn/architecture/3-3_evolution-protocoles/). The [case studies](../../retours-experience/) show what real services have done. |
 | How can we automate footprint measurement and block a version that exceeds a threshold? | Factsheets [1.4](../../rgesn/strategie/1-4_revue-ecoconception/) and [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) automate audits and block a version that exceeds the budget, with Lighthouse CI in GitHub Actions. Factsheet [1.5](../../rgesn/strategie/1-5_objectifs-environnementaux/) assesses the footprint, and the [Tools](../../outils/) page lists the tools by role and by phase. |
 
-**Limitations.** The needs were gathered during training courses, by the maintainer, and not in dedicated interviews. The participants are people whose organisation has already committed them to the approach: those who have never been trained are less well represented. The site has no audience measurement (criterion 1.6): the needs are re-examined at each annual review, in October, based on the questions asked in training and the issues in the repository.
+**Limitations.** The needs were gathered during training courses, by the maintainer, and not in dedicated interviews. The participants are people whose organisation has already committed them to the approach: those who have never been trained are less well represented. The needs are re-examined at each annual review, in October, based on the questions asked in training, the issues in the repository and the [visit statistics](#statistiques-de-visite).
+
+---
+
+## Visit statistics {id="statistiques-de-visite"}
+
+Since 1 January 2027, the maintainer has monitored visits to the site with the statistics included in the hosting plan, OVHcloud Web Statistics. They are drawn from the server logs: no script, cookie or request is added to the pages. OVHcloud [anonymises and aggregates this data](https://docs.ovhcloud.com/en/guides/web-cloud/web-hosting/hosting-technical-specificities), and does not locate visits more precisely than the region.
+
+Only four indicators are recorded, because each of them can change a decision:
+
+| Question | Indicator | Decision that depends on it |
+|---|---|---|
+| Is the site used? | Number of page views | Continue the site or prepare its [end of life](#maintenance-et-fin-de-vie); replace the assumption of 10,000 reads per year |
+| In which languages is it read? | Page views per language, based on their address (`/en/`, `/es/`, `/de/`) | Keep, improve or remove a translation |
+| Which content is useful? | Most viewed pages, pages not found | Review the most read factsheets first; fix broken links |
+| Where do visits come from? | Countries and regions | Check that the languages offered match the readers |
+
+**Rules of use.** The indicators are recorded once a quarter, then examined at the annual review in October. Only totals are noted, with no individual tracking. The raw logs, which contain the IP addresses, are only used for security and troubleshooting. An indicator that has not informed any decision in a year is no longer recorded.
+
+**Limitations.** A page viewed is not necessarily read. A page viewed again from the browser cache is not counted, whereas bots may be.
 
 ---
 
@@ -108,7 +129,7 @@ Four user journeys were tested on 29 December 2026 in Chromium 159, in French, E
 3. Searching for a term, here “cache”, and opening a result.
 4. Viewing the summary pages “Case studies” and “Other frameworks”.
 
-Weight of the French pages, with the cache disabled and the page fully scrolled, rounded up to the nearest KB. The built site was served locally, compressed as by GitHub Pages. The corresponding English, Spanish and German pages weigh the same, to within 1 KB.
+Weight of the French pages, with the cache disabled and the page fully scrolled, rounded up to the nearest KB. The built site was served locally, compressed with gzip; the files sent by OVHcloud weigh the same, to within 2%. The corresponding English, Spanish and German pages weigh the same, to within 1 KB.
 
 | Page | Requests | Weight transferred |
 |---|---:|---:|
@@ -134,16 +155,16 @@ Detailed on the [Environmental footprint of the site](../empreinte-environnement
 
 ## Maintenance and end of life {id="maintenance-et-fin-de-vie"}
 
-Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 31 December 2026, build tools on 1 January 2027. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
+Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 31 December 2026, build tools and hosting on 1 January 2027. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
 
 | Item | Usage status | Maintenance |
 |---|---|---|
-| Features in the [design review](../revue-conception/): factsheets, search, summary pages, declaration, home page, dark mode, Markdown version of the factsheets | Used, except for the Markdown version, which is too recent to tell. For lack of audience measurement (criterion 1.6), their use is estimated at each review based on the user tests carried out in training, the issues and the feedback received. | A feature to be removed goes through the design review; its code and files are deleted. |
+| Features in the [design review](../revue-conception/): factsheets, search, summary pages, declaration, home page, dark mode, Markdown version of the factsheets | Used, except for the Markdown version, which is too recent to tell. Their use is estimated at each review based on the [visit statistics](#statistiques-de-visite), the user tests carried out in training, the issues and the feedback received. | A feature to be removed goes through the design review; its code and files are deleted. |
 | Content | 136 pages in each of the four languages, 50 MB once the site is built | Lifespan described on the [Contribute](../contribuer/#durée-de-vie-des-contenus) page. |
-| Production: GitHub Pages | Used | See family 8. Hosting. |
+| Production: OVHcloud, free 100 MB web hosting | Used since 1 January 2027. GitHub Pages now only redirects the old address. | See family 8. Hosting. |
 | Build: GitHub Actions | Used on each publication | The deployment archive expires after 1 day, the cache after 7 days without use, the logs after 30 days. |
 | Development: `hugo server` on the maintainer's computer | Used | No preproduction environment. |
-| Build tools: Hugo 0.171, Go, Dart Sass 1.108, Python and 8 scripts | Used | Versions pinned in the build, updated at each review. |
+| Build tools: Hugo 0.171, Go, Dart Sass 1.108, Python and 9 scripts | Used | Versions pinned in the build, updated at each review. |
 | Lotus Docs 0.3.0 theme and Bootstrap 5.3 | Used. The latest version of the theme dates from April 2026; it uses functions that Hugo has deprecated, and Bootstrap 5 uses Sass rules that Dart Sass 3 will remove. | At each review, check their compatibility with Hugo and Dart Sass. If the theme is no longer maintained, freeze it in the repository or replace it. |
 
 Removed on 31 October 2026, because they were unused: the GitLab security analysis (the repository is only on GitHub), the installation of Node.js in the build (no JavaScript dependency), LibSass, replaced with Dart Sass, which was installed but not used, the CSS source maps published for no purpose (1.7 MB) and Bootstrap's JavaScript on the home page, which has no tabs. The home page illustration was removed on 31 December 2026.
@@ -169,9 +190,9 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 | [1.1](../../rgesn/strategie/1-1_evaluation-utilite/) Utility assessment | Validated | Utility study in the [Utility of the service](#utilité-du-service) section: SDGs 4.7, 12.8 and 13.3, existing solutions, answers to the questions of the criterion's testing method. The consequence tree is in the [design review](../revue-conception/). The site's benefit for its readers' services is not measured. |
 | [1.2](../../rgesn/strategie/1-2_cibles-utilisatrices/) Target users | Validated | Primary and secondary audiences, needs gathered from around 1,000 participants in the maintainer's training courses since 2020, and the site's choices that meet them: [Target audiences and needs](#publics-visés-et-besoins) section. The needs were not gathered in dedicated interviews. |
 | [1.3](../../rgesn/strategie/1-3_referent-ecoconception/) Ecodesign supervisor | Validated | Contact: the site's maintainer, through the issues of the GitHub repository. |
-| [1.4](../../rgesn/strategie/1-4_revue-ecoconception/) Ecodesign review | Not validated | This declaration is the first self-assessment. The next one will be carried out with each major change to the site, and by October 2027 at the latest. Regular performance audits are still missing; load tests would make no sense for a static site served by a shared CDN. |
+| [1.4](../../rgesn/strategie/1-4_revue-ecoconception/) Ecodesign review | Not validated | This declaration is the first self-assessment. The next one will be carried out with each major change to the site, and by October 2027 at the latest. Regular performance audits are still missing; load tests would make no sense for a static site served by shared hosting. |
 | [1.5](../../rgesn/strategie/1-5_objectifs-environnementaux/) Environmental goals | Validated | Footprint assessed on the four priority indicators, per factsheet read, per publication and per year (16 to 18 kg CO2e for 10,000 reads, an assumption), according to ADEME's framework and with the Boavizta API. Goals: 1.8 g CO2e at most per read until 2030 (ceiling raised in December 2026), −50% per publication by October 2027. Reassessed every year in October. See the [Environmental footprint of the site](../empreinte-environnementale/) page. Water only covers electricity, for lack of open data on the manufacture of devices. |
-| [1.6](../../rgesn/strategie/1-6_collecte-donnees/) Data collection | Validated | The site does not set any cookies and has no audience measurement, form or account: it does not collect any data. GitHub Pages records visitors' IP addresses “for security purposes” ([documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)). |
+| [1.6](../../rgesn/strategie/1-6_collecte-donnees/) Data collection | Validated | The site does not set any cookies, does not load any audience measurement script and has no form or account. Like any web server, OVHcloud's logs visits: [IP address, page requested, browser](https://docs.ovhcloud.com/en/guides/web-cloud/web-hosting/hosting-technical-specificities). The maintainer only uses the anonymised statistics that OVHcloud draws from them: four indicators, recorded once a quarter, whose use is described in the [Visit statistics](#statistiques-de-visite) section. |
 | [1.7](../../rgesn/strategie/1-7_niveau-chiffrement/) Encryption level | Not applicable | No encryption beyond HTTPS. |
 | [1.8](../../rgesn/strategie/1-8_efforts-open-source/) Open source efforts | Validated | Code under the MIT licence and content under CC BY-SA 4.0, in a [public repository](https://github.com/nicolasbordier/sudo-less). The site itself is based on free software: Hugo, the Lotus Docs theme, Bootstrap and FlexSearch. |
 | [1.9](../../rgesn/strategie/1-9_technologies-standard/) Standard and interoperable technologies | Validated | Static website in standard HTML, CSS and JavaScript, with the same interface on all devices. |
@@ -185,14 +206,14 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 |---|---|---|
 | [2.1](../../rgesn/specifications/2-1_profils-materiels/) Hardware profiles | Validated | Minimum profile established by analysing the code served: any device with Chrome or Edge 88 (January 2021), Firefox 89 (June 2021) or Safari 15.4 (March 2022), versions required by the CSS property `aspect-ratio` and, for Safari, by `:focus-visible`, which shows the element selected with the keyboard. Search works from Chrome 85, Firefox 79 and Safari 14 (2020), because of the `??=` operator. On iPhone, Safari 15.4 is available from the iPhone 6s (2015). No change is planned. |
 | [2.2](../../rgesn/specifications/2-2_anciens-terminaux/) Older device models | Validated | Tested on 31 October 2026 on a desktop computer with an Intel Core i5 760 processor (2010), running Linux Mint 22.3 with Firefox 158: the essential user journeys work. |
-| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Low-speed or offline connection | Validated | Measured on 29 December 2026 on the live site, in French, with the speed limited in Chromium. At 512 kbit/s (100 ms latency), a factsheet is displayed in 0.8 s, and search gives its results 7.3 s after being opened. At 400 kbit/s (400 ms latency), 1.3 s and 9.5 s. Minimum speed tested: 400 kbit/s. |
+| [2.3](../../rgesn/specifications/2-3_connexion-bas-debit/) Low-speed or offline connection | Validated | Measured on 29 December 2026 on the live site, hosted by GitHub Pages at the time, in French, with the speed limited in Chromium. At 512 kbit/s (100 ms latency), a factsheet is displayed in 0.8 s, and search gives its results 7.3 s after being opened. At 400 kbit/s (400 ms latency), 1.3 s and 9.5 s. Minimum speed tested: 400 kbit/s. |
 | [2.4](../../rgesn/specifications/2-4_anciennes-versions-os/) Older OS and browser versions | Validated | Tested on 31 October 2026 on Chrome 120 (December 2023) and Firefox 115 ESR (July 2023), in versions without automatic updates: the essential user journeys work. Safari has not been tested yet. The minimum versions of criterion 2.1 are still estimated by analysing the code. |
 | [2.5](../../rgesn/specifications/2-5_terminaux-affichage/) Display devices | Validated | Tested on 29 December 2026 on the site's 552 pages, in French, English, Spanish and German, at widths of 1,200, 768 and 390 pixels: no page overflows, as wide tables scroll within their own frame. The side menu is opened with a button and its sections are links: it can be used with a keyboard as well as with a mouse or finger. |
 | [2.6](../../rgesn/specifications/2-6_revue-conception-code/) Design and code review | Validated | Design review: the [consequence tree](../revue-conception/) of each feature, according to level 1 of ADEME's Empreinte Projet method (31 October 2026). Code review: the maintainer reviews each commit, whether code or content, and each external contribution before merging it, according to the points described on the [Contribute](../contribuer/) page. |
 | [2.7](../../rgesn/specifications/2-7_maintenance-decommissionnement/) Maintenance and decommissioning | Validated | Inventory and strategy in the [Maintenance and end of life](#maintenance-et-fin-de-vie) section: reviewed every year in October, with an automatic reminder; five unused items removed on 31 October 2026; at end of life, repository archived and site unpublished 12 months later. |
-| [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Suppliers and environmental impacts | Not validated | The only supplier, GitHub (hosting and continuous integration), was chosen without any documented environmental criterion. |
+| [2.8](../../rgesn/specifications/2-8_fournisseurs-impacts-environnementaux/) Suppliers and environmental impacts | Not validated | Two suppliers. OVHcloud (hosting and domain name) was chosen on 1 January 2027, after comparing several hosting providers on the criteria of family 8, to be confirmed once the data centre is known. GitHub (repository and site build) was chosen without any documented environmental criterion. |
 | [2.9](../../rgesn/specifications/2-9_composants-interface/) Off-the-shelf interface components | Validated | The Lotus Docs theme brings in Bootstrap 5, made lighter when the site is built. Since 31 October 2026, the CSS has been reduced to the rules that apply to the pages: 15 KB compressed on a factsheet, instead of 43 KB. Bootstrap's JavaScript (19 KB) is limited to five components, only one of which is not used on any page: the tooltip. The icon font is reduced to the icons used (12.7 KB), and the search index is only downloaded on demand. |
-| [2.10](../../rgesn/specifications/2-10_services-tiers/) Third-party services | Not validated | Two third-party services: GitHub Pages (hosting, with the Fastly CDN) and GitHub Actions (site build). Their progress on criteria 1.4 and 1.5 has not been checked. |
+| [2.10](../../rgesn/specifications/2-10_services-tiers/) Third-party services | Not validated | Two third-party services: OVHcloud (hosting) and GitHub Actions (site build). Their progress on criteria 1.4 and 1.5 has not been checked. |
 
 {{% /tab %}}
 
@@ -200,8 +221,8 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 
 | Criterion | Status | Justification |
 |---|---|---|
-| [3.1](../../rgesn/architecture/3-1_architecture-composants/) Ecodesigned architecture, resources and components | Validated | Static site generated by Hugo: nothing runs on a server when a page is viewed, and the browser only runs 24 KB of JavaScript. This choice is compared with another static generator, a generator that hydrates a JavaScript framework, a CMS and a hosted platform, and each component (theme, search, icons, hosting) with its alternatives, in the [design review](../revue-conception/#comparaison-darchitecture). No energy-intensive building block. Criterion 2.9 is validated; 2.10 is not, because the hosting provider was chosen without any environmental criterion. |
-| [3.2](../../rgesn/architecture/3-2_architecture-elastique/) Elastic architecture and resource adaptation | Validated | No server resource is reserved for the site: its static files are served by the shared infrastructure of GitHub Pages and the Fastly CDN. |
+| [3.1](../../rgesn/architecture/3-1_architecture-composants/) Ecodesigned architecture, resources and components | Validated | Static site generated by Hugo: nothing runs on a server when a page is viewed, and the browser only runs 24 KB of JavaScript. This choice is compared with another static generator, a generator that hydrates a JavaScript framework, a CMS and a hosted platform, and each component (theme, search, icons, hosting) with its alternatives, in the [design review](../revue-conception/#comparaison-darchitecture). No energy-intensive building block. Criterion 2.9 is validated; 2.10 is not, because the progress of the third-party services has not been checked. |
+| [3.2](../../rgesn/architecture/3-2_architecture-elastique/) Elastic architecture and resource adaptation | Validated | No server resource is reserved for the site: its static files are served by OVHcloud's shared web hosting. |
 | [3.3](../../rgesn/architecture/3-3_evolution-protocoles/) Evolution of protocols | Validated | The site responds over HTTPS (HTTP redirected), with TLS 1.3, HTTP/2 and IPv6, protocols suited to static files. Since 31 October 2026, the home page no longer loads the Ecoindex badge, which came from a server without IPv6: no resource comes from a third-party service any more. |
 | [3.4](../../rgesn/architecture/3-4_mises-a-jour-correctives/) Corrective updates for equipment | Not applicable | No device sold with the service. |
 | [3.5](../../rgesn/architecture/3-5_dissociation-mises-a-jour/) Separating patch and feature updates | Not applicable | Website, with no update to install. |
@@ -216,7 +237,7 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 |---|---|---|
 | [4.1](../../rgesn/ux-ui/4-1_lecture-automatique/) Disabling autoplay | Validated | No autoplay, no animation longer than 4 seconds. |
 | [4.2](../../rgesn/ux-ui/4-2_defilement-infini/) No infinite scroll | Validated | Each page is displayed in full; search limits its results to 10. |
-| [4.3](../../rgesn/ux-ui/4-3_parcours-navigation/) Optimised clickstream | Not validated | The site does not measure its audience, by choice (criterion 1.6). Its user journeys will be tested with participants in the training courses led by the maintainer, according to the [protocol](../revue-conception/#tests-utilisateurs) in the design review, and these tests will provide the usage statistics. The technical indicators for the user journeys are in place: budget checked on each publication, display time at low speed (criterion 2.3). The criterion will be validated after the first test campaign. |
+| [4.3](../../rgesn/ux-ui/4-3_parcours-navigation/) Optimised clickstream | Not validated | The visit statistics (criterion 1.6) show the pages viewed, not the user journeys. These will be tested with participants in the training courses led by the maintainer, according to the [protocol](../revue-conception/#tests-utilisateurs) in the design review, and these tests will provide the usage statistics. The technical indicators for the user journeys are in place: budget checked on each publication, display time at low speed (criterion 2.3). The criterion will be validated after the first test campaign. |
 | [4.4](../../rgesn/ux-ui/4-4_activation-service-tiers/) User's choice to enable a third-party service | Validated | No third-party service is loaded without an action by the user: since 31 October 2026, the Ecoindex badge on the home page has been replaced with a simple link to the result. |
 | [4.5](../../rgesn/ux-ui/4-5_composants-natifs/) Native functional components | Validated | Links, buttons, lists, tables and headings are in native HTML. The following rely on JavaScript: search (FlexSearch) and, with Bootstrap, the factsheet tabs, the search panel, the language menu and the page contents menu on small screens. The native `popover` attribute could replace these two menus, but the browsers in the minimum profile (criterion 2.1) do not support it. |
 | [4.6](../../rgesn/ux-ui/4-6_contenu-porteur-information/) Informative video, audio and animated content | Validated | No decorative video, sound or animation. |
@@ -251,9 +272,9 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 
 | Criterion | Status | Justification |
 |---|---|---|
-| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Maximum weight and request limit per screen | Validated | Budget per page, detailed on the [Environmental footprint of the site](../empreinte-environnementale/#budget-par-page) page: 100 KB transferred, 10 requests and 1,500 elements at most, when the page loads, not including search. All the pages meet it: 78 KB, 7 requests and 1,179 elements at most. It is checked on each publication: if a page exceeds it, the site is not put online. |
-| [6.2](../../rgesn/frontend/6-2_cache-navigateur/) User-side caching | Validated | On the second visit to a factsheet, the 7 files come from the cache. GitHub Pages sets the cache duration at 10 minutes (`max-age=600`) for all files, with no possible adjustment. Beyond that, the browser revalidates each file, without downloading it again (304 response). The CSS and JavaScript files have a name that changes with their content: they could be kept for much longer. |
-| [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression of transferred resources | Validated | All text files arrive compressed with gzip. GitHub Pages does not offer Brotli. |
+| [6.1](../../rgesn/frontend/6-1_poids-requetes-ecran/) Maximum weight and request limit per screen | Validated | Budget per page, detailed on the [Environmental footprint of the site](../empreinte-environnementale/#budget-par-page) page: 100 KB transferred, 10 requests and 1,500 elements at most, when the page loads, not including search. All the pages meet it: 79 KB, 7 requests and 1,179 elements at most. It is checked on each publication: if a page exceeds it, the site is not put online. |
+| [6.2](../../rgesn/frontend/6-2_cache-navigateur/) User-side caching | Validated | The cache duration depends on the file: 1 year for the CSS, the JavaScript and the search index, whose names change with their content; 1 day for the icon font and the site icons; 1 hour for the pages. Within the hour, viewing a factsheet again requires no download. Beyond that, only the page is downloaded again, 24 KB at most: the hosting service does not send its modification date, which would allow it to be revalidated. The other files are revalidated without being downloaded (304 response). |
+| [6.3](../../rgesn/frontend/6-3_compression-ressources/) Compression of transferred resources | Validated | All text files arrive compressed with gzip. OVHcloud's server does not offer Brotli. |
 | [6.4](../../rgesn/frontend/6-4_dimensions-images/) Image dimensions suited to the display | Validated | All the images in the pages are vector images: the first of the three categories accepted by the test method. Contributors cannot add images from the site. |
 | [6.5](../../rgesn/frontend/6-5_chargement-ressources/) Loading only useful resources | Validated | Since 31 October 2026, each resource loaded is used on the page: the search library and its index are only downloaded when typing starts, the home page no longer loads Bootstrap's JavaScript, the CSS is reduced to the rules used and the icon font to the icons used. Only Bootstrap's tooltip module remains unused, in a file that is otherwise used (criterion 2.9). |
 | [6.6](../../rgesn/frontend/6-6_capteurs-terminaux/) Use of sensors limited to the needs of the service | Not applicable | No sensor. |
@@ -265,8 +286,8 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 
 | Criterion | Status | Justification |
 |---|---|---|
-| [7.1](../../rgesn/backend/7-1_cache-serveur/) Server cache for the most popular data | Validated | Static site: each page is computed only once, at build time, then served from the GitHub Pages CDN cache, renewed on each publication. |
-| [7.2](../../rgesn/backend/7-2_durees-conservation/) Data retention periods | Validated | The site does not store any visitor data. Content is reviewed no later than 12 months after its last update (criterion 5.8). At GitHub, the archive of each deployment expires after 1 day, the build cache after 7 days without use, and the build logs after 30 days. On 31 December 2026, the built site weighs 50 MB, including 5.0 MB for the search indexes of the four languages and 4.9 MB for the Markdown version of the factsheets and its index; this weight is recorded with each update of this declaration. |
+| [7.1](../../rgesn/backend/7-1_cache-serveur/) Server cache for the most popular data | Validated | Static site: each page is computed only once, at build time, then served as is. The server therefore has nothing to recompute, and each publication replaces the files that have changed. |
+| [7.2](../../rgesn/backend/7-2_durees-conservation/) Data retention periods | Validated | The site itself does not store any visitor data. OVHcloud keeps the access logs (criterion 1.6) for a period that the documentation consulted does not state. Content is reviewed no later than 12 months after its last update (criterion 5.8). At GitHub, the archive of each deployment expires after 1 day, the build cache after 7 days without use, and the build logs after 30 days. On 31 December 2026, the built site weighs 50 MB, including 5.0 MB for the search indexes of the four languages and 4.9 MB for the Markdown version of the factsheets and its index; this weight is recorded with each update of this declaration. |
 | [7.3](../../rgesn/backend/7-3_traitement-arriere-plan/) Information about processing in progress | Validated | Only long process: loading the search index. The message “Loading the search index…” is displayed, and typing during loading does not restart the download. |
 | [7.4](../../rgesn/backend/7-4_mecanisme-consensus/) Resource-efficient consensus mechanism | Not applicable | No blockchain. |
 
@@ -274,19 +295,19 @@ The code (MIT) and content (CC BY-SA 4.0) therefore remain reusable, including t
 
 {{% tab tabName="8. Hosting" id="8. Hébergement" %}}
 
-The site is hosted by GitHub Pages and served by the Fastly CDN. No information specific to GitHub Pages was found on the indicators requested by this family: neither in its documentation nor by searching.
+Since 1 January 2027, the site has been hosted by OVHcloud, on a free 100 MB shared web hosting plan, without a CDN. OVHcloud publishes [indicators for each data centre](https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf), but the documentation for this plan does not say which one hosts the site. Criteria 8.1 to 8.7 therefore remain not validated, pending this information.
 
 | Criterion | Status | Justification |
 |---|---|---|
-| [8.1](../../rgesn/hebergement/8-1_demarche-hebergeur/) Hosting provider committed to reducing its footprint | Not validated | No environmental indicators published for GitHub Pages, and no known participation in the European Code of Conduct for data centres. |
-| [8.2](../../rgesn/hebergement/8-2_gestion-equipements/) Sustainable management of the hosting provider's equipment | Not validated | Information not found for GitHub Pages. |
-| [8.3](../../rgesn/hebergement/8-3_pue/) Hosting PUE | Not validated | Information not found for GitHub Pages. |
-| [8.4](../../rgesn/hebergement/8-4_wue/) Hosting WUE | Not validated | Information not found for GitHub Pages. |
-| [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Electricity from renewable sources | Not validated | Information not found for GitHub Pages. |
-| [8.6](../../rgesn/hebergement/8-6_localisation/) Hosting location | Not validated | The site's address is registered by GitHub in the United States. The pages are served by a Fastly cache in Paris, but the location of the origin servers is not published. A response header mentions a Swiss region (`switzerlandnorth`), but GitHub does not document its role. |
-| [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Management of the heat produced by servers | Not validated | Information not found for GitHub Pages. |
+| [8.1](../../rgesn/hebergement/8-1_demarche-hebergeur/) Hosting provider committed to reducing its footprint | Not validated | OVHcloud publishes its environmental indicators and [participates in the European Code of Conduct](https://corporate.ovhcloud.com/en/sustainability/environment/) for data centres. To be checked for the site's data centre. |
+| [8.2](../../rgesn/hebergement/8-2_gestion-equipements/) Sustainable management of the hosting provider's equipment | Not validated | OVHcloud [states](https://corporate.ovhcloud.com/en/sustainability/environment/) that it reuses refurbished components, and that its servers last 4.5 years on average and up to 9 years. To be reassessed. |
+| [8.3](../../rgesn/hebergement/8-3_pue/) Hosting PUE | Not validated | PUE published for fiscal year 2025: 1.30 in Roubaix, 1.21 in Gravelines, 1.19 in Strasbourg. The site's data centre is still to be confirmed. |
+| [8.4](../../rgesn/hebergement/8-4_wue/) Hosting WUE | Not validated | WUE published for fiscal year 2025: 0.29 L/kWh in Roubaix, 0.20 in Gravelines, 0.39 in Strasbourg. The site's data centre is still to be confirmed. |
+| [8.5](../../rgesn/hebergement/8-5_electricite-renouvelable/) Electricity from renewable sources | Not validated | OVHcloud publishes a renewable energy rate of 100% for all the data centres on its list (fiscal year 2025). The origin of this electricity, long-term contracts or guarantees of origin, was not found. |
+| [8.6](../../rgesn/hebergement/8-6_localisation/) Hosting location | Not validated | The site's IP address is the [French address](https://docs.ovhcloud.com/en/guides/web-cloud/web-hosting/clusters-and-shared-hosting-ip) of its shared server. OVHcloud offers it for geolocation purposes: it does not prove where the server is, which is still to be confirmed. |
+| [8.7](../../rgesn/hebergement/8-7_chaleur-fatale/) Management of the heat produced by servers | Not validated | To be reassessed with the site's data centre: without heat recovery, the criterion requires a PUE below 1.3. |
 | [8.8](../../rgesn/hebergement/8-8_donnees-chaudes-froides/) Hot and cold data hosted separately | Not applicable | The built site weighs 50 MB, far below the 10 TB threshold. |
-| [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Data duplication according to need | Not validated | No service level defined: redundancy is GitHub's. The site can be rebuilt at any time from its repository. |
+| [8.9](../../rgesn/hebergement/8-9_duplication-donnees/) Data duplication according to need | Not validated | No service level defined: redundancy is OVHcloud's. The site can be rebuilt at any time from its repository. |
 | [8.10](../../rgesn/hebergement/8-10_decalage-asynchrone/) Asynchronous computing and transfers at the right time | Not applicable | No asynchronous computing or transfer. The site build is launched on each publication. |
 
 {{% /tab %}}
@@ -313,4 +334,4 @@ The actions are listed from the simplest to the longest.
 | 1. Test the user journeys on a version of Safari more than two years old, to complete criterion 2.4 | 2.4 |
 | 2. Test the user journeys with at least five participants in a training course, according to the protocol in the design review | 4.3 |
 | 3. Repeat this assessment with each major change, and by October 2027 at the latest | 1.4 |
-| 4. Ask GitHub for its environmental indicators, or compare with a hosting provider that publishes them and allows the cache duration to be adjusted | 2.8, 2.10, 8.1 to 8.9 |
+| 4. Ask OVHcloud which data centre hosts the site and how it buys its renewable electricity, then reassess the criteria concerned; define the site's service level | 2.8, 2.10, 8.1 to 8.9 |

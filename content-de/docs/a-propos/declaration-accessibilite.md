@@ -4,15 +4,15 @@ title: "Erklärung zur Barrierefreiheit"
 description: "Erklärung zur Barrierefreiheit von sudo-less.dev: vollständig konform mit dem RGAA 4.1.2, mit 100 % erfüllter Kriterien in den vier Sprachen der Website im internen Audit vom 29. Dezember 2026."
 icon: "accessibility"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
 
 **sudo-less.dev** setzt sich dafür ein, seine Website barrierefrei zu gestalten. Die Website unterliegt nicht der gesetzlichen Pflicht zur Barrierefreiheit nach Artikel 47 des französischen Gesetzes Nr. 2005-102 vom 11. Februar 2005, das für öffentliche Stellen und große Unternehmen gilt. Sie wendet freiwillig den allgemeinen französischen Referenzrahmen zur Verbesserung der Barrierefreiheit (RGAA) an und veröffentlicht diese Erklärung nach der offiziellen Vorlage.
 
-Diese Erklärung zur Barrierefreiheit gilt für die Website sudo-less.dev, veröffentlicht unter der Adresse [nicolasbordier.github.io/sudo-less](https://nicolasbordier.github.io/sudo-less/). Sie umfasst die vier Sprachen der Website: Französisch, Englisch, Spanisch und Deutsch.
+Diese Erklärung zur Barrierefreiheit gilt für die Website sudo-less.dev, veröffentlicht unter der Adresse [https://sudo-less.dev](https://sudo-less.dev/). Sie umfasst die vier Sprachen der Website: Französisch, Englisch, Spanisch und Deutsch.
 
 - **Stand der Konformität**: vollständig konform
 - **Konformitätsgrad**: 100 % der Kriterien des RGAA erfüllt

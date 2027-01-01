@@ -4,8 +4,8 @@ title: "Ökologischer Fußabdruck der Website"
 description: "Ökologischer Fußabdruck von sudo-less.dev: Methode, Ergebnisse pro Lektüre und pro Jahr, Annahmen, Grenzen, Minderungsziele und Budget pro Seite."
 icon: "footprint"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -14,7 +14,7 @@ Diese Seite beschreibt den ökologischen Fußabdruck von **sudo-less.dev**, sein
 
 ## Methode {id="méthode"}
 
-Bewertet am 1. November 2026 und aktualisiert am 29. Dezember 2026, für Kriterium 1.5. Es handelt sich um eine vereinfachte Bewertung, nicht um eine vollständige Ökobilanz: Sie beruht auf generischen Daten, und GitHub veröffentlicht nichts über sein Hosting. Sie folgt den [PCR für digitale Dienste](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) der ADEME (Version 2, Juni 2026, auf Französisch), am 12. Dezember 2026 erneut gelesen, ohne Änderung der Berechnungen. Der Anteil eines Endgeräts wird nach der Nutzungszeit zugerechnet, der des Netzes nach dem übertragenen Datenvolumen: Das sind nachrangige Regeln der PCR, begründet in den [Grenzen](#limites). Die Auswirkungen der Herstellung der Endgeräte stammen aus der Base IMPACTS der ADEME, über die [API von Boavizta](https://api.boavizta.org/) 3.0.0, und nicht aus den Erklärungen der Hersteller, deren Bilanzgrenzen sich unterscheiden. Lebensdauer, Verbrauch und Netz stammen aus der [Studie von ADEME und Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) von 2022. Das Skript [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) führt die gesamte Berechnung erneut aus.
+Bewertet am 1. November 2026 und aktualisiert am 29. Dezember 2026, für Kriterium 1.5. Es handelt sich um eine vereinfachte Bewertung, nicht um eine vollständige Ökobilanz: Sie beruht auf generischen Daten, auch für das Hosting. Sie folgt den [PCR für digitale Dienste](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) der ADEME (Version 2, Juni 2026, auf Französisch), am 12. Dezember 2026 erneut gelesen, ohne Änderung der Berechnungen. Der Anteil eines Endgeräts wird nach der Nutzungszeit zugerechnet, der des Netzes nach dem übertragenen Datenvolumen: Das sind nachrangige Regeln der PCR, begründet in den [Grenzen](#limites). Die Auswirkungen der Herstellung der Endgeräte stammen aus der Base IMPACTS der ADEME, über die [API von Boavizta](https://api.boavizta.org/) 3.0.0, und nicht aus den Erklärungen der Hersteller, deren Bilanzgrenzen sich unterscheiden. Lebensdauer, Verbrauch und Netz stammen aus der [Studie von ADEME und Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) von 2022. Das Skript [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) führt die gesamte Berechnung erneut aus.
 
 **Funktionelle Einheit: ein RGESN-Merkblatt vollständig lesen**, in Frankreich, auf einem Laptop mit Heimrouter oder auf einem Smartphone mit 4G. Ein Merkblatt liest sich im Durchschnitt in 7,6 Minuten (78 Merkblätter auf Französisch, Lesezeit unter dem Titel angezeigt). Die Berechnung setzt 100 KB Übertragung an: das [Budget pro Seite](#budget-par-page).
 
@@ -31,7 +31,7 @@ Die Herstellung des Endgeräts macht 96 % der Emissionen einer Lektüre auf dem
 
 ## Jährliche Hochrechnung {id="projection-annuelle"}
 
-Die Website misst ihre Reichweite nicht (Kriterium 1.6): Die Hochrechnung geht von 10 000 Merkblatt-Lektüren pro Jahr aus.
+Die Besuche werden erst seit dem 1. Januar 2027 verfolgt ([Besuchsstatistiken](../declaration-ecoconception/#statistiques-de-visite)): Die Hochrechnung geht von 10 000 Merkblatt-Lektüren pro Jahr aus, die beim Review im Oktober 2027 durch einen beobachteten Wert ersetzt werden.
 
 | Pro Jahr | Treibhausgase | Primärenergie | Abiotische Ressourcen | Wasser, nur Strom |
 |---|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ Die Website misst ihre Reichweite nicht (Kriterium 1.6): Die Hochrechnung geht v
 | 10 000 Lektüren, alle auf dem Smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb-Äq. | 1,9 L |
 | Build und Veröffentlichung der Website: 153 Veröffentlichungen in 12 Monaten, seit dem 1. Juli 2026 | 0,027 kg CO2e | 0,7 MJ | 0,12 mg Sb-Äq. | Nicht bewertet |
 
-Je nach Anteil der Smartphones würde die Website also 16 bis 18 kg CO2e pro Jahr verursachen, rund 4 % des jährlichen digitalen Fußabdrucks einer in Frankreich lebenden Person (434 kg CO2e im Jahr 2022, laut der im Januar 2025 veröffentlichten [Aktualisierung der Studie von ADEME und Arcep](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf), auf Französisch). Die Veröffentlichungen machen davon weniger als 0,2 % aus. Eine Veröffentlichung auf GitHub Actions dauert 193 Sekunden und verursacht 0,29 g CO2e, 8,0 kJ und 1,3 µg Sb-Äq. Die Prüfung des Budgets pro Seite nimmt davon 143 Sekunden ein. Diese am 29. Dezember 2026 erfassten Werte sind der Durchschnitt der vier Veröffentlichungen der Website in ihren vier Sprachen, die 182 bis 207 Sekunden dauerten (siehe die [Ziele](#objectifs)).
+Je nach Anteil der Smartphones würde die Website also 16 bis 18 kg CO2e pro Jahr verursachen, rund 4 % des jährlichen digitalen Fußabdrucks einer in Frankreich lebenden Person (434 kg CO2e im Jahr 2022, laut der im Januar 2025 veröffentlichten [Aktualisierung der Studie von ADEME und Arcep](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf), auf Französisch). Die Veröffentlichungen machen davon weniger als 0,2 % aus. Eine Veröffentlichung auf GitHub Actions dauert 193 Sekunden und verursacht 0,29 g CO2e, 8,0 kJ und 1,3 µg Sb-Äq. Die Prüfung des Budgets pro Seite nimmt davon 143 Sekunden ein. Diese am 29. Dezember 2026, vor dem Wechsel des Hosting-Anbieters, erfassten Werte sind der Durchschnitt der vier Veröffentlichungen der Website in ihren vier Sprachen, die 182 bis 207 Sekunden dauerten (siehe die [Ziele](#objectifs)).
 
 ## Annahmen {id="hypothèses"}
 
@@ -52,7 +52,7 @@ Je nach Anteil der Smartphones würde die Website also 16 bis 18 kg CO2e pro Ja
 | Netz | 0,034 kWh pro GB im Festnetz, ohne Router; 0,24 kWh pro GB im Mobilfunknetz | ADEME-Arcep |
 | Hosting | Obergrenze: ein ganzer Server, der die Seite mit 1 Gbit/s sendet | Boavizta (Standardserver) |
 | Build | GitHub-Actions-Maschine mit 4 Prozessoren und 16 GB Arbeitsspeicher, halb ausgelastet, in den USA | Boavizta (Azure-Instanz d4ads_v5) |
-| Reichweite | 10 000 Merkblatt-Lektüren pro Jahr | Annahme, mangels Messung |
+| Reichweite | 10 000 Merkblatt-Lektüren pro Jahr | Annahme, bis zum Review im Oktober 2027 |
 
 ## Grenzen {id="limites"}
 
@@ -89,10 +89,10 @@ Jede Seite der Website muss dieses Budget beim ersten Laden einhalten: Cache dea
 
 Gemessen am 31. Dezember 2026 in Chromium 159 auf den 552 Seiten der Website, auf Französisch, Englisch, Spanisch und Deutsch, einschließlich der Fehlerseiten, bei 1366 × 768 und 390 × 844 Pixeln: Alle halten das Budget ein. Das DOM zählt alle Tags der Seite, einschließlich derer der SVG-Bilder.
 
-Das Budget wird bei jeder Veröffentlichung vor der Onlinestellung geprüft: Die erzeugte Website wird lokal ausgeliefert, komprimiert wie bei GitHub Pages, und jede Seite wird in Chrome bei 1366 × 768 Pixeln geladen. Eine Seite lädt in jeder Bildschirmgröße dieselben Dateien: Die Messung bei 390 × 844 Pixeln, die dies überprüft, wird jedes Jahr im Oktober wiederholt (Option `--all-sizes` des Skripts `check-budget.py`). Überschreitet eine Seite das Budget, schlägt die Veröffentlichung fehl. Jede Seite zeigt in der Fußzeile ihr eigenes Gewicht und die Zahl ihrer Anfragen an, aus dieser Messung und auf das nächste KB aufgerundet.
+Das Budget wird bei jeder Veröffentlichung vor der Onlinestellung geprüft: Die erzeugte Website wird lokal ausgeliefert, mit gzip komprimiert, und jede Seite wird in Chrome bei 1366 × 768 Pixeln geladen. Eine Seite lädt in jeder Bildschirmgröße dieselben Dateien: Die Messung bei 390 × 844 Pixeln, die dies überprüft, wird jedes Jahr im Oktober wiederholt (Option `--all-sizes` des Skripts `check-budget.py`). Überschreitet eine Seite das Budget, schlägt die Veröffentlichung fehl. Jede Seite zeigt in der Fußzeile ihr eigenes Gewicht und die Zahl ihrer Anfragen an, aus dieser Messung und auf das nächste KB aufgerundet.
 
 Bei 512 kbit/s, der für Kriterium 2.3 getesteten Datenrate, werden 100 KB in rund 1,6 Sekunden übertragen.
 
 Das Budget betrifft das Laden der Seite. Die Suche ist darin nicht enthalten: Bei der ersten Eingabe lädt sie ihre Bibliothek und ihren Index herunter, mit 2 Anfragen und 434 KB (425 KB auf Französisch); dieses Gewicht wird schon beim Öffnen angekündigt (Kriterium 4.12).
 
-Mit dem Cache lädt der Wechsel von einer Seite zur nächsten nur das HTML herunter: 1 Anfrage und höchstens 24 KB. Eine innerhalb von 10 Minuten erneut aufgerufene Seite erfordert keine Anfrage; danach überprüft der Browser ihre 7 Dateien erneut, ohne sie noch einmal herunterzuladen (Kriterium 6.2).
+Mit dem Cache lädt der Wechsel von einer Seite zur nächsten nur das HTML herunter: 1 Anfrage und höchstens 24 KB. Eine innerhalb einer Stunde erneut aufgerufene Seite erfordert keinen Download; danach wird nur ihr HTML noch einmal heruntergeladen (Kriterium 6.2).

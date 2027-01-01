@@ -4,7 +4,7 @@ title: "Empreinte environnementale du site"
 description: "Empreinte environnementale de sudo-less.dev : méthode, résultats par lecture et par an, hypothèses, limites, objectifs de réduction et budget par page."
 icon: "footprint"
 date: "2026-11-01T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
+lastmod: "2027-01-01T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -13,7 +13,7 @@ Cette page détaille l'empreinte environnementale de **sudo-less.dev**, ses obje
 
 ## Méthode
 
-Évaluée le 1er novembre 2026 et mise à jour le 29 décembre 2026, pour le critère 1.5. C'est une évaluation simplifiée, pas une analyse de cycle de vie complète : elle repose sur des données génériques, et GitHub ne publie rien sur son hébergement. Elle suit le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), relu le 12 décembre 2026 sans changer les calculs. La part d'un terminal est attribuée au temps d'utilisation, celle du réseau au volume de données transférées : ce sont des règles de second rang du RCP, justifiées dans les [limites](#limites). Les impacts de fabrication des terminaux viennent de la Base IMPACTS de l'ADEME, via l'[API de Boavizta](https://api.boavizta.org/) 3.0.0, et non des déclarations des fabricants, dont les périmètres diffèrent. Les durées de vie, les consommations et le réseau viennent de l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022. Le script [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) refait tout le calcul.
+Évaluée le 1er novembre 2026 et mise à jour le 29 décembre 2026, pour le critère 1.5. C'est une évaluation simplifiée, pas une analyse de cycle de vie complète : elle repose sur des données génériques, y compris pour l'hébergement. Elle suit le [RCP d'un service numérique](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) de l'ADEME (version 2, juin 2026), relu le 12 décembre 2026 sans changer les calculs. La part d'un terminal est attribuée au temps d'utilisation, celle du réseau au volume de données transférées : ce sont des règles de second rang du RCP, justifiées dans les [limites](#limites). Les impacts de fabrication des terminaux viennent de la Base IMPACTS de l'ADEME, via l'[API de Boavizta](https://api.boavizta.org/) 3.0.0, et non des déclarations des fabricants, dont les périmètres diffèrent. Les durées de vie, les consommations et le réseau viennent de l'[étude ADEME-Arcep](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) de 2022. Le script [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) refait tout le calcul.
 
 **Unité fonctionnelle : lire une fiche RGESN en entier**, en France, sur un ordinateur portable relié à une box ou sur un smartphone en 4G. Une fiche se lit en 7,6 minutes en moyenne (78 fiches en français, temps de lecture affiché sous leur titre). Le calcul compte 100 Ko transférés : le [budget par page](#budget-par-page).
 
@@ -30,7 +30,7 @@ La fabrication du terminal fait 96 % des émissions d'une lecture sur ordinateur
 
 ## Projection annuelle
 
-Le site ne mesure pas son audience (critère 1.6) : la projection prend pour hypothèse 10 000 lectures de fiche par an.
+Les visites ne sont suivies que depuis le 1er janvier 2027 ([statistiques de visite](../declaration-ecoconception/#statistiques-de-visite)) : la projection prend pour hypothèse 10 000 lectures de fiche par an, à remplacer par une valeur observée à la revue d'octobre 2027.
 
 | Par an | Gaz à effet de serre | Énergie primaire | Ressources abiotiques | Eau, électricité seule |
 |---|---:|---:|---:|---:|
@@ -38,7 +38,7 @@ Le site ne mesure pas son audience (critère 1.6) : la projection prend pour hyp
 | 10 000 lectures, toutes sur smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb éq. | 1,9 L |
 | Construction et publication du site : 153 publications en 12 mois, depuis le 1er juillet 2026 | 0,027 kg CO2e | 0,7 MJ | 0,12 mg Sb éq. | Non évaluée |
 
-Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par an, environ 4 % de l'empreinte numérique annuelle d'un habitant en France (434 kg CO2e en 2022, selon la [mise à jour de l'étude ADEME-Arcep](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf) publiée en janvier 2025). Les publications en représentent moins de 0,2 %. Une publication sur GitHub Actions dure 193 secondes et émet 0,29 g CO2e, 8,0 kJ et 1,3 µg Sb éq. La vérification du budget par page en occupe 143 secondes. Ces valeurs, relevées le 29 décembre 2026, sont la moyenne des quatre publications du site dans ses quatre langues : elles ont duré de 182 à 207 secondes (voir les [objectifs](#objectifs)).
+Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par an, environ 4 % de l'empreinte numérique annuelle d'un habitant en France (434 kg CO2e en 2022, selon la [mise à jour de l'étude ADEME-Arcep](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf) publiée en janvier 2025). Les publications en représentent moins de 0,2 %. Une publication sur GitHub Actions dure 193 secondes et émet 0,29 g CO2e, 8,0 kJ et 1,3 µg Sb éq. La vérification du budget par page en occupe 143 secondes. Ces valeurs, relevées le 29 décembre 2026, avant le changement d'hébergeur, sont la moyenne des quatre publications du site dans ses quatre langues : elles ont duré de 182 à 207 secondes (voir les [objectifs](#objectifs)).
 
 ## Hypothèses
 
@@ -51,7 +51,7 @@ Selon la part des smartphones, le site émettrait donc de 16 à 18 kg CO2e par a
 | Réseau | 0,034 kWh par Go sur le réseau fixe, hors box ; 0,24 kWh par Go sur le réseau mobile | ADEME-Arcep |
 | Hébergement | Borne haute : un serveur entier, occupé à envoyer la page à 1 Gbit/s | Boavizta (serveur par défaut) |
 | Construction | Machine GitHub Actions de 4 processeurs et 16 Go de mémoire, chargée à moitié, aux États-Unis | Boavizta (instance Azure d4ads_v5) |
-| Audience | 10 000 lectures de fiche par an | Hypothèse, faute de mesure |
+| Audience | 10 000 lectures de fiche par an | Hypothèse, jusqu'à la revue d'octobre 2027 |
 
 ## Limites
 
@@ -88,10 +88,10 @@ Chaque page du site doit respecter ce budget au premier chargement : cache désa
 
 Mesuré le 31 décembre 2026 dans Chromium 159 sur les 552 pages du site, en français, en anglais, en espagnol et en allemand, pages d'erreur comprises, à 1 366 × 768 et 390 × 844 pixels : toutes respectent le budget. Le DOM compte toutes les balises de la page, y compris celles des images SVG.
 
-Le budget est vérifié à chaque publication, avant la mise en ligne : le site construit est servi en local, compressé comme par GitHub Pages, et chaque page est chargée dans Chrome à 1 366 × 768 pixels. Une page charge les mêmes fichiers à toutes les tailles d'écran : la mesure à 390 × 844 pixels, qui le vérifie, est refaite chaque année en octobre (option `--all-sizes` du script `check-budget.py`). Si une page dépasse le budget, la publication échoue. Chaque page affiche en pied de page son propre poids et son nombre de requêtes, issus de cette mesure et arrondis au Ko supérieur.
+Le budget est vérifié à chaque publication, avant la mise en ligne : le site construit est servi en local, compressé en gzip, et chaque page est chargée dans Chrome à 1 366 × 768 pixels. Une page charge les mêmes fichiers à toutes les tailles d'écran : la mesure à 390 × 844 pixels, qui le vérifie, est refaite chaque année en octobre (option `--all-sizes` du script `check-budget.py`). Si une page dépasse le budget, la publication échoue. Chaque page affiche en pied de page son propre poids et son nombre de requêtes, issus de cette mesure et arrondis au Ko supérieur.
 
 À 512 kbit/s, le débit testé pour le critère 2.3, 100 Ko se transfèrent en 1,6 seconde environ.
 
 Le budget porte sur le chargement de la page. Il ne compte pas la recherche : à la première saisie, elle télécharge sa bibliothèque et son index, en 2 requêtes et 425 Ko (394 Ko en anglais, 420 Ko en espagnol, 434 Ko en allemand), un poids annoncé dès son ouverture (critère 4.12).
 
-Avec le cache, passer d'une page à l'autre ne télécharge que le HTML : 1 requête et 24 Ko au plus. Une page revue dans les 10 minutes ne demande aucune requête ; au-delà, le navigateur revérifie ses 7 fichiers sans les télécharger de nouveau (critère 6.2).
+Avec le cache, passer d'une page à l'autre ne télécharge que le HTML : 1 requête et 24 Ko au plus. Une page revue dans l'heure ne demande aucun téléchargement ; au-delà, seul son HTML est téléchargé de nouveau (critère 6.2).

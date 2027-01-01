@@ -4,8 +4,8 @@ title: "Environmental footprint of the site"
 description: "Environmental footprint of sudo-less.dev: method, results per read and per year, assumptions, limitations, reduction goals and budget per page."
 icon: "footprint"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -16,7 +16,7 @@ This page details the environmental footprint of **sudo-less.dev**, its goals an
 
 ## Method
 
-Assessed on 1 November 2026 and updated on 29 December 2026, for criterion 1.5. This is a simplified assessment, not a full life cycle assessment: it is based on generic data, and GitHub does not publish anything about its hosting. It follows ADEME's [PCR for digital services](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) (in French, version 2, June 2026), reread on 12 December 2026 without changing the calculations. The share of a device is allocated by usage time, that of the network by volume of data transferred: these are second-choice rules in the PCR, justified in the [limitations](#limites). The manufacturing impacts of devices come from ADEME's Base IMPACTS, through the [Boavizta API](https://api.boavizta.org/) 3.0.0, and not from manufacturers' declarations, whose scopes differ. Lifespans, consumption and the network come from the 2022 [ADEME-Arcep study](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) (in French). The [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) script repeats the whole calculation.
+Assessed on 1 November 2026 and updated on 29 December 2026, for criterion 1.5. This is a simplified assessment, not a full life cycle assessment: it is based on generic data, including for hosting. It follows ADEME's [PCR for digital services](https://librairie.ademe.fr/societe-et-politiques-publiques/9418-methodologie-d-evaluation-environnementale-basee-sur-l-analyse-du-cycle-de-vie-acv-pour-un-service-numerique.html) (in French, version 2, June 2026), reread on 12 December 2026 without changing the calculations. The share of a device is allocated by usage time, that of the network by volume of data transferred: these are second-choice rules in the PCR, justified in the [limitations](#limites). The manufacturing impacts of devices come from ADEME's Base IMPACTS, through the [Boavizta API](https://api.boavizta.org/) 3.0.0, and not from manufacturers' declarations, whose scopes differ. Lifespans, consumption and the network come from the 2022 [ADEME-Arcep study](https://www.arcep.fr/uploads/tx_gspublication/etude-numerique-environnement-ademe-arcep-volet02-synthese_janv2022.pdf) (in French). The [`scripts/estimate-footprint.py`](https://github.com/nicolasbordier/sudo-less/blob/main/scripts/estimate-footprint.py) script repeats the whole calculation.
 
 **Functional unit: reading an entire RGESN factsheet**, in France, on a laptop connected to a home router or on a smartphone over 4G. A factsheet takes 7.6 minutes to read on average (78 factsheets in French, reading time displayed under their title). The calculation counts 100 KB transferred: the [budget per page](#budget-par-page).
 
@@ -33,7 +33,7 @@ The manufacture of the device accounts for 96% of the emissions of a read on a l
 
 ## Annual projection
 
-The site does not measure its audience (criterion 1.6): the projection assumes 10,000 factsheet reads per year.
+Visits have only been monitored since 1 January 2027 ([visit statistics](../declaration-ecoconception/#statistiques-de-visite)): the projection assumes 10,000 factsheet reads per year, to be replaced by an observed value at the October 2027 review.
 
 | Per year | Greenhouse gases | Primary energy | Abiotic resources | Water, electricity only |
 |---|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ The site does not measure its audience (criterion 1.6): the projection assumes 1
 | 10,000 reads, all on a smartphone | 16 kg CO2e | 237 MJ | 394 mg Sb eq. | 1.9 L |
 | Building and publishing the site: 153 publications in 12 months, since 1 July 2026 | 0.027 kg CO2e | 0.7 MJ | 0.12 mg Sb eq. | Not assessed |
 
-Depending on the share of smartphones, the site would therefore emit 16 to 18 kg CO2e per year, around 4% of the annual digital footprint of a person living in France (434 kg CO2e in 2022, according to the [update of the ADEME-Arcep study](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf) published in January 2025, in French). Publications account for less than 0.2% of this. A publication on GitHub Actions lasts 193 seconds and emits 0.29 g CO2e, 8.0 kJ and 1.3 µg Sb eq. Checking the budget per page takes up 143 seconds of it. These values, recorded on 29 December 2026, are the average of the four publications of the site in its four languages, which lasted from 182 to 207 seconds (see the [goals](#objectifs)).
+Depending on the share of smartphones, the site would therefore emit 16 to 18 kg CO2e per year, around 4% of the annual digital footprint of a person living in France (434 kg CO2e in 2022, according to the [update of the ADEME-Arcep study](https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf) published in January 2025, in French). Publications account for less than 0.2% of this. A publication on GitHub Actions lasts 193 seconds and emits 0.29 g CO2e, 8.0 kJ and 1.3 µg Sb eq. Checking the budget per page takes up 143 seconds of it. These values, recorded on 29 December 2026, before the change of hosting provider, are the average of the four publications of the site in its four languages, which lasted from 182 to 207 seconds (see the [goals](#objectifs)).
 
 ## Assumptions
 
@@ -54,7 +54,7 @@ Depending on the share of smartphones, the site would therefore emit 16 to 18 kg
 | Network | 0.034 kWh per GB on the fixed network, excluding the home router; 0.24 kWh per GB on the mobile network | ADEME-Arcep |
 | Hosting | Upper bound: an entire server, busy sending the page at 1 Gbit/s | Boavizta (default server) |
 | Build | GitHub Actions machine with 4 processors and 16 GB of memory, half loaded, in the United States | Boavizta (Azure d4ads_v5 instance) |
-| Audience | 10,000 factsheet reads per year | Assumption, for lack of measurement |
+| Audience | 10,000 factsheet reads per year | Assumption, until the October 2027 review |
 
 ## Limitations {id="limites"}
 
@@ -91,10 +91,10 @@ Each page of the site must meet this budget on first load: cache disabled, page 
 
 Measured on 31 December 2026 in Chromium 159 on the site's 552 pages, in French, English, Spanish and German, including the error pages, at 1,366 × 768 and 390 × 844 pixels: all of them meet the budget. The DOM counts all the tags on the page, including those of SVG images.
 
-The budget is checked on each publication, before going online: the built site is served locally, compressed as by GitHub Pages, and each page is loaded in Chrome at 1,366 × 768 pixels. A page loads the same files at every screen size: the measurement at 390 × 844 pixels, which verifies this, is repeated every year in October (`--all-sizes` option of the `check-budget.py` script). If a page exceeds the budget, the publication fails. Each page displays its own weight and number of requests in the footer, taken from this measurement and rounded up to the nearest KB.
+The budget is checked on each publication, before going online: the built site is served locally, compressed with gzip, and each page is loaded in Chrome at 1,366 × 768 pixels. A page loads the same files at every screen size: the measurement at 390 × 844 pixels, which verifies this, is repeated every year in October (`--all-sizes` option of the `check-budget.py` script). If a page exceeds the budget, the publication fails. Each page displays its own weight and number of requests in the footer, taken from this measurement and rounded up to the nearest KB.
 
 At 512 kbit/s, the speed tested for criterion 2.3, 100 KB are transferred in around 1.6 seconds.
 
 The budget covers the loading of the page. It does not count search: when typing starts, search downloads its library and index, in 2 requests and 394 KB (425 KB in French), a weight announced as soon as it is opened (criterion 4.12).
 
-With the cache, going from one page to another only downloads the HTML: 1 request and 24 KB at most. A page viewed again within 10 minutes requires no request; beyond that, the browser rechecks its 7 files without downloading them again (criterion 6.2).
+With the cache, going from one page to another only downloads the HTML: 1 request and 24 KB at most. A page viewed again within the hour requires no download; beyond that, only its HTML is downloaded again (criterion 6.2).
