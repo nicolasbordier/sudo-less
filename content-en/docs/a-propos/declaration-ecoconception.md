@@ -4,8 +4,8 @@ title: "Ecodesign declaration"
 description: "Ecodesign declaration of sudo-less.dev according to the RGESN 2024: progress score, result for each criterion and action plan."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -134,7 +134,7 @@ Detailed on the [Environmental footprint of the site](../empreinte-environnement
 
 ## Maintenance and end of life {id="maintenance-et-fin-de-vie"}
 
-Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 31 December 2026. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
+Inventory of the site's features, components and environments as at 31 October 2026; content and scripts updated on 31 December 2026, build tools on 1 January 2027. It is reviewed every year in October, with this declaration; the site build flags this page if it has not been updated for 12 months.
 
 | Item | Usage status | Maintenance |
 |---|---|---|
@@ -143,7 +143,7 @@ Inventory of the site's features, components and environments as at 31 October 2
 | Production: GitHub Pages | Used | See family 8. Hosting. |
 | Build: GitHub Actions | Used on each publication | The deployment archive expires after 1 day, the cache after 7 days without use, the logs after 30 days. |
 | Development: `hugo server` on the maintainer's computer | Used | No preproduction environment. |
-| Build tools: Hugo 0.168, Go, Dart Sass 1.105, Python and 8 scripts | Used | Versions pinned in the build, updated at each review. |
+| Build tools: Hugo 0.171, Go, Dart Sass 1.108, Python and 8 scripts | Used | Versions pinned in the build, updated at each review. |
 | Lotus Docs 0.3.0 theme and Bootstrap 5.3 | Used. The latest version of the theme dates from April 2026; it uses functions that Hugo has deprecated, and Bootstrap 5 uses Sass rules that Dart Sass 3 will remove. | At each review, check their compatibility with Hugo and Dart Sass. If the theme is no longer maintained, freeze it in the repository or replace it. |
 
 Removed on 31 October 2026, because they were unused: the GitLab security analysis (the repository is only on GitHub), the installation of Node.js in the build (no JavaScript dependency), LibSass, replaced with Dart Sass, which was installed but not used, the CSS source maps published for no purpose (1.7 MB) and Bootstrap's JavaScript on the home page, which has no tabs. The home page illustration was removed on 31 December 2026.

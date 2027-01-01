@@ -4,7 +4,7 @@ title: "Déclaration d'écoconception"
 description: "Déclaration d'écoconception de sudo-less.dev selon le RGESN 2024 : score d'avancement, résultat de chaque critère et plan d'avancement."
 icon: "fact_check"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
+lastmod: "2027-01-01T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -131,7 +131,7 @@ Détaillés dans la page [Empreinte environnementale du site](../empreinte-envir
 
 ## Maintenance et fin de vie
 
-Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements du site ; contenus et scripts mis à jour le 31 décembre 2026. Il est revu chaque année en octobre, avec cette déclaration ; la construction du site signale cette page si elle n'a pas été mise à jour depuis 12 mois.
+Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements du site ; contenus et scripts mis à jour le 31 décembre 2026, outils de construction le 1er janvier 2027. Il est revu chaque année en octobre, avec cette déclaration ; la construction du site signale cette page si elle n'a pas été mise à jour depuis 12 mois.
 
 | Élément | État d'utilisation | Maintenance |
 |---|---|---|
@@ -140,7 +140,7 @@ Inventaire au 31 octobre 2026 des fonctionnalités, composants et environnements
 | Production : GitHub Pages | Utilisé | Voir la famille 8. Hébergement. |
 | Construction : GitHub Actions | Utilisé à chaque publication | L'archive de déploiement expire après 1 jour, le cache après 7 jours sans usage, les journaux après 30 jours. |
 | Développement : `hugo server` sur le poste du mainteneur | Utilisé | Pas d'environnement de préproduction. |
-| Outils de construction : Hugo 0.168, Go, Dart Sass 1.105, Python et 8 scripts | Utilisés | Versions fixées dans la construction, mises à jour à chaque revue. |
+| Outils de construction : Hugo 0.171, Go, Dart Sass 1.108, Python et 8 scripts | Utilisés | Versions fixées dans la construction, mises à jour à chaque revue. |
 | Thème Lotus Docs 0.3.0 et Bootstrap 5.3 | Utilisés. La dernière version du thème date d'avril 2026 ; il emploie des fonctions que Hugo a dépréciées, et Bootstrap 5 des règles Sass que Dart Sass 3 supprimera. | À chaque revue, vérifier leur compatibilité avec Hugo et Dart Sass. Si le thème n'est plus maintenu, le figer dans le dépôt ou le remplacer. |
 
 Retirés le 31 octobre 2026, car inutilisés : l'analyse de sécurité GitLab (le dépôt n'est que sur GitHub), l'installation de Node.js dans la construction (aucune dépendance JavaScript), LibSass, remplacé par Dart Sass qui était installé sans servir, les cartes de source du CSS publiées sans utilité (1,7 Mo) et le JavaScript de Bootstrap sur la page d'accueil, qui n'a pas d'onglets. L'illustration de la page d'accueil a été retirée le 31 décembre 2026.

@@ -4,8 +4,8 @@ title: "Declaración de ecodiseño"
 description: "Declaración de ecodiseño de sudo-less.dev según el RGESN 2024: puntuación de avance, resultado de cada criterio y plan de avance."
 icon: "fact_check"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -134,7 +134,7 @@ Se detallan en la página [Huella ambiental del sitio](../empreinte-environnemen
 
 ## Mantenimiento y fin de vida {id="maintenance-et-fin-de-vie"}
 
-Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los entornos del sitio; contenidos y scripts actualizados el 31 de diciembre de 2026. Se revisa cada año en octubre, con esta declaración; la compilación del sitio avisa si esta página lleva 12 meses sin actualizarse.
+Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los entornos del sitio; contenidos y scripts actualizados el 31 de diciembre de 2026, herramientas de compilación el 1 de enero de 2027. Se revisa cada año en octubre, con esta declaración; la compilación del sitio avisa si esta página lleva 12 meses sin actualizarse.
 
 | Elemento | Estado de uso | Mantenimiento |
 |---|---|---|
@@ -143,7 +143,7 @@ Inventario a 31 de octubre de 2026 de las funcionalidades, los componentes y los
 | Producción: GitHub Pages | Utilizado | Véase la familia 8. Alojamiento. |
 | Compilación: GitHub Actions | Utilizado en cada publicación | El archivo de despliegue caduca al cabo de 1 día, la caché tras 7 días sin uso, los registros tras 30 días. |
 | Desarrollo: `hugo server` en el equipo de la persona que mantiene el sitio | Utilizado | Sin entorno de preproducción. |
-| Herramientas de compilación: Hugo 0.168, Go, Dart Sass 1.105, Python y 8 scripts | Utilizadas | Versiones fijadas en la compilación, actualizadas en cada revisión. |
+| Herramientas de compilación: Hugo 0.171, Go, Dart Sass 1.108, Python y 8 scripts | Utilizadas | Versiones fijadas en la compilación, actualizadas en cada revisión. |
 | Tema Lotus Docs 0.3.0 y Bootstrap 5.3 | Utilizados. La última versión del tema es de abril de 2026; emplea funciones que Hugo ha declarado obsoletas, y Bootstrap 5, reglas de Sass que Dart Sass 3 suprimirá. | En cada revisión, comprobar su compatibilidad con Hugo y Dart Sass. Si el tema deja de tener mantenimiento, fijarlo en el repositorio o sustituirlo. |
 
 Retirados el 31 de octubre de 2026 por no utilizarse: el análisis de seguridad de GitLab (el repositorio solo está en GitHub), la instalación de Node.js en la compilación (ninguna dependencia de JavaScript), LibSass, sustituido por Dart Sass, que estaba instalado sin utilizarse, los mapas de origen del CSS publicados sin utilidad (1,7 MB) y el JavaScript de Bootstrap en la página de inicio, que no tiene pestañas. La ilustración de la página de inicio se retiró el 31 de diciembre de 2026.
