@@ -13,7 +13,7 @@ toc: true
 
 ## Le service numérique a-t-il été conçu avec une revue de conception et une revue de code comprenant parmi ses objectifs la réduction des impacts environnementaux de chaque fonctionnalité ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

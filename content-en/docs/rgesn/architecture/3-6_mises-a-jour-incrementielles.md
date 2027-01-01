@@ -14,7 +14,7 @@ toc: true
 
 ## Does the digital service offer incremental updates, to avoid replacing the entire code with each update?
 
-Version 2. Last updated 24 September 2024. Official text: [English translation by Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf) (CC BY-SA 4.0)
+Official text: RGESN version 2024 (v2), updated 24 September 2024. [English translation by Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf) (CC BY-SA 4.0)
 {.text-end .small}
 
 ---

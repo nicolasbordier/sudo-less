@@ -13,7 +13,7 @@ toc: true
 
 ## Le service numérique propose-t-il des images dont le niveau de compression est adapté au contenu et au contexte de visualisation ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

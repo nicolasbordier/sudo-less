@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Ha implantado el servicio digital mecanismos para limitar la cantidad de entrenamiento necesaria para su funcionamiento?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.3/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.3/)
 {.text-end .small}
 
 ---

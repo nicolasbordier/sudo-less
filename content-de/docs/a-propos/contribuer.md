@@ -4,8 +4,8 @@ title: "Mitwirken"
 description: "So tragen Sie zu sudo-less.dev bei: einen Fehler melden, ein Praxisbeispiel oder ein Werkzeug vorschlagen, ein Merkblatt verbessern."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -57,7 +57,7 @@ Die Texte der Oberfläche liegen in `i18n/`, die der Startseite in `data/accueil
 
 ## Lebensdauer der Inhalte {id="durée-de-vie-des-contenus"}
 
-Überholte Inhalte führen in die Irre und machen die Website schwerer: Jede Seite kommt zum Suchindex und zum Menü aller anderen hinzu. Jedes Merkblatt nennt Version und Datum des RGESN-Kriteriums, das es behandelt, und jede Seite das Datum ihrer letzten Aktualisierung. Zwischen zwei Überprüfungen werden die Seiten laufend um Neues ergänzt: Werkzeuge, Praxisbeispiele, Quellen.
+Überholte Inhalte führen in die Irre und machen die Website schwerer: Jede Seite kommt zum Suchindex und zum Menü aller anderen hinzu. Jedes Merkblatt zeigt Version und Datum des amtlichen Textes, den es behandelt, sowie das Datum seiner eigenen Aktualisierung. Zwischen zwei Überprüfungen werden die Seiten laufend um Neues ergänzt: Werkzeuge, Praxisbeispiele, Quellen.
 
 | Inhalt | Bleibt erhalten, solange … | Danach |
 |---|---|---|
@@ -67,6 +67,7 @@ Die Texte der Oberfläche liegen in `i18n/`, die der Startseite in `data/accueil
 | Praxisbeispiel | seine Quelle online ist | Die Quelle wird durch ihre Kopie im [Web Archive](https://web.archive.org/) ersetzt, sofern vorhanden; andernfalls wird das Beispiel entfernt. Das gilt auch, wenn ein neueres Beispiel derselben Organisation es ersetzt. |
 | Datierte Messung | sie weniger als 2 Jahre alt ist | Die Messung wird wiederholt oder entfernt. |
 
+- **Aktualisierungsdatum**: Das Datum `lastmod` im Kopfbereich der Datei ändert sich nur, wenn sich der Inhalt ändert: Text, Quelle, Messung, Werkzeug oder Beispiel. Ein korrigierter Tippfehler, eine andere Formatierung oder eine Änderung am Menü ändert es nicht. Oben auf einem Merkblatt folgt auf dieses Datum ein Link zur Historie der Datei, in der sich der an einem bestimmten Datum veröffentlichte Text wiederfinden lässt.
 - **Automatische Meldung**: Bei jeder Veröffentlichung listet der Build der Website die Seiten auf, deren letzte Aktualisierung mehr als 12 Monate zurückliegt. Die für die Pflege zuständige Person entscheidet für jede: Aktualisierung, Zusammenlegung oder Entfernung.
 - **Archivierung**: Die Website veröffentlicht nur die geltende Fassung jeder Seite. Frühere Fassungen und entfernte Seiten bleiben in der [Historie des Repositorys](https://github.com/nicolasbordier/sudo-less/commits/main/), ohne weitere Kopie im Netz.
 - **Technische Daten**: Die Website speichert keine Daten von Besuchenden. Bei GitHub läuft das Archiv jedes Deployments nach 1 Tag ab, der Build-Cache wird nach 7 Tagen ohne Nutzung gelöscht, und die Build-Protokolle nach 30 Tagen.

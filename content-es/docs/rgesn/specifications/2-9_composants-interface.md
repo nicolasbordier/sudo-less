@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Ha tenido en cuenta el servicio digital los impactos ambientales de los componentes de interfaz listos para usar que utiliza?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.9/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.9/)
 {.text-end .small}
 
 ---

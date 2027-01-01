@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Recurre el servicio digital a un nivel de cifrado adaptado a sus necesidades?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.7/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.7/)
 {.text-end .small}
 
 ---

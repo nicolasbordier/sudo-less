@@ -12,7 +12,7 @@ toc: true
 ---
 ## Le service numérique a-t-il été évalué favorablement en termes d'utilité en tenant compte de ses impacts environnementaux ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

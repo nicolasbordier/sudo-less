@@ -4,7 +4,7 @@ title: "Contribuer"
 description: "Comment contribuer à sudo-less.dev : signaler une erreur, proposer un retour d'expérience ou un outil, améliorer une fiche."
 icon: "handshake"
 date: "2026-07-05T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
+lastmod: "2027-01-01T00:00:00+01:00"
 draft: false
 toc: true
 ---
@@ -56,7 +56,7 @@ Les textes de l'interface sont dans `i18n/`, ceux de la page d'accueil dans `dat
 
 ## Durée de vie des contenus
 
-Un contenu dépassé induit en erreur, et il alourdit le site : chaque page s'ajoute à l'index de recherche et au menu de toutes les autres. Chaque fiche indique la version et la date du critère RGESN qu'elle traite, et chaque page la date de sa dernière mise à jour. Entre deux relectures, les pages s'enrichissent au fil des nouveautés : outils, retours d'expérience, sources.
+Un contenu dépassé induit en erreur, et il alourdit le site : chaque page s'ajoute à l'index de recherche et au menu de toutes les autres. Chaque fiche affiche la version et la date du texte officiel qu'elle traite, ainsi que la date de sa propre mise à jour. Entre deux relectures, les pages s'enrichissent au fil des nouveautés : outils, retours d'expérience, sources.
 
 | Contenu | Conservé tant que… | Ensuite |
 |---|---|---|
@@ -66,6 +66,7 @@ Un contenu dépassé induit en erreur, et il alourdit le site : chaque page s'aj
 | Retour d'expérience | sa source est en ligne | La source est remplacée par sa copie sur le [Web Archive](https://web.archive.org/) si elle existe ; sinon, le retour est retiré. Il l'est aussi quand un retour plus récent de la même organisation le remplace. |
 | Mesure datée | elle a moins de 2 ans | La mesure est refaite, ou retirée. |
 
+- **Date de mise à jour** : la date `lastmod` de l'en-tête ne change que si le contenu change : texte, source, mesure, outil ou exemple. Une faute de frappe corrigée, une mise en forme ou une modification du menu ne la change pas. En haut d'une fiche, cette date est suivie d'un lien vers l'historique de son fichier, qui permet de retrouver le texte publié à une date donnée.
 - **Signalement automatique** : à chaque publication, la construction du site liste les pages dont la dernière mise à jour date de plus de 12 mois. Le mainteneur décide pour chacune : mise à jour, fusion ou retrait.
 - **Archivage** : le site ne publie que la version en vigueur de chaque page. Les versions précédentes et les pages retirées restent dans l'[historique du dépôt](https://github.com/nicolasbordier/sudo-less/commits/main/), sans autre copie en ligne.
 - **Données techniques** : le site ne stocke aucune donnée de visiteur. Chez GitHub, l'archive de chaque déploiement expire après 1 jour, le cache de construction est supprimé après 7 jours sans usage, et les journaux de construction après 30 jours.

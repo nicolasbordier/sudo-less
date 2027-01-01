@@ -13,7 +13,7 @@ toc: true
 
 ## Le service numérique informe-t-il l'utilisateur du format de saisie attendu, en évitant les requêtes serveur inutiles pour la soumission d'un formulaire ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

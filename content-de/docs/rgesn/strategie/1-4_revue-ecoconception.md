@@ -14,7 +14,7 @@ toc: true
 
 ## Führt der digitale Dienst regelmäßig Reviews durch, um die Einhaltung seines Ökodesign-Ansatzes sicherzustellen?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.4/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/1.4/)
 {.text-end .small}
 
 ---

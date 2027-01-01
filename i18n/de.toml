@@ -66,6 +66,10 @@
     other = "Lesezeit: rund {{ .Count }} Minuten"
 [reading_footprint]
     other = "das sind rund"
+[fiche_maj]
+    other = "Merkblatt aktualisiert am {{ .date }} · [Änderungsverlauf]({{ .url }})"
+[fiche_maj_format]
+    other = "2. January 2006"
 
 [key_down]
     other = "Pfeil nach unten"

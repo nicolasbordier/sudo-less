@@ -11,7 +11,7 @@
     | replaceRE `\{\{% tab tabName="([^"]*)".*?%\}\}` "#### $1"
     | replaceRE `\{\{< /?(?:tabs|lang)\b.*?>\}\}` ""
     | replaceRE `\{\{% /tab %\}\}` ""
-    | replaceRE `(?m)^(.+)\n\{\.text-end \.small\}$` "**RGESN** — $1"
+    | replaceRE `(?m)^(.+)\n\{\.text-end \.small\}$` "$1"
     | replaceRE `\[([^\[\]]*)\]\(#[^)\s]*\)` "$1"
     | replaceRE `(^\n*|\n\n)---\n` "\n" -}}
 {{- with findRE `\{\{[<%].*|\]\(#.*|(?m)^\{\..*` $texte 1 -}}

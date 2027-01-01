@@ -13,7 +13,7 @@ toc: true
 
 ## Le service numérique informe-t-il l'utilisateur, avant le transfert, des poids et formats de fichier attendus ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

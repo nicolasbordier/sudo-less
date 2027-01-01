@@ -1,7 +1,10 @@
 {{- /* Durée de lecture des fiches RGESN : texte à 230 mots par minute, code à 600.
        Seuls comptent les mots contenant une lettre ou un chiffre, pour ne pas compter
        la ponctuation précédée d'une espace (« : », « ; », guillemets).
-       L'empreinte de la lecture en découle : params.footprint.gco2ePerMinute (critère 4.15). */ -}}
+       L'empreinte de la lecture en découle : params.footprint.gco2ePerMinute (critère 4.15).
+       Dessous, la date de mise à jour de la fiche, lue dans son en-tête (lastmod), et l'historique de
+       son fichier sur GitHub, qui donne le texte exact à une date passée. Ces lignes sont hors du
+       contenu : elles ne comptent ni dans la durée, ni dans la recherche, ni dans les flux RSS. */ -}}
 {{- with .File -}}
 {{- if and $.IsPage (hasPrefix (replace .Path "\\" "/") "docs/rgesn/") -}}
 {{- $mot := `\S*[\p{L}\p{N}]\S*` -}}
@@ -15,6 +18,13 @@
     <span class="material-icons size-20 align-text-bottom opacity-75" aria-hidden="true">schedule</span>
     {{ i18n "reading_time" $minutes }}
     {{- with site.Params.footprint.gco2ePerMinute }}, {{ i18n "reading_footprint" }} {{ $g := lang.FormatNumber 1 (mul $minutes .) }}{{ with partial "lien.html" "docs/a-propos/empreinte-environnementale/" }}<a href="{{ .href }}"{{ with .lang }} hreflang="{{ . }}"{{ end }}>{{ $g }}&nbsp;g CO2e</a>{{ .note }}{{ end }}{{ end }}
+</p>
+{{- $date := time.Format (i18n "fiche_maj_format") $.Lastmod -}}
+{{- if eq site.Language.Lang "fr" }}{{ $date = replaceRE `^1 ` "1er " $date }}{{ end -}}
+{{- $fichier := replace (strings.TrimPrefix hugo.WorkingDir .Filename) "\\" "/" }}
+<p class="mb-2 opacity-85">
+    <span class="material-icons size-20 align-text-bottom opacity-75" aria-hidden="true">update</span>
+    {{ i18n "fiche_maj" (dict "date" $date "url" (printf "%s/commits/main%s" site.Params.depot $fichier)) | $.RenderString }}
 </p>
 {{- end -}}
 {{- end -}}

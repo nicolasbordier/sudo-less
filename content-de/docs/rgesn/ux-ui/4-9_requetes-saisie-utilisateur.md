@@ -14,7 +14,7 @@ toc: true
 
 ## Begrenzt der digitale Dienst die Serveranfragen während der Eingabe durch die Nutzenden?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.9/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.9/)
 {.text-end .small}
 
 ---

@@ -14,7 +14,7 @@ toc: true
 
 ## Hat der digitale Dienst die Notwendigkeit einer Trainingsphase hinterfragt, um eine ungerechtfertigte und unüberlegte Nutzung zu vermeiden?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.1/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.1/)
 {.text-end .small}
 
 ---

@@ -14,7 +14,7 @@ toc: true
 
 ## Trifft der digitale Dienst je nach Bedarf der Nutzenden die sparsamste Wahl zwischen Text, Bild, Audio und Video?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.7/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.7/)
 {.text-end .small}
 
 ---

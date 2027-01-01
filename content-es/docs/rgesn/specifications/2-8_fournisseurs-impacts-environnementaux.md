@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Exige el servicio digital a sus proveedores que garanticen un proceso de reducción de sus impactos ambientales?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.8/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.8/)
 {.text-end .small}
 
 ---

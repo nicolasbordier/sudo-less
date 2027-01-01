@@ -14,7 +14,7 @@ toc: true
 
 ## Informiert der digitale Dienst die Nutzenden vor der Übertragung über die erwarteten Dateigrößen und -formate?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.11/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.11/)
 {.text-end .small}
 
 ---

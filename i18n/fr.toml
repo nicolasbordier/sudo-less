@@ -67,6 +67,11 @@
     other = "Temps de lecture : environ {{ .Count }} minutes"
 [reading_footprint]
     other = "soit environ"
+# Date de mise à jour des fiches ; fiche_maj_format est un format de date de Hugo
+[fiche_maj]
+    other = "Fiche mise à jour le {{ .date }} · [Historique]({{ .url }})"
+[fiche_maj_format]
+    other = "2 January 2006"
 
 # Recherche
 [key_down]

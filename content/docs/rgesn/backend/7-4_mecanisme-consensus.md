@@ -13,7 +13,7 @@ toc: true
 
 ## Le service numérique s'appuie-t-il sur un mécanisme de consensus qui minimise sa consommation de ressources ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

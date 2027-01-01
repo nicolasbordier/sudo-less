@@ -65,6 +65,10 @@
     other = "Reading time: about {{ .Count }} minutes"
 [reading_footprint]
     other = "or about"
+[fiche_maj]
+    other = "Factsheet updated {{ .date }} · [History]({{ .url }})"
+[fiche_maj_format]
+    other = "2 January 2006"
 
 [key_down]
     other = "Down arrow"

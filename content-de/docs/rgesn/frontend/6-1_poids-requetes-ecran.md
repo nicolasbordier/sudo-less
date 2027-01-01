@@ -14,7 +14,7 @@ toc: true
 
 ## Verpflichtet sich der digitale Dienst zu einem maximalen Gewicht und einem Anfragelimit pro Bildschirm?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.1/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/6.1/)
 {.text-end .small}
 
 ---

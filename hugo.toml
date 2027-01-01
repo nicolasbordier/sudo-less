@@ -90,6 +90,9 @@ title = 'Sudo Less'
         disable = false
 
 [params]
+    # Dépôt GitHub du site, pour le lien vers l'historique de chaque fiche
+    depot = "https://github.com/nicolasbordier/sudo-less"
+
     [params.docs]
         darkMode = true
         sidebarIcons = true

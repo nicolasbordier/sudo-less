@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Informa el servicio digital al usuario del formato de entrada esperado, evitando las peticiones innecesarias al servidor para el envío de un formulario?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.10/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.10/)
 {.text-end .small}
 
 ---

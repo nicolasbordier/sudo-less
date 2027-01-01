@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Se ha diseñado el servicio digital con una revisión de diseño y una revisión de código que incluyan entre sus objetivos la reducción de los impactos ambientales de cada funcionalidad?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.6/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/2.6/)
 {.text-end .small}
 
 ---

@@ -14,7 +14,7 @@ toc: true
 
 ## Enthält der digitale Dienst nur Animationen, Videos und Töne, deren automatische Wiedergabe deaktiviert ist?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.1/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.1/)
 {.text-end .small}
 
 ---

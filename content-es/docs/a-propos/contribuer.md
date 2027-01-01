@@ -4,8 +4,8 @@ title: "Contribuir"
 description: "Cómo contribuir a sudo-less.dev: informar de un error, proponer un caso práctico o una herramienta, mejorar una ficha."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -57,7 +57,7 @@ Los textos de la interfaz están en `i18n/`, los de la página de inicio en `dat
 
 ## Vida útil de los contenidos {id="durée-de-vie-des-contenus"}
 
-Un contenido desfasado induce a error y hace más pesado el sitio: cada página se suma al índice de búsqueda y al menú de todas las demás. Cada ficha indica la versión y la fecha del criterio del RGESN que trata, y cada página, la fecha de su última actualización. Entre dos revisiones, las páginas se enriquecen al ritmo de las novedades: herramientas, casos prácticos, fuentes.
+Un contenido desfasado induce a error y hace más pesado el sitio: cada página se suma al índice de búsqueda y al menú de todas las demás. Cada ficha muestra la versión y la fecha del texto oficial que trata, así como la fecha de su propia actualización. Entre dos revisiones, las páginas se enriquecen al ritmo de las novedades: herramientas, casos prácticos, fuentes.
 
 | Contenido | Se conserva mientras… | Después |
 |---|---|---|
@@ -67,6 +67,7 @@ Un contenido desfasado induce a error y hace más pesado el sitio: cada página 
 | Caso práctico | su fuente esté en línea | La fuente se sustituye por su copia en el [Web Archive](https://web.archive.org/) si existe; si no, el caso se retira. También se retira cuando lo sustituye un caso más reciente de la misma organización. |
 | Medición fechada | tenga menos de 2 años | La medición se repite o se retira. |
 
+- **Fecha de actualización**: la fecha `lastmod` del encabezado solo cambia si cambia el contenido: texto, fuente, medición, herramienta o ejemplo. Corregir una errata, retocar el formato o modificar el menú no la cambia. Al principio de una ficha, esta fecha va seguida de un enlace al historial de su archivo, que permite encontrar el texto publicado en una fecha determinada.
 - **Aviso automático**: en cada publicación, la compilación del sitio enumera las páginas cuya última actualización tiene más de 12 meses. La persona que mantiene el sitio decide para cada una: actualización, fusión o retirada.
 - **Archivo**: el sitio solo publica la versión vigente de cada página. Las versiones anteriores y las páginas retiradas permanecen en el [historial del repositorio](https://github.com/nicolasbordier/sudo-less/commits/main/), sin ninguna otra copia en línea.
 - **Datos técnicos**: el sitio no almacena ningún dato de los visitantes. En GitHub, el archivo de cada despliegue caduca al cabo de 1 día, la caché de compilación se elimina tras 7 días sin uso, y los registros de compilación, tras 30 días.

@@ -4,8 +4,8 @@ title: "Contribute"
 description: "How to contribute to sudo-less.dev: report an error, suggest a case study or a tool, improve a factsheet."
 icon: "handshake"
 date: "2026-12-26T00:00:00+01:00"
-lastmod: "2026-12-31T00:00:00+01:00"
-source_lastmod: "2026-12-31"
+lastmod: "2027-01-01T00:00:00+01:00"
+source_lastmod: "2027-01-01"
 draft: false
 toc: true
 ---
@@ -57,7 +57,7 @@ The interface texts are in `i18n/`, those of the home page in `data/accueil/` an
 
 ## Content lifespan {id="durée-de-vie-des-contenus"}
 
-Outdated content is misleading, and it makes the site heavier: each page is added to the search index and to the menu of all the others. Each factsheet states the version and date of the RGESN criterion it covers, and each page the date of its last update. Between two reviews, the pages are enriched as new material appears: tools, case studies, sources.
+Outdated content is misleading, and it makes the site heavier: each page is added to the search index and to the menu of all the others. Each factsheet shows the version and date of the official text it covers, along with the date of its own last update. Between two reviews, the pages are enriched as new material appears: tools, case studies, sources.
 
 | Content | Kept as long as… | Then |
 |---|---|---|
@@ -67,6 +67,7 @@ Outdated content is misleading, and it makes the site heavier: each page is adde
 | Case study | its source is online | The source is replaced by its copy on the [Web Archive](https://web.archive.org/) if there is one; otherwise, the case study is removed. It is also removed when a more recent case study from the same organisation replaces it. |
 | Dated measurement | it is less than 2 years old | The measurement is repeated, or removed. |
 
+- **Update date**: the `lastmod` date in the front matter only changes if the content changes: text, source, measurement, tool or example. Fixing a typo, changing the formatting or editing the menu does not change it. At the top of a factsheet, this date is followed by a link to the history of its file, where the text published on a given date can be found.
 - **Automatic flagging**: on each publication, the site build lists the pages last updated more than 12 months ago. The maintainer decides for each one: update, merge or withdraw.
 - **Archiving**: the site only publishes the current version of each page. Previous versions and withdrawn pages remain in the [repository history](https://github.com/nicolasbordier/sudo-less/commits/main/), with no other copy online.
 - **Technical data**: the site does not store any visitor data. At GitHub, the archive of each deployment expires after 1 day, the build cache is deleted after 7 days without use, and the build logs after 30 days.

@@ -14,7 +14,7 @@ toc: true
 
 ## Verwendet der digitale Dienst ein Hosting, bei dem die Herkunft des Stromverbrauchs dokumentiert und überwiegend erneuerbar ist?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.5/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/8.5/)
 {.text-end .small}
 
 ---

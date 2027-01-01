@@ -13,7 +13,7 @@ toc: true
 
 ## Le service numérique a-t-il mis en place des techniques de compression pour les ressources transférées dont il a le contrôle ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

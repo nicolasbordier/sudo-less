@@ -66,6 +66,10 @@
     other = "Tiempo de lectura: unos {{ .Count }} minutos"
 [reading_footprint]
     other = "es decir, alrededor de"
+[fiche_maj]
+    other = "Ficha actualizada el {{ .date }} · [Historial]({{ .url }})"
+[fiche_maj_format]
+    other = "2 de January de 2006"
 
 [key_down]
     other = "Flecha abajo"

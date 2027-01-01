@@ -13,7 +13,7 @@ toc: true
 
 ## Le service numérique utilise-t-il uniquement du contenu vidéo, audio et animé porteur d'informations ?
 
-Version 2. Dernière mise à jour le 24 septembre 2024
+Texte officiel : RGESN version 2024 (v2), mis à jour le 24 septembre 2024
 {.text-end .small}
 
 ---

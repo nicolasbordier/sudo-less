@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Indica el servicio digital al usuario que el uso de una funcionalidad tiene impactos ambientales importantes?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.12/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/4.12/)
 {.text-end .small}
 
 ---

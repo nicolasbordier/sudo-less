@@ -14,7 +14,7 @@ toc: true
 
 ## Does the digital service use mainly functional components that are native to the operating system, browser or language used?
 
-Version 2. Last updated 24 September 2024. Official text: [English translation by Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf) (CC BY-SA 4.0)
+Official text: RGESN version 2024 (v2), updated 24 September 2024. [English translation by Arcep](https://en.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf) (CC BY-SA 4.0)
 {.text-end .small}
 
 ---

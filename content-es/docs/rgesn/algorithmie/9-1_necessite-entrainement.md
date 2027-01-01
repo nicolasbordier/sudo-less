@@ -14,7 +14,7 @@ toc: true
 
 ## ¿Se ha planteado el servicio digital la necesidad de una fase de entrenamiento para evitar un uso no justificado y desmedido?
 
-Versión 2. Última actualización: 24 de septiembre de 2024. Traducción no oficial del [texto oficial en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.1/)
+Texto oficial: RGESN versión 2024 (v2), actualizado el 24 de septiembre de 2024. Traducción no oficial del [texto en francés](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.1/)
 {.text-end .small}
 
 ---

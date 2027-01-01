@@ -14,7 +14,7 @@ toc: true
 
 ## Verwendet der digitale Dienst eine Inferenzstrategie, die im Hinblick auf den Ressourcenverbrauch und die Zielgruppen optimiert ist?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.7/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/9.7/)
 {.text-end .small}
 
 ---

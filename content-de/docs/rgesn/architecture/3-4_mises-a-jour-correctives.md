@@ -14,7 +14,7 @@ toc: true
 
 ## Gewährleistet der digitale Dienst, dass Korrekturupdates während der gesamten vorgesehenen Lebensdauer der mit dem Dienst verbundenen Geräte und Software bereitgestellt werden?
 
-Version 2. Zuletzt aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [amtlichen französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.4/)
+Amtlicher Text: RGESN Version 2024 (v2), aktualisiert am 24. September 2024. Nicht amtliche Übersetzung des [französischen Textes](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/critere/3.4/)
 {.text-end .small}
 
 ---
