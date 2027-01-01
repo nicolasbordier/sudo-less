@@ -95,7 +95,7 @@ title = 'Sudo Less'
         sidebarIcons = true
 
     [params.footer]
-        copyright = "© :YEAR: sudo-less.dev"
+        copyright = "© sudo-less.dev" # sans année : elle dépendait de la date de publication du site
         # version = true # includes git commit info
 
     [params.flexsearch]
