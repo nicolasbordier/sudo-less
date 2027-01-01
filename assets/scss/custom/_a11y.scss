@@ -209,6 +209,35 @@ html {
     }
 }
 
+// Mots plus larges que l'écran (critère 10.11) : le thème masque ce qui dépasse en largeur, et un
+// long mot allemand était coupé sans défilement possible à 320 px. Il passe à la ligne, dans toutes
+// les langues ; un mot qui tient sur une ligne n'est jamais coupé
+body {
+    overflow-wrap: break-word;
+}
+
+// Le titre de la page est dans un conteneur flex, qui l'empêchait de rétrécir sous la largeur de son
+// mot le plus long
+.docs-content .content-title {
+    min-width: 0;
+}
+
+// Pages en allemand, sur téléphone : ces longs mots sont coupés entre deux syllabes, avec un trait
+// d'union, si le navigateur connaît la césure allemande. Le code n'en reçoit pas, car le trait
+// d'union changerait une commande. Safari a besoin du préfixe avant sa version 17
+@media (max-width: 575.98px) {
+    html:lang(de) .docs-content :is(h1, h2, h3, h4, p, li) {
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        hyphenate-limit-chars: 14 5 5;
+    }
+
+    html:lang(de) .docs-content :is(code, kbd, samp, pre) {
+        -webkit-hyphens: none;
+        hyphens: none;
+    }
+}
+
 // Première colonne des tableaux, déclarée en en-têtes de ligne (critère 5.6) : même bordure que
 // les autres cellules
 table tbody th.fw-normal {
